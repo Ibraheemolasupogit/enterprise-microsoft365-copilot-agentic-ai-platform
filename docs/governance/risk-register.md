@@ -1,0 +1,47 @@
+# Initial Risk Register
+
+**Last updated:** 2026-11-24  
+**Status:** implemented (register); risk treatments largely design-only  
+**Scoring:** Impact × Likelihood on a 1–5 scale; Score = Impact × Likelihood
+
+| Rating | Score |
+| --- | --- |
+| Low | 1–6 |
+| Medium | 7–12 |
+| High | 13–19 |
+| Critical | 20–25 |
+
+---
+
+## Active risks
+
+| ID | Risk | Impact | Likelihood | Score | Rating | Mitigation | Owner (persona) | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| R-01 | Premature Copilot enablement before Purview/DLP readiness | 5 | 3 | 15 | High | Milestone sequencing M8→M9; IG gate in charter | P-IG-01 | Open |
+| R-02 | Agent sprawl without evaluation or ownership | 4 | 4 | 16 | High | Capability map + M19/M20 controls; ADR-005 scope discipline | P-ARC-01 | Open |
+| R-03 | Accidental commit of secrets or real PHI/PII | 5 | 2 | 10 | Medium | `.gitignore`, SECURITY.md, synthetic-data policy, validation heuristics | P-ADM-01 | Open |
+| R-04 | Fabricated evidence undermining portfolio trust | 4 | 3 | 12 | Medium | ADR-002; AGENTS.md refusal rules; evidence register discipline | P-ARC-01 | Open |
+| R-05 | Scope creep across 24 milestones | 3 | 4 | 12 | Medium | Charter boundaries; milestone-only delivery (ADR-005) | P-ARC-01 | Open |
+| R-06 | Unapproved cloud spend / licence purchase | 3 | 2 | 6 | Low | Explicit approval constraint in AGENTS.md and charter | P-ADM-01 | Open |
+| R-07 | Product capability drift vs documentation assumptions | 3 | 3 | 9 | Medium | Context source register; validate against official docs at build time | P-ARC-01 | Open |
+| R-08 | Over-integration with clinical EPR beyond safety boundary | 5 | 2 | 10 | Medium | Scope exclusions; no clinical record write ambition | P-IG-01 | Open |
+| R-09 | Salesforce dual-CRM confusion for staff | 3 | 3 | 9 | Medium | Interoperability-only boundary (ADR-001) | P-ARC-01 | Open |
+| R-10 | CI not exercised until remote repository exists | 2 | 4 | 8 | Medium | Local `validate-repo.sh` mandatory; document limitation in evidence register | P-ADM-01 | Open |
+| R-11 | British English / terminology inconsistency | 1 | 3 | 3 | Low | ADR-004; documentation standards | P-ARC-01 | Open |
+| R-12 | Human approval gaps for high-impact agent actions | 5 | 3 | 15 | High | Design pattern in logical architecture; implement in M19 | P-SEC-01 | Open |
+
+---
+
+## Risk review cadence
+
+- Review at each milestone completion.
+- Promote new risks when ADRs or assessments surface them.
+- Close risks only with evidence of treatment effectiveness (or accepted residual risk recorded).
+
+---
+
+## Accepted residual risks (Milestone 1)
+
+| ID | Residual statement |
+| --- | --- |
+| R-10 | Until a remote GitHub repository is authorised, Actions runs are not evidenced in GitHub; local validation substitutes for M1. |

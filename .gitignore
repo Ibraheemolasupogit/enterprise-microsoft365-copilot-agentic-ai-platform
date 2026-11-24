@@ -1,0 +1,83 @@
+# Operating systems
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editors and IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.cursor/
+!.cursor/rules/
+!.cursor/skills/
+
+# Environment and secrets — never commit credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+secrets/
+credentials/
+**/appsettings.Development.json
+**/local.settings.json
+
+# Azure / Microsoft identity artifacts
+*.publishsettings
+.azure/
+.auth/
+
+# Power Platform / Dataverse local artifacts
+*.msapp
+.pac/
+powerplatform/
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-error.log*
+dist/
+build/
+.coverage/
+coverage/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+
+# .NET / PowerShell
+bin/
+obj/
+*.user
+*.suo
+packages/
+.ps1xml.cache/
+
+# Logs and temporary files
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+
+# Test and evidence artifacts that may contain sensitive output
+evidence/local/
+evidence/raw/
+*.har
+
+# Compressed archives of tenant exports
+*.zip
+!docs/**/*.zip
+
+# OS / backup
+*.bak
+*.orig
