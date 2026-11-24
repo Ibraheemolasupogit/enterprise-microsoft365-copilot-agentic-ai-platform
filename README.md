@@ -1,7 +1,7 @@
 # Enterprise Microsoft 365, Copilot & Agentic AI Transformation Platform
 
-**Organisation:** NOVA Healthcare Services (fictional UK NHS-style healthcare organisation)  
-**Programme status:** Milestone 1 complete — Repository Foundation and Transformation Charter  
+**Organisation:** NOVA Healthcare Services (fictional UK NHS-style healthcare organisation)
+**Programme status:** Milestone 1 complete — Repository Foundation and Transformation Charter
 **Architectural centre:** Microsoft 365
 
 This repository is a production-style enterprise portfolio demonstrating how an established Microsoft 365 estate can be modernised into a secure, governed, AI-enabled digital workplace with integrated business applications and agentic AI capabilities.

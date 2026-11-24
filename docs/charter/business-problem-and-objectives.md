@@ -1,7 +1,7 @@
 # Business Problem and Transformation Objectives
 
-**Status:** design-only  
-**Organisation:** NOVA Healthcare Services (fictional)  
+**Status:** design-only
+**Organisation:** NOVA Healthcare Services (fictional)
 **Last updated:** 2026-11-24
 
 ---

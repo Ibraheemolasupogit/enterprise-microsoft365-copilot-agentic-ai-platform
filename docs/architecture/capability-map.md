@@ -1,7 +1,7 @@
 # Initial Enterprise Capability Map
 
-**Status:** design-only  
-**Last updated:** 2026-11-24  
+**Status:** design-only
+**Last updated:** 2026-11-24
 **Purpose:** Map programme capabilities to roadmap milestones and maturity intent.
 
 ---

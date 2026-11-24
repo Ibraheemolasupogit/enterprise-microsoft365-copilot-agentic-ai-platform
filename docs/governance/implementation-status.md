@@ -1,7 +1,7 @@
 # Implementation Status Register
 
-**Last updated:** 2026-11-24  
-**Vocabulary:** implemented · tested · simulated · reference architecture · design-only · planned · blocked  
+**Last updated:** 2026-11-24
+**Vocabulary:** implemented · tested · simulated · reference architecture · design-only · planned · blocked
 **Related ADR:** [ADR-002](../architecture/decisions/ADR-002-status-honesty-and-evidence-model.md)
 
 ---

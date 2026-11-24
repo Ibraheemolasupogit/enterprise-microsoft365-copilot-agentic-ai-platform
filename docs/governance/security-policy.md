@@ -1,8 +1,8 @@
 # Security Policy (Programme Detail)
 
-**Status:** implemented (policy artefact)  
-**Applies to:** All milestones  
-**Companion:** [SECURITY.md](../../SECURITY.md)  
+**Status:** implemented (policy artefact)
+**Applies to:** All milestones
+**Companion:** [SECURITY.md](../../SECURITY.md)
 **Last updated:** 2026-11-24
 
 ---

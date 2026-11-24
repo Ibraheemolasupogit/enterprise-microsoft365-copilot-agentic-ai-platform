@@ -1,7 +1,7 @@
 # Project Scope and Architectural Boundaries
 
-**Status:** design-only  
-**Last updated:** 2026-11-24  
+**Status:** design-only
+**Last updated:** 2026-11-24
 **Related ADR:** [ADR-001](../architecture/decisions/ADR-001-microsoft-365-architectural-centre.md)
 
 ---

@@ -1,7 +1,7 @@
 # Context Source Register
 
-**Status:** implemented (register artefact)  
-**Last updated:** 2026-11-24  
+**Status:** implemented (register artefact)
+**Last updated:** 2026-11-24
 **Purpose:** Record authoritative inputs that inform programme design, and the rules for using them.
 
 ---

@@ -1,9 +1,9 @@
 # Enterprise Transformation Charter
 
-**Programme:** Enterprise Microsoft 365, Copilot & Agentic AI Transformation Platform  
-**Organisation:** NOVA Healthcare Services (fictional)  
-**Charter status:** Approved for portfolio design (Milestone 1)  
-**Document status:** design-only  
+**Programme:** Enterprise Microsoft 365, Copilot & Agentic AI Transformation Platform
+**Organisation:** NOVA Healthcare Services (fictional)
+**Charter status:** Approved for portfolio design (Milestone 1)
+**Document status:** design-only
 **Effective date:** 2026-11-24
 
 ---

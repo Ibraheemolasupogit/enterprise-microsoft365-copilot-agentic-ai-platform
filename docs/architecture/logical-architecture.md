@@ -1,7 +1,7 @@
 # High-Level Logical Architecture
 
-**Status:** reference architecture (design-only)  
-**Last updated:** 2026-11-24  
+**Status:** reference architecture (design-only)
+**Last updated:** 2026-11-24
 **Organisation:** NOVA Healthcare Services (fictional)
 
 This document describes the target logical architecture for the programme. It is **not** a deployed topology. No cloud resources are provisioned by Milestone 1.

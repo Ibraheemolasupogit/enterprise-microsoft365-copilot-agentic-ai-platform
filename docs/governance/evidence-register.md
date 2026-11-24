@@ -1,6 +1,6 @@
 # Evidence Register
 
-**Last updated:** 2026-11-24  
+**Last updated:** 2026-11-24
 **Rule:** Only record evidence that actually exists. Do not invent results.
 
 ---

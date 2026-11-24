@@ -58,7 +58,7 @@ Build a coherent **Enterprise Microsoft 365, Copilot & Agentic AI Transformation
 
 ## Milestone context (current)
 
-**Current milestone:** M1 — Repository Foundation and Transformation Charter  
+**Current milestone:** M1 — Repository Foundation and Transformation Charter
 **Next milestone:** M2 — Current-State Microsoft 365 Assessment
 
 When asked to continue the programme, default to the next incomplete milestone unless the user specifies otherwise. Always STOP when the requested milestone is complete unless further work is authorised.

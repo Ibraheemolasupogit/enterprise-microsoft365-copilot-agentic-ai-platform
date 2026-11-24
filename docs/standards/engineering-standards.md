@@ -1,7 +1,7 @@
 # Engineering Standards
 
-**Status:** implemented  
-**Last updated:** 2026-11-24  
+**Status:** implemented
+**Last updated:** 2026-11-24
 **Related:** [AGENTS.md](../../AGENTS.md), [ADR-005](../architecture/decisions/ADR-005-milestone-scoped-delivery.md)
 
 ---

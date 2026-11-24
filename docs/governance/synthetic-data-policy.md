@@ -1,7 +1,7 @@
 # Synthetic Data Policy
 
-**Status:** implemented (policy artefact)  
-**Related ADR:** [ADR-003](../architecture/decisions/ADR-003-synthetic-data-only.md)  
+**Status:** implemented (policy artefact)
+**Related ADR:** [ADR-003](../architecture/decisions/ADR-003-synthetic-data-only.md)
 **Last updated:** 2026-11-24
 
 ---

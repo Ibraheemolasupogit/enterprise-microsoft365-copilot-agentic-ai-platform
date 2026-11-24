@@ -1,7 +1,7 @@
 # NOVA Healthcare Services — Organisation Profile
 
-**Status:** design-only (fictional enterprise)  
-**Classification:** Synthetic organisation context  
+**Status:** design-only (fictional enterprise)
+**Classification:** Synthetic organisation context
 **Last updated:** 2026-11-24
 
 ---

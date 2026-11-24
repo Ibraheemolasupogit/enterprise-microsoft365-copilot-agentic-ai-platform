@@ -1,7 +1,7 @@
 # Initial Risk Register
 
-**Last updated:** 2026-11-24  
-**Status:** implemented (register); risk treatments largely design-only  
+**Last updated:** 2026-11-24
+**Status:** implemented (register); risk treatments largely design-only
 **Scoring:** Impact × Likelihood on a 1–5 scale; Score = Impact × Likelihood
 
 | Rating | Score |

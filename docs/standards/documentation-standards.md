@@ -1,7 +1,7 @@
 # Documentation Standards
 
-**Status:** implemented  
-**Related ADR:** [ADR-004](../architecture/decisions/ADR-004-british-english-and-documentation-system.md)  
+**Status:** implemented
+**Related ADR:** [ADR-004](../architecture/decisions/ADR-004-british-english-and-documentation-system.md)
 **Last updated:** 2026-11-24
 
 ---
