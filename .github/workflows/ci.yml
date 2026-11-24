@@ -22,3 +22,9 @@ jobs:
         run: |
           chmod +x scripts/validate-repo.sh
           ./scripts/validate-repo.sh
+
+      - name: Run assessment tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Validate M3 traceability
+        run: python3 -m assessment.engine.traceability

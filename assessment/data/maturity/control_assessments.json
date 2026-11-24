@@ -1,0 +1,504 @@
+{
+  "schema_version": "1.0",
+  "synthetic": true,
+  "assessment_id": "NOVA-M2-MATURITY-CONTROLS",
+  "disclaimer": "Scores reflect synthetic current-state fixtures for portfolio assessment. They are not live-tenant audit results.",
+  "controls": [
+    {
+      "id": "CTL-TA-01",
+      "dimension_id": "DIM-TENANT-ADMIN",
+      "name": "Privileged admin hygiene",
+      "score": 1,
+      "evidence_state": "assumed_synthetic",
+      "compliance_state": "non_compliant",
+      "evidence_refs": ["NOVA-M2-ESTATE-TENANT", "NOVA-M2-ESTATE-ENTRA"],
+      "notes": "Six standing global admins; PIM not enabled."
+    },
+    {
+      "id": "CTL-TA-02",
+      "dimension_id": "DIM-TENANT-ADMIN",
+      "name": "Configuration as code / change control",
+      "score": 1,
+      "evidence_state": "assumed_synthetic",
+      "compliance_state": "non_compliant",
+      "evidence_refs": ["NOVA-M2-ESTATE-TENANT"],
+      "notes": "Ad-hoc portal changes dominate."
+    },
+    {
+      "id": "CTL-TA-03",
+      "dimension_id": "DIM-TENANT-ADMIN",
+      "name": "Break-glass account documentation",
+      "score": 0,
+      "evidence_state": "assumed_synthetic",
+      "compliance_state": "non_compliant",
+      "evidence_refs": ["NOVA-M2-ESTATE-TENANT"],
+      "notes": "Break-glass accounts not documented."
+    },
+    {
+      "id": "CTL-TA-04",
+      "dimension_id": "DIM-TENANT-ADMIN",
+      "name": "Service estate inventory currency",
+      "score": 2,
+      "evidence_state": "assumed_synthetic",
+      "compliance_state": "partial",
+      "evidence_refs": ["NOVA-M2-ESTATE-TENANT"],
+      "notes": "Services known qualitatively; no automated CMDB link."
+    },
+    {
+      "id": "CTL-IAM-01",
+      "dimension_id": "DIM-IAM",
+      "name": "MFA coverage for all users",
+      "score": 2,
+      "evidence_state": "assumed_synthetic",
+      "compliance_state": "partial",
+      "evidence_refs": ["NOVA-M2-ESTATE-ENTRA"],
+      "notes": "Admin and remote MFA only; clinical exemptions common."
+    },
+    {
+      "id": "CTL-IAM-02",
+      "dimension_id": "DIM-IAM",
+      "name": "Least-privilege role assignments",
+      "score": 1,
+      "evidence_state": "assumed_synthetic",
+      "compliance_state": "non_compliant",
+      "evidence_refs": ["NOVA-M2-ESTATE-ENTRA"],
+      "notes": "Standing privileged roles; no PIM."
+    },
+    {
+      "id": "CTL-IAM-03",
+      "dimension_id": "DIM-IAM",
+      "name": "Guest lifecycle and access reviews",
+      "score": 1,
+      "evidence_state": "assumed_synthetic",
+      "compliance_state": "non_compliant",
+      "evidence_refs": ["NOVA-M2-ESTATE-ENTRA", "NOVA-M2-ESTATE-COLLAB"],
+      "notes": "612 guests; reviews ad hoc."
+    },
+    {
+      "id": "CTL-IAM-04",
+      "dimension_id": "DIM-IAM",
+      "name": "Workload identity secret hygiene",
+      "score": 1,
+      "evidence_state": "assumed_synthetic",
+      "compliance_state": "non_compliant",
+      "evidence_refs": ["NOVA-M2-ESTATE-ENTRA"],
+      "notes": "No secret expiry monitoring; high-privilege apps estimated."
+    },
+    {
+      "id": "CTL-IAM-05",
+      "dimension_id": "DIM-IAM",
+      "name": "Managed identity adoption in Azure workloads",
+      "score": null,
+      "evidence_state": "unassessed",
+      "compliance_state": "unassessed",
+      "evidence_refs": [],
+      "notes": "Azure workload identity posture unassessed in M2 fixtures."
+    },
+    {
+      "id": "CTL-ZT-01",
+      "dimension_id": "DIM-ZT",
+      "name": "Conditional Access breadth",
+      "score": 2,
+      "evidence_state": "assumed_synthetic",
+      "compliance_state": "partial",
+      "evidence_refs": ["NOVA-M2-ESTATE-ENTRA"],
+      "critical_for_copilot": true,
+      "notes": "Only four enforced CA policies."
+    },
+    {
+      "id": "CTL-ZT-02",
+      "dimension_id": "DIM-ZT",
+      "name": "Compliant device requirement for M365",
+      "score": 1,
+      "evidence_state": "assumed_synthetic",
+      "compliance_state": "non_compliant",
+      "evidence_refs": ["NOVA-M2-ESTATE-ENTRA", "NOVA-M2-ESTATE-INTUNE"],
+      "critical_for_copilot": true,
+      "notes": "Compliant device not required for Office 365."
+    },
+    {
+      "id": "CTL-ZT-03",
+      "dimension_id": "DIM-ZT",
+      "name": "Legacy authentication blocked",
+      "score": 2,
+      "evidence_state": "assumed_synthetic",
+      "compliance_state": "partial",
+      "evidence_refs": ["NOVA-M2-ESTATE-ENTRA"],
+      "notes": "Partial block only."
+    },
+    {
+      "id": "CTL-ZT-04",
+      "dimension_id": "DIM-ZT",
+      "name": "Assume-breach detection coverage",
+      "score": 2,
+      "evidence_state": "assumed_synthetic",
+      "compliance_state": "partial",
+      "evidence_refs": ["NOVA-M2-ESTATE-SEC-COMP"],
+      "notes": "Defender coverage incomplete; legacy SIEM."
+    },
+    {
+      "id": "CTL-EP-01",
+      "dimension_id": "DIM-ENDPOINT",
+      "name": "Corporate Windows Intune coverage",
+      "score": 3,
+      "evidence_state": "assumed_synthetic",
+      "compliance_state": "partial",
+      "evidence_refs": ["NOVA-M2-ESTATE-INTUNE"],
+      "notes": "Most corporate Windows managed; unmanaged residual remains."
+    },
+    {
+      "id": "CTL-EP-02",
+      "dimension_id": "DIM-ENDPOINT",
+      "name": "Shared clinical device management",
+      "score": 1,
+      "evidence_state": "assumed_synthetic",
+      "compliance_state": "non_compliant",
+      "evidence_refs": ["NOVA-M2-ESTATE-INTUNE"],
+      "critical_for_copilot": true,
+      "notes": "Majority of shared clinical devices unmanaged by Intune."
+    },
+    {
+      "id": "CTL-EP-03",
+      "dimension_id": "DIM-ENDPOINT",
+      "name": "BYOD app protection",
+      "score": 1,
+      "evidence_state": "assumed_synthetic",
+      "compliance_state": "non_compliant",
+      "evidence_refs": ["NOVA-M2-ESTATE-INTUNE"],
+      "critical_for_copilot": true,
+      "notes": "Large unmanaged BYOD population."
+    },
+    {
+      "id": "CTL-EP-04",
+      "dimension_id": "DIM-ENDPOINT",
+      "name": "Overall device compliance rate",
+      "score": 2,
+      "evidence_state": "assumed_synthetic",
+      "compliance_state": "partial",
+      "evidence_refs": ["NOVA-M2-ESTATE-INTUNE"],
+      "notes": "Synthetic overall managed compliance ~68%."
+    },
+    {
+      "id": "CTL-CG-01",
+      "dimension_id": "DIM-COLLAB",
+      "name": "SharePoint oversharing control",
+      "score": 1,
+      "evidence_state": "assumed_synthetic",
+      "compliance_state": "non_compliant",
+      "evidence_refs": ["NOVA-M2-ESTATE-COLLAB"],
+      "critical_for_copilot": true,
+      "notes": "Everyone except external and anonymous links still material."
+    },
+    {
+      "id": "CTL-CG-02",
+      "dimension_id": "DIM-COLLAB",
+      "name": "Teams lifecycle and ownership",
+      "score": 2,
+      "evidence_state": "assumed_synthetic",
+      "compliance_state": "partial",
+      "evidence_refs": ["NOVA-M2-ESTATE-COLLAB"],
+      "notes": "Orphaned teams and open membership persist."
+    },
+    {
+      "id": "CTL-CG-03",
+      "dimension_id": "DIM-COLLAB",
+      "name": "External sharing governance",
+      "score": 1,
+      "evidence_state": "assumed_synthetic",
+      "compliance_state": "non_compliant",
+      "evidence_refs": ["NOVA-M2-ESTATE-COLLAB"],
+      "critical_for_copilot": true,
+      "notes": "Uncontrolled external sharing defaults remain."
+    },
+    {
+      "id": "CTL-CG-04",
+      "dimension_id": "DIM-COLLAB",
+      "name": "Governed knowledge centres",
+      "score": 2,
+      "evidence_state": "assumed_synthetic",
+      "compliance_state": "partial",
+      "evidence_refs": ["NOVA-M2-ESTATE-COLLAB"],
+      "notes": "Only two governed knowledge centres."
+    },
+    {
+      "id": "CTL-IP-01",
+      "dimension_id": "DIM-INFO-PROT",
+      "name": "Sensitivity label coverage",
+      "score": 1,
+      "evidence_state": "assumed_synthetic",
+      "compliance_state": "non_compliant",
+      "evidence_refs": ["NOVA-M2-ESTATE-SEC-COMP", "NOVA-M2-ESTATE-COLLAB"],
+      "critical_for_copilot": true,
+      "notes": "~12% SharePoint site label coverage; no auto-labelling."
+    },
+    {
+      "id": "CTL-IP-02",
+      "dimension_id": "DIM-INFO-PROT",
+      "name": "DLP coverage including Teams",
+      "score": 1,
+      "evidence_state": "assumed_synthetic",
+      "compliance_state": "non_compliant",
+      "evidence_refs": ["NOVA-M2-ESTATE-SEC-COMP"],
+      "critical_for_copilot": true,
+      "notes": "Teams locations not covered; endpoint DLP absent."
+    },
+    {
+      "id": "CTL-IP-03",
+      "dimension_id": "DIM-INFO-PROT",
+      "name": "Copilot-aware information protection",
+      "score": 0,
+      "evidence_state": "assumed_synthetic",
+      "compliance_state": "non_compliant",
+      "evidence_refs": ["NOVA-M2-ESTATE-SEC-COMP"],
+      "critical_for_copilot": true,
+      "notes": "No Copilot-aware DLP controls configured."
+    },
+    {
+      "id": "CTL-IP-04",
+      "dimension_id": "DIM-INFO-PROT",
+      "name": "Data residency / cross-region processing assessment",
+      "score": 1,
+      "evidence_state": "assumed_synthetic",
+      "compliance_state": "non_compliant",
+      "evidence_refs": ["NOVA-M2-ESTATE-SEC-COMP"],
+      "critical_for_copilot": true,
+      "notes": "Copilot DPIA for cross-region processing not completed."
+    },
+    {
+      "id": "CTL-SO-01",
+      "dimension_id": "DIM-SECOPS",
+      "name": "Defender for Endpoint coverage",
+      "score": 2,
+      "evidence_state": "assumed_synthetic",
+      "compliance_state": "partial",
+      "evidence_refs": ["NOVA-M2-ESTATE-SEC-COMP"],
+      "notes": "~54% onboarded."
+    },
+    {
+      "id": "CTL-SO-02",
+      "dimension_id": "DIM-SECOPS",
+      "name": "XDR incident process maturity",
+      "score": 2,
+      "evidence_state": "assumed_synthetic",
+      "compliance_state": "partial",
+      "evidence_refs": ["NOVA-M2-ESTATE-SEC-COMP"],
+      "notes": "Partial integration; Excel trackers remain."
+    },
+    {
+      "id": "CTL-SO-03",
+      "dimension_id": "DIM-SECOPS",
+      "name": "Security Copilot enablement",
+      "score": 0,
+      "evidence_state": "assumed_synthetic",
+      "compliance_state": "non_compliant",
+      "evidence_refs": ["NOVA-M2-ESTATE-SEC-COMP"],
+      "notes": "Not enabled."
+    },
+    {
+      "id": "CTL-SO-04",
+      "dimension_id": "DIM-SECOPS",
+      "name": "Operational monitoring for AI workloads",
+      "score": 0,
+      "evidence_state": "assumed_synthetic",
+      "compliance_state": "non_compliant",
+      "evidence_refs": ["NOVA-M2-ESTATE-SEC-COMP"],
+      "critical_for_copilot": true,
+      "notes": "No AI workload monitoring defined."
+    },
+    {
+      "id": "CTL-BA-01",
+      "dimension_id": "DIM-BIZAPPS",
+      "name": "Power Platform environment governance",
+      "score": 1,
+      "evidence_state": "assumed_synthetic",
+      "compliance_state": "non_compliant",
+      "evidence_refs": ["NOVA-M2-ESTATE-PP"],
+      "notes": "Default environment heavily used; permissive DLP."
+    },
+    {
+      "id": "CTL-BA-02",
+      "dimension_id": "DIM-BIZAPPS",
+      "name": "Dynamics 365 operational integration",
+      "score": 2,
+      "evidence_state": "assumed_synthetic",
+      "compliance_state": "partial",
+      "evidence_refs": ["NOVA-M2-ESTATE-D365"],
+      "notes": "CS and FS departmental; Finance pilot."
+    },
+    {
+      "id": "CTL-BA-03",
+      "dimension_id": "DIM-BIZAPPS",
+      "name": "Salesforce interoperability quality",
+      "score": 1,
+      "evidence_state": "assumed_synthetic",
+      "compliance_state": "non_compliant",
+      "evidence_refs": ["NOVA-M2-ESTATE-INT"],
+      "notes": "CSV/desktop-flow pattern with named credentials."
+    },
+    {
+      "id": "CTL-BA-04",
+      "dimension_id": "DIM-BIZAPPS",
+      "name": "Enterprise API catalogue",
+      "score": 0,
+      "evidence_state": "assumed_synthetic",
+      "compliance_state": "non_compliant",
+      "evidence_refs": ["NOVA-M2-ESTATE-INT"],
+      "notes": "No enterprise API catalogue."
+    },
+    {
+      "id": "CTL-AU-01",
+      "dimension_id": "DIM-AUTO",
+      "name": "Graph/PowerShell automation discipline",
+      "score": 1,
+      "evidence_state": "assumed_synthetic",
+      "compliance_state": "non_compliant",
+      "evidence_refs": ["NOVA-M2-ESTATE-TENANT"],
+      "notes": "Manual admin still dominant."
+    },
+    {
+      "id": "CTL-AU-02",
+      "dimension_id": "DIM-AUTO",
+      "name": "Power Automate ALM",
+      "score": 1,
+      "evidence_state": "assumed_synthetic",
+      "compliance_state": "non_compliant",
+      "evidence_refs": ["NOVA-M2-ESTATE-PP"],
+      "notes": "Manual export/import; no CoE."
+    },
+    {
+      "id": "CTL-AU-03",
+      "dimension_id": "DIM-AUTO",
+      "name": "Joiner-mover-leaver automation completeness",
+      "score": 2,
+      "evidence_state": "assumed_synthetic",
+      "compliance_state": "partial",
+      "evidence_refs": ["NOVA-M2-ESTATE-INT"],
+      "notes": "Batch plus manual ticket exceptions."
+    },
+    {
+      "id": "CTL-CR-01",
+      "dimension_id": "DIM-COPILOT",
+      "name": "Copilot licensing readiness",
+      "score": 0,
+      "evidence_state": "assumed_synthetic",
+      "compliance_state": "non_compliant",
+      "evidence_refs": ["NOVA-M2-ESTATE-LICENSING"],
+      "critical_for_copilot": true,
+      "notes": "Zero Copilot seats purchased."
+    },
+    {
+      "id": "CTL-CR-02",
+      "dimension_id": "DIM-COPILOT",
+      "name": "Knowledge quality for grounding",
+      "score": 1,
+      "evidence_state": "assumed_synthetic",
+      "compliance_state": "non_compliant",
+      "evidence_refs": ["NOVA-M2-ESTATE-COLLAB", "NOVA-M2-ESTATE-D365"],
+      "critical_for_copilot": true,
+      "notes": "Fragmented knowledge; uneven Dynamics KB."
+    },
+    {
+      "id": "CTL-CR-03",
+      "dimension_id": "DIM-COPILOT",
+      "name": "Oversharing / permissions readiness",
+      "score": 1,
+      "evidence_state": "assumed_synthetic",
+      "compliance_state": "non_compliant",
+      "evidence_refs": ["NOVA-M2-ESTATE-COLLAB"],
+      "critical_for_copilot": true,
+      "notes": "Excessive permissions and oversharing unresolved."
+    },
+    {
+      "id": "CTL-CR-04",
+      "dimension_id": "DIM-COPILOT",
+      "name": "Pilot cohort definition",
+      "score": 2,
+      "evidence_state": "assumed_synthetic",
+      "compliance_state": "partial",
+      "evidence_refs": ["NOVA-M2-ESTATE-LICENSING"],
+      "notes": "Eligible base licences exist; cohort not formally approved."
+    },
+    {
+      "id": "CTL-AG-01",
+      "dimension_id": "DIM-AGENT-GOV",
+      "name": "Agent ownership model",
+      "score": 0,
+      "evidence_state": "assumed_synthetic",
+      "compliance_state": "non_compliant",
+      "evidence_refs": ["NOVA-M2-ESTATE-PP"],
+      "critical_for_copilot": true,
+      "notes": "Shadow Copilot Studio bots without owners."
+    },
+    {
+      "id": "CTL-AG-02",
+      "dimension_id": "DIM-AGENT-GOV",
+      "name": "Human approval for high-impact actions",
+      "score": 0,
+      "evidence_state": "assumed_synthetic",
+      "compliance_state": "non_compliant",
+      "evidence_refs": [],
+      "critical_for_copilot": true,
+      "notes": "No enterprise human-approval pattern for agents."
+    },
+    {
+      "id": "CTL-AG-03",
+      "dimension_id": "DIM-AGENT-GOV",
+      "name": "Agent evaluation and kill-switch",
+      "score": 0,
+      "evidence_state": "assumed_synthetic",
+      "compliance_state": "non_compliant",
+      "evidence_refs": [],
+      "notes": "No evaluation framework in production."
+    },
+    {
+      "id": "CTL-AG-04",
+      "dimension_id": "DIM-AGENT-GOV",
+      "name": "MCP/A2A tool mediation controls",
+      "score": null,
+      "evidence_state": "unassessed",
+      "compliance_state": "unassessed",
+      "evidence_refs": ["NOVA-M2-ESTATE-INT"],
+      "notes": "MCP/A2A not present; control unassessed pending later milestones."
+    },
+    {
+      "id": "CTL-AD-01",
+      "dimension_id": "DIM-ADOPTION",
+      "name": "Change management readiness",
+      "score": 2,
+      "evidence_state": "assumed_synthetic",
+      "compliance_state": "partial",
+      "evidence_refs": [],
+      "notes": "Digital champions exist informally; no Copilot adoption plan."
+    },
+    {
+      "id": "CTL-AD-02",
+      "dimension_id": "DIM-ADOPTION",
+      "name": "Training and support model",
+      "score": 1,
+      "evidence_state": "assumed_synthetic",
+      "compliance_state": "non_compliant",
+      "evidence_refs": [],
+      "notes": "No Copilot/agent training curriculum."
+    },
+    {
+      "id": "CTL-AD-03",
+      "dimension_id": "DIM-ADOPTION",
+      "name": "Stakeholder accountability for AI value",
+      "score": 1,
+      "evidence_state": "assumed_synthetic",
+      "compliance_state": "non_compliant",
+      "evidence_refs": [],
+      "notes": "Business owners not assigned for AI use cases."
+    },
+    {
+      "id": "CTL-AD-04",
+      "dimension_id": "DIM-ADOPTION",
+      "name": "Frontline vs knowledge-worker enablement split",
+      "score": 2,
+      "evidence_state": "assumed_synthetic",
+      "compliance_state": "partial",
+      "evidence_refs": ["NOVA-M2-ESTATE-LICENSING"],
+      "notes": "F3 population recognised but not planned."
+    }
+  ]
+}

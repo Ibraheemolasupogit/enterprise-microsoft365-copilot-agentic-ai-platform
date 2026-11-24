@@ -1,7 +1,7 @@
 # Enterprise Microsoft 365, Copilot & Agentic AI Transformation Platform
 
 **Organisation:** NOVA Healthcare Services (fictional UK NHS-style healthcare organisation)
-**Programme status:** Milestone 1 complete — Repository Foundation and Transformation Charter
+**Programme status:** Milestone 3 complete — Target Architecture and Adoption Strategy (design-only)
 **Architectural centre:** Microsoft 365
 
 This repository is a production-style enterprise portfolio demonstrating how an established Microsoft 365 estate can be modernised into a secure, governed, AI-enabled digital workplace with integrated business applications and agentic AI capabilities.
@@ -49,8 +49,8 @@ All implementations in this repository use **synthetic healthcare enterprise dat
 | ID | Milestone | Status |
 | --- | --- | --- |
 | M1 | Repository Foundation and Transformation Charter | **Implemented** (design artefacts) |
-| M2 | Current-State Microsoft 365 Assessment | Planned |
-| M3 | Target Architecture and Adoption Strategy | Planned |
+| M2 | Current-State Microsoft 365 Assessment | **Implemented** (synthetic assessment and tested engine) |
+| M3 | Target Architecture and Adoption Strategy | **Implemented** (reference architecture and tested traceability) |
 | M4 | Synthetic Healthcare Enterprise | Planned |
 | M5 | Microsoft 365 Administration and Graph Automation | Planned |
 | M6 | Entra ID and Zero Trust | Planned |
@@ -92,6 +92,8 @@ Status vocabulary used throughout this repository: **implemented**, **tested**, 
 │   ├── architecture/         # Capability map, logical architecture, ADRs
 │   ├── governance/           # Status, evidence, risks, policies, context register
 │   └── standards/            # Documentation and engineering standards
+├── assessment/               # M2 synthetic estate fixtures and assessment engine
+├── tests/                    # Automated assessment tests
 ├── scripts/                  # Executable repository validation checks
 └── .github/workflows/        # Continuous integration
 ```
@@ -103,8 +105,12 @@ Subsequent milestones will add `src/`, `infra/`, `agents/`, `evidence/` and rela
 ## Quick start
 
 ```bash
-# Validate repository foundation (Milestone 1)
+# Validate repository foundation and assessment tests
 ./scripts/validate-repo.sh
+
+# Regenerate M2 current-state and M3 traceability reports
+python3 -m assessment.engine
+python3 -m assessment.engine.traceability
 ```
 
 No cloud deployment, licence purchase or live tenant mutation is required for Milestone 1.
@@ -128,6 +134,9 @@ No cloud deployment, licence purchase or live tenant mutation is required for Mi
 | Risk register | [docs/governance/risk-register.md](docs/governance/risk-register.md) |
 | Security policy | [docs/governance/security-policy.md](docs/governance/security-policy.md) |
 | Synthetic data policy | [docs/governance/synthetic-data-policy.md](docs/governance/synthetic-data-policy.md) |
+| Current-state assessment (M2) | [docs/assessment/current-state-assessment.md](docs/assessment/current-state-assessment.md) |
+| Target enterprise architecture (M3) | [docs/architecture/target-enterprise-architecture.md](docs/architecture/target-enterprise-architecture.md) |
+| Adoption strategy (M3) | [docs/adoption/adoption-strategy.md](docs/adoption/adoption-strategy.md) |
 | Documentation standards | [docs/standards/documentation-standards.md](docs/standards/documentation-standards.md) |
 | Engineering standards | [docs/standards/engineering-standards.md](docs/standards/engineering-standards.md) |
 

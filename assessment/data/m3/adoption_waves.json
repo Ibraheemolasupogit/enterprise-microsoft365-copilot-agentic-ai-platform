@@ -1,0 +1,178 @@
+{
+  "schema_version": "1.0",
+  "synthetic": true,
+  "assessment_id": "NOVA-M3-ADOPTION",
+  "disclaimer": "Adoption waves are gated. Copilot features cannot proceed while M2 readiness gate fails.",
+  "frameworks": [
+    "Microsoft Cloud Adoption Framework (themes)",
+    "Power Platform Well-Architected",
+    "Dynamics 365 Success by Design (themes)",
+    "AB-100 ROAI and adoption governance"
+  ],
+  "waves": [
+    {
+      "id": "WAVE-0",
+      "name": "Security and governance remediation",
+      "order": 0,
+      "horizon": "H1",
+      "enables_copilot_features": false,
+      "entry_criteria": ["M3 target architecture accepted"],
+      "exit_criteria": ["REM-GAP-04", "REM-GAP-05", "REM-GAP-01", "REM-GAP-03", "REM-GAP-12"],
+      "required_milestones": ["M6", "M7", "M8"],
+      "required_remediation_ids": ["REM-GAP-01", "REM-GAP-03", "REM-GAP-04", "REM-GAP-05", "REM-GAP-06", "REM-GAP-07", "REM-GAP-12"],
+      "personas": ["P-IG-01", "P-SEC-01", "P-ADM-01"],
+      "business_objectives": ["O1"]
+    },
+    {
+      "id": "WAVE-1",
+      "name": "Microsoft 365 platform readiness",
+      "order": 1,
+      "horizon": "H1",
+      "enables_copilot_features": false,
+      "entry_criteria": ["WAVE-0 exit criteria met or waived by IG with evidence"],
+      "exit_criteria": ["Tenant hygiene baselines documented", "Graph automation patterns available"],
+      "required_milestones": ["M5"],
+      "required_remediation_ids": ["REM-GAP-02", "REM-COV-IAM-05"],
+      "personas": ["P-ADM-01"],
+      "business_objectives": ["O1"]
+    },
+    {
+      "id": "WAVE-2",
+      "name": "Controlled Copilot pilot",
+      "order": 2,
+      "horizon": "H2",
+      "enables_copilot_features": true,
+      "entry_criteria": [
+        "REM-GATE-COPILOT remediated with evidence",
+        "m2_copilot_readiness_gate_passed"
+      ],
+      "exit_criteria": ["Pilot cohort trained", "DPIA and licence audit complete"],
+      "required_milestones": ["M9", "M10"],
+      "required_remediation_ids": ["REM-GATE-COPILOT", "REM-GAP-08", "REM-GAP-09"],
+      "personas": ["P-OPS-01", "P-ARC-01", "P-NUR-01"],
+      "business_objectives": ["O2"],
+      "flagship_scenarios": ["PROC-POLICY", "PROC-EXEC"]
+    },
+    {
+      "id": "WAVE-3",
+      "name": "Knowledge agents",
+      "order": 3,
+      "horizon": "H2",
+      "enables_copilot_features": true,
+      "entry_criteria": ["WAVE-2 active", "REM-GAP-09 remediated", "m2_copilot_readiness_gate_passed"],
+      "exit_criteria": ["Declarative agent in pilot with evaluation harness"],
+      "required_milestones": ["M11"],
+      "required_remediation_ids": ["REM-GAP-09", "REM-GATE-COPILOT"],
+      "personas": ["P-IG-01", "P-NUR-01"],
+      "business_objectives": ["O2"],
+      "flagship_scenarios": ["PROC-POLICY"]
+    },
+    {
+      "id": "WAVE-4",
+      "name": "Governed transactional agents",
+      "order": 4,
+      "horizon": "H3",
+      "enables_copilot_features": false,
+      "entry_criteria": ["REM-GAP-10", "REM-GAP-11", "REM-GAP-09"],
+      "exit_criteria": ["Operations concierge with human approval"],
+      "required_milestones": ["M12", "M19"],
+      "required_remediation_ids": ["REM-GAP-10", "REM-GAP-11"],
+      "personas": ["P-OPS-01", "P-SVC-01"],
+      "business_objectives": ["O3"],
+      "flagship_scenarios": ["PROC-ONBOARD", "PROC-LAPTOP"]
+    },
+    {
+      "id": "WAVE-5",
+      "name": "Connected business applications",
+      "order": 5,
+      "horizon": "H3",
+      "enables_copilot_features": false,
+      "entry_criteria": ["Power Platform DLP and environment governance improved"],
+      "exit_criteria": ["Dynamics and Salesforce patterns documented with ALM"],
+      "required_milestones": ["M13", "M14", "M15"],
+      "required_remediation_ids": [],
+      "personas": ["P-SVC-01", "P-FLD-01"],
+      "business_objectives": ["O4"],
+      "flagship_scenarios": ["PROC-PARTNER", "PROC-PROCURE"]
+    },
+    {
+      "id": "WAVE-6",
+      "name": "Multi-agent operations",
+      "order": 6,
+      "horizon": "H3",
+      "enables_copilot_features": false,
+      "entry_criteria": ["REM-COV-AG-04 assessed", "MCP mediation design accepted"],
+      "exit_criteria": ["Orchestration pattern tested in simulation"],
+      "required_milestones": ["M16", "M17", "M18"],
+      "required_remediation_ids": ["REM-COV-AG-04"],
+      "personas": ["P-ARC-01", "P-SEC-01"],
+      "business_objectives": ["O3", "O5"],
+      "flagship_scenarios": ["PROC-SECINC", "PROC-PARTNER"]
+    },
+    {
+      "id": "WAVE-7",
+      "name": "Broader adoption and optimisation",
+      "order": 7,
+      "horizon": "H2-H3",
+      "enables_copilot_features": true,
+      "entry_criteria": ["REM-GAP-13 remediated", "WAVE-2 lessons incorporated", "m2_copilot_readiness_gate_passed"],
+      "exit_criteria": ["Adoption metrics and ROAI method applied without fabricated claims"],
+      "required_milestones": ["M22", "M23"],
+      "required_remediation_ids": ["REM-GAP-13", "REM-GATE-COPILOT"],
+      "personas": ["P-ARC-01", "P-OPS-01"],
+      "business_objectives": ["O5"],
+      "flagship_scenarios": ["PROC-ONBOARD", "PROC-EXEC", "PROC-SECINC", "PROC-PROCURE", "PROC-LAPTOP", "PROC-POLICY", "PROC-PARTNER"]
+    }
+  ],
+  "flagship_scenario_map": [
+    {
+      "process_id": "PROC-ONBOARD",
+      "name": "Employee onboarding",
+      "wave_id": "WAVE-4",
+      "personas": ["P-ADM-01", "P-OPS-01"],
+      "objective_ids": ["O1", "O3"]
+    },
+    {
+      "process_id": "PROC-LAPTOP",
+      "name": "Clinical laptop failure and service resolution",
+      "wave_id": "WAVE-4",
+      "personas": ["P-ADM-01", "P-NUR-01"],
+      "objective_ids": ["O1", "O3"]
+    },
+    {
+      "process_id": "PROC-POLICY",
+      "name": "Healthcare policy discovery",
+      "wave_id": "WAVE-3",
+      "personas": ["P-IG-01", "P-NUR-01"],
+      "objective_ids": ["O2"]
+    },
+    {
+      "process_id": "PROC-EXEC",
+      "name": "Executive productivity",
+      "wave_id": "WAVE-2",
+      "personas": ["P-OPS-01"],
+      "objective_ids": ["O2"]
+    },
+    {
+      "process_id": "PROC-SECINC",
+      "name": "Security incident investigation",
+      "wave_id": "WAVE-6",
+      "personas": ["P-SEC-01"],
+      "objective_ids": ["O1", "O3"]
+    },
+    {
+      "process_id": "PROC-PROCURE",
+      "name": "Procurement and finance approvals",
+      "wave_id": "WAVE-5",
+      "personas": ["P-OPS-01"],
+      "objective_ids": ["O4"]
+    },
+    {
+      "process_id": "PROC-PARTNER",
+      "name": "External partner coordination (Salesforce and Dynamics 365)",
+      "wave_id": "WAVE-5",
+      "personas": ["P-SVC-01", "P-ARC-01"],
+      "objective_ids": ["O4"]
+    }
+  ]
+}

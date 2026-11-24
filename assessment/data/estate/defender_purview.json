@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "synthetic": true,
+  "assessment_id": "NOVA-M2-ESTATE-SEC-COMP",
+  "evidence_class": "assumed_synthetic",
+  "defender": {
+    "defender_for_office_365_plan": "Plan 1 majority / Plan 2 limited",
+    "safe_attachments": true,
+    "safe_links": true,
+    "defender_for_endpoint_onboarded_devices": 4100,
+    "defender_for_endpoint_coverage_rate": 0.54,
+    "defender_xdr_incident_queue_integrated": "partial",
+    "security_copilot": "not_enabled",
+    "soc_tooling": ["Microsoft Defender portal", "SIEM (legacy on-premises)", "manual Excel trackers"],
+    "mean_time_to_investigate_hours_synthetic": 18.5
+  },
+  "purview": {
+    "sensitivity_labels": {
+      "published": true,
+      "label_count": 4,
+      "auto_labeling": false,
+      "coverage_of_sharepoint_sites_pct": 12,
+      "mandatory_labeling": false
+    },
+    "dlp": {
+      "policies_enabled": 3,
+      "teams_locations_covered": false,
+      "endpoint_dlp": false,
+      "copilot_aware_controls": false,
+      "coverage_rating": "low"
+    },
+    "audit": {
+      "unified_audit_log": true,
+      "retention_years": 1,
+      "privileged_access_auditing_reviewed": false
+    },
+    "insider_risk": "not_configured",
+    "ediscovery": "reactive_only",
+    "data_residency": {
+      "primary_region": "EUR / UK-aligned services where available",
+      "multi_geo": false,
+      "cross_region_copilot_processing_assessed": false,
+      "notes": "DPIA for Copilot cross-region processing not completed."
+    }
+  }
+}

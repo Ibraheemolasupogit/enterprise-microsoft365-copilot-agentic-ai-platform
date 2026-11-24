@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "synthetic": true,
+  "assessment_id": "NOVA-M2-ESTATE-INT",
+  "evidence_class": "assumed_synthetic",
+  "integrations": [
+    {
+      "integration_id": "INT-SYN-SF-DC",
+      "name": "Salesforce partner relationship sync",
+      "systems": ["Salesforce", "Dynamics 365 Customer Service", "Excel intermediary"],
+      "pattern": "nightly CSV export/import",
+      "auth": "named user credentials in desktop flow",
+      "data_classes": ["partner contacts", "opportunity metadata"],
+      "phi": false,
+      "risk": "high",
+      "notes": "Manual hand-offs; no enterprise API gateway."
+    },
+    {
+      "integration_id": "INT-SYN-HR-AD",
+      "name": "HR to Active Directory joiner/mover/leaver",
+      "systems": ["HR system (legacy)", "on-premises AD", "Entra ID Connect"],
+      "pattern": "batch + manual ticket exceptions",
+      "risk": "medium",
+      "notes": "Onboarding delays when HR tickets incomplete."
+    },
+    {
+      "integration_id": "INT-SYN-EPR-VIEW",
+      "name": "Clinical EPR read-only links from intranet",
+      "systems": ["Clinical EPR", "SharePoint intranet"],
+      "pattern": "hyperlink + separate SSO",
+      "phi": true,
+      "write_from_m365": false,
+      "risk": "medium",
+      "notes": "EPR remains system of clinical record; out of build scope for mutation."
+    },
+    {
+      "integration_id": "INT-SYN-SERVICE-DESK",
+      "name": "IT service desk tooling",
+      "systems": ["Legacy ITSM", "Teams", "Email"],
+      "pattern": "email intake dominant",
+      "risk": "medium"
+    },
+    {
+      "integration_id": "INT-SYN-PROCURE",
+      "name": "Procurement approvals",
+      "systems": ["Finance ERP (legacy)", "Email", "SharePoint lists"],
+      "pattern": "email chains + list tracking",
+      "risk": "medium",
+      "notes": "Dynamics Finance pilot not yet authoritative for approvals."
+    }
+  ],
+  "mcp_or_a2a": "not_present",
+  "enterprise_api_catalogue": false
+}

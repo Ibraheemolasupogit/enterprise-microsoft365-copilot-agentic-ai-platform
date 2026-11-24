@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "synthetic": true,
+  "assessment_id": "NOVA-M2-ESTATE-TENANT",
+  "evidence_class": "assumed_synthetic",
+  "disclaimer": "Synthetic assessment fixture for NOVA Healthcare Services. Not derived from a live tenant export.",
+  "tenant": {
+    "display_name": "NOVA Healthcare Services",
+    "tenant_domain": "novahealthcare.example",
+    "tenant_id_synthetic": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
+    "default_usage_location": "GB",
+    "preferred_data_location": "EUR",
+    "created_year_assumed": 2017,
+    "hybrid_identity": true,
+    "on_premises_sync_enabled": true,
+    "multi_geo_enabled": false,
+    "services": [
+      {"name": "Exchange Online", "state": "enabled", "sku_family": "Microsoft 365"},
+      {"name": "SharePoint Online", "state": "enabled", "sku_family": "Microsoft 365"},
+      {"name": "OneDrive for Business", "state": "enabled", "sku_family": "Microsoft 365"},
+      {"name": "Microsoft Teams", "state": "enabled", "sku_family": "Microsoft 365"},
+      {"name": "Microsoft Entra ID", "state": "enabled", "sku_family": "Identity"},
+      {"name": "Microsoft Intune", "state": "partial", "sku_family": "Endpoint"},
+      {"name": "Microsoft Defender for Office 365", "state": "enabled", "sku_family": "Security"},
+      {"name": "Microsoft Defender for Endpoint", "state": "partial", "sku_family": "Security"},
+      {"name": "Microsoft Purview", "state": "partial", "sku_family": "Compliance"},
+      {"name": "Power Platform", "state": "enabled", "sku_family": "Low-code"},
+      {"name": "Dynamics 365", "state": "partial", "sku_family": "Business apps"},
+      {"name": "Microsoft 365 Copilot", "state": "not_enabled", "sku_family": "Copilot"},
+      {"name": "Copilot Studio", "state": "trial_shadow_use", "sku_family": "Agents"}
+    ],
+    "admin_model": {
+      "global_administrators_count": 6,
+      "pim_enabled": false,
+      "break_glass_accounts_documented": false,
+      "configuration_as_code": false,
+      "change_control_maturity": "ad_hoc"
+    },
+    "notes": [
+      "Established tenant with hybrid sync from on-premises Active Directory.",
+      "Copilot not enabled organisation-wide; shadow Copilot Studio experiments observed in one department."
+    ]
+  }
+}

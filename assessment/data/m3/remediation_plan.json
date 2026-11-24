@@ -1,0 +1,507 @@
+{
+  "schema_version": "1.0",
+  "synthetic": true,
+  "assessment_id": "NOVA-M3-REMEDIATION",
+  "disclaimer": "Remediation items are planned target-state actions. remediated=false means design only \u2014 not live closure of M2 gaps.",
+  "m2_report_source": "assessment/output/current_state_assessment.json",
+  "remediation_status": "planned",
+  "items": [
+    {
+      "id": "REM-GAP-01",
+      "source_type": "gap",
+      "source_ids": [
+        "GAP-01"
+      ],
+      "related_control_ids": [
+        "CTL-CG-01",
+        "CTL-CR-03"
+      ],
+      "target_control": "SharePoint least-privilege sharing and oversharing remediation baseline",
+      "remediation_action": "Inventory Everyone and anonymous access; remove broad permissions; enforce tenant and site sharing defaults aligned to Purview.",
+      "accountable_owner": "P-IG-01",
+      "dependencies": [],
+      "implementation_milestone": "M8",
+      "acceptance_criteria": [
+        "Everyone-except-external sites reduced below pilot threshold defined in M9",
+        "Sharing defaults document approved by IG"
+      ],
+      "required_evidence": [
+        "EV sharepoint_access_report_synthetic",
+        "EV IG sharing policy sign-off"
+      ],
+      "residual_risk": "Stale permissions reappear without lifecycle automation",
+      "remediated": false,
+      "addresses_m2_blocker_ids": [
+        "GAP-01",
+        "CTL-CG-01",
+        "CTL-CR-03"
+      ]
+    },
+    {
+      "id": "REM-GAP-02",
+      "source_type": "gap",
+      "source_ids": [
+        "GAP-02"
+      ],
+      "related_control_ids": [
+        "CTL-CG-02",
+        "CTL-IAM-02"
+      ],
+      "target_control": "Teams and M365 group access review programme",
+      "remediation_action": "Run access reviews on high-risk Teams; close open membership; implement entitlement management for privileged groups.",
+      "accountable_owner": "P-ADM-01",
+      "dependencies": [
+        "REM-GAP-06"
+      ],
+      "implementation_milestone": "M6",
+      "acceptance_criteria": [
+        "Critical Teams reviews completed for pilot scope",
+        "PIM or equivalent path for privileged roles agreed"
+      ],
+      "required_evidence": [
+        "EV access_review_completion",
+        "EV teams_membership_baseline"
+      ],
+      "residual_risk": "Clinical collaboration friction if reviews too aggressive",
+      "remediated": false,
+      "addresses_m2_blocker_ids": [
+        "GAP-02"
+      ]
+    },
+    {
+      "id": "REM-GAP-03",
+      "source_type": "gap",
+      "source_ids": [
+        "GAP-03"
+      ],
+      "related_control_ids": [
+        "CTL-CG-03",
+        "CTL-IAM-03"
+      ],
+      "target_control": "Controlled external sharing and guest lifecycle",
+      "remediation_action": "Disable Anyone links by default; restrict guest access; schedule recurring guest access reviews.",
+      "accountable_owner": "P-IG-01",
+      "dependencies": [
+        "REM-GAP-01"
+      ],
+      "implementation_milestone": "M8",
+      "acceptance_criteria": [
+        "Anyone links disabled tenant-wide",
+        "Guest review cadence defined and tested in sandbox"
+      ],
+      "required_evidence": [
+        "EV external_sharing_config",
+        "EV guest_review_schedule"
+      ],
+      "residual_risk": "Partner workflows delayed without exception process",
+      "remediated": false,
+      "addresses_m2_blocker_ids": [
+        "GAP-03",
+        "CTL-CG-03"
+      ]
+    },
+    {
+      "id": "REM-GAP-04",
+      "source_type": "gap",
+      "source_ids": [
+        "GAP-04"
+      ],
+      "related_control_ids": [
+        "CTL-IP-01"
+      ],
+      "target_control": "Sensitivity label and classification coverage",
+      "remediation_action": "Publish mandatory labels for priority workloads; pilot auto-labelling on governed libraries.",
+      "accountable_owner": "P-IG-01",
+      "dependencies": [],
+      "implementation_milestone": "M8",
+      "acceptance_criteria": [
+        "Label coverage exceeds M9 pilot threshold",
+        "Auto-labelling policy tested without PHI"
+      ],
+      "required_evidence": [
+        "EV label_coverage_metrics",
+        "EV autopublish_policy"
+      ],
+      "residual_risk": "User friction and misclassification",
+      "remediated": false,
+      "addresses_m2_blocker_ids": [
+        "GAP-04",
+        "CTL-IP-01"
+      ]
+    },
+    {
+      "id": "REM-GAP-05",
+      "source_type": "gap",
+      "source_ids": [
+        "GAP-05"
+      ],
+      "related_control_ids": [
+        "CTL-IP-02",
+        "CTL-IP-03"
+      ],
+      "target_control": "DLP including Teams and Copilot-aware policies",
+      "remediation_action": "Extend DLP to Teams; define Copilot pilot DLP policies; evaluate endpoint DLP for pilot cohort.",
+      "accountable_owner": "P-IG-01",
+      "dependencies": [
+        "REM-GAP-04"
+      ],
+      "implementation_milestone": "M8",
+      "acceptance_criteria": [
+        "Teams DLP enabled",
+        "Copilot pilot DLP policy in report-only then enforce mode"
+      ],
+      "required_evidence": [
+        "EV dlp_policy_ids",
+        "EV dlp_incident_tuning_log"
+      ],
+      "residual_risk": "False positives impede clinical operational chat",
+      "remediated": false,
+      "addresses_m2_blocker_ids": [
+        "GAP-05",
+        "CTL-IP-02",
+        "CTL-IP-03"
+      ]
+    },
+    {
+      "id": "REM-GAP-06",
+      "source_type": "gap",
+      "source_ids": [
+        "GAP-06"
+      ],
+      "related_control_ids": [
+        "CTL-ZT-01",
+        "CTL-ZT-02"
+      ],
+      "target_control": "Zero Trust Conditional Access baseline for M365",
+      "remediation_action": "Expand MFA coverage; require compliant or hybrid joined device for M365 apps for pilot cohort; reduce legacy auth.",
+      "accountable_owner": "P-SEC-01",
+      "dependencies": [
+        "REM-GAP-07"
+      ],
+      "implementation_milestone": "M6",
+      "acceptance_criteria": [
+        "MFA for all users or documented exceptions",
+        "CA policy requiring compliant device for pilot cohort"
+      ],
+      "required_evidence": [
+        "EV conditional_access_policies",
+        "EV signin_risk_report_synthetic"
+      ],
+      "residual_risk": "Shared clinical device exemptions remain",
+      "remediated": false,
+      "addresses_m2_blocker_ids": [
+        "GAP-06",
+        "CTL-ZT-02"
+      ]
+    },
+    {
+      "id": "REM-GAP-07",
+      "source_type": "gap",
+      "source_ids": [
+        "GAP-07"
+      ],
+      "related_control_ids": [
+        "CTL-EP-02",
+        "CTL-EP-03",
+        "CTL-EP-04"
+      ],
+      "target_control": "Endpoint compliance threshold for AI workloads",
+      "remediation_action": "Extend Intune to shared clinical devices where feasible; strengthen APP for BYOD; set minimum compliance rate for Copilot pilot.",
+      "accountable_owner": "P-ADM-01",
+      "dependencies": [],
+      "implementation_milestone": "M7",
+      "acceptance_criteria": [
+        "Pilot cohort device compliance meets defined threshold",
+        "BYOD APP policy enforced for approved personas"
+      ],
+      "required_evidence": [
+        "EV intune_compliance_report",
+        "EV app_protection_policy"
+      ],
+      "residual_risk": "Unmanaged legacy devices excluded from pilot",
+      "remediated": false,
+      "addresses_m2_blocker_ids": [
+        "GAP-07",
+        "CTL-EP-02",
+        "CTL-EP-03"
+      ]
+    },
+    {
+      "id": "REM-GAP-08",
+      "source_type": "gap",
+      "source_ids": [
+        "GAP-08"
+      ],
+      "related_control_ids": [
+        "CTL-CR-01"
+      ],
+      "target_control": "Copilot licensing and eligibility governance",
+      "remediation_action": "Secure pilot funding; map eligible users; assign Copilot only after readiness gate passes.",
+      "accountable_owner": "P-ARC-01",
+      "dependencies": [
+        "REM-GATE-COPILOT"
+      ],
+      "implementation_milestone": "M9",
+      "acceptance_criteria": [
+        "Funding approval recorded",
+        "Seat assignment aligns to pilot cohort only"
+      ],
+      "required_evidence": [
+        "EV licence_assignment_audit",
+        "EV funding_approval_synthetic"
+      ],
+      "residual_risk": "Cost overrun if seats assigned before controls",
+      "remediated": false,
+      "addresses_m2_blocker_ids": [
+        "GAP-08",
+        "CTL-CR-01"
+      ]
+    },
+    {
+      "id": "REM-GAP-09",
+      "source_type": "gap",
+      "source_ids": [
+        "GAP-09"
+      ],
+      "related_control_ids": [
+        "CTL-CR-02",
+        "CTL-CG-04"
+      ],
+      "target_control": "Authoritative knowledge libraries for grounding",
+      "remediation_action": "Curate governed knowledge centres; retire stale sites from pilot grounding scope.",
+      "accountable_owner": "P-OPS-01",
+      "dependencies": [
+        "REM-GAP-01",
+        "REM-GAP-04"
+      ],
+      "implementation_milestone": "M9",
+      "acceptance_criteria": [
+        "Authoritative library list approved",
+        "Stale site exclusion validated"
+      ],
+      "required_evidence": [
+        "EV knowledge_source_register",
+        "EV content_owner_signoff"
+      ],
+      "residual_risk": "Policy gaps until full content lifecycle",
+      "remediated": false,
+      "addresses_m2_blocker_ids": [
+        "CTL-CR-02"
+      ]
+    },
+    {
+      "id": "REM-GAP-10",
+      "source_type": "gap",
+      "source_ids": [
+        "GAP-10"
+      ],
+      "related_control_ids": [
+        "CTL-AG-01"
+      ],
+      "target_control": "Enterprise agent ownership and inventory",
+      "remediation_action": "Inventory shadow agents; require named business and technical owners before any production agent.",
+      "accountable_owner": "P-ARC-01",
+      "dependencies": [
+        "REM-GAP-11"
+      ],
+      "implementation_milestone": "M19",
+      "acceptance_criteria": [
+        "Agent register with owners for all production agents",
+        "Shadow bots retired or registered"
+      ],
+      "required_evidence": [
+        "EV agent_inventory",
+        "EV owner_raci"
+      ],
+      "residual_risk": "Shadow IT re-emerges without CoE",
+      "remediated": false,
+      "addresses_m2_blocker_ids": [
+        "GAP-10",
+        "CTL-AG-01"
+      ]
+    },
+    {
+      "id": "REM-GAP-11",
+      "source_type": "gap",
+      "source_ids": [
+        "GAP-11"
+      ],
+      "related_control_ids": [
+        "CTL-AG-02"
+      ],
+      "target_control": "Human approval for high-impact agent actions",
+      "remediation_action": "Define approval matrix and implement approval gateway pattern before transactional agents.",
+      "accountable_owner": "P-IG-01",
+      "dependencies": [],
+      "implementation_milestone": "M19",
+      "acceptance_criteria": [
+        "Approval matrix published",
+        "Pilot agent implements human-in-the-loop for write actions"
+      ],
+      "required_evidence": [
+        "EV approval_matrix",
+        "EV agent_approval_audit_log_synthetic"
+      ],
+      "residual_risk": "Latency in operational workflows",
+      "remediated": false,
+      "addresses_m2_blocker_ids": [
+        "GAP-11",
+        "CTL-AG-02"
+      ]
+    },
+    {
+      "id": "REM-GAP-12",
+      "source_type": "gap",
+      "source_ids": [
+        "GAP-12"
+      ],
+      "related_control_ids": [
+        "CTL-IP-04"
+      ],
+      "target_control": "Data residency and Copilot DPIA",
+      "remediation_action": "Complete Copilot DPIA; document residency, subprocessors and cross-region processing positions.",
+      "accountable_owner": "P-IG-01",
+      "dependencies": [],
+      "implementation_milestone": "M9",
+      "acceptance_criteria": [
+        "DPIA completed and signed for pilot scope",
+        "Residency statement published to stakeholders"
+      ],
+      "required_evidence": [
+        "EV copilot_dpia",
+        "EV residency_statement"
+      ],
+      "residual_risk": "IG may restrict certain workloads pending legal review",
+      "remediated": false,
+      "addresses_m2_blocker_ids": [
+        "GAP-12",
+        "CTL-IP-04"
+      ]
+    },
+    {
+      "id": "REM-GAP-13",
+      "source_type": "gap",
+      "source_ids": [
+        "GAP-13"
+      ],
+      "related_control_ids": [
+        "CTL-SO-04"
+      ],
+      "target_control": "Operational monitoring for Copilot and agents",
+      "remediation_action": "Define unified audit queries, alert thresholds and SOC runbooks for AI workloads before scale.",
+      "accountable_owner": "P-SEC-01",
+      "dependencies": [
+        "REM-GAP-08"
+      ],
+      "implementation_milestone": "M22",
+      "acceptance_criteria": [
+        "AI workload runbook tested in simulation",
+        "Alert thresholds documented"
+      ],
+      "required_evidence": [
+        "EV soc_runbook_ai",
+        "EV audit_query_pack"
+      ],
+      "residual_risk": "Alert fatigue if thresholds too sensitive",
+      "remediated": false,
+      "addresses_m2_blocker_ids": [
+        "CTL-SO-04"
+      ]
+    },
+    {
+      "id": "REM-COV-IAM-05",
+      "source_type": "assessment_coverage",
+      "source_ids": [
+        "CTL-IAM-05"
+      ],
+      "related_control_ids": [
+        "CTL-IAM-05"
+      ],
+      "target_control": "Azure workload identity posture assessment",
+      "remediation_action": "Complete assessment of managed identity adoption; close unknown status before granting agent application permissions at scale.",
+      "accountable_owner": "P-SEC-01",
+      "dependencies": [],
+      "implementation_milestone": "M6",
+      "acceptance_criteria": [
+        "CTL-IAM-05 evidence_state moves from unassessed to evidenced or assumed_synthetic with score"
+      ],
+      "required_evidence": [
+        "EV workload_identity_assessment"
+      ],
+      "residual_risk": "Unknown identity sprawl in Azure",
+      "remediated": false,
+      "addresses_m2_blocker_ids": []
+    },
+    {
+      "id": "REM-COV-AG-04",
+      "source_type": "assessment_coverage",
+      "source_ids": [
+        "CTL-AG-04"
+      ],
+      "related_control_ids": [
+        "CTL-AG-04"
+      ],
+      "target_control": "MCP and A2A tool mediation design",
+      "remediation_action": "Assess MCP/A2A controls when integration milestone begins; define mediation before production tools.",
+      "accountable_owner": "P-ARC-01",
+      "dependencies": [
+        "REM-GAP-10",
+        "REM-GAP-11"
+      ],
+      "implementation_milestone": "M16",
+      "acceptance_criteria": [
+        "CTL-AG-04 assessed with documented mediation pattern"
+      ],
+      "required_evidence": [
+        "EV mcp_mediation_design"
+      ],
+      "residual_risk": "Premature tool exposure if assessed late",
+      "remediated": false,
+      "addresses_m2_blocker_ids": []
+    },
+    {
+      "id": "REM-GATE-COPILOT",
+      "source_type": "adoption_gate",
+      "source_ids": [],
+      "related_control_ids": [],
+      "target_control": "Copilot readiness gate (derived from M2 engine)",
+      "remediation_action": "Resolve all M2 deployment_blocker gaps and critical_for_copilot control blockers before Copilot seat assignment.",
+      "accountable_owner": "P-IG-01",
+      "dependencies": [
+        "REM-GAP-01",
+        "REM-GAP-02",
+        "REM-GAP-03",
+        "REM-GAP-04",
+        "REM-GAP-05",
+        "REM-GAP-06",
+        "REM-GAP-07",
+        "REM-GAP-10",
+        "REM-GAP-11",
+        "REM-GAP-12"
+      ],
+      "implementation_milestone": "M9",
+      "acceptance_criteria": [
+        "M2 copilot_readiness.readiness_gate_passed is true when re-run after implementation evidence",
+        "All deployment_blocker gaps marked remediated with evidence"
+      ],
+      "required_evidence": [
+        "EV m2_gate_rerun_report"
+      ],
+      "residual_risk": "Gate may pass in sandbox before production parity",
+      "remediated": false,
+      "addresses_m2_blocker_ids": [
+        "GAP-01",
+        "GAP-02",
+        "GAP-03",
+        "GAP-04",
+        "GAP-05",
+        "GAP-06",
+        "GAP-07",
+        "GAP-08",
+        "GAP-10",
+        "GAP-11",
+        "GAP-12"
+      ]
+    }
+  ]
+}

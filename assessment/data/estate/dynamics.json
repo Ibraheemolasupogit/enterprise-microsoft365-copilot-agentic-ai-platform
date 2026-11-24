@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "synthetic": true,
+  "assessment_id": "NOVA-M2-ESTATE-D365",
+  "evidence_class": "assumed_synthetic",
+  "applications": [
+    {
+      "app_id": "D365-SYN-CS",
+      "name": "Dynamics 365 Customer Service",
+      "state": "production_departmental",
+      "users_assigned": 78,
+      "integration_with_teams": "basic",
+      "knowledge_base_quality": "uneven",
+      "notes": "Contact centre case management; limited Copilot assist."
+    },
+    {
+      "app_id": "D365-SYN-FS",
+      "name": "Dynamics 365 Field Service",
+      "state": "production_limited",
+      "users_assigned": 36,
+      "integration_with_teams": "minimal",
+      "notes": "Community equipment and home-visit coordination (non-clinical record)."
+    },
+    {
+      "app_id": "D365-SYN-FIN",
+      "name": "Dynamics 365 Finance",
+      "state": "pilot",
+      "users_assigned": 22,
+      "notes": "Finance pilot; approvals still largely email-based."
+    },
+    {
+      "app_id": "D365-SYN-SCM",
+      "name": "Dynamics 365 Supply Chain Management",
+      "state": "evaluation",
+      "users_assigned": 0,
+      "notes": "Not in production."
+    },
+    {
+      "app_id": "D365-SYN-BC",
+      "name": "Dynamics 365 Business Central",
+      "state": "not_deployed",
+      "users_assigned": 0
+    }
+  ],
+  "dataverse_alignment": "partial_shared_with_power_platform",
+  "healthcare_operations_patterns": "emerging"
+}

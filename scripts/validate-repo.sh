@@ -178,7 +178,68 @@ else
 fi
 
 # ---------------------------------------------------------------------------
-# 6. AGENTS.md milestone discipline markers
+# 6. Milestone 2 assessment artefacts and tests
+# ---------------------------------------------------------------------------
+REQUIRED_M2=(
+  "docs/assessment/current-state-assessment.md"
+  "assessment/engine/__main__.py"
+  "assessment/engine/scoring.py"
+  "assessment/engine/validate.py"
+  "assessment/engine/report.py"
+  "assessment/data/maturity/control_assessments.json"
+  "assessment/data/gaps/copilot_readiness_gaps.json"
+  "assessment/data/baseline/value_baseline.json"
+  "assessment/output/current_state_assessment.json"
+  "tests/test_assessment_engine.py"
+)
+
+for f in "${REQUIRED_M2[@]}"; do
+  if [[ -f "$f" ]]; then
+    pass "M2 artefact exists: $f"
+  else
+    fail "Missing M2 artefact: $f"
+  fi
+done
+
+if python3 -m unittest discover -s tests -q; then
+  pass "Assessment unit tests passed"
+else
+  fail "Assessment unit tests failed"
+fi
+
+# ---------------------------------------------------------------------------
+# 7. Milestone 3 target architecture and traceability
+# ---------------------------------------------------------------------------
+REQUIRED_M3=(
+  "docs/architecture/target-enterprise-architecture.md"
+  "docs/architecture/environment-deployment-architecture.md"
+  "docs/architecture/transformation-remediation-plan.md"
+  "docs/adoption/adoption-strategy.md"
+  "assessment/data/m3/remediation_plan.json"
+  "assessment/data/m3/adoption_waves.json"
+  "assessment/data/m3/architecture_components.json"
+  "assessment/output/m3_traceability_report.json"
+  "docs/architecture/decisions/ADR-006-native-copilot-vs-custom-agents.md"
+  "docs/architecture/decisions/ADR-014-prebuilt-vs-custom-business-agents.md"
+  "tests/test_traceability.py"
+)
+
+for f in "${REQUIRED_M3[@]}"; do
+  if [[ -f "$f" ]]; then
+    pass "M3 artefact exists: $f"
+  else
+    fail "Missing M3 artefact: $f"
+  fi
+done
+
+if python3 -m assessment.engine.traceability >/dev/null 2>&1; then
+  pass "M3 traceability validation passed"
+else
+  fail "M3 traceability validation failed"
+fi
+
+# ---------------------------------------------------------------------------
+# 8. AGENTS.md milestone discipline markers
 # ---------------------------------------------------------------------------
 if grep -q "Milestone discipline\|synthetic data\|British English" AGENTS.md; then
   pass "AGENTS.md contains core engineering constraints"

@@ -29,6 +29,9 @@
 | R-10 | CI not exercised until remote repository exists | 2 | 4 | 8 | Medium | Local `validate-repo.sh` mandatory; document limitation in evidence register | P-ADM-01 | Open |
 | R-11 | British English / terminology inconsistency | 1 | 3 | 3 | Low | ADR-004; documentation standards | P-ARC-01 | Open |
 | R-12 | Human approval gaps for high-impact agent actions | 5 | 3 | 15 | High | Design pattern in logical architecture; implement in M19 | P-SEC-01 | Open |
+| R-13 | Synthetic M2 scores mistaken for a live audit | 4 | 3 | 12 | Medium | Disclaimer on every fixture and report; status labels; gate explicitly failed | P-ARC-01 | Open |
+| R-14 | M3 target architecture perceived as implemented controls | 4 | 3 | 12 | Medium | All remediations remediated=false; traceability report states gate failed | P-ARC-01 | Open |
+| R-15 | Adoption wave sequencing slips ahead of WAVE-0 evidence | 3 | 3 | 9 | Medium | Engine blocks Copilot waves without gate criteria; REM-GATE-COPILOT dependencies | P-IG-01 | Open |
 
 ---
 

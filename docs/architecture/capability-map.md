@@ -25,8 +25,8 @@ Current delivery state for all rows below is **planned** unless noted. Milestone
 | --- | --- | --- | --- | --- | --- |
 | C01 | Tenant administration & configuration as code patterns | Microsoft 365 | Foundation | M5, M21 | planned |
 | C02 | Microsoft Graph & PowerShell automation | Microsoft 365 | Foundation | M5 | planned |
-| C03 | Current-state assessment & backlog | Architecture | Foundation | M2 | planned |
-| C04 | Target architecture & adoption strategy | Architecture | Foundation | M3 | planned |
+| C03 | Current-state assessment & backlog | Architecture | Foundation | M2 | **simulated** (synthetic assessment; engine tested) |
+| C04 | Target architecture & adoption strategy | Architecture | Foundation | M3 | **implemented** (reference architecture & traceability) |
 | C05 | Synthetic healthcare enterprise dataset | Data | Foundation | M4 | planned |
 | C06 | Entra ID identity lifecycle & RBAC | Identity | Foundation | M6 | planned |
 | C07 | Conditional Access & Zero Trust controls | Identity | Foundation | M6 | planned |

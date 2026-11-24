@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "synthetic": true,
+  "assessment_id": "NOVA-M2-ESTATE-LICENSING",
+  "evidence_class": "assumed_synthetic",
+  "disclaimer": "Illustrative entitlements for architecture assessment only. Not a commercial quote.",
+  "entitlements": [
+    {
+      "sku_id": "SKU-SYN-M365-E3",
+      "product": "Microsoft 365 E3",
+      "purchased": 8200,
+      "assigned": 7910,
+      "eligible_for_copilot_add_on": true
+    },
+    {
+      "sku_id": "SKU-SYN-M365-E5",
+      "product": "Microsoft 365 E5",
+      "purchased": 450,
+      "assigned": 422,
+      "eligible_for_copilot_add_on": true,
+      "notes": "Primarily Digital, Security and senior corporate roles"
+    },
+    {
+      "sku_id": "SKU-SYN-F3",
+      "product": "Microsoft 365 F3",
+      "purchased": 900,
+      "assigned": 860,
+      "eligible_for_copilot_add_on": false,
+      "notes": "Frontline and shared workstation personas"
+    },
+    {
+      "sku_id": "SKU-SYN-EMS-E5",
+      "product": "Enterprise Mobility + Security E5",
+      "purchased": 500,
+      "assigned": 480,
+      "eligible_for_copilot_add_on": false
+    },
+    {
+      "sku_id": "SKU-SYN-COPILOT",
+      "product": "Microsoft 365 Copilot",
+      "purchased": 0,
+      "assigned": 0,
+      "eligible_for_copilot_add_on": false,
+      "notes": "No Copilot seats purchased; pilot funding undecided"
+    },
+    {
+      "sku_id": "SKU-SYN-PP-PREM",
+      "product": "Power Apps Premium (illustrative)",
+      "purchased": 120,
+      "assigned": 95,
+      "eligible_for_copilot_add_on": false
+    },
+    {
+      "sku_id": "SKU-SYN-D365-CS",
+      "product": "Dynamics 365 Customer Service Enterprise",
+      "purchased": 85,
+      "assigned": 78,
+      "eligible_for_copilot_add_on": false
+    },
+    {
+      "sku_id": "SKU-SYN-D365-FS",
+      "product": "Dynamics 365 Field Service",
+      "purchased": 40,
+      "assigned": 36,
+      "eligible_for_copilot_add_on": false
+    }
+  ],
+  "copilot_eligibility_summary": {
+    "users_on_eligible_base_licence": 8332,
+    "users_with_copilot_assigned": 0,
+    "frontline_excluded_from_initial_pilot_hypothesis": 860,
+    "licensing_blocker": true
+  }
+}

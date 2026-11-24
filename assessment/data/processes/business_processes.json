@@ -1,0 +1,140 @@
+{
+  "schema_version": "1.0",
+  "synthetic": true,
+  "assessment_id": "NOVA-M2-PROCESSES",
+  "disclaimer": "Process maps are synthetic operational narratives for transformation design.",
+  "processes": [
+    {
+      "id": "PROC-ONBOARD",
+      "name": "Employee onboarding",
+      "owner": "Corporate Services / HR (synthetic)",
+      "systems": ["HR legacy", "AD/Entra", "Exchange", "Intune", "Teams", "ITSM"],
+      "steps": [
+        "HR creates starter record",
+        "Manual ITSM ticket for account",
+        "AD account synced to Entra",
+        "Licence assigned manually",
+        "Laptop imaged / Autopilot where available",
+        "Manager emails team introductions",
+        "Access to SharePoint/Teams requested ad hoc"
+      ],
+      "manual_hand_offs": 5,
+      "duplicated_work": ["Duplicate data entry HR vs ITSM", "Repeated access request emails"],
+      "bottlenecks": ["Incomplete HR tickets", "Licence assignment delays", "Clinical system access separate track"],
+      "automation_opportunities": ["Graph-based joiner playbook", "Group-based licensing", "Standard Teams/SharePoint packages"],
+      "baseline_metric_ids": ["METRIC-ONBOARD-LEAD"]
+    },
+    {
+      "id": "PROC-LAPTOP",
+      "name": "Clinical laptop failure and service resolution",
+      "owner": "Digital service desk (synthetic)",
+      "systems": ["ITSM", "Intune", "Defender", "Email", "Teams"],
+      "steps": [
+        "Clinician reports failure by phone/email",
+        "Ticket logged",
+        "Remote checks if Intune-managed",
+        "Loan device issued from local stock",
+        "Imaging / Autopilot rebuild",
+        "Data restore from OneDrive if configured",
+        "Return to service"
+      ],
+      "manual_hand_offs": 4,
+      "duplicated_work": ["Status updates via email and ITSM"],
+      "bottlenecks": ["Unmanaged devices lack remote remediation", "Loan stock visibility"],
+      "automation_opportunities": ["Intune proactive remediation", "Teams service desk agent assist", "Loan asset Power App"],
+      "baseline_metric_ids": ["METRIC-SD-RESOLVE", "METRIC-DEVICE-COMPLIANCE"]
+    },
+    {
+      "id": "PROC-POLICY",
+      "name": "Healthcare policy discovery",
+      "owner": "Clinical Governance / IG (synthetic)",
+      "systems": ["SharePoint", "Teams", "Email", "intranet"],
+      "steps": [
+        "Staff search intranet",
+        "Ask colleague on Teams",
+        "Email IG mailbox",
+        "Locate PDF in departmental site",
+        "Uncertainty whether version is current"
+      ],
+      "manual_hand_offs": 3,
+      "duplicated_work": ["Multiple policy copies across sites"],
+      "bottlenecks": ["Stale content", "Poor search relevance", "Overshared draft policies"],
+      "automation_opportunities": ["Governed knowledge centre", "Declarative knowledge agent", "Retention/label enforcement"],
+      "baseline_metric_ids": ["METRIC-KNOWLEDGE-TIME"]
+    },
+    {
+      "id": "PROC-EXEC",
+      "name": "Executive productivity",
+      "owner": "Corporate Services (synthetic)",
+      "systems": ["Outlook", "Teams", "Word", "PowerPoint", "SharePoint"],
+      "steps": [
+        "Compile briefing from email and decks",
+        "Manual summarisation",
+        "Coordinate meetings",
+        "Chase actions in notebooks/email"
+      ],
+      "manual_hand_offs": 2,
+      "duplicated_work": ["Re-creating summaries across packs"],
+      "bottlenecks": ["Information sprawl", "Meeting overload"],
+      "automation_opportunities": ["Copilot briefing drafts under governance", "Action tracking in Planner/Loop with labels"],
+      "baseline_metric_ids": ["METRIC-ADMIN-LOAD"]
+    },
+    {
+      "id": "PROC-SECINC",
+      "name": "Security incident investigation",
+      "owner": "P-SEC-01",
+      "systems": ["Defender", "legacy SIEM", "Entra sign-in logs", "Excel", "Email"],
+      "steps": [
+        "Alert raised",
+        "Analyst pivots across portals",
+        "Manual timeline in Excel",
+        "Email stakeholders",
+        "Containment actions",
+        "Post-incident notes in SharePoint"
+      ],
+      "manual_hand_offs": 4,
+      "duplicated_work": ["Copying IOCs between tools"],
+      "bottlenecks": ["Incomplete Defender coverage", "No Security Copilot", "Slow cross-tool correlation"],
+      "automation_opportunities": ["XDR incident unification", "Security Copilot assist", "Standardised response playbooks"],
+      "baseline_metric_ids": ["METRIC-SEC-INVEST"]
+    },
+    {
+      "id": "PROC-PROCURE",
+      "name": "Procurement and finance approvals",
+      "owner": "Finance (synthetic)",
+      "systems": ["legacy ERP", "Email", "SharePoint lists", "Dynamics 365 Finance (pilot)"],
+      "steps": [
+        "Requester emails business case",
+        "Manager approval by email",
+        "Finance checks budget in ERP",
+        "Update SharePoint tracking list",
+        "PO raised",
+        "Supplier engagement"
+      ],
+      "manual_hand_offs": 5,
+      "duplicated_work": ["Re-keying between email, list and ERP"],
+      "bottlenecks": ["Email approval chains", "Dual systems during Dynamics pilot"],
+      "automation_opportunities": ["Power Automate approval with audit", "Dynamics Finance as system of approval", "Budget guardrail agent with human approval"],
+      "baseline_metric_ids": ["METRIC-PROCURE-CYCLE", "METRIC-SLA"]
+    },
+    {
+      "id": "PROC-PARTNER",
+      "name": "External partner coordination (Salesforce and Dynamics 365)",
+      "owner": "Patient Experience / Partnerships (synthetic)",
+      "systems": ["Salesforce", "Dynamics 365 Customer Service", "Excel", "Email", "Teams"],
+      "steps": [
+        "Partner record updated in Salesforce",
+        "Nightly CSV export",
+        "Desktop flow import to Dynamics",
+        "Contact centre works Dynamics case",
+        "Email partner with status",
+        "Manual reconciliation when records diverge"
+      ],
+      "manual_hand_offs": 4,
+      "duplicated_work": ["Dual CRM maintenance", "CSV reconciliation"],
+      "bottlenecks": ["Fragile credentials", "No API catalogue", "Conflict resolution manual"],
+      "automation_opportunities": ["Governed API integration", "MCP tool with least privilege", "Single ownership rules for partner entities"],
+      "baseline_metric_ids": ["METRIC-SLA", "METRIC-ADMIN-LOAD"]
+    }
+  ]
+}

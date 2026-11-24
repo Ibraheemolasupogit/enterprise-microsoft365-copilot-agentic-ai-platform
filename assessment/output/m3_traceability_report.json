@@ -1,0 +1,205 @@
+{
+  "blocker_remediation_coverage": {
+    "expected_blocker_count": 26,
+    "mapped_blocker_count": 26,
+    "paths": [
+      {
+        "blocker_id": "CTL-AG-01",
+        "remediation_ids": [
+          "REM-GAP-10"
+        ]
+      },
+      {
+        "blocker_id": "CTL-AG-02",
+        "remediation_ids": [
+          "REM-GAP-11"
+        ]
+      },
+      {
+        "blocker_id": "CTL-CG-01",
+        "remediation_ids": [
+          "REM-GAP-01"
+        ]
+      },
+      {
+        "blocker_id": "CTL-CG-03",
+        "remediation_ids": [
+          "REM-GAP-03"
+        ]
+      },
+      {
+        "blocker_id": "CTL-CR-01",
+        "remediation_ids": [
+          "REM-GAP-08"
+        ]
+      },
+      {
+        "blocker_id": "CTL-CR-02",
+        "remediation_ids": [
+          "REM-GAP-09"
+        ]
+      },
+      {
+        "blocker_id": "CTL-CR-03",
+        "remediation_ids": [
+          "REM-GAP-01"
+        ]
+      },
+      {
+        "blocker_id": "CTL-EP-02",
+        "remediation_ids": [
+          "REM-GAP-07"
+        ]
+      },
+      {
+        "blocker_id": "CTL-EP-03",
+        "remediation_ids": [
+          "REM-GAP-07"
+        ]
+      },
+      {
+        "blocker_id": "CTL-IP-01",
+        "remediation_ids": [
+          "REM-GAP-04"
+        ]
+      },
+      {
+        "blocker_id": "CTL-IP-02",
+        "remediation_ids": [
+          "REM-GAP-05"
+        ]
+      },
+      {
+        "blocker_id": "CTL-IP-03",
+        "remediation_ids": [
+          "REM-GAP-05"
+        ]
+      },
+      {
+        "blocker_id": "CTL-IP-04",
+        "remediation_ids": [
+          "REM-GAP-12"
+        ]
+      },
+      {
+        "blocker_id": "CTL-SO-04",
+        "remediation_ids": [
+          "REM-GAP-13"
+        ]
+      },
+      {
+        "blocker_id": "CTL-ZT-02",
+        "remediation_ids": [
+          "REM-GAP-06"
+        ]
+      },
+      {
+        "blocker_id": "GAP-01",
+        "remediation_ids": [
+          "REM-GAP-01",
+          "REM-GATE-COPILOT"
+        ]
+      },
+      {
+        "blocker_id": "GAP-02",
+        "remediation_ids": [
+          "REM-GAP-02",
+          "REM-GATE-COPILOT"
+        ]
+      },
+      {
+        "blocker_id": "GAP-03",
+        "remediation_ids": [
+          "REM-GAP-03",
+          "REM-GATE-COPILOT"
+        ]
+      },
+      {
+        "blocker_id": "GAP-04",
+        "remediation_ids": [
+          "REM-GAP-04",
+          "REM-GATE-COPILOT"
+        ]
+      },
+      {
+        "blocker_id": "GAP-05",
+        "remediation_ids": [
+          "REM-GAP-05",
+          "REM-GATE-COPILOT"
+        ]
+      },
+      {
+        "blocker_id": "GAP-06",
+        "remediation_ids": [
+          "REM-GAP-06",
+          "REM-GATE-COPILOT"
+        ]
+      },
+      {
+        "blocker_id": "GAP-07",
+        "remediation_ids": [
+          "REM-GAP-07",
+          "REM-GATE-COPILOT"
+        ]
+      },
+      {
+        "blocker_id": "GAP-08",
+        "remediation_ids": [
+          "REM-GAP-08",
+          "REM-GATE-COPILOT"
+        ]
+      },
+      {
+        "blocker_id": "GAP-10",
+        "remediation_ids": [
+          "REM-GAP-10",
+          "REM-GATE-COPILOT"
+        ]
+      },
+      {
+        "blocker_id": "GAP-11",
+        "remediation_ids": [
+          "REM-GAP-11",
+          "REM-GATE-COPILOT"
+        ]
+      },
+      {
+        "blocker_id": "GAP-12",
+        "remediation_ids": [
+          "REM-GAP-12",
+          "REM-GATE-COPILOT"
+        ]
+      }
+    ]
+  },
+  "m2_baseline": {
+    "blocker_count": 26,
+    "overall_maturity_score": 1.15,
+    "readiness_gate_passed": false,
+    "severity_counts": {
+      "critical": 6,
+      "high": 6,
+      "low": 0,
+      "medium": 1
+    },
+    "unknown_or_unassessed_control_ids": [
+      "CTL-AG-04",
+      "CTL-IAM-05"
+    ]
+  },
+  "milestone": "M3",
+  "remaining_blockers": {
+    "copilot_gate_passed": false,
+    "note": "M3 design does not remediate M2 blockers; gate remains failed until implementation milestones produce evidence."
+  },
+  "remediation_all_planned": true,
+  "report_id": "NOVA-M3-TRACEABILITY-REPORT",
+  "synthetic": true,
+  "traceability": {
+    "adoption_waves": 8,
+    "architecture_components": 21,
+    "flagship_scenarios": 7,
+    "m2_gaps_covered": 13,
+    "remediation_items": 16
+  }
+}

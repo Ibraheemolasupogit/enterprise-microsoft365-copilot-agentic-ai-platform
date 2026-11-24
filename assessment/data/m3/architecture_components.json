@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "synthetic": true,
+  "assessment_id": "NOVA-M3-ARCH-COMPONENTS",
+  "disclaimer": "Logical architecture components and implementation status for target design. Native integration paths require validation against official Microsoft documentation at build time.",
+  "components": [
+    {"id": "ARCH-M365-HUB", "name": "Microsoft 365 digital workplace hub", "domain": "microsoft_365", "implementation_status": "design-only", "adr_refs": ["ADR-001"], "milestone": "M5"},
+    {"id": "ARCH-ENTRA", "name": "Microsoft Entra ID and Conditional Access", "domain": "identity", "implementation_status": "planned", "adr_refs": ["ADR-011"], "milestone": "M6"},
+    {"id": "ARCH-INTUNE", "name": "Microsoft Intune endpoint management", "domain": "endpoint", "implementation_status": "planned", "milestone": "M7"},
+    {"id": "ARCH-DEFENDER", "name": "Microsoft Defender XDR", "domain": "security", "implementation_status": "planned", "milestone": "M8"},
+    {"id": "ARCH-PURVIEW", "name": "Microsoft Purview information protection", "domain": "compliance", "implementation_status": "planned", "milestone": "M8"},
+    {"id": "ARCH-GRAPH", "name": "Microsoft Graph automation and knowledge graph", "domain": "integration", "implementation_status": "planned", "milestone": "M5"},
+    {"id": "ARCH-COPILOT", "name": "Microsoft 365 Copilot and Copilot Chat", "domain": "copilot", "implementation_status": "planned", "adr_refs": ["ADR-006"], "milestone": "M9"},
+    {"id": "ARCH-DECL-AGENT", "name": "Declarative Microsoft 365 knowledge agents", "domain": "agents", "implementation_status": "planned", "adr_refs": ["ADR-006", "ADR-008", "ADR-014"], "milestone": "M11"},
+    {"id": "ARCH-STUDIO", "name": "Copilot Studio Operations Concierge", "domain": "agents", "implementation_status": "planned", "adr_refs": ["ADR-007", "ADR-014"], "milestone": "M12"},
+    {"id": "ARCH-PP", "name": "Power Platform and Dataverse", "domain": "power_platform", "implementation_status": "planned", "milestone": "M13"},
+    {"id": "ARCH-D365", "name": "Dynamics 365 healthcare operations", "domain": "business_apps", "implementation_status": "planned", "adr_refs": ["ADR-012"], "milestone": "M14"},
+    {"id": "ARCH-SF", "name": "Salesforce interoperability layer", "domain": "integration", "implementation_status": "planned", "adr_refs": ["ADR-012", "ADR-010"], "milestone": "M15"},
+    {"id": "ARCH-MCP", "name": "MCP tool servers and REST integration", "domain": "agents", "implementation_status": "planned", "adr_refs": ["ADR-010"], "milestone": "M16"},
+    {"id": "ARCH-ORCH", "name": "Multi-agent orchestration and A2A", "domain": "agents", "implementation_status": "planned", "adr_refs": ["ADR-009", "ADR-010"], "milestone": "M17"},
+    {"id": "ARCH-FOUNDRY", "name": "Microsoft Foundry extensions", "domain": "platform_ai", "implementation_status": "planned", "adr_refs": ["ADR-007"], "milestone": "M18"},
+    {"id": "ARCH-FABRIC", "name": "Microsoft Fabric Data Agent", "domain": "data", "implementation_status": "planned", "adr_refs": ["ADR-007", "ADR-008"], "milestone": "M18"},
+    {"id": "ARCH-SDK", "name": "Microsoft 365 Agents SDK custom agents", "domain": "agents", "implementation_status": "planned", "adr_refs": ["ADR-006", "ADR-014"], "milestone": "M17"},
+    {"id": "ARCH-GOV", "name": "Agent governance and human approval gateway", "domain": "governance", "implementation_status": "planned", "adr_refs": ["ADR-009", "ADR-011"], "milestone": "M19"},
+    {"id": "ARCH-EVAL", "name": "Agent testing, evaluation and reliability", "domain": "governance", "implementation_status": "planned", "milestone": "M20"},
+    {"id": "ARCH-OBS", "name": "Observability and operating model", "domain": "operations", "implementation_status": "planned", "milestone": "M22"},
+    {"id": "ARCH-LOCAL-SIM", "name": "Local simulation and validation harness", "domain": "delivery", "implementation_status": "design-only", "adr_refs": ["ADR-013"], "milestone": "M4"}
+  ]
+}

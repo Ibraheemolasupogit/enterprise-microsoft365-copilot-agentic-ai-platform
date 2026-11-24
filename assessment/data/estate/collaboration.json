@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "synthetic": true,
+  "assessment_id": "NOVA-M2-ESTATE-COLLAB",
+  "evidence_class": "assumed_synthetic",
+  "exchange_online": {
+    "mailboxes": 8650,
+    "shared_mailboxes": 420,
+    "transport_rules": 55,
+    "mailbox_audit_enabled_default": true,
+    "external_forwarding_restricted": false
+  },
+  "teams": {
+    "teams_count": 1860,
+    "active_teams_30d_estimated": 1120,
+    "channels_average_per_team": 4.2,
+    "guest_access_enabled": true,
+    "external_access_enabled": true,
+    "private_channels_heavily_used": true,
+    "orphaned_teams_estimated": 140,
+    "teams_with_open_membership_estimated": 260
+  },
+  "sharepoint": {
+    "site_collections": 2410,
+    "sites_with_everyone_except_external_access_estimated": 310,
+    "sites_with_anonymous_links_enabled_estimated": 95,
+    "sites_without_sensitivity_label": 1980,
+    "sharing_default": "AnyoneLinksAllowedForSomeSites",
+    "hub_sites": 12,
+    "knowledge_centres_governed": 2,
+    "oversharing_risk": "high"
+  },
+  "onedrive": {
+    "provisioned_accounts": 8500,
+    "external_sharing_allowed": true,
+    "default_link_type": "anyone_with_link_on_some_tenants_legacy",
+    "inactive_accounts_90d_estimated": 1100
+  },
+  "governance": {
+    "lifecycle_management": "partial",
+    "naming_conventions_enforced": false,
+    "guest_access_reviews": "ad_hoc",
+    "retention_labels_deployed": "limited"
+  }
+}

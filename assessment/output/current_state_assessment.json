@@ -1,0 +1,1416 @@
+{
+  "copilot_readiness": {
+    "blockers": {
+      "blocker_count": 26,
+      "control_blockers": [
+        {
+          "evidence_state": "assumed_synthetic",
+          "id": "CTL-AG-01",
+          "reason": "critical control score 0 <= 1",
+          "score": 0,
+          "severity": "critical",
+          "title": "Agent ownership model",
+          "type": "control"
+        },
+        {
+          "evidence_state": "assumed_synthetic",
+          "id": "CTL-AG-02",
+          "reason": "critical control score 0 <= 1",
+          "score": 0,
+          "severity": "critical",
+          "title": "Human approval for high-impact actions",
+          "type": "control"
+        },
+        {
+          "evidence_state": "assumed_synthetic",
+          "id": "CTL-CG-01",
+          "reason": "critical control score 1 <= 1",
+          "score": 1,
+          "severity": "critical",
+          "title": "SharePoint oversharing control",
+          "type": "control"
+        },
+        {
+          "evidence_state": "assumed_synthetic",
+          "id": "CTL-CG-03",
+          "reason": "critical control score 1 <= 1",
+          "score": 1,
+          "severity": "critical",
+          "title": "External sharing governance",
+          "type": "control"
+        },
+        {
+          "evidence_state": "assumed_synthetic",
+          "id": "CTL-CR-01",
+          "reason": "critical control score 0 <= 1",
+          "score": 0,
+          "severity": "critical",
+          "title": "Copilot licensing readiness",
+          "type": "control"
+        },
+        {
+          "evidence_state": "assumed_synthetic",
+          "id": "CTL-CR-02",
+          "reason": "critical control score 1 <= 1",
+          "score": 1,
+          "severity": "critical",
+          "title": "Knowledge quality for grounding",
+          "type": "control"
+        },
+        {
+          "evidence_state": "assumed_synthetic",
+          "id": "CTL-CR-03",
+          "reason": "critical control score 1 <= 1",
+          "score": 1,
+          "severity": "critical",
+          "title": "Oversharing / permissions readiness",
+          "type": "control"
+        },
+        {
+          "evidence_state": "assumed_synthetic",
+          "id": "CTL-EP-02",
+          "reason": "critical control score 1 <= 1",
+          "score": 1,
+          "severity": "critical",
+          "title": "Shared clinical device management",
+          "type": "control"
+        },
+        {
+          "evidence_state": "assumed_synthetic",
+          "id": "CTL-EP-03",
+          "reason": "critical control score 1 <= 1",
+          "score": 1,
+          "severity": "critical",
+          "title": "BYOD app protection",
+          "type": "control"
+        },
+        {
+          "evidence_state": "assumed_synthetic",
+          "id": "CTL-IP-01",
+          "reason": "critical control score 1 <= 1",
+          "score": 1,
+          "severity": "critical",
+          "title": "Sensitivity label coverage",
+          "type": "control"
+        },
+        {
+          "evidence_state": "assumed_synthetic",
+          "id": "CTL-IP-02",
+          "reason": "critical control score 1 <= 1",
+          "score": 1,
+          "severity": "critical",
+          "title": "DLP coverage including Teams",
+          "type": "control"
+        },
+        {
+          "evidence_state": "assumed_synthetic",
+          "id": "CTL-IP-03",
+          "reason": "critical control score 0 <= 1",
+          "score": 0,
+          "severity": "critical",
+          "title": "Copilot-aware information protection",
+          "type": "control"
+        },
+        {
+          "evidence_state": "assumed_synthetic",
+          "id": "CTL-IP-04",
+          "reason": "critical control score 1 <= 1",
+          "score": 1,
+          "severity": "critical",
+          "title": "Data residency / cross-region processing assessment",
+          "type": "control"
+        },
+        {
+          "evidence_state": "assumed_synthetic",
+          "id": "CTL-SO-04",
+          "reason": "critical control score 0 <= 1",
+          "score": 0,
+          "severity": "critical",
+          "title": "Operational monitoring for AI workloads",
+          "type": "control"
+        },
+        {
+          "evidence_state": "assumed_synthetic",
+          "id": "CTL-ZT-02",
+          "reason": "critical control score 1 <= 1",
+          "score": 1,
+          "severity": "critical",
+          "title": "Compliant device requirement for M365",
+          "type": "control"
+        }
+      ],
+      "gap_blockers": [
+        {
+          "id": "GAP-01",
+          "reason": "Marked deployment_blocker in readiness gap register",
+          "severity": "critical",
+          "title": "SharePoint oversharing exposes Copilot grounding surface",
+          "type": "gap"
+        },
+        {
+          "id": "GAP-02",
+          "reason": "Marked deployment_blocker in readiness gap register",
+          "severity": "critical",
+          "title": "Excessive permissions and open Teams membership",
+          "type": "gap"
+        },
+        {
+          "id": "GAP-03",
+          "reason": "Marked deployment_blocker in readiness gap register",
+          "severity": "critical",
+          "title": "Uncontrolled external sharing",
+          "type": "gap"
+        },
+        {
+          "id": "GAP-04",
+          "reason": "Marked deployment_blocker in readiness gap register",
+          "severity": "critical",
+          "title": "Missing sensitivity label coverage",
+          "type": "gap"
+        },
+        {
+          "id": "GAP-05",
+          "reason": "Marked deployment_blocker in readiness gap register",
+          "severity": "critical",
+          "title": "Insufficient DLP coverage (Teams and endpoint)",
+          "type": "gap"
+        },
+        {
+          "id": "GAP-06",
+          "reason": "Marked deployment_blocker in readiness gap register",
+          "severity": "high",
+          "title": "Conditional Access gaps for Zero Trust",
+          "type": "gap"
+        },
+        {
+          "id": "GAP-07",
+          "reason": "Marked deployment_blocker in readiness gap register",
+          "severity": "high",
+          "title": "Endpoint compliance shortfalls",
+          "type": "gap"
+        },
+        {
+          "id": "GAP-08",
+          "reason": "Marked deployment_blocker in readiness gap register",
+          "severity": "critical",
+          "title": "No Copilot licensing entitlement",
+          "type": "gap"
+        },
+        {
+          "id": "GAP-10",
+          "reason": "Marked deployment_blocker in readiness gap register",
+          "severity": "high",
+          "title": "No agent ownership model",
+          "type": "gap"
+        },
+        {
+          "id": "GAP-11",
+          "reason": "Marked deployment_blocker in readiness gap register",
+          "severity": "high",
+          "title": "Human approval requirements undefined",
+          "type": "gap"
+        },
+        {
+          "id": "GAP-12",
+          "reason": "Marked deployment_blocker in readiness gap register",
+          "severity": "high",
+          "title": "Data residency and cross-region Copilot processing unassessed",
+          "type": "gap"
+        }
+      ],
+      "readiness_gate_passed": false
+    },
+    "gaps": [
+      {
+        "accountable_owner": "P-IG-01",
+        "affected_capabilities": [
+          "C11",
+          "C12",
+          "C13"
+        ],
+        "business_impact": "Copilot may surface content beyond need-to-know, including operationally sensitive documents.",
+        "category": "sharepoint_oversharing",
+        "deployment_blocker": true,
+        "evidence_refs": [
+          "NOVA-M2-ESTATE-COLLAB",
+          "CTL-CG-01",
+          "CTL-CR-03"
+        ],
+        "id": "GAP-01",
+        "related_control_ids": [
+          "CTL-CG-01",
+          "CTL-CR-03"
+        ],
+        "remediation": "Inventory Everyone/anonymous access; remove broad permissions; enforce least-privilege sharing defaults before pilot.",
+        "severity": "critical",
+        "title": "SharePoint oversharing exposes Copilot grounding surface"
+      },
+      {
+        "accountable_owner": "P-ADM-01",
+        "affected_capabilities": [
+          "C06",
+          "C12",
+          "C13"
+        ],
+        "business_impact": "Over-permissioned users expand the blast radius of Copilot responses and agent tools.",
+        "category": "excessive_permissions",
+        "deployment_blocker": true,
+        "evidence_refs": [
+          "NOVA-M2-ESTATE-COLLAB",
+          "CTL-CG-02"
+        ],
+        "id": "GAP-02",
+        "related_control_ids": [
+          "CTL-CG-02",
+          "CTL-IAM-02"
+        ],
+        "remediation": "Access reviews for high-risk sites/Teams; close open membership; apply entitlement management where appropriate.",
+        "severity": "critical",
+        "title": "Excessive permissions and open Teams membership"
+      },
+      {
+        "accountable_owner": "P-IG-01",
+        "affected_capabilities": [
+          "C11",
+          "C12",
+          "C13"
+        ],
+        "business_impact": "External parties and guests increase data exfiltration and grounding risk.",
+        "category": "external_sharing",
+        "deployment_blocker": true,
+        "evidence_refs": [
+          "NOVA-M2-ESTATE-COLLAB",
+          "CTL-CG-03"
+        ],
+        "id": "GAP-03",
+        "related_control_ids": [
+          "CTL-CG-03",
+          "CTL-IAM-03"
+        ],
+        "remediation": "Disable Anyone links by default; restrict guest access; schedule guest access reviews.",
+        "severity": "critical",
+        "title": "Uncontrolled external sharing"
+      },
+      {
+        "accountable_owner": "P-IG-01",
+        "affected_capabilities": [
+          "C11",
+          "C13"
+        ],
+        "business_impact": "Without labels, Copilot and DLP cannot consistently honour information classification.",
+        "category": "sensitivity_labels",
+        "deployment_blocker": true,
+        "evidence_refs": [
+          "NOVA-M2-ESTATE-SEC-COMP",
+          "CTL-IP-01"
+        ],
+        "id": "GAP-04",
+        "related_control_ids": [
+          "CTL-IP-01"
+        ],
+        "remediation": "Publish mandatory labelling for priority workloads; enable auto-labelling for high-risk content types.",
+        "severity": "critical",
+        "title": "Missing sensitivity label coverage"
+      },
+      {
+        "accountable_owner": "P-IG-01",
+        "affected_capabilities": [
+          "C11",
+          "C13"
+        ],
+        "business_impact": "Sensitive healthcare-adjacent operational data can move without detection into prompts or chats.",
+        "category": "dlp_coverage",
+        "deployment_blocker": true,
+        "evidence_refs": [
+          "NOVA-M2-ESTATE-SEC-COMP",
+          "CTL-IP-02",
+          "CTL-IP-03"
+        ],
+        "id": "GAP-05",
+        "related_control_ids": [
+          "CTL-IP-02",
+          "CTL-IP-03"
+        ],
+        "remediation": "Extend DLP to Teams locations; evaluate endpoint DLP for Copilot pilot cohort devices.",
+        "severity": "critical",
+        "title": "Insufficient DLP coverage (Teams and endpoint)"
+      },
+      {
+        "accountable_owner": "P-ARC-01",
+        "affected_capabilities": [
+          "C13",
+          "C30"
+        ],
+        "business_impact": "Pilot cannot start without funded seats and eligibility mapping.",
+        "category": "licensing_eligibility",
+        "deployment_blocker": true,
+        "evidence_refs": [
+          "NOVA-M2-ESTATE-LICENSING",
+          "CTL-CR-01"
+        ],
+        "id": "GAP-08",
+        "related_control_ids": [
+          "CTL-CR-01"
+        ],
+        "remediation": "Secure pilot funding; assign seats only to approved cohort on eligible base licences.",
+        "severity": "critical",
+        "title": "No Copilot licensing entitlement"
+      },
+      {
+        "accountable_owner": "P-SEC-01",
+        "affected_capabilities": [
+          "C06",
+          "C07",
+          "C13"
+        ],
+        "business_impact": "Weak CA allows risky sign-ins to access Copilot-eligible workloads.",
+        "category": "conditional_access",
+        "deployment_blocker": true,
+        "evidence_refs": [
+          "NOVA-M2-ESTATE-ENTRA",
+          "CTL-ZT-01",
+          "CTL-ZT-02"
+        ],
+        "id": "GAP-06",
+        "related_control_ids": [
+          "CTL-ZT-01",
+          "CTL-ZT-02"
+        ],
+        "remediation": "Expand MFA; require compliant/hybrid-joined devices for M365; reduce clinical exemptions with alternative controls.",
+        "severity": "high",
+        "title": "Conditional Access gaps for Zero Trust"
+      },
+      {
+        "accountable_owner": "P-ADM-01",
+        "affected_capabilities": [
+          "C08",
+          "C13"
+        ],
+        "business_impact": "Unmanaged clinical and BYOD devices undermine Copilot device trust assumptions.",
+        "category": "endpoint_compliance",
+        "deployment_blocker": true,
+        "evidence_refs": [
+          "NOVA-M2-ESTATE-INTUNE",
+          "CTL-EP-02",
+          "CTL-EP-03"
+        ],
+        "id": "GAP-07",
+        "related_control_ids": [
+          "CTL-EP-02",
+          "CTL-EP-03",
+          "CTL-EP-04"
+        ],
+        "remediation": "Bring shared clinical devices under Intune or equivalent; strengthen APP for BYOD; raise compliance above pilot threshold.",
+        "severity": "high",
+        "title": "Endpoint compliance shortfalls"
+      },
+      {
+        "accountable_owner": "P-OPS-01",
+        "affected_capabilities": [
+          "C12",
+          "C13",
+          "C15"
+        ],
+        "business_impact": "Hallucinated or outdated policy answers increase operational and IG risk.",
+        "category": "knowledge_quality",
+        "deployment_blocker": false,
+        "evidence_refs": [
+          "NOVA-M2-ESTATE-COLLAB",
+          "CTL-CR-02",
+          "CTL-CG-04"
+        ],
+        "id": "GAP-09",
+        "related_control_ids": [
+          "CTL-CR-02",
+          "CTL-CG-04"
+        ],
+        "remediation": "Curate authoritative policy libraries; retire stale sites from pilot grounding scope.",
+        "severity": "high",
+        "title": "Knowledge quality insufficient for reliable grounding"
+      },
+      {
+        "accountable_owner": "P-ARC-01",
+        "affected_capabilities": [
+          "C16",
+          "C25"
+        ],
+        "business_impact": "Shadow Copilot Studio bots create unowned automation risk.",
+        "category": "agent_ownership",
+        "deployment_blocker": true,
+        "evidence_refs": [
+          "NOVA-M2-ESTATE-PP",
+          "CTL-AG-01"
+        ],
+        "id": "GAP-10",
+        "related_control_ids": [
+          "CTL-AG-01"
+        ],
+        "remediation": "Inventory shadow agents; require named business and technical owners before further build.",
+        "severity": "high",
+        "title": "No agent ownership model"
+      },
+      {
+        "accountable_owner": "P-IG-01",
+        "affected_capabilities": [
+          "C25",
+          "C19"
+        ],
+        "business_impact": "High-impact agent actions could mutate systems without accountability.",
+        "category": "human_approval",
+        "deployment_blocker": true,
+        "evidence_refs": [
+          "CTL-AG-02"
+        ],
+        "id": "GAP-11",
+        "related_control_ids": [
+          "CTL-AG-02"
+        ],
+        "remediation": "Define approval gates for write actions; implement in agent designs from M12/M19.",
+        "severity": "high",
+        "title": "Human approval requirements undefined"
+      },
+      {
+        "accountable_owner": "P-IG-01",
+        "affected_capabilities": [
+          "C11",
+          "C13"
+        ],
+        "business_impact": "IG and DPIA obligations may block lawful Copilot processing.",
+        "category": "data_residency",
+        "deployment_blocker": true,
+        "evidence_refs": [
+          "NOVA-M2-ESTATE-SEC-COMP",
+          "CTL-IP-04"
+        ],
+        "id": "GAP-12",
+        "related_control_ids": [
+          "CTL-IP-04"
+        ],
+        "remediation": "Complete Copilot DPIA; document residency and subprocessors; align with IG approval.",
+        "severity": "high",
+        "title": "Data residency and cross-region Copilot processing unassessed"
+      },
+      {
+        "accountable_owner": "P-SEC-01",
+        "affected_capabilities": [
+          "C29",
+          "C13"
+        ],
+        "business_impact": "Incidents and misuse cannot be detected or reported promptly.",
+        "category": "operational_monitoring",
+        "deployment_blocker": false,
+        "evidence_refs": [
+          "CTL-SO-04"
+        ],
+        "id": "GAP-13",
+        "related_control_ids": [
+          "CTL-SO-04"
+        ],
+        "remediation": "Define audit queries, alert thresholds and SOC runbooks for AI workloads before scale.",
+        "severity": "medium",
+        "title": "Operational monitoring for Copilot/agents absent"
+      }
+    ],
+    "readiness_gate_passed": false,
+    "severity_counts": {
+      "critical": 6,
+      "high": 6,
+      "low": 0,
+      "medium": 1
+    }
+  },
+  "disclaimer": "Synthetic current-state assessment. Figures are fixtures for programme design, not measured customer outcomes or live-tenant audit results.",
+  "estate_inventory": {
+    "collaboration": {
+      "assessment_id": "NOVA-M2-ESTATE-COLLAB",
+      "evidence_class": "assumed_synthetic"
+    },
+    "defender_purview": {
+      "assessment_id": "NOVA-M2-ESTATE-SEC-COMP",
+      "evidence_class": "assumed_synthetic"
+    },
+    "dynamics": {
+      "assessment_id": "NOVA-M2-ESTATE-D365",
+      "evidence_class": "assumed_synthetic"
+    },
+    "entra": {
+      "assessment_id": "NOVA-M2-ESTATE-ENTRA",
+      "evidence_class": "assumed_synthetic"
+    },
+    "integrations": {
+      "assessment_id": "NOVA-M2-ESTATE-INT",
+      "evidence_class": "assumed_synthetic"
+    },
+    "intune": {
+      "assessment_id": "NOVA-M2-ESTATE-INTUNE",
+      "evidence_class": "assumed_synthetic"
+    },
+    "licensing": {
+      "assessment_id": "NOVA-M2-ESTATE-LICENSING",
+      "evidence_class": "assumed_synthetic"
+    },
+    "power_platform": {
+      "assessment_id": "NOVA-M2-ESTATE-PP",
+      "evidence_class": "assumed_synthetic"
+    },
+    "tenant": {
+      "assessment_id": "NOVA-M2-ESTATE-TENANT",
+      "evidence_class": "assumed_synthetic"
+    }
+  },
+  "evidence_class": "assumed_synthetic",
+  "maturity": {
+    "dimensions": [
+      {
+        "assessed_controls": 4,
+        "coverage": 1.0,
+        "id": "DIM-TENANT-ADMIN",
+        "name": "Tenant administration",
+        "score": 1.0,
+        "total_controls": 4,
+        "unassessed_or_unknown_controls": []
+      },
+      {
+        "assessed_controls": 4,
+        "coverage": 0.8,
+        "id": "DIM-IAM",
+        "name": "Identity and access management",
+        "score": 1.25,
+        "total_controls": 5,
+        "unassessed_or_unknown_controls": [
+          "CTL-IAM-05"
+        ]
+      },
+      {
+        "assessed_controls": 4,
+        "coverage": 1.0,
+        "id": "DIM-ZT",
+        "name": "Zero Trust readiness",
+        "score": 1.75,
+        "total_controls": 4,
+        "unassessed_or_unknown_controls": []
+      },
+      {
+        "assessed_controls": 4,
+        "coverage": 1.0,
+        "id": "DIM-ENDPOINT",
+        "name": "Endpoint management",
+        "score": 1.75,
+        "total_controls": 4,
+        "unassessed_or_unknown_controls": []
+      },
+      {
+        "assessed_controls": 4,
+        "coverage": 1.0,
+        "id": "DIM-COLLAB",
+        "name": "Collaboration governance",
+        "score": 1.5,
+        "total_controls": 4,
+        "unassessed_or_unknown_controls": []
+      },
+      {
+        "assessed_controls": 4,
+        "coverage": 1.0,
+        "id": "DIM-INFO-PROT",
+        "name": "Information protection",
+        "score": 0.75,
+        "total_controls": 4,
+        "unassessed_or_unknown_controls": []
+      },
+      {
+        "assessed_controls": 4,
+        "coverage": 1.0,
+        "id": "DIM-SECOPS",
+        "name": "Security operations",
+        "score": 1.0,
+        "total_controls": 4,
+        "unassessed_or_unknown_controls": []
+      },
+      {
+        "assessed_controls": 4,
+        "coverage": 1.0,
+        "id": "DIM-BIZAPPS",
+        "name": "Business application integration",
+        "score": 1.0,
+        "total_controls": 4,
+        "unassessed_or_unknown_controls": []
+      },
+      {
+        "assessed_controls": 3,
+        "coverage": 1.0,
+        "id": "DIM-AUTO",
+        "name": "Automation maturity",
+        "score": 1.33,
+        "total_controls": 3,
+        "unassessed_or_unknown_controls": []
+      },
+      {
+        "assessed_controls": 4,
+        "coverage": 1.0,
+        "id": "DIM-COPILOT",
+        "name": "Copilot readiness",
+        "score": 1.0,
+        "total_controls": 4,
+        "unassessed_or_unknown_controls": []
+      },
+      {
+        "assessed_controls": 3,
+        "coverage": 0.75,
+        "id": "DIM-AGENT-GOV",
+        "name": "Agent governance",
+        "score": 0.0,
+        "total_controls": 4,
+        "unassessed_or_unknown_controls": [
+          "CTL-AG-04"
+        ]
+      },
+      {
+        "assessed_controls": 4,
+        "coverage": 1.0,
+        "id": "DIM-ADOPTION",
+        "name": "Workforce adoption readiness",
+        "score": 1.5,
+        "total_controls": 4,
+        "unassessed_or_unknown_controls": []
+      }
+    ],
+    "methodology": {
+      "compliance_states": [
+        "compliant",
+        "partial",
+        "non_compliant",
+        "unknown",
+        "unassessed"
+      ],
+      "evidence_states": [
+        "evidenced",
+        "assumed_synthetic",
+        "unknown",
+        "unassessed"
+      ],
+      "name": "NOVA M365 Current-State Maturity Model",
+      "rules": [
+        "Each control has score 0-5 OR null when unassessed/unknown.",
+        "null scores never count as compliant and are excluded from the arithmetic mean.",
+        "Dimension score = mean of non-null control scores, rounded to 2 decimal places.",
+        "Dimension coverage = assessed_controls / total_controls.",
+        "Overall maturity = mean of dimension scores that have at least one assessed control.",
+        "A readiness gate fails when any critical control score is <= 1 OR evidence_state is unassessed for a blocker control.",
+        "Missing evidence is never treated as successful compliance."
+      ],
+      "scale_labels": {
+        "0": "Absent / non-compliant",
+        "1": "Initial",
+        "2": "Developing",
+        "3": "Defined",
+        "4": "Managed",
+        "5": "Optimising"
+      },
+      "scale_max": 5,
+      "scale_min": 0
+    },
+    "non_compliant_control_ids": [
+      "CTL-AD-02",
+      "CTL-AD-03",
+      "CTL-AG-01",
+      "CTL-AG-02",
+      "CTL-AG-03",
+      "CTL-AU-01",
+      "CTL-AU-02",
+      "CTL-BA-01",
+      "CTL-BA-03",
+      "CTL-BA-04",
+      "CTL-CG-01",
+      "CTL-CG-03",
+      "CTL-CR-01",
+      "CTL-CR-02",
+      "CTL-CR-03",
+      "CTL-EP-02",
+      "CTL-EP-03",
+      "CTL-IAM-02",
+      "CTL-IAM-03",
+      "CTL-IAM-04",
+      "CTL-IP-01",
+      "CTL-IP-02",
+      "CTL-IP-03",
+      "CTL-IP-04",
+      "CTL-SO-03",
+      "CTL-SO-04",
+      "CTL-TA-01",
+      "CTL-TA-02",
+      "CTL-TA-03",
+      "CTL-ZT-02"
+    ],
+    "notes": [
+      "null/unassessed/unknown scores are excluded from means and never treated as compliant.",
+      "Scores are derived from synthetic fixtures (assumed_synthetic), not live-tenant evidence."
+    ],
+    "overall_maturity_score": 1.15,
+    "unknown_or_unassessed_control_ids": [
+      "CTL-AG-04",
+      "CTL-IAM-05"
+    ]
+  },
+  "milestone": "M2",
+  "organisation": "NOVA Healthcare Services",
+  "processes": [
+    {
+      "automation_opportunities": [
+        "Copilot briefing drafts under governance",
+        "Action tracking in Planner/Loop with labels"
+      ],
+      "baseline_metric_ids": [
+        "METRIC-ADMIN-LOAD"
+      ],
+      "bottlenecks": [
+        "Information sprawl",
+        "Meeting overload"
+      ],
+      "duplicated_work": [
+        "Re-creating summaries across packs"
+      ],
+      "id": "PROC-EXEC",
+      "manual_hand_offs": 2,
+      "name": "Executive productivity",
+      "owner": "Corporate Services (synthetic)",
+      "steps": [
+        "Compile briefing from email and decks",
+        "Manual summarisation",
+        "Coordinate meetings",
+        "Chase actions in notebooks/email"
+      ],
+      "systems": [
+        "Outlook",
+        "Teams",
+        "Word",
+        "PowerPoint",
+        "SharePoint"
+      ]
+    },
+    {
+      "automation_opportunities": [
+        "Intune proactive remediation",
+        "Teams service desk agent assist",
+        "Loan asset Power App"
+      ],
+      "baseline_metric_ids": [
+        "METRIC-SD-RESOLVE",
+        "METRIC-DEVICE-COMPLIANCE"
+      ],
+      "bottlenecks": [
+        "Unmanaged devices lack remote remediation",
+        "Loan stock visibility"
+      ],
+      "duplicated_work": [
+        "Status updates via email and ITSM"
+      ],
+      "id": "PROC-LAPTOP",
+      "manual_hand_offs": 4,
+      "name": "Clinical laptop failure and service resolution",
+      "owner": "Digital service desk (synthetic)",
+      "steps": [
+        "Clinician reports failure by phone/email",
+        "Ticket logged",
+        "Remote checks if Intune-managed",
+        "Loan device issued from local stock",
+        "Imaging / Autopilot rebuild",
+        "Data restore from OneDrive if configured",
+        "Return to service"
+      ],
+      "systems": [
+        "ITSM",
+        "Intune",
+        "Defender",
+        "Email",
+        "Teams"
+      ]
+    },
+    {
+      "automation_opportunities": [
+        "Graph-based joiner playbook",
+        "Group-based licensing",
+        "Standard Teams/SharePoint packages"
+      ],
+      "baseline_metric_ids": [
+        "METRIC-ONBOARD-LEAD"
+      ],
+      "bottlenecks": [
+        "Incomplete HR tickets",
+        "Licence assignment delays",
+        "Clinical system access separate track"
+      ],
+      "duplicated_work": [
+        "Duplicate data entry HR vs ITSM",
+        "Repeated access request emails"
+      ],
+      "id": "PROC-ONBOARD",
+      "manual_hand_offs": 5,
+      "name": "Employee onboarding",
+      "owner": "Corporate Services / HR (synthetic)",
+      "steps": [
+        "HR creates starter record",
+        "Manual ITSM ticket for account",
+        "AD account synced to Entra",
+        "Licence assigned manually",
+        "Laptop imaged / Autopilot where available",
+        "Manager emails team introductions",
+        "Access to SharePoint/Teams requested ad hoc"
+      ],
+      "systems": [
+        "HR legacy",
+        "AD/Entra",
+        "Exchange",
+        "Intune",
+        "Teams",
+        "ITSM"
+      ]
+    },
+    {
+      "automation_opportunities": [
+        "Governed API integration",
+        "MCP tool with least privilege",
+        "Single ownership rules for partner entities"
+      ],
+      "baseline_metric_ids": [
+        "METRIC-SLA",
+        "METRIC-ADMIN-LOAD"
+      ],
+      "bottlenecks": [
+        "Fragile credentials",
+        "No API catalogue",
+        "Conflict resolution manual"
+      ],
+      "duplicated_work": [
+        "Dual CRM maintenance",
+        "CSV reconciliation"
+      ],
+      "id": "PROC-PARTNER",
+      "manual_hand_offs": 4,
+      "name": "External partner coordination (Salesforce and Dynamics 365)",
+      "owner": "Patient Experience / Partnerships (synthetic)",
+      "steps": [
+        "Partner record updated in Salesforce",
+        "Nightly CSV export",
+        "Desktop flow import to Dynamics",
+        "Contact centre works Dynamics case",
+        "Email partner with status",
+        "Manual reconciliation when records diverge"
+      ],
+      "systems": [
+        "Salesforce",
+        "Dynamics 365 Customer Service",
+        "Excel",
+        "Email",
+        "Teams"
+      ]
+    },
+    {
+      "automation_opportunities": [
+        "Governed knowledge centre",
+        "Declarative knowledge agent",
+        "Retention/label enforcement"
+      ],
+      "baseline_metric_ids": [
+        "METRIC-KNOWLEDGE-TIME"
+      ],
+      "bottlenecks": [
+        "Stale content",
+        "Poor search relevance",
+        "Overshared draft policies"
+      ],
+      "duplicated_work": [
+        "Multiple policy copies across sites"
+      ],
+      "id": "PROC-POLICY",
+      "manual_hand_offs": 3,
+      "name": "Healthcare policy discovery",
+      "owner": "Clinical Governance / IG (synthetic)",
+      "steps": [
+        "Staff search intranet",
+        "Ask colleague on Teams",
+        "Email IG mailbox",
+        "Locate PDF in departmental site",
+        "Uncertainty whether version is current"
+      ],
+      "systems": [
+        "SharePoint",
+        "Teams",
+        "Email",
+        "intranet"
+      ]
+    },
+    {
+      "automation_opportunities": [
+        "Power Automate approval with audit",
+        "Dynamics Finance as system of approval",
+        "Budget guardrail agent with human approval"
+      ],
+      "baseline_metric_ids": [
+        "METRIC-PROCURE-CYCLE",
+        "METRIC-SLA"
+      ],
+      "bottlenecks": [
+        "Email approval chains",
+        "Dual systems during Dynamics pilot"
+      ],
+      "duplicated_work": [
+        "Re-keying between email, list and ERP"
+      ],
+      "id": "PROC-PROCURE",
+      "manual_hand_offs": 5,
+      "name": "Procurement and finance approvals",
+      "owner": "Finance (synthetic)",
+      "steps": [
+        "Requester emails business case",
+        "Manager approval by email",
+        "Finance checks budget in ERP",
+        "Update SharePoint tracking list",
+        "PO raised",
+        "Supplier engagement"
+      ],
+      "systems": [
+        "legacy ERP",
+        "Email",
+        "SharePoint lists",
+        "Dynamics 365 Finance (pilot)"
+      ]
+    },
+    {
+      "automation_opportunities": [
+        "XDR incident unification",
+        "Security Copilot assist",
+        "Standardised response playbooks"
+      ],
+      "baseline_metric_ids": [
+        "METRIC-SEC-INVEST"
+      ],
+      "bottlenecks": [
+        "Incomplete Defender coverage",
+        "No Security Copilot",
+        "Slow cross-tool correlation"
+      ],
+      "duplicated_work": [
+        "Copying IOCs between tools"
+      ],
+      "id": "PROC-SECINC",
+      "manual_hand_offs": 4,
+      "name": "Security incident investigation",
+      "owner": "P-SEC-01",
+      "steps": [
+        "Alert raised",
+        "Analyst pivots across portals",
+        "Manual timeline in Excel",
+        "Email stakeholders",
+        "Containment actions",
+        "Post-incident notes in SharePoint"
+      ],
+      "systems": [
+        "Defender",
+        "legacy SIEM",
+        "Entra sign-in logs",
+        "Excel",
+        "Email"
+      ]
+    }
+  ],
+  "remediation_register": [
+    {
+      "accountable_owner": "P-IG-01",
+      "affected_capabilities": [
+        "C11",
+        "C12",
+        "C13"
+      ],
+      "blocks_copilot_readiness_gate": true,
+      "business_impact": "Copilot may surface content beyond need-to-know, including operationally sensitive documents.",
+      "deployment_blocker": true,
+      "gap_id": "GAP-01",
+      "priority": 1,
+      "remediation": "Inventory Everyone/anonymous access; remove broad permissions; enforce least-privilege sharing defaults before pilot.",
+      "severity": "critical",
+      "title": "SharePoint oversharing exposes Copilot grounding surface"
+    },
+    {
+      "accountable_owner": "P-ADM-01",
+      "affected_capabilities": [
+        "C06",
+        "C12",
+        "C13"
+      ],
+      "blocks_copilot_readiness_gate": true,
+      "business_impact": "Over-permissioned users expand the blast radius of Copilot responses and agent tools.",
+      "deployment_blocker": true,
+      "gap_id": "GAP-02",
+      "priority": 2,
+      "remediation": "Access reviews for high-risk sites/Teams; close open membership; apply entitlement management where appropriate.",
+      "severity": "critical",
+      "title": "Excessive permissions and open Teams membership"
+    },
+    {
+      "accountable_owner": "P-IG-01",
+      "affected_capabilities": [
+        "C11",
+        "C12",
+        "C13"
+      ],
+      "blocks_copilot_readiness_gate": true,
+      "business_impact": "External parties and guests increase data exfiltration and grounding risk.",
+      "deployment_blocker": true,
+      "gap_id": "GAP-03",
+      "priority": 3,
+      "remediation": "Disable Anyone links by default; restrict guest access; schedule guest access reviews.",
+      "severity": "critical",
+      "title": "Uncontrolled external sharing"
+    },
+    {
+      "accountable_owner": "P-IG-01",
+      "affected_capabilities": [
+        "C11",
+        "C13"
+      ],
+      "blocks_copilot_readiness_gate": true,
+      "business_impact": "Without labels, Copilot and DLP cannot consistently honour information classification.",
+      "deployment_blocker": true,
+      "gap_id": "GAP-04",
+      "priority": 4,
+      "remediation": "Publish mandatory labelling for priority workloads; enable auto-labelling for high-risk content types.",
+      "severity": "critical",
+      "title": "Missing sensitivity label coverage"
+    },
+    {
+      "accountable_owner": "P-IG-01",
+      "affected_capabilities": [
+        "C11",
+        "C13"
+      ],
+      "blocks_copilot_readiness_gate": true,
+      "business_impact": "Sensitive healthcare-adjacent operational data can move without detection into prompts or chats.",
+      "deployment_blocker": true,
+      "gap_id": "GAP-05",
+      "priority": 5,
+      "remediation": "Extend DLP to Teams locations; evaluate endpoint DLP for Copilot pilot cohort devices.",
+      "severity": "critical",
+      "title": "Insufficient DLP coverage (Teams and endpoint)"
+    },
+    {
+      "accountable_owner": "P-ARC-01",
+      "affected_capabilities": [
+        "C13",
+        "C30"
+      ],
+      "blocks_copilot_readiness_gate": true,
+      "business_impact": "Pilot cannot start without funded seats and eligibility mapping.",
+      "deployment_blocker": true,
+      "gap_id": "GAP-08",
+      "priority": 6,
+      "remediation": "Secure pilot funding; assign seats only to approved cohort on eligible base licences.",
+      "severity": "critical",
+      "title": "No Copilot licensing entitlement"
+    },
+    {
+      "accountable_owner": "P-SEC-01",
+      "affected_capabilities": [
+        "C06",
+        "C07",
+        "C13"
+      ],
+      "blocks_copilot_readiness_gate": true,
+      "business_impact": "Weak CA allows risky sign-ins to access Copilot-eligible workloads.",
+      "deployment_blocker": true,
+      "gap_id": "GAP-06",
+      "priority": 7,
+      "remediation": "Expand MFA; require compliant/hybrid-joined devices for M365; reduce clinical exemptions with alternative controls.",
+      "severity": "high",
+      "title": "Conditional Access gaps for Zero Trust"
+    },
+    {
+      "accountable_owner": "P-ADM-01",
+      "affected_capabilities": [
+        "C08",
+        "C13"
+      ],
+      "blocks_copilot_readiness_gate": true,
+      "business_impact": "Unmanaged clinical and BYOD devices undermine Copilot device trust assumptions.",
+      "deployment_blocker": true,
+      "gap_id": "GAP-07",
+      "priority": 8,
+      "remediation": "Bring shared clinical devices under Intune or equivalent; strengthen APP for BYOD; raise compliance above pilot threshold.",
+      "severity": "high",
+      "title": "Endpoint compliance shortfalls"
+    },
+    {
+      "accountable_owner": "P-OPS-01",
+      "affected_capabilities": [
+        "C12",
+        "C13",
+        "C15"
+      ],
+      "blocks_copilot_readiness_gate": false,
+      "business_impact": "Hallucinated or outdated policy answers increase operational and IG risk.",
+      "deployment_blocker": false,
+      "gap_id": "GAP-09",
+      "priority": 9,
+      "remediation": "Curate authoritative policy libraries; retire stale sites from pilot grounding scope.",
+      "severity": "high",
+      "title": "Knowledge quality insufficient for reliable grounding"
+    },
+    {
+      "accountable_owner": "P-ARC-01",
+      "affected_capabilities": [
+        "C16",
+        "C25"
+      ],
+      "blocks_copilot_readiness_gate": true,
+      "business_impact": "Shadow Copilot Studio bots create unowned automation risk.",
+      "deployment_blocker": true,
+      "gap_id": "GAP-10",
+      "priority": 10,
+      "remediation": "Inventory shadow agents; require named business and technical owners before further build.",
+      "severity": "high",
+      "title": "No agent ownership model"
+    },
+    {
+      "accountable_owner": "P-IG-01",
+      "affected_capabilities": [
+        "C25",
+        "C19"
+      ],
+      "blocks_copilot_readiness_gate": true,
+      "business_impact": "High-impact agent actions could mutate systems without accountability.",
+      "deployment_blocker": true,
+      "gap_id": "GAP-11",
+      "priority": 11,
+      "remediation": "Define approval gates for write actions; implement in agent designs from M12/M19.",
+      "severity": "high",
+      "title": "Human approval requirements undefined"
+    },
+    {
+      "accountable_owner": "P-IG-01",
+      "affected_capabilities": [
+        "C11",
+        "C13"
+      ],
+      "blocks_copilot_readiness_gate": true,
+      "business_impact": "IG and DPIA obligations may block lawful Copilot processing.",
+      "deployment_blocker": true,
+      "gap_id": "GAP-12",
+      "priority": 12,
+      "remediation": "Complete Copilot DPIA; document residency and subprocessors; align with IG approval.",
+      "severity": "high",
+      "title": "Data residency and cross-region Copilot processing unassessed"
+    },
+    {
+      "accountable_owner": "P-SEC-01",
+      "affected_capabilities": [
+        "C29",
+        "C13"
+      ],
+      "blocks_copilot_readiness_gate": false,
+      "business_impact": "Incidents and misuse cannot be detected or reported promptly.",
+      "deployment_blocker": false,
+      "gap_id": "GAP-13",
+      "priority": 13,
+      "remediation": "Define audit queries, alert thresholds and SOC runbooks for AI workloads before scale.",
+      "severity": "medium",
+      "title": "Operational monitoring for Copilot/agents absent"
+    }
+  ],
+  "report_id": "NOVA-M2-CURRENT-STATE-REPORT",
+  "synthetic": true,
+  "value_baseline": {
+    "disclaimer": "All baseline figures are synthetic assessment fixtures for methodology demonstration. They are NOT measured customer outcomes, audited KPIs or claimed benefits.",
+    "horizons": [
+      {
+        "focus": "Identity, endpoint, Purview, oversharing remediation, Copilot DPIA",
+        "id": "H1",
+        "name": "Foundation and readiness"
+      },
+      {
+        "focus": "Pilot cohorts, knowledge curation, workplace scenarios",
+        "id": "H2",
+        "name": "Governed Copilot productivity"
+      },
+      {
+        "focus": "Owned agents, human approval, evaluation, Dynamics/Power Platform ALM",
+        "id": "H3",
+        "name": "Agentic operations"
+      }
+    ],
+    "metrics": [
+      {
+        "direction": "lower_is_better",
+        "horizon": "H2",
+        "id": "METRIC-ADMIN-LOAD",
+        "measurement_method": "Self-reported hours on low-value coordination for knowledge-worker sample (synthetic).",
+        "name": "Administrative workload index",
+        "owner": "P-OPS-01",
+        "process_ids": [
+          "PROC-EXEC",
+          "PROC-PARTNER"
+        ],
+        "synthetic_baseline_value": 6.5,
+        "unit": "hours_per_fte_per_week"
+      },
+      {
+        "direction": "higher_is_better",
+        "horizon": "H2",
+        "id": "METRIC-ADOPTION-READY",
+        "measurement_method": "Mean of DIM-ADOPTION control scores from maturity engine.",
+        "name": "Employee adoption readiness score",
+        "owner": "P-ARC-01",
+        "process_ids": [],
+        "synthetic_baseline_value": 1.5,
+        "unit": "score_0_to_5"
+      },
+      {
+        "direction": "higher_is_better",
+        "horizon": "H1",
+        "id": "METRIC-DEVICE-COMPLIANCE",
+        "measurement_method": "Compliant managed devices / in-scope endpoints from Intune fixture.",
+        "name": "Device compliance rate",
+        "owner": "P-ADM-01",
+        "process_ids": [
+          "PROC-LAPTOP"
+        ],
+        "synthetic_baseline_value": 0.68,
+        "unit": "ratio"
+      },
+      {
+        "direction": "lower_is_better",
+        "horizon": "H2",
+        "id": "METRIC-KNOWLEDGE-TIME",
+        "measurement_method": "Median minutes to locate current policy document in observational synthetic study.",
+        "name": "Knowledge discovery time",
+        "owner": "P-IG-01",
+        "process_ids": [
+          "PROC-POLICY"
+        ],
+        "synthetic_baseline_value": 22.0,
+        "unit": "minutes"
+      },
+      {
+        "direction": "lower_is_better",
+        "horizon": "H1",
+        "id": "METRIC-ONBOARD-LEAD",
+        "measurement_method": "Median days from HR starter record to all standard M365 access granted (synthetic sample).",
+        "name": "Employee onboarding lead time",
+        "owner": "P-ADM-01",
+        "process_ids": [
+          "PROC-ONBOARD"
+        ],
+        "synthetic_baseline_value": 12.0,
+        "unit": "calendar_days"
+      },
+      {
+        "direction": "lower_is_better",
+        "horizon": "H3",
+        "id": "METRIC-PROCURE-CYCLE",
+        "measurement_method": "Median days request to PO for standard goods (synthetic).",
+        "name": "Procurement cycle time",
+        "owner": "P-OPS-01",
+        "process_ids": [
+          "PROC-PROCURE"
+        ],
+        "synthetic_baseline_value": 21.0,
+        "unit": "calendar_days"
+      },
+      {
+        "direction": "lower_is_better",
+        "horizon": "H2",
+        "id": "METRIC-SD-RESOLVE",
+        "measurement_method": "Median time ticket open to resolve for device failure category (synthetic).",
+        "name": "Service desk resolution time",
+        "owner": "P-ADM-01",
+        "process_ids": [
+          "PROC-LAPTOP"
+        ],
+        "synthetic_baseline_value": 36.0,
+        "unit": "hours"
+      },
+      {
+        "direction": "lower_is_better",
+        "horizon": "H1",
+        "id": "METRIC-SEC-INVEST",
+        "measurement_method": "Mean analyst hours per medium incident from Defender/SIEM fixture.",
+        "name": "Security investigation effort",
+        "owner": "P-SEC-01",
+        "process_ids": [
+          "PROC-SECINC"
+        ],
+        "synthetic_baseline_value": 18.5,
+        "unit": "hours_per_incident"
+      },
+      {
+        "direction": "higher_is_better",
+        "horizon": "H2",
+        "id": "METRIC-SLA",
+        "measurement_method": "Share of Dynamics/Salesforce-handled cases meeting target response SLA (synthetic).",
+        "name": "SLA performance (contact/partner cases)",
+        "owner": "P-SVC-01",
+        "process_ids": [
+          "PROC-PROCURE",
+          "PROC-PARTNER"
+        ],
+        "synthetic_baseline_value": 0.74,
+        "unit": "ratio_within_sla"
+      }
+    ],
+    "roai_method": {
+      "claimed_realised_roai": null,
+      "formula": "ROAI = (Monetised or time-valued benefits - AI programme incremental costs) / AI programme incremental costs",
+      "notes": "Do not populate realised ROAI until M23 measurement evidence exists.",
+      "status": "method_only"
+    },
+    "use_case_priorities": [
+      {
+        "agent_preference": "SEL-PREBUILT",
+        "depends_on_gaps": [
+          "GAP-01",
+          "GAP-04",
+          "GAP-09"
+        ],
+        "horizon": "H2",
+        "id": "UC-01",
+        "name": "Policy knowledge assistant",
+        "priority": 1,
+        "process_id": "PROC-POLICY"
+      },
+      {
+        "agent_preference": "SEL-STUDIO",
+        "depends_on_gaps": [
+          "GAP-10",
+          "GAP-11"
+        ],
+        "horizon": "H3",
+        "id": "UC-02",
+        "name": "Operations concierge",
+        "priority": 2,
+        "process_id": "PROC-ONBOARD"
+      },
+      {
+        "agent_preference": "SEL-PREBUILT",
+        "depends_on_gaps": [
+          "GAP-06",
+          "GAP-13"
+        ],
+        "horizon": "H2",
+        "id": "UC-03",
+        "name": "Security investigation assist",
+        "priority": 3,
+        "process_id": "PROC-SECINC"
+      },
+      {
+        "agent_preference": "SEL-CUSTOM",
+        "depends_on_gaps": [
+          "GAP-10",
+          "GAP-11"
+        ],
+        "horizon": "H3",
+        "id": "UC-04",
+        "name": "Partner case reconciliation assist",
+        "priority": 4,
+        "process_id": "PROC-PARTNER"
+      }
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "synthetic": true,
+  "assessment_id": "NOVA-M2-ESTATE-PP",
+  "evidence_class": "assumed_synthetic",
+  "environments": [
+    {
+      "environment_id": "ENV-SYN-DEFAULT",
+      "display_name": "Default Environment",
+      "type": "default",
+      "managed_environment": false,
+      "makers_estimated": 340,
+      "apps": 210,
+      "cloud_flows": 480,
+      "dlp_policy": "tenant_default_permissive",
+      "risk": "high_shadow_it"
+    },
+    {
+      "environment_id": "ENV-SYN-OPS-DEV",
+      "display_name": "Operations Dev",
+      "type": "sandbox",
+      "managed_environment": false,
+      "makers_estimated": 25,
+      "apps": 18,
+      "cloud_flows": 42,
+      "dlp_policy": "departmental",
+      "risk": "medium"
+    },
+    {
+      "environment_id": "ENV-SYN-OPS-PROD",
+      "display_name": "Operations Prod",
+      "type": "production",
+      "managed_environment": false,
+      "makers_estimated": 12,
+      "apps": 9,
+      "cloud_flows": 27,
+      "dlp_policy": "departmental",
+      "risk": "medium",
+      "alm": "manual_export_import"
+    },
+    {
+      "environment_id": "ENV-SYN-CONTACT",
+      "display_name": "Contact Centre",
+      "type": "production",
+      "managed_environment": false,
+      "makers_estimated": 8,
+      "apps": 6,
+      "cloud_flows": 15,
+      "dlp_policy": "unknown",
+      "risk": "medium"
+    }
+  ],
+  "tenant_isolation": "not_configured",
+  "centre_of_excellence": false,
+  "copilot_studio_bots_shadow": 3
+}

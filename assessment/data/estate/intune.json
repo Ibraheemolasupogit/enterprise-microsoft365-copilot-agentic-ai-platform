@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "synthetic": true,
+  "assessment_id": "NOVA-M2-ESTATE-INTUNE",
+  "evidence_class": "assumed_synthetic",
+  "endpoints": {
+    "windows_corporate": {
+      "total": 6200,
+      "intune_managed": 4980,
+      "compliant": 4210,
+      "non_compliant": 770,
+      "unmanaged": 1220
+    },
+    "windows_shared_clinical": {
+      "total": 980,
+      "intune_managed": 410,
+      "compliant": 290,
+      "non_compliant": 120,
+      "unmanaged": 570,
+      "notes": "Shared ward devices often image-managed outside Intune."
+    },
+    "macos": {
+      "total": 420,
+      "intune_managed": 180,
+      "compliant": 140,
+      "non_compliant": 40,
+      "unmanaged": 240
+    },
+    "mobile_byod": {
+      "total_estimated": 3100,
+      "app_protection_policies": "partial",
+      "enrolled": 900,
+      "unmanaged": 2200
+    },
+    "autopilot_used": true,
+    "compliance_policies": 6,
+    "configuration_profiles": 18,
+    "endpoint_privilege_management": false,
+    "overall_managed_compliance_rate": 0.68,
+    "notes": [
+      "Overall managed compliance rate is synthetic: compliant managed devices / total corporate+clinical+macos endpoints approximately.",
+      "BYOD remains a material Copilot and data leakage exposure."
+    ]
+  }
+}

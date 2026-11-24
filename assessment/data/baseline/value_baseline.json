@@ -1,0 +1,202 @@
+{
+  "schema_version": "1.0",
+  "synthetic": true,
+  "assessment_id": "NOVA-M2-VALUE-BASELINE",
+  "disclaimer": "All baseline figures are synthetic assessment fixtures for methodology demonstration. They are NOT measured customer outcomes, audited KPIs or claimed benefits.",
+  "ab100_themes": {
+    "ai_maturity_assessment": "Captured via twelve-dimension maturity model and overall score.",
+    "use_case_prioritisation": "Processes scored by bottleneck severity, automation feasibility and control readiness.",
+    "total_cost_of_ownership": "Illustrative TCO model elements defined; not a financial forecast.",
+    "return_on_ai_investment": "ROAI measurement method defined; numerator/denominator not claimed as realised.",
+    "horizon_based_value_assessment": "H1 harden/ready, H2 Copilot productivity, H3 agentic operations.",
+    "prebuilt_versus_custom_agent_selection": "Selection heuristics recorded for later milestones.",
+    "business_stakeholder_accountability": "Each metric and process maps to persona owners."
+  },
+  "horizons": [
+    {
+      "id": "H1",
+      "name": "Foundation and readiness",
+      "focus": "Identity, endpoint, Purview, oversharing remediation, Copilot DPIA"
+    },
+    {
+      "id": "H2",
+      "name": "Governed Copilot productivity",
+      "focus": "Pilot cohorts, knowledge curation, workplace scenarios"
+    },
+    {
+      "id": "H3",
+      "name": "Agentic operations",
+      "focus": "Owned agents, human approval, evaluation, Dynamics/Power Platform ALM"
+    }
+  ],
+  "agent_selection_heuristics": [
+    {
+      "id": "SEL-PREBUILT",
+      "when": "Stable Microsoft 365 knowledge Q&A with governed sources",
+      "prefer": "Declarative / prebuilt Copilot extensibility"
+    },
+    {
+      "id": "SEL-STUDIO",
+      "when": "Operational concierge with connectors and topics",
+      "prefer": "Copilot Studio with DLP and ownership"
+    },
+    {
+      "id": "SEL-CUSTOM",
+      "when": "Complex orchestration, MCP tools, multi-agent",
+      "prefer": "Agents SDK / custom with evaluation harness"
+    }
+  ],
+  "tco_elements_illustrative": [
+    {"element": "Microsoft 365 base licences", "notes": "Existing estate — sunk relative to Copilot decision"},
+    {"element": "Copilot seat cost", "notes": "Pilot then scale — funding undecided"},
+    {"element": "Remediation labour (IAM/Purview/Intune)", "notes": "H1 prerequisite cost"},
+    {"element": "Change management and training", "notes": "Adoption readiness gap"},
+    {"element": "Agent build and evaluation", "notes": "H3 custom vs prebuilt trade-off"},
+    {"element": "Ongoing monitoring and IG", "notes": "Operating model cost"}
+  ],
+  "roai_method": {
+    "formula": "ROAI = (Monetised or time-valued benefits - AI programme incremental costs) / AI programme incremental costs",
+    "status": "method_only",
+    "claimed_realised_roai": null,
+    "notes": "Do not populate realised ROAI until M23 measurement evidence exists."
+  },
+  "metrics": [
+    {
+      "id": "METRIC-ONBOARD-LEAD",
+      "name": "Employee onboarding lead time",
+      "unit": "calendar_days",
+      "synthetic_baseline_value": 12.0,
+      "measurement_method": "Median days from HR starter record to all standard M365 access granted (synthetic sample).",
+      "direction": "lower_is_better",
+      "owner": "P-ADM-01",
+      "horizon": "H1",
+      "process_ids": ["PROC-ONBOARD"]
+    },
+    {
+      "id": "METRIC-DEVICE-COMPLIANCE",
+      "name": "Device compliance rate",
+      "unit": "ratio",
+      "synthetic_baseline_value": 0.68,
+      "measurement_method": "Compliant managed devices / in-scope endpoints from Intune fixture.",
+      "direction": "higher_is_better",
+      "owner": "P-ADM-01",
+      "horizon": "H1",
+      "process_ids": ["PROC-LAPTOP"]
+    },
+    {
+      "id": "METRIC-SD-RESOLVE",
+      "name": "Service desk resolution time",
+      "unit": "hours",
+      "synthetic_baseline_value": 36.0,
+      "measurement_method": "Median time ticket open to resolve for device failure category (synthetic).",
+      "direction": "lower_is_better",
+      "owner": "P-ADM-01",
+      "horizon": "H2",
+      "process_ids": ["PROC-LAPTOP"]
+    },
+    {
+      "id": "METRIC-SLA",
+      "name": "SLA performance (contact/partner cases)",
+      "unit": "ratio_within_sla",
+      "synthetic_baseline_value": 0.74,
+      "measurement_method": "Share of Dynamics/Salesforce-handled cases meeting target response SLA (synthetic).",
+      "direction": "higher_is_better",
+      "owner": "P-SVC-01",
+      "horizon": "H2",
+      "process_ids": ["PROC-PROCURE", "PROC-PARTNER"]
+    },
+    {
+      "id": "METRIC-KNOWLEDGE-TIME",
+      "name": "Knowledge discovery time",
+      "unit": "minutes",
+      "synthetic_baseline_value": 22.0,
+      "measurement_method": "Median minutes to locate current policy document in observational synthetic study.",
+      "direction": "lower_is_better",
+      "owner": "P-IG-01",
+      "horizon": "H2",
+      "process_ids": ["PROC-POLICY"]
+    },
+    {
+      "id": "METRIC-PROCURE-CYCLE",
+      "name": "Procurement cycle time",
+      "unit": "calendar_days",
+      "synthetic_baseline_value": 21.0,
+      "measurement_method": "Median days request to PO for standard goods (synthetic).",
+      "direction": "lower_is_better",
+      "owner": "P-OPS-01",
+      "horizon": "H3",
+      "process_ids": ["PROC-PROCURE"]
+    },
+    {
+      "id": "METRIC-ADMIN-LOAD",
+      "name": "Administrative workload index",
+      "unit": "hours_per_fte_per_week",
+      "synthetic_baseline_value": 6.5,
+      "measurement_method": "Self-reported hours on low-value coordination for knowledge-worker sample (synthetic).",
+      "direction": "lower_is_better",
+      "owner": "P-OPS-01",
+      "horizon": "H2",
+      "process_ids": ["PROC-EXEC", "PROC-PARTNER"]
+    },
+    {
+      "id": "METRIC-SEC-INVEST",
+      "name": "Security investigation effort",
+      "unit": "hours_per_incident",
+      "synthetic_baseline_value": 18.5,
+      "measurement_method": "Mean analyst hours per medium incident from Defender/SIEM fixture.",
+      "direction": "lower_is_better",
+      "owner": "P-SEC-01",
+      "horizon": "H1",
+      "process_ids": ["PROC-SECINC"]
+    },
+    {
+      "id": "METRIC-ADOPTION-READY",
+      "name": "Employee adoption readiness score",
+      "unit": "score_0_to_5",
+      "synthetic_baseline_value": 1.5,
+      "measurement_method": "Mean of DIM-ADOPTION control scores from maturity engine.",
+      "direction": "higher_is_better",
+      "owner": "P-ARC-01",
+      "horizon": "H2",
+      "process_ids": []
+    }
+  ],
+  "use_case_priorities": [
+    {
+      "id": "UC-01",
+      "name": "Policy knowledge assistant",
+      "process_id": "PROC-POLICY",
+      "horizon": "H2",
+      "priority": 1,
+      "agent_preference": "SEL-PREBUILT",
+      "depends_on_gaps": ["GAP-01", "GAP-04", "GAP-09"]
+    },
+    {
+      "id": "UC-02",
+      "name": "Operations concierge",
+      "process_id": "PROC-ONBOARD",
+      "horizon": "H3",
+      "priority": 2,
+      "agent_preference": "SEL-STUDIO",
+      "depends_on_gaps": ["GAP-10", "GAP-11"]
+    },
+    {
+      "id": "UC-03",
+      "name": "Security investigation assist",
+      "process_id": "PROC-SECINC",
+      "horizon": "H2",
+      "priority": 3,
+      "agent_preference": "SEL-PREBUILT",
+      "depends_on_gaps": ["GAP-06", "GAP-13"]
+    },
+    {
+      "id": "UC-04",
+      "name": "Partner case reconciliation assist",
+      "process_id": "PROC-PARTNER",
+      "horizon": "H3",
+      "priority": 4,
+      "agent_preference": "SEL-CUSTOM",
+      "depends_on_gaps": ["GAP-10", "GAP-11"]
+    }
+  ]
+}

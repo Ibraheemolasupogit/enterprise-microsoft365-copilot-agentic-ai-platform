@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "synthetic": true,
+  "assessment_id": "NOVA-M2-MATURITY-DIMS",
+  "methodology": {
+    "name": "NOVA M365 Current-State Maturity Model",
+    "scale_min": 0,
+    "scale_max": 5,
+    "scale_labels": {
+      "0": "Absent / non-compliant",
+      "1": "Initial",
+      "2": "Developing",
+      "3": "Defined",
+      "4": "Managed",
+      "5": "Optimising"
+    },
+    "rules": [
+      "Each control has score 0-5 OR null when unassessed/unknown.",
+      "null scores never count as compliant and are excluded from the arithmetic mean.",
+      "Dimension score = mean of non-null control scores, rounded to 2 decimal places.",
+      "Dimension coverage = assessed_controls / total_controls.",
+      "Overall maturity = mean of dimension scores that have at least one assessed control.",
+      "A readiness gate fails when any critical control score is <= 1 OR evidence_state is unassessed for a blocker control.",
+      "Missing evidence is never treated as successful compliance."
+    ],
+    "evidence_states": ["evidenced", "assumed_synthetic", "unknown", "unassessed"],
+    "compliance_states": ["compliant", "partial", "non_compliant", "unknown", "unassessed"]
+  },
+  "dimensions": [
+    {"id": "DIM-TENANT-ADMIN", "name": "Tenant administration", "weight": 1.0},
+    {"id": "DIM-IAM", "name": "Identity and access management", "weight": 1.0},
+    {"id": "DIM-ZT", "name": "Zero Trust readiness", "weight": 1.0},
+    {"id": "DIM-ENDPOINT", "name": "Endpoint management", "weight": 1.0},
+    {"id": "DIM-COLLAB", "name": "Collaboration governance", "weight": 1.0},
+    {"id": "DIM-INFO-PROT", "name": "Information protection", "weight": 1.0},
+    {"id": "DIM-SECOPS", "name": "Security operations", "weight": 1.0},
+    {"id": "DIM-BIZAPPS", "name": "Business application integration", "weight": 1.0},
+    {"id": "DIM-AUTO", "name": "Automation maturity", "weight": 1.0},
+    {"id": "DIM-COPILOT", "name": "Copilot readiness", "weight": 1.0},
+    {"id": "DIM-AGENT-GOV", "name": "Agent governance", "weight": 1.0},
+    {"id": "DIM-ADOPTION", "name": "Workforce adoption readiness", "weight": 1.0}
+  ]
+}

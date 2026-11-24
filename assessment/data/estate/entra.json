@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "synthetic": true,
+  "assessment_id": "NOVA-M2-ESTATE-ENTRA",
+  "evidence_class": "assumed_synthetic",
+  "identity": {
+    "directory_type": "hybrid",
+    "users": {
+      "total": 9120,
+      "enabled": 8745,
+      "guest": 612,
+      "synced_from_on_premises": 7800,
+      "cloud_only": 1320
+    },
+    "groups": {
+      "security_groups": 1480,
+      "microsoft_365_groups": 920,
+      "distribution_lists": 340,
+      "dynamic_membership_used": true,
+      "orphan_ownerless_groups_estimated": 85
+    },
+    "administrative_roles": [
+      {"role": "Global Administrator", "standing_assignments": 6, "pim_eligible": 0},
+      {"role": "Privileged Role Administrator", "standing_assignments": 3, "pim_eligible": 0},
+      {"role": "Exchange Administrator", "standing_assignments": 4, "pim_eligible": 0},
+      {"role": "SharePoint Administrator", "standing_assignments": 5, "pim_eligible": 0},
+      {"role": "Teams Administrator", "standing_assignments": 3, "pim_eligible": 0},
+      {"role": "Intune Administrator", "standing_assignments": 2, "pim_eligible": 0},
+      {"role": "Security Administrator", "standing_assignments": 3, "pim_eligible": 0},
+      {"role": "Compliance Administrator", "standing_assignments": 2, "pim_eligible": 0},
+      {"role": "Helpdesk Administrator", "standing_assignments": 18, "pim_eligible": 0}
+    ],
+    "workload_identities": {
+      "app_registrations": 146,
+      "enterprise_applications": 210,
+      "multi_tenant_apps_consented": 38,
+      "apps_with_high_privilege_graph_roles_estimated": 12,
+      "managed_identities_in_azure": "unassessed",
+      "secret_expiry_monitoring": false
+    },
+    "conditional_access": {
+      "policies_enabled": 4,
+      "policies_report_only": 2,
+      "require_mfa_all_users": false,
+      "require_compliant_device_for_office365": false,
+      "block_legacy_auth": "partial",
+      "named_locations_used": true,
+      "coverage_notes": "MFA enforced for admins and remote corporate users only; clinical shared devices often exempted."
+    },
+    "pim": {
+      "enabled": false,
+      "justification": "Standing privileged roles remain common practice."
+    }
+  }
+}
