@@ -21,10 +21,10 @@ from intune.lifecycle.workflow import DeviceLifecycleWorkflow
 
 
 class ConciergeToolExecutor:
-    def __init__(self) -> None:
+    def __init__(self, authz: TransactionAuthorizationEngine | None = None) -> None:
         self._catalogue = json.loads((DATA_DIR / "operations_concierge_tools.json").read_text(encoding="utf-8"))
         self._dataset = json.loads(CANONICAL_DATASET.read_text(encoding="utf-8"))
-        self._authz = TransactionAuthorizationEngine()
+        self._authz = authz or TransactionAuthorizationEngine()
         self._workflow = DeviceLifecycleWorkflow()
         self._policy = PolicyKnowledgeResponseBuilder(PolicyKnowledgeRetrieval())
         self._retrieval = PolicyKnowledgeRetrieval()

@@ -1,0 +1,15 @@
+{
+  "controls": [
+    "fixture_bearer_authentication",
+    "delegated_user_header_for_mcp_host",
+    "approval_bound_mutations",
+    "cross_partner_denial",
+    "m11_withheld_knowledge_preserved",
+    "read_only_hint_not_security",
+    "payload_size_limits"
+  ],
+  "milestone": "M16",
+  "scenario_b_passed": true,
+  "scenario_g_passed": true,
+  "synthetic": true
+}

@@ -1,0 +1,12 @@
+{
+  "synthetic": true,
+  "status": "reference architecture",
+  "milestone": "M16",
+  "platform": "copilot_studio",
+  "integration_pattern": "mcp_server_stdio_or_streamable_http",
+  "verified_in_live_tenant": false,
+  "server_name": "nova-enterprise-mcp",
+  "delegated_identity_header": "X-NOVA-Delegated-User",
+  "tool_catalogue_ref": "integration/data/enterprise_tool_catalogue.json",
+  "notes": "Copilot Studio MCP integration is design-only until native connector validation is authorised."
+}

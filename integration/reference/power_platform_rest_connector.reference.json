@@ -1,0 +1,10 @@
+{
+  "synthetic": true,
+  "status": "reference architecture",
+  "milestone": "M16",
+  "connector_type": "custom_rest_openapi",
+  "openapi_ref": "integration/rest/openapi.yaml",
+  "authentication": "entra_oauth2_design_only",
+  "verified_power_platform_import": false,
+  "base_url_reference": "http://127.0.0.1:18765"
+}

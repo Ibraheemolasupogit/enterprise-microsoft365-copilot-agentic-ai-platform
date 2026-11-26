@@ -1,0 +1,21 @@
+{
+  "audit_record_count": 3,
+  "live_entra_oauth_integrated": false,
+  "metrics_summary": {
+    "average_latency_ms": {
+      "nova_approved_action_execute_v1": 0.42979199497494847,
+      "nova_salesforce_partner_service_v1": 0.1906670004245825
+    },
+    "counts": {
+      "nova_approved_action_execute_v1:denied": 1,
+      "nova_salesforce_partner_service_v1:denied": 1,
+      "nova_salesforce_partner_service_v1:success": 1
+    }
+  },
+  "milestone": "M16",
+  "native_copilot_studio_mcp_verified": false,
+  "native_foundry_mcp_verified": false,
+  "scenario_b_passed": true,
+  "scenario_g_passed": true,
+  "synthetic": true
+}

@@ -6,6 +6,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) prin
 
 ## [Unreleased]
 
+## [0.15.0] — 2026-11-26
+
+### Added
+
+- Milestone 16 governed MCP and REST integration: `EnterpriseOperationsService` facade, twelve-tool catalogue, stdio MCP server (`mcp==1.28.1`), loopback REST v1 API with OpenAPI, Scenario B and Scenario G integration evidence, reference Copilot Studio / Foundry / Entra designs (`tests/test_m16_integration.py`).
+- ADR-026; CI step to install pinned MCP SDK and run `python3 -m integration`.
+
+### Status notes
+
+- Local stdio MCP and loopback REST **tested**; Streamable HTTP, native Studio/Foundry MCP and Entra OAuth remain **reference architecture** or **design-only**.
+- M4 canonical checksum unchanged; M2 maturity **1.15**; Copilot gate **failed** (26 blockers). A2A not implemented (M17).
+
 ## [0.14.0] — 2026-11-26
 
 ### Added

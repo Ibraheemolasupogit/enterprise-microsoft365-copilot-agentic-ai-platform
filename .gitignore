@@ -2,6 +2,7 @@
 .DS_Store
 Thumbs.db
 power_platform/runtime/*.db
+integration/runtime/*.db
 salesforce/runtime/*.db
 dynamics365/runtime/*.db
 *.db-journal

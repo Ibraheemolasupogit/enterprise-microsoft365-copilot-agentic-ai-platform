@@ -41,6 +41,7 @@
 | R-22 | M12 local orchestration mistaken for live Copilot Studio or Dynamics execution | 4 | 3 | 12 | Medium | ADR-022; `copilot_studio_executed: false`; `dynamics_case_persisted: false`; publication denied | P-ARC-01 | Open |
 | R-23 | M13 SQLite workflow store mistaken for live Dataverse or Power Automate | 4 | 3 | 12 | Medium | ADR-023; `live_power_platform_executed: false`; reference JSON disclaimers; no solution import claimed | P-ARC-01 | Open |
 | R-24 | M15 local Salesforce simulation mistaken for live partner CRM execution | 4 | 3 | 12 | Medium | ADR-025; `live_salesforce_executed: false`; deny-by-default field allowlists; disabled live connector | P-ARC-01 | Open |
+| R-25 | M16 local MCP/REST mistaken for live Copilot Studio, Foundry or Entra-integrated production APIs | 4 | 3 | 12 | Medium | ADR-026; `native_*_mcp_verified: false`; fixture authentication; loopback REST bind | P-ARC-01 | Open |
 
 ---
 

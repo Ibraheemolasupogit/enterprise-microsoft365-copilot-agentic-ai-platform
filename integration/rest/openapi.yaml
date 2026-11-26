@@ -1,0 +1,171 @@
+openapi: 3.1.0
+info:
+  title: NOVA Enterprise Integration API
+  version: 1.0.0
+  description: Local loopback REST boundary for M16 — synthetic authentication fixtures only.
+servers:
+  - url: http://127.0.0.1:18765
+paths:
+  /v1/health:
+    get:
+      summary: Health check
+      responses:
+        "200":
+          description: Service is running
+  /v1/ready:
+    get:
+      summary: Readiness check
+      responses:
+        "200":
+          description: Dependencies ready
+  /v1/devices/{device_id}/compliance:
+    get:
+      summary: Device compliance lookup
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: device_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Compliance result
+        "403":
+          description: Authorization denied
+  /v1/service-cases/{case_id}:
+    get:
+      summary: Dynamics service case lookup
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: case_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Case result
+  /v1/inventory/{item_id}/availability:
+    get:
+      summary: Inventory availability
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: item_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Inventory result
+  /v1/partners/{partner_account_id}/service-status:
+    get:
+      summary: Salesforce partner service status
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: partner_account_id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: external_case_id
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Partner status
+        "403":
+          description: Cross-partner denial
+  /v1/service-requests/prepare:
+    post:
+      summary: Prepare service request
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [title, category]
+              properties:
+                title:
+                  type: string
+                category:
+                  type: string
+                device_id:
+                  type: string
+      responses:
+        "200":
+          description: Prepared draft
+  /v1/approvals/{approval_id}/decide:
+    post:
+      summary: Human approver decision (REST only — not an MCP agent tool)
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: approval_id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [decision, expected_fingerprint]
+              properties:
+                decision:
+                  type: string
+                  enum: [approve]
+                expected_fingerprint:
+                  type: string
+      responses:
+        "200":
+          description: Approved
+        "403":
+          description: Denied
+  /v1/actions/execute:
+    post:
+      summary: Execute approved action
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [target_tool, parameters, approval_id]
+              properties:
+                target_tool:
+                  type: string
+                approval_id:
+                  type: string
+                parameters:
+                  type: object
+      responses:
+        "200":
+          description: Execution result
+        "403":
+          description: Denied
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: Synthetic FIXTURE-TOKEN-* values from auth_fixtures.json

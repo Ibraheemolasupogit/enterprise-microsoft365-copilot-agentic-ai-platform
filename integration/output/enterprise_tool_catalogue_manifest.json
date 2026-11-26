@@ -1,0 +1,78 @@
+{
+  "catalogue_id": "NOVA-ENTERPRISE-TOOLS-M16",
+  "tool_count": 12,
+  "tools": [
+    {
+      "mcp_name": "nova_onboarding_status_v1",
+      "mutation": false,
+      "owning_service": "m365_administration",
+      "version": "1.0.0"
+    },
+    {
+      "mcp_name": "nova_device_compliance_v1",
+      "mutation": false,
+      "owning_service": "intune_endpoint_management",
+      "version": "1.0.0"
+    },
+    {
+      "mcp_name": "nova_policy_knowledge_v1",
+      "mutation": false,
+      "owning_service": "policy_knowledge_agent",
+      "version": "1.0.0"
+    },
+    {
+      "mcp_name": "nova_dynamics_service_case_v1",
+      "mutation": false,
+      "owning_service": "dynamics365_customer_service",
+      "version": "1.0.0"
+    },
+    {
+      "mcp_name": "nova_work_order_status_v1",
+      "mutation": false,
+      "owning_service": "dynamics365_field_service",
+      "version": "1.0.0"
+    },
+    {
+      "mcp_name": "nova_inventory_availability_v1",
+      "mutation": false,
+      "owning_service": "dynamics365_supply_chain",
+      "version": "1.0.0"
+    },
+    {
+      "mcp_name": "nova_purchase_order_status_v1",
+      "mutation": false,
+      "owning_service": "enterprise_canonical_dataset",
+      "version": "1.0.0"
+    },
+    {
+      "mcp_name": "nova_salesforce_partner_service_v1",
+      "mutation": false,
+      "owning_service": "salesforce_interoperability",
+      "version": "1.0.0"
+    },
+    {
+      "mcp_name": "nova_service_request_prepare_v1",
+      "mutation": true,
+      "owning_service": "operations_concierge",
+      "version": "1.0.0"
+    },
+    {
+      "mcp_name": "nova_procurement_prepare_v1",
+      "mutation": true,
+      "owning_service": "operations_concierge",
+      "version": "1.0.0"
+    },
+    {
+      "mcp_name": "nova_approval_request_v1",
+      "mutation": true,
+      "owning_service": "approval_gateway",
+      "version": "1.0.0"
+    },
+    {
+      "mcp_name": "nova_approved_action_execute_v1",
+      "mutation": true,
+      "owning_service": "approval_gateway",
+      "version": "1.0.0"
+    }
+  ]
+}

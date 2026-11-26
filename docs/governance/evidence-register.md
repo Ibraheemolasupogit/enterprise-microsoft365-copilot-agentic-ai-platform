@@ -81,6 +81,13 @@
 | EV-20261126-43 | M15 | Runtime DB hygiene | validation script | `scripts/validate-repo.sh` | `dynamics_store.db` untracked; `.gitignore` updated | Stores rebuilt locally |
 | EV-20261126-44 | M15 | Security and integration-reliability audit | test report | `tests/test_m15_completion_audit.py` | 15 audit tests; mapping allowlist hardening | No live Salesforce |
 | EV-20261126-45 | M15 | Retry, quarantine and redrive correction | test report | `tests/test_m15_reliability_correction.py` | 9 reliability tests; bounded backoff | No external scheduler |
+| EV-20261126-46 | M16 | MCP protocol execution | test report | `tests/test_m16_integration.py` | initialize, list_tools, call_tool via stdio client | SDK mcp==1.28.1 |
+| EV-20261126-47 | M16 | Scenario B MCP integration | script output | `integration/output/scenario_b_mcp_integration.json` | `passed: true`; M13 workflow link | Not cloud MCP host |
+| EV-20261126-48 | M16 | Scenario G partner coordination | script output | `integration/output/scenario_g_mcp_integration.json` | `passed: true`; cross-partner denial | Dynamics system of record |
+| EV-20261126-49 | M16 | REST and security evaluation | script output | `integration/output/integration_security_evaluation.json` | Adapter control list | Loopback only |
+| EV-20261126-50 | M16 | Tool catalogue manifest | script output | `integration/output/enterprise_tool_catalogue_manifest.json` | 12 governed tools | Synthetic data |
+| EV-20261126-51 | M16 | Security and protocol completion audit | test report | `tests/test_m16_completion_audit.py` | 22 audit tests; negotiated MCP protocol captured | Stdio approval state isolated per process |
+| EV-20261126-52 | M16 | Durable stdio transaction correction | test report | `tests/test_m16_correction.py`; `integration/output/scenario_b_mcp_stdio_transaction_evidence.json` | M13 SQLite approvals; stdio Scenario B; REST human approve | Not production Entra |
 
 ---
 

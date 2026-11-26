@@ -1,0 +1,14 @@
+{
+  "executable_local": [
+    "mcp_stdio",
+    "rest_loopback"
+  ],
+  "milestone": "M16",
+  "reference_artefacts": [
+    "copilot_studio_mcp.reference.json",
+    "foundry_mcp.reference.json",
+    "entra_authentication_design.md",
+    "streamable_http.reference.md",
+    "power_platform_rest_connector.reference.json"
+  ]
+}

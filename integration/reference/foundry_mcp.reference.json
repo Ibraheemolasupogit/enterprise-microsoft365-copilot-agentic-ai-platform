@@ -1,0 +1,10 @@
+{
+  "synthetic": true,
+  "status": "reference architecture",
+  "milestone": "M16",
+  "platform": "microsoft_foundry",
+  "integration_pattern": "mcp_tool_binding",
+  "verified_in_live_foundry_project": false,
+  "tool_permission_mapping_ref": "integration/reference/entra_authentication_design.md",
+  "notes": "Foundry tool integration remains reference configuration — not live publication."
+}

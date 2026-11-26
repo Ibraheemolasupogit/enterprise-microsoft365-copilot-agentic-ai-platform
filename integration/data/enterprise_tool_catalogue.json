@@ -1,0 +1,305 @@
+{
+  "catalogue_id": "NOVA-ENTERPRISE-TOOLS-M16",
+  "catalogue_version": "1.0.0",
+  "milestone": "M16",
+  "synthetic": true,
+  "tools": [
+    {
+      "mcp_name": "nova_onboarding_status_v1",
+      "internal_tool_id": "onboarding_status_enquiry",
+      "version": "1.0.0",
+      "business_purpose": "Read employee onboarding and application access request status.",
+      "mutation": false,
+      "requires_approval": false,
+      "owning_service": "m365_administration",
+      "data_classification": "internal",
+      "timeout_seconds": 15,
+      "idempotency": "safe_read_retry",
+      "failure_behaviour": "structured_error",
+      "required_permissions": ["nova_employee.read_onboarding"],
+      "resource_scope": "self_or_helpdesk",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "request_id": { "type": "string", "description": "Optional AAR request identifier" }
+        },
+        "additionalProperties": false
+      },
+      "output_contract": "OnboardingStatusResult"
+    },
+    {
+      "mcp_name": "nova_device_compliance_v1",
+      "internal_tool_id": "device_compliance_enquiry",
+      "version": "1.0.0",
+      "business_purpose": "Read Intune compliance posture for an assigned corporate device.",
+      "mutation": false,
+      "requires_approval": false,
+      "owning_service": "intune_endpoint_management",
+      "data_classification": "internal",
+      "timeout_seconds": 15,
+      "idempotency": "safe_read_retry",
+      "failure_behaviour": "structured_error",
+      "required_permissions": ["device.read.self_or_helpdesk"],
+      "resource_scope": "device_assignment",
+      "input_schema": {
+        "type": "object",
+        "required": ["device_id"],
+        "properties": {
+          "device_id": { "type": "string" }
+        },
+        "additionalProperties": false
+      },
+      "output_contract": "DeviceComplianceResult"
+    },
+    {
+      "mcp_name": "nova_policy_knowledge_v1",
+      "internal_tool_id": "policy_knowledge_assistance",
+      "version": "1.0.0",
+      "business_purpose": "Authorised policy knowledge retrieval via M11 engine.",
+      "mutation": false,
+      "requires_approval": false,
+      "owning_service": "policy_knowledge_agent",
+      "data_classification": "internal_restricted",
+      "timeout_seconds": 20,
+      "idempotency": "safe_read_retry",
+      "failure_behaviour": "abstain_on_ig_block",
+      "required_permissions": ["sharepoint.read.site_member"],
+      "resource_scope": "persona_bounded",
+      "input_schema": {
+        "type": "object",
+        "required": ["query"],
+        "properties": {
+          "query": { "type": "string", "maxLength": 2048 },
+          "persona_key": { "type": "string" }
+        },
+        "additionalProperties": false
+      },
+      "output_contract": "PolicyKnowledgeResult"
+    },
+    {
+      "mcp_name": "nova_dynamics_service_case_v1",
+      "internal_tool_id": "dynamics_service_case_lookup",
+      "version": "1.0.0",
+      "business_purpose": "Read Dynamics 365 customer service case (system of record).",
+      "mutation": false,
+      "requires_approval": false,
+      "owning_service": "dynamics365_customer_service",
+      "data_classification": "internal",
+      "timeout_seconds": 15,
+      "idempotency": "safe_read_retry",
+      "failure_behaviour": "structured_error",
+      "required_permissions": ["d365_case.read"],
+      "resource_scope": "user_or_business_unit",
+      "input_schema": {
+        "type": "object",
+        "required": ["case_id"],
+        "properties": {
+          "case_id": { "type": "string" }
+        },
+        "additionalProperties": false
+      },
+      "output_contract": "DynamicsServiceCaseResult"
+    },
+    {
+      "mcp_name": "nova_work_order_status_v1",
+      "internal_tool_id": "dynamics_work_order_lookup",
+      "version": "1.0.0",
+      "business_purpose": "Read field service work order status from Dynamics 365.",
+      "mutation": false,
+      "requires_approval": false,
+      "owning_service": "dynamics365_field_service",
+      "data_classification": "internal",
+      "timeout_seconds": 15,
+      "idempotency": "safe_read_retry",
+      "failure_behaviour": "structured_error",
+      "required_permissions": ["d365_workorder.read"],
+      "resource_scope": "organisation",
+      "input_schema": {
+        "type": "object",
+        "required": ["work_order_id"],
+        "properties": {
+          "work_order_id": { "type": "string" }
+        },
+        "additionalProperties": false
+      },
+      "output_contract": "WorkOrderStatusResult"
+    },
+    {
+      "mcp_name": "nova_inventory_availability_v1",
+      "internal_tool_id": "dynamics_inventory_availability",
+      "version": "1.0.0",
+      "business_purpose": "Read synthetic inventory availability for healthcare operations spare parts.",
+      "mutation": false,
+      "requires_approval": false,
+      "owning_service": "dynamics365_supply_chain",
+      "data_classification": "internal",
+      "timeout_seconds": 15,
+      "idempotency": "safe_read_retry",
+      "failure_behaviour": "structured_error",
+      "required_permissions": ["d365_inventory_item.read"],
+      "resource_scope": "organisation",
+      "input_schema": {
+        "type": "object",
+        "required": ["item_id"],
+        "properties": {
+          "item_id": { "type": "string" }
+        },
+        "additionalProperties": false
+      },
+      "output_contract": "InventoryAvailabilityResult"
+    },
+    {
+      "mcp_name": "nova_purchase_order_status_v1",
+      "internal_tool_id": "purchase_order_status",
+      "version": "1.0.0",
+      "business_purpose": "Read purchase order status from canonical supply chain finance data.",
+      "mutation": false,
+      "requires_approval": false,
+      "owning_service": "enterprise_canonical_dataset",
+      "data_classification": "internal",
+      "timeout_seconds": 15,
+      "idempotency": "safe_read_retry",
+      "failure_behaviour": "structured_error",
+      "required_permissions": ["user.read.self"],
+      "resource_scope": "organisation",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "po_id": { "type": "string" }
+        },
+        "additionalProperties": false
+      },
+      "output_contract": "PurchaseOrderStatusResult"
+    },
+    {
+      "mcp_name": "nova_salesforce_partner_service_v1",
+      "internal_tool_id": "salesforce_partner_service_status",
+      "version": "1.0.0",
+      "business_purpose": "Read authorised Salesforce partner service status (M15); Dynamics remains case system of record.",
+      "mutation": false,
+      "requires_approval": false,
+      "owning_service": "salesforce_interoperability",
+      "data_classification": "partner_confidential",
+      "timeout_seconds": 20,
+      "idempotency": "safe_read_retry",
+      "failure_behaviour": "partner_scope_denial",
+      "required_permissions": ["sf_partner_read"],
+      "resource_scope": "partner_account",
+      "input_schema": {
+        "type": "object",
+        "required": ["partner_account_id", "external_case_id"],
+        "properties": {
+          "partner_account_id": { "type": "string" },
+          "external_case_id": { "type": "string" }
+        },
+        "additionalProperties": false
+      },
+      "output_contract": "PartnerServiceStatusResult"
+    },
+    {
+      "mcp_name": "nova_service_request_prepare_v1",
+      "internal_tool_id": "service_request_prepare",
+      "version": "1.0.0",
+      "business_purpose": "Prepare an IT service request draft; execution requires approval.",
+      "mutation": true,
+      "requires_approval": true,
+      "owning_service": "operations_concierge",
+      "data_classification": "internal",
+      "timeout_seconds": 30,
+      "idempotency": "prepare_draft_unique",
+      "failure_behaviour": "deny_without_approval",
+      "required_permissions": ["service_request.prepare"],
+      "resource_scope": "self",
+      "input_schema": {
+        "type": "object",
+        "required": ["title", "category"],
+        "properties": {
+          "title": { "type": "string", "maxLength": 256 },
+          "category": { "type": "string" },
+          "device_id": { "type": "string" }
+        },
+        "additionalProperties": false
+      },
+      "output_contract": "ServiceRequestPrepareResult"
+    },
+    {
+      "mcp_name": "nova_procurement_prepare_v1",
+      "internal_tool_id": "procurement_request_prepare",
+      "version": "1.0.0",
+      "business_purpose": "Prepare a purchase requisition draft subject to approval.",
+      "mutation": true,
+      "requires_approval": true,
+      "owning_service": "operations_concierge",
+      "data_classification": "internal",
+      "timeout_seconds": 30,
+      "idempotency": "prepare_draft_unique",
+      "failure_behaviour": "deny_without_approval",
+      "required_permissions": ["procurement.prepare"],
+      "resource_scope": "self",
+      "input_schema": {
+        "type": "object",
+        "required": ["item_id", "quantity"],
+        "properties": {
+          "item_id": { "type": "string" },
+          "quantity": { "type": "integer", "minimum": 1, "maximum": 50 }
+        },
+        "additionalProperties": false
+      },
+      "output_contract": "ProcurementPrepareResult"
+    },
+    {
+      "mcp_name": "nova_approval_request_v1",
+      "internal_tool_id": "human_approval_request",
+      "version": "1.0.0",
+      "business_purpose": "Request human approval bound to actor, resource, operation and parameters.",
+      "mutation": true,
+      "requires_approval": false,
+      "owning_service": "approval_gateway",
+      "data_classification": "internal",
+      "timeout_seconds": 30,
+      "idempotency": "nonce_gated",
+      "failure_behaviour": "structured_error",
+      "required_permissions": ["approval.request"],
+      "resource_scope": "bound_to_plan",
+      "input_schema": {
+        "type": "object",
+        "required": ["target_tool", "parameters", "approver_employee_id"],
+        "properties": {
+          "target_tool": { "type": "string" },
+          "parameters": { "type": "object" },
+          "approver_employee_id": { "type": "string" },
+          "resource_id": { "type": "string" }
+        },
+        "additionalProperties": false
+      },
+      "output_contract": "ApprovalRequestResult"
+    },
+    {
+      "mcp_name": "nova_approved_action_execute_v1",
+      "internal_tool_id": "approved_action_execute",
+      "version": "1.0.0",
+      "business_purpose": "Execute an authorised and approved business action (M12/M13 contracts).",
+      "mutation": true,
+      "requires_approval": true,
+      "owning_service": "approval_gateway",
+      "data_classification": "internal",
+      "timeout_seconds": 45,
+      "idempotency": "persistent_key_required",
+      "failure_behaviour": "deny_on_approval_mismatch",
+      "required_permissions": ["action.execute"],
+      "resource_scope": "approval_bound",
+      "input_schema": {
+        "type": "object",
+        "required": ["target_tool", "parameters", "approval_id"],
+        "properties": {
+          "target_tool": { "type": "string" },
+          "parameters": { "type": "object" },
+          "approval_id": { "type": "string" },
+          "idempotency_key": { "type": "string" }
+        },
+        "additionalProperties": false
+      },
+      "output_contract": "ApprovedActionExecuteResult"
+    }
+  ]
+}

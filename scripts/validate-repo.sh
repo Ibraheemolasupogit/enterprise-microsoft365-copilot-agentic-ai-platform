@@ -664,6 +664,55 @@ else
 fi
 
 # ---------------------------------------------------------------------------
+# 22. Milestone 16 MCP and REST integration
+# ---------------------------------------------------------------------------
+REQUIRED_M16=(
+  "integration/services/enterprise_operations.py"
+  "integration/mcp/server.py"
+  "integration/rest/app.py"
+  "integration/rest/openapi.yaml"
+  "integration/data/enterprise_tool_catalogue.json"
+  "integration/data/protocol_metadata.json"
+  "docs/integration/mcp-rest-integration-architecture.md"
+  "docs/architecture/decisions/ADR-026-governed-mcp-rest-integration.md"
+  "tests/test_m16_integration.py"
+  "tests/test_m16_completion_audit.py"
+  "tests/test_m16_correction.py"
+)
+
+for f in "${REQUIRED_M16[@]}"; do
+  if [[ -f "$f" ]]; then
+    pass "M16 artefact exists: $f"
+  else
+    fail "Missing M16 artefact: $f"
+  fi
+done
+
+if python3 -c "import importlib.util; import sys; sys.exit(0 if importlib.util.find_spec('mcp') else 1)" 2>/dev/null; then
+  pass "MCP SDK import available for protocol tests"
+else
+  fail "MCP SDK not installed (pip install -r integration/requirements-mcp.txt)"
+fi
+
+if python3 -c "import json; from pathlib import Path; p=Path('integration/output/scenario_b_mcp_integration.json'); d=json.loads(p.read_text()); assert d.get('passed') is True; assert d.get('stdio_protocol_executed') is True" 2>/dev/null; then
+  pass "M16 Scenario B MCP integration passed"
+else
+  fail "M16 Scenario B check failed (run PYTHONPATH=. python3 -m integration)"
+fi
+
+if git ls-files --error-unmatch integration/runtime/integration_workflow.db >/dev/null 2>&1; then
+  fail "Mutable integration runtime database must not be tracked in Git"
+else
+  pass "integration/runtime/integration_workflow.db not tracked"
+fi
+
+if python3 -c "import json; from pathlib import Path; p=Path('integration/output/scenario_g_mcp_integration.json'); d=json.loads(p.read_text()); assert d.get('passed') is True" 2>/dev/null; then
+  pass "M16 Scenario G MCP integration passed"
+else
+  fail "M16 Scenario G check failed (run PYTHONPATH=. python3 -m integration)"
+fi
+
+# ---------------------------------------------------------------------------
 # 19. AGENTS.md milestone discipline markers
 # ---------------------------------------------------------------------------
 if grep -q "Milestone discipline\|synthetic data\|British English" AGENTS.md; then

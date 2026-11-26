@@ -1,0 +1,22 @@
+{
+  "catalogue_id": "NOVA-MCP-PROTOCOL-001",
+  "milestone": "M16",
+  "synthetic": true,
+  "mcp_sdk_pypi": "mcp",
+  "mcp_sdk_version": "1.28.1",
+  "mcp_protocol_latest_reference": "2025-11-25",
+  "mcp_protocol_supported_negotiation": [
+    "2024-11-05",
+    "2025-03-26",
+    "2025-06-18",
+    "2025-11-25"
+  ],
+  "local_transport": "stdio",
+  "streamable_http_status": "reference architecture only",
+  "rest_bind_address": "127.0.0.1",
+  "rest_default_port": 18765,
+  "live_entra_oauth_integrated": false,
+  "native_copilot_studio_mcp_verified": false,
+  "native_foundry_mcp_verified": false,
+  "tool_discovery_boundary": "Local stdio list_tools publishes the full synthetic catalogue to any connected client; discovery exposes tool names and JSON schemas only. Invocation remains independently authenticated and authorised. This is an intentional local milestone trade-off — not a production access model."
+}

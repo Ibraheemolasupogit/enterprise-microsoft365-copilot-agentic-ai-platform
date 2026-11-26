@@ -1,0 +1,176 @@
+{
+  "correlation_id": "CORR-M16-B-167EC5FE",
+  "execution_mode": "mcp_stdio_protocol",
+  "in_process_facade_invocation": false,
+  "integration_events_created": 1,
+  "live_mcp_cloud_host": false,
+  "m13_contract": "implemented_m13_local",
+  "passed": true,
+  "persistent_workflow_db_env": "NOVA_INTEGRATION_WORKFLOW_DB",
+  "persistent_workflow_db_path": "/Users/privilege/Desktop/GitHub_repository/enterprise-microsoft365-copilot-agentic-ai-platform/integration/runtime/integration_workflow.db",
+  "scenario_key": "SCEN-B-laptop-lifecycle-m16",
+  "stdio_protocol_executed": true,
+  "steps": [
+    {
+      "result": {
+        "execution_id": "EX-ABA980927955",
+        "output": {
+          "compliance_assessment": {
+            "audit_event_id": null,
+            "canonical_dataset_mutated": false,
+            "device_id": "DEV-SYN-00007",
+            "idempotent_replay": false,
+            "lifecycle_phase": "compliance_evaluated",
+            "reason_codes": [
+              "COMPLIANCE_EVIDENCE_STALE",
+              "DEVICE_RISK_ELEVATED",
+              "ENCRYPTION_REQUIRED",
+              "ENDPOINT_PROTECTION_INACTIVE",
+              "OS_VERSION_BELOW_MINIMUM",
+              "SECURITY_UPDATES_MISSING"
+            ],
+            "status": "assessed",
+            "synthetic": true
+          },
+          "device": {
+            "compliance_state": "non_compliant",
+            "device_id": "DEV-SYN-00007",
+            "employee_id": "STAFF-SYN-00007",
+            "managed_by_intune": true,
+            "platform": "iOS",
+            "site_id": "SITE-SYN-02",
+            "synthetic": true
+          },
+          "found": true
+        },
+        "reason_codes": [],
+        "status": "success"
+      },
+      "step": "device_compliance_stdio_mcp",
+      "transport": "mcp_stdio"
+    },
+    {
+      "result": {
+        "execution_id": "EX-AE134ABDA86A",
+        "output": {
+          "abstain": false,
+          "answer_status": "grounded_answer",
+          "citations": [
+            {
+              "policy_domain": "device_management",
+              "source_id": "DOC-SYN-0004",
+              "source_type": "knowledge_document",
+              "title": "Fictional Policy Document 4",
+              "version": "v1.4"
+            }
+          ],
+          "injection_detected": false,
+          "withheld_count": 0
+        },
+        "reason_codes": [],
+        "status": "success"
+      },
+      "step": "policy_knowledge_stdio_mcp",
+      "transport": "mcp_stdio"
+    },
+    {
+      "result": {
+        "execution_id": "EX-876F641AF9B0",
+        "output": {
+          "category": "endpoint_management",
+          "dataverse_contract": "planned_m13",
+          "device_id": "DEV-SYN-00007",
+          "draft_id": "DRAFT-173050cf41c9",
+          "dynamics_case_persisted": false,
+          "requester_employee_id": "STAFF-SYN-00007",
+          "title": "Clinical laptop failure \u2014 MCP stdio"
+        },
+        "reason_codes": [],
+        "status": "prepared"
+      },
+      "step": "service_request_prepare_stdio_mcp",
+      "transport": "mcp_stdio"
+    },
+    {
+      "result": {
+        "execution_id": "EX-DDBEF710C80A",
+        "output": {
+          "action_fingerprint": "9639f9c1c20adc5b0f1cd2d5b3539c487d65ee69609db97d1fac175df095230a",
+          "approval_id": "APR-OPS-a9c54133da4a96f0",
+          "expires_at": "2026-11-26T15:30:45.086369+00:00",
+          "status": "pending"
+        },
+        "reason_codes": [],
+        "status": "success"
+      },
+      "step": "approval_request_stdio_mcp",
+      "transport": "mcp_stdio"
+    },
+    {
+      "result": {
+        "execution_id": "EX-46B02505857B",
+        "output": {},
+        "reason_codes": [
+          "APPROVAL_NOT_APPROVED"
+        ],
+        "status": "denied"
+      },
+      "step": "execute_before_human_approval_denied",
+      "transport": "mcp_stdio"
+    },
+    {
+      "http_status": 200,
+      "note": "Human approval is not exposed as an unrestricted MCP agent tool",
+      "result": {
+        "approval_id": "APR-OPS-a9c54133da4a96f0",
+        "correlation_id": null,
+        "reason_codes": [],
+        "status": "approved"
+      },
+      "step": "human_approval_via_rest_service",
+      "transport": "rest_loopback"
+    },
+    {
+      "result": {
+        "execution_id": "EX-A6258E5FDC79",
+        "output": {
+          "dynamics_case_created": false,
+          "m14_integration": "planned",
+          "service_request_id": "SR-OPS-7f2b9fb813",
+          "status": "submitted_simulated"
+        },
+        "reason_codes": [],
+        "status": "success"
+      },
+      "step": "execute_after_approval_stdio_mcp",
+      "transport": "mcp_stdio"
+    },
+    {
+      "new_server_process": true,
+      "result": {
+        "execution_id": "EX-6FA24C6FFDF5",
+        "output": {},
+        "reason_codes": [
+          "APPROVAL_NOT_APPROVED"
+        ],
+        "status": "denied"
+      },
+      "step": "mcp_server_restart_duplicate_execute",
+      "transport": "mcp_stdio"
+    },
+    {
+      "http_status": 403,
+      "result": {
+        "correlation_id": null,
+        "execution_id": "EX-1479E1D5C7B6",
+        "output": {},
+        "reason_codes": [
+          "APPROVAL_NOT_APPROVED"
+        ],
+        "status": "denied"
+      },
+      "step": "rest_execute_after_mcp_consumed",
+      "transport": "rest_loopback"
+    }
+  ]
+}

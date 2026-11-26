@@ -1,6 +1,6 @@
 # Implementation Status Register
 
-**Last updated:** 2026-11-26 (M15)
+**Last updated:** 2026-11-26 (M16)
 **Vocabulary:** implemented · tested · simulated · reference architecture · design-only · planned · blocked
 **Related ADR:** [ADR-002](../architecture/decisions/ADR-002-status-honesty-and-evidence-model.md)
 
@@ -25,7 +25,7 @@
 | M13 | Power Platform and Dataverse Workflows | **implemented** (SQLite workflow store, Scenario B integration, reference Automate designs) | No live Dataverse |
 | M14 | Dynamics 365 Healthcare Operations | **implemented** (SQLite operations store, M13 inbox, paths A/B, M15 contracts) | No live Dynamics tenant |
 | M15 | Salesforce Interoperability | **implemented** (SQLite Salesforce store, outbound/inbound sync, Scenario B/G) | No live Salesforce tenant |
-| M16 | MCP Tools and REST Integration | planned | |
+| M16 | MCP Tools and REST Integration | **implemented** (stdio MCP, loopback REST, shared facade) | No live Entra; native Studio/Foundry MCP unverified |
 | M17 | Multi-Agent Orchestration | planned | |
 | M18 | Microsoft Foundry, Fabric and Custom App Extensions | planned | |
 | M19 | Security, Governance and Human Approval | planned | Policies seeded in M1 |
@@ -337,3 +337,30 @@
 | Evidence outputs | `salesforce/output/*.json` | simulated |
 | Unit tests | `tests/test_salesforce.py` | tested |
 | ADR-025 | `docs/architecture/decisions/ADR-025-governed-salesforce-interoperability.md` | Accepted |
+
+---
+
+## Milestone 16 artefact checklist
+
+| Artefact | Path | Status |
+| --- | --- | --- |
+| Enterprise operations facade | `integration/services/enterprise_operations.py` | implemented · tested |
+| MCP stdio server | `integration/mcp/server.py` | tested (protocol client) |
+| REST loopback API | `integration/rest/app.py` | tested |
+| OpenAPI contract | `integration/rest/openapi.yaml` | implemented |
+| Tool catalogue | `integration/data/enterprise_tool_catalogue.json` | reference architecture |
+| Protocol metadata | `integration/data/protocol_metadata.json` | implemented |
+| Scenario B (MCP) | `integration/scenario_b.py` | tested |
+| Scenario G (REST/MCP) | `integration/scenario_g.py` | tested |
+| Platform reference configs | `integration/reference/` | reference architecture |
+| Documentation | `docs/integration/mcp-rest-integration-architecture.md` | implemented |
+| Evidence outputs | `integration/output/*.json` | tested |
+| Unit tests | `tests/test_m16_integration.py` | tested |
+| ADR-026 | `docs/architecture/decisions/ADR-026-governed-mcp-rest-integration.md` | Accepted |
+
+### M16 honesty notes
+
+- MCP SDK `mcp==1.28.1`; protocol family includes `2025-11-25` — negotiate per official MCP specification at deploy time.
+- Copilot Studio and Foundry MCP references are **not** live-verified (`native_*_mcp_verified: false`).
+- A2A deliberately **not** implemented (M17).
+- M4 canonical checksum and M2 gate unchanged.

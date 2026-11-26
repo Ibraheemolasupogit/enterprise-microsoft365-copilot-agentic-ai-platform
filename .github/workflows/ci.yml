@@ -57,3 +57,11 @@ jobs:
 
       - name: M15 Salesforce interoperability simulation
         run: python3 -m salesforce
+
+      - name: Install M16 MCP SDK
+        run: pip install -r integration/requirements-mcp.txt
+
+      - name: M16 MCP and REST integration
+        run: PYTHONPATH=. python3 -m integration
+        env:
+          PYTHONPATH: ${{ github.workspace }}
