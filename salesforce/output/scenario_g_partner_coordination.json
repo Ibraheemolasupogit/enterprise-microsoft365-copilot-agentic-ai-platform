@@ -1,36 +1,36 @@
 {
-  "correlation_id": "CORR-SCEN-G-C60A9C2A",
+  "correlation_id": "CORR-SCEN-G-3E900A40",
   "dead_letter_count": 0,
   "duplicate_outbound": {
-    "correlation_id": "CORR-SCEN-G-C60A9C2A",
-    "event_id": "OUT-3E3B6E0DA070",
+    "correlation_id": "CORR-SCEN-G-3E900A40",
+    "event_id": "OUT-3C1EDEC6CF39",
     "idempotent_replay": true,
     "reason_codes": [
       "IDEMPOTENT_ACKNOWLEDGED"
     ],
-    "sf_case_id": "SF-CASE-06717455FD",
+    "sf_case_id": "SF-CASE-6F5CD6D6F7",
     "status": "success"
   },
   "live_salesforce_executed": false,
   "milestone": "M15",
   "outbound_first_attempt": {
-    "correlation_id": "CORR-SCEN-G-C60A9C2A",
-    "event_id": "OUT-3E3B6E0DA070",
+    "correlation_id": "CORR-SCEN-G-3E900A40",
+    "event_id": "OUT-3C1EDEC6CF39",
     "idempotent_replay": false,
     "reason_codes": [
       "SF_PERSISTED_AWAITING_DYNAMICS_ACK"
     ],
-    "sf_case_id": "SF-CASE-06717455FD",
+    "sf_case_id": "SF-CASE-6F5CD6D6F7",
     "status": "pending_ack"
   },
   "outbound_retry": {
-    "correlation_id": "CORR-SCEN-G-C60A9C2A",
-    "event_id": "OUT-3E3B6E0DA070",
+    "correlation_id": "CORR-SCEN-G-3E900A40",
+    "event_id": "OUT-3C1EDEC6CF39",
     "idempotent_replay": false,
     "reason_codes": [
       "SYNC_COMPLETE"
     ],
-    "sf_case_id": "SF-CASE-06717455FD",
+    "sf_case_id": "SF-CASE-6F5CD6D6F7",
     "status": "success"
   },
   "partner_messages": {
@@ -78,7 +78,7 @@
   },
   "passed": true,
   "reconciliation_snapshot": {
-    "case_id": "CASE-28232447A1CC",
+    "case_id": "CASE-9FB0637C2CC9",
     "estimated_completion_at_utc": "2026-11-28T18:00:00+00:00",
     "external_feedback_summary": null,
     "last_inbound_message_id": "MSG-G-PROGRESS",
@@ -89,7 +89,7 @@
     "parts_availability": "Backorder 2 days",
     "repair_confirmed": 0,
     "row_version": 2,
-    "updated_at_utc": "2026-11-26T11:49:52.923456+00:00"
+    "updated_at_utc": "2026-11-26T16:24:23.299201+00:00"
   },
   "scenario_key": "SCEN-G-partner-coordination",
   "sf_case_count": 1,

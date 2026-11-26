@@ -44,7 +44,7 @@ Current delivery state for all rows below is **planned** unless noted. Milestone
 | C19 | Dynamics 365 healthcare operations patterns | Business apps | Differentiator | M14 | implemented (local simulation + reference designs) |
 | C20 | Salesforce interoperability | Integration | Differentiator | M15 | implemented (simulated) |
 | C21 | MCP tools & REST integration | Integration | Differentiator | M16 | implemented (local) |
-| C22 | Multi-agent orchestration (incl. A2A concepts) | Agents | Differentiator | M17 | planned |
+| C22 | Multi-agent orchestration (incl. A2A concepts) | Agents | Differentiator | M17 | implemented (local A2A) |
 | C23 | Microsoft Foundry extensions | Platform AI | Differentiator | M18 | planned |
 | C24 | Fabric Data Agent patterns | Data / AI | Differentiator | M18 | planned |
 | C25 | Agent security, governance & human approval | Assurance | Assurance | M19 | planned |

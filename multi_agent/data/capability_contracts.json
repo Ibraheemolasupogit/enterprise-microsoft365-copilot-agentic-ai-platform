@@ -1,0 +1,87 @@
+{
+  "contract_set_id": "NOVA-A2A-CAP-001",
+  "version": "1.0.0",
+  "skills": [
+    {
+      "skill_id": "endpoint_device_assessment",
+      "agent_id": "AGENT-SYN-ENDPOINT",
+      "input_schema_version": "1.0",
+      "output_schema_version": "1.0",
+      "required_permissions": ["intune.read.device"]
+    },
+    {
+      "skill_id": "endpoint_remediation_guidance",
+      "agent_id": "AGENT-SYN-ENDPOINT",
+      "input_schema_version": "1.0",
+      "output_schema_version": "1.0",
+      "required_permissions": ["intune.read.device"]
+    },
+    {
+      "skill_id": "endpoint_mcp_device_compliance",
+      "agent_id": "AGENT-SYN-ENDPOINT",
+      "input_schema_version": "1.0",
+      "output_schema_version": "1.0",
+      "required_permissions": ["mcp.tool.nova_device_compliance_v1"],
+      "mcp_tool": "nova_device_compliance_v1"
+    },
+    {
+      "skill_id": "governed_approved_service_request_execute",
+      "agent_id": "AGENT-SYN-ENDPOINT",
+      "input_schema_version": "1.0",
+      "output_schema_version": "1.0",
+      "required_permissions": ["mcp.tool.nova_approved_action_execute_v1"],
+      "mcp_tool": "nova_approved_action_execute_v1",
+      "mutation": true
+    },
+    {
+      "skill_id": "endpoint_slow_read_probe",
+      "agent_id": "AGENT-SYN-ENDPOINT",
+      "input_schema_version": "1.0",
+      "output_schema_version": "1.0",
+      "required_permissions": ["intune.read.device"],
+      "reliability_probe": true
+    },
+    {
+      "skill_id": "policy_knowledge_query",
+      "agent_id": "AGENT-SYN-KNOWLEDGE",
+      "input_schema_version": "1.0",
+      "output_schema_version": "1.0",
+      "required_permissions": ["knowledge.retrieve"]
+    },
+    {
+      "skill_id": "healthcare_case_sla_assessment",
+      "agent_id": "AGENT-SYN-D365-OPS",
+      "input_schema_version": "1.0",
+      "output_schema_version": "1.0",
+      "required_permissions": ["dynamics.case.read"]
+    },
+    {
+      "skill_id": "procurement_stock_assessment",
+      "agent_id": "AGENT-SYN-PROCUREMENT",
+      "input_schema_version": "1.0",
+      "output_schema_version": "1.0",
+      "required_permissions": ["procurement.read"]
+    },
+    {
+      "skill_id": "procurement_requisition_prepare",
+      "agent_id": "AGENT-SYN-PROCUREMENT",
+      "input_schema_version": "1.0",
+      "output_schema_version": "1.0",
+      "required_permissions": ["procurement.prepare"]
+    },
+    {
+      "skill_id": "partner_service_coordination",
+      "agent_id": "AGENT-SYN-PARTNER",
+      "input_schema_version": "1.0",
+      "output_schema_version": "1.0",
+      "required_permissions": ["salesforce.partner.read"]
+    },
+    {
+      "skill_id": "security_posture_assessment",
+      "agent_id": "AGENT-SYN-SECURITY",
+      "input_schema_version": "1.0",
+      "output_schema_version": "1.0",
+      "required_permissions": ["security.posture.read"]
+    }
+  ]
+}

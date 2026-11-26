@@ -32,6 +32,7 @@ ADRs capture material architectural and programme decisions for the NOVA Healthc
 | [ADR-024](ADR-024-local-dynamics-365-operations-simulation.md) | Local Dynamics 365 healthcare operations simulation | Accepted |
 | [ADR-025](ADR-025-governed-salesforce-interoperability.md) | Governed Salesforce interoperability | Accepted |
 | [ADR-026](ADR-026-governed-mcp-rest-integration.md) | Governed MCP and REST integration | Accepted |
+| [ADR-027](ADR-027-governed-a2a-multi-agent-orchestration.md) | Governed A2A multi-agent orchestration | Accepted |
 
 ## ADR template
 

@@ -88,6 +88,10 @@
 | EV-20261126-50 | M16 | Tool catalogue manifest | script output | `integration/output/enterprise_tool_catalogue_manifest.json` | 12 governed tools | Synthetic data |
 | EV-20261126-51 | M16 | Security and protocol completion audit | test report | `tests/test_m16_completion_audit.py` | 22 audit tests; negotiated MCP protocol captured | Stdio approval state isolated per process |
 | EV-20261126-52 | M16 | Durable stdio transaction correction | test report | `tests/test_m16_correction.py`; `integration/output/scenario_b_mcp_stdio_transaction_evidence.json` | M13 SQLite approvals; stdio Scenario B; REST human approve | Not production Entra |
+| EV-20261126-53 | M17 | A2A protocol execution | test report | `tests/test_m17_a2a_orchestration.py` | Agent Card discovery; JSON-RPC delegation; 11 tests OK | a2a-sdk==1.3.1 |
+| EV-20261126-54 | M17 | Scenario F multi-agent operations | script output | `multi_agent/output/scenario_f_multi_agent_operations.json` | `passed: true`; A2A-to-MCP path | Synthetic operators |
+| EV-20261126-55 | M17 | Orchestration security evaluation | script output | `multi_agent/output/orchestration_security_evaluation.json` | Delegation denial; envelope controls | Loopback only |
+| EV-20261126-56 | M17 | Agent registry manifest | script output | `multi_agent/output/agent_registry_manifest.json` | Seven agents; capability contracts | Not production registry |
 
 ---
 

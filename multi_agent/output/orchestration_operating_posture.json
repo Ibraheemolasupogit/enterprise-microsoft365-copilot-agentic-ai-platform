@@ -1,0 +1,22 @@
+{
+  "a2a_protocol_executed": true,
+  "live_entra_a2a_verified": false,
+  "metrics_summary": {
+    "a2a_messages": 8,
+    "authorization_denial_rate": 0,
+    "delegation_success_rate": 0.8,
+    "duplicate_suppression": 1,
+    "human_escalation_rate": 1,
+    "mcp_tool_invocations": 1,
+    "orchestration_depth_max": 1,
+    "read_retries": 0,
+    "specialist_failure_rate": 0.0,
+    "specialist_timeouts": 0,
+    "task_completion_rate": 1.0
+  },
+  "milestone": "M17",
+  "native_copilot_studio_a2a_verified": false,
+  "native_foundry_a2a_verified": false,
+  "scenario_f_passed": true,
+  "synthetic": true
+}

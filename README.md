@@ -64,7 +64,7 @@ All implementations in this repository use **synthetic healthcare enterprise dat
 | M14 | Dynamics 365 Healthcare Operations | **Implemented** (local Customer Service, Field Service, SCM/finance simulation) |
 | M15 | Salesforce Interoperability | **Implemented** (local sync simulation, Scenario B/G, reference connectors) |
 | M16 | MCP Tools and REST Integration | **Implemented** (stdio MCP server, loopback REST, OpenAPI, Scenario B/G) |
-| M17 | Multi-Agent Orchestration | Planned |
+| M17 | Multi-Agent Orchestration | **Implemented** (local A2A JSON-RPC, Scenario F) |
 | M18 | Microsoft Foundry, Fabric and Custom App Extensions | Planned |
 | M19 | Security, Governance and Human Approval | Planned |
 | M20 | Agent Testing, Evaluation and Reliability | Planned |

@@ -1,0 +1,23 @@
+{
+  "catalogue_id": "NOVA-A2A-PROTOCOL-001",
+  "milestone": "M17",
+  "synthetic": true,
+  "a2a_sdk_pypi": "a2a-sdk",
+  "a2a_sdk_version": "1.3.1",
+  "a2a_sdk_extras": "http-server",
+  "a2a_protocol_version": "1.0",
+  "a2a_protocol_supported": ["1.0", "0.3"],
+  "transport_binding": "JSONRPC",
+  "transport_transport": "HTTP",
+  "bind_address": "127.0.0.1",
+  "agent_card_well_known_path": "/.well-known/agent-card.json",
+  "rpc_path_suffix": "/rpc",
+  "discovery_mechanism": "well_known_agent_card_http",
+  "authentication_model": "synthetic_bearer_fixture_plus_signed_delegation_assertion",
+  "task_lifecycle_semantics": "a2a_sdk_default_request_handler_v2",
+  "live_entra_a2a_verified": false,
+  "native_copilot_studio_a2a_verified": false,
+  "native_foundry_a2a_verified": false,
+  "mcp_sdk_version_pinned_compatibility": "1.28.1",
+  "disclaimer": "Local loopback A2A execution with official a2a-sdk — not production agent mesh."
+}

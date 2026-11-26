@@ -1,0 +1,18 @@
+{
+  "policy_id": "NOVA-A2A-DELEGATION-001",
+  "max_delegation_depth": 3,
+  "max_parallel_tasks": 8,
+  "max_tasks_per_orchestration": 24,
+  "cycle_detection": true,
+  "require_registry_endpoint_allowlist": true,
+  "require_capability_contract_match": true,
+  "coordinator_agent_id": "AGENT-SYN-OPS",
+  "deny_onward_delegation_from_specialists": true,
+  "allowed_coordinator_tokens": ["FIXTURE-TOKEN-A2A-OPS", "FIXTURE-TOKEN-EMPLOYEE-00007"],
+  "allowed_specialist_inbound_tokens": ["FIXTURE-TOKEN-A2A-OPS"],
+  "delegation_assertion_ttl_seconds": 300,
+  "delegation_assertion_signing_key_id": "NOVA-SYNTHETIC-LOCAL-DELEGATION-KEY",
+  "delegation_assertion_note": "Signing material is supplied at runtime via NOVA_A2A_DELEGATION_SIGNING_KEY — not Entra.",
+  "task_access_assertion_ttl_seconds": 120,
+  "task_access_signing_fixture_keys": ["COORDINATOR_OPS"]
+}

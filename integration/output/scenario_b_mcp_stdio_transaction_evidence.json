@@ -1,5 +1,5 @@
 {
-  "correlation_id": "CORR-M16-B-167EC5FE",
+  "correlation_id": "CORR-M16-B-2C5F80A8",
   "execution_mode": "mcp_stdio_protocol",
   "in_process_facade_invocation": false,
   "integration_events_created": 1,
@@ -13,7 +13,7 @@
   "steps": [
     {
       "result": {
-        "execution_id": "EX-ABA980927955",
+        "execution_id": "EX-29B02594DA77",
         "output": {
           "compliance_assessment": {
             "audit_event_id": null,
@@ -51,7 +51,7 @@
     },
     {
       "result": {
-        "execution_id": "EX-AE134ABDA86A",
+        "execution_id": "EX-08AD516885C3",
         "output": {
           "abstain": false,
           "answer_status": "grounded_answer",
@@ -75,12 +75,12 @@
     },
     {
       "result": {
-        "execution_id": "EX-876F641AF9B0",
+        "execution_id": "EX-E58A4A0447D6",
         "output": {
           "category": "endpoint_management",
           "dataverse_contract": "planned_m13",
           "device_id": "DEV-SYN-00007",
-          "draft_id": "DRAFT-173050cf41c9",
+          "draft_id": "DRAFT-259e96792bae",
           "dynamics_case_persisted": false,
           "requester_employee_id": "STAFF-SYN-00007",
           "title": "Clinical laptop failure \u2014 MCP stdio"
@@ -93,11 +93,11 @@
     },
     {
       "result": {
-        "execution_id": "EX-DDBEF710C80A",
+        "execution_id": "EX-A4DA0B69396A",
         "output": {
-          "action_fingerprint": "9639f9c1c20adc5b0f1cd2d5b3539c487d65ee69609db97d1fac175df095230a",
-          "approval_id": "APR-OPS-a9c54133da4a96f0",
-          "expires_at": "2026-11-26T15:30:45.086369+00:00",
+          "action_fingerprint": "1fc9f981df3769510a2aa8415229b9630e85f9736d5b16bc2babd771638ef5cf",
+          "approval_id": "APR-OPS-4ebc41cf44e28416",
+          "expires_at": "2026-11-26T16:57:28.815034+00:00",
           "status": "pending"
         },
         "reason_codes": [],
@@ -108,7 +108,7 @@
     },
     {
       "result": {
-        "execution_id": "EX-46B02505857B",
+        "execution_id": "EX-93D8AEFBED68",
         "output": {},
         "reason_codes": [
           "APPROVAL_NOT_APPROVED"
@@ -122,7 +122,7 @@
       "http_status": 200,
       "note": "Human approval is not exposed as an unrestricted MCP agent tool",
       "result": {
-        "approval_id": "APR-OPS-a9c54133da4a96f0",
+        "approval_id": "APR-OPS-4ebc41cf44e28416",
         "correlation_id": null,
         "reason_codes": [],
         "status": "approved"
@@ -132,11 +132,11 @@
     },
     {
       "result": {
-        "execution_id": "EX-A6258E5FDC79",
+        "execution_id": "EX-612F9F37963C",
         "output": {
           "dynamics_case_created": false,
           "m14_integration": "planned",
-          "service_request_id": "SR-OPS-7f2b9fb813",
+          "service_request_id": "SR-OPS-355189469a",
           "status": "submitted_simulated"
         },
         "reason_codes": [],
@@ -148,7 +148,7 @@
     {
       "new_server_process": true,
       "result": {
-        "execution_id": "EX-6FA24C6FFDF5",
+        "execution_id": "EX-608804E9F4F2",
         "output": {},
         "reason_codes": [
           "APPROVAL_NOT_APPROVED"
@@ -162,7 +162,7 @@
       "http_status": 403,
       "result": {
         "correlation_id": null,
-        "execution_id": "EX-1479E1D5C7B6",
+        "execution_id": "EX-7C136532C368",
         "output": {},
         "reason_codes": [
           "APPROVAL_NOT_APPROVED"

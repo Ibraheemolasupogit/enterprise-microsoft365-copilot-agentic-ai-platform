@@ -1,0 +1,43 @@
+{
+  "synthetic": true,
+  "milestone": "M17",
+  "disclaimer": "Synthetic A2A transport authentication — not production Entra.",
+  "identities": [
+    {
+      "fixture_key": "COORDINATOR_OPS",
+      "fixture_token": "FIXTURE-TOKEN-A2A-OPS",
+      "identity_kind": "coordinating_agent",
+      "agent_id": "AGENT-SYN-OPS",
+      "employee_id": null,
+      "may_delegate": true
+    },
+    {
+      "fixture_key": "EMPLOYEE_00007",
+      "fixture_token": "FIXTURE-TOKEN-EMPLOYEE-00007",
+      "identity_kind": "initiating_user",
+      "agent_id": null,
+      "employee_id": "STAFF-SYN-00007",
+      "concierge_role_id": "ROLE-EMPLOYEE",
+      "may_delegate": false
+    },
+    {
+      "fixture_key": "EMPLOYEE_00008",
+      "fixture_token": "FIXTURE-TOKEN-EMPLOYEE-00008",
+      "identity_kind": "initiating_user",
+      "agent_id": null,
+      "employee_id": "STAFF-SYN-00008",
+      "concierge_role_id": "ROLE-EMPLOYEE",
+      "may_delegate": false
+    }
+  ],
+  "headers": {
+    "delegated_user": "X-NOVA-Delegated-User",
+    "initiating_user": "X-NOVA-Initiating-User",
+    "agent_id": "X-NOVA-Agent-Id",
+    "coordinating_agent": "X-NOVA-Coordinating-Agent",
+    "correlation_id": "X-Correlation-Id",
+    "delegation_depth": "X-NOVA-Delegation-Depth",
+    "orchestration_id": "X-NOVA-Orchestration-Id",
+    "task_access_assertion": "X-NOVA-Task-Access-Assertion"
+  }
+}

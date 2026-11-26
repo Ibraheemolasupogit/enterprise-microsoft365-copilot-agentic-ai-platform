@@ -713,6 +713,49 @@ else
 fi
 
 # ---------------------------------------------------------------------------
+# 23. Milestone 17 multi-agent A2A orchestration
+# ---------------------------------------------------------------------------
+REQUIRED_M17=(
+  "multi_agent/orchestration/engine.py"
+  "multi_agent/a2a/client_bridge.py"
+  "multi_agent/a2a/server_pool.py"
+  "multi_agent/data/protocol_metadata.json"
+  "multi_agent/data/agent_registry.json"
+  "multi_agent/scenario_f.py"
+  "docs/multi-agent/a2a-orchestration-architecture.md"
+  "docs/architecture/decisions/ADR-027-governed-a2a-multi-agent-orchestration.md"
+  "tests/test_m17_a2a_orchestration.py"
+  "tests/test_m17_completion_audit.py"
+  "multi_agent/requirements-a2a.txt"
+)
+
+for f in "${REQUIRED_M17[@]}"; do
+  if [[ -f "$f" ]]; then
+    pass "M17 artefact exists: $f"
+  else
+    fail "Missing M17 artefact: $f"
+  fi
+done
+
+if python3 -c "import importlib.util; import sys; sys.exit(0 if importlib.util.find_spec('a2a') else 1)" 2>/dev/null; then
+  pass "A2A SDK import available for protocol tests"
+else
+  fail "A2A SDK not installed (pip install -r multi_agent/requirements-a2a.txt)"
+fi
+
+if PYTHONPATH=. python3 -m multi_agent >/dev/null 2>&1; then
+  pass "M17 Scenario F multi-agent orchestration passed"
+else
+  fail "M17 Scenario F check failed (run PYTHONPATH=. python3 -m multi_agent)"
+fi
+
+if git ls-files --error-unmatch multi_agent/runtime/orchestration_store.db >/dev/null 2>&1; then
+  fail "Mutable multi_agent runtime database must not be tracked in Git"
+else
+  pass "multi_agent/runtime/orchestration_store.db not tracked"
+fi
+
+# ---------------------------------------------------------------------------
 # 19. AGENTS.md milestone discipline markers
 # ---------------------------------------------------------------------------
 if grep -q "Milestone discipline\|synthetic data\|British English" AGENTS.md; then

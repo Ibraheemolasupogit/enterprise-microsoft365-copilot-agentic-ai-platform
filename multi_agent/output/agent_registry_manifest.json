@@ -1,0 +1,173 @@
+{
+  "agents": [
+    {
+      "agent_id": "AGENT-SYN-OPS",
+      "data_classification": "internal",
+      "loopback_port": null,
+      "may_delegate_to": [
+        "AGENT-SYN-ENDPOINT",
+        "AGENT-SYN-KNOWLEDGE",
+        "AGENT-SYN-D365-OPS",
+        "AGENT-SYN-PROCUREMENT",
+        "AGENT-SYN-PARTNER",
+        "AGENT-SYN-SECURITY"
+      ],
+      "owner_persona": "P-ARC-01",
+      "permitted_delegation_depth": 3,
+      "prohibited_operations": [
+        "approve_own_financial_transaction",
+        "bypass_authorization"
+      ],
+      "role": "coordinator"
+    },
+    {
+      "agent_id": "AGENT-SYN-ENDPOINT",
+      "data_classification": "internal",
+      "knowledge_boundary": "M7 endpoint inventory and compliance fixtures",
+      "loopback_port": 19001,
+      "may_delegate_to": [],
+      "mcp_tools": [
+        "nova_device_compliance_v1"
+      ],
+      "owner_persona": "P-SEC-01",
+      "prohibited_operations": [
+        "live_intune_mutation"
+      ],
+      "role": "specialist",
+      "skills": [
+        "endpoint_device_assessment",
+        "endpoint_remediation_guidance",
+        "endpoint_mcp_device_compliance",
+        "governed_approved_service_request_execute",
+        "endpoint_slow_read_probe"
+      ]
+    },
+    {
+      "agent_id": "AGENT-SYN-KNOWLEDGE",
+      "data_classification": "internal",
+      "knowledge_boundary": "M11 permission-aware retrieval catalogue",
+      "loopback_port": 19002,
+      "may_delegate_to": [],
+      "owner_persona": "P-IG-01",
+      "prohibited_operations": [
+        "unrestricted_corpus_export"
+      ],
+      "role": "specialist",
+      "skills": [
+        "policy_knowledge_query"
+      ]
+    },
+    {
+      "agent_id": "AGENT-SYN-D365-OPS",
+      "data_classification": "confidential",
+      "knowledge_boundary": "M14 synthetic Dynamics cases",
+      "loopback_port": 19003,
+      "may_delegate_to": [],
+      "owner_persona": "P-ARC-01",
+      "prohibited_operations": [
+        "live_dynamics_mutation"
+      ],
+      "role": "specialist",
+      "skills": [
+        "healthcare_case_sla_assessment"
+      ]
+    },
+    {
+      "agent_id": "AGENT-SYN-PROCUREMENT",
+      "data_classification": "confidential",
+      "knowledge_boundary": "M13/M14 procurement fixtures",
+      "loopback_port": 19004,
+      "may_delegate_to": [],
+      "owner_persona": "P-ADM-01",
+      "prohibited_operations": [
+        "self_approve_financial_transaction",
+        "approve_own_requisition"
+      ],
+      "role": "specialist",
+      "skills": [
+        "procurement_stock_assessment",
+        "procurement_requisition_prepare"
+      ]
+    },
+    {
+      "agent_id": "AGENT-SYN-PARTNER",
+      "data_classification": "confidential",
+      "knowledge_boundary": "M15 partner authorisation envelopes",
+      "loopback_port": 19005,
+      "may_delegate_to": [],
+      "owner_persona": "P-ARC-01",
+      "prohibited_operations": [
+        "cross_partner_record_access"
+      ],
+      "role": "specialist",
+      "skills": [
+        "partner_service_coordination"
+      ]
+    },
+    {
+      "agent_id": "AGENT-SYN-SECURITY",
+      "data_classification": "internal",
+      "knowledge_boundary": "M6/M8 simulated posture",
+      "loopback_port": 19006,
+      "may_delegate_to": [],
+      "owner_persona": "P-SEC-01",
+      "prohibited_operations": [
+        "authorization_bypass",
+        "privileged_elevation"
+      ],
+      "role": "specialist",
+      "skills": [
+        "security_posture_assessment"
+      ]
+    }
+  ],
+  "health": {
+    "agents": [
+      {
+        "agent_id": "AGENT-SYN-OPS",
+        "availability": "local_runtime_managed",
+        "loopback_port": null,
+        "role": "coordinator"
+      },
+      {
+        "agent_id": "AGENT-SYN-ENDPOINT",
+        "availability": "local_runtime_managed",
+        "loopback_port": 19001,
+        "role": "specialist"
+      },
+      {
+        "agent_id": "AGENT-SYN-KNOWLEDGE",
+        "availability": "local_runtime_managed",
+        "loopback_port": 19002,
+        "role": "specialist"
+      },
+      {
+        "agent_id": "AGENT-SYN-D365-OPS",
+        "availability": "local_runtime_managed",
+        "loopback_port": 19003,
+        "role": "specialist"
+      },
+      {
+        "agent_id": "AGENT-SYN-PROCUREMENT",
+        "availability": "local_runtime_managed",
+        "loopback_port": 19004,
+        "role": "specialist"
+      },
+      {
+        "agent_id": "AGENT-SYN-PARTNER",
+        "availability": "local_runtime_managed",
+        "loopback_port": 19005,
+        "role": "specialist"
+      },
+      {
+        "agent_id": "AGENT-SYN-SECURITY",
+        "availability": "local_runtime_managed",
+        "loopback_port": 19006,
+        "role": "specialist"
+      }
+    ],
+    "registry_id": "NOVA-A2A-REGISTRY-001",
+    "synthetic": true
+  },
+  "registry_id": "NOVA-A2A-REGISTRY-001"
+}

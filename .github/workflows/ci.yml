@@ -65,3 +65,11 @@ jobs:
         run: PYTHONPATH=. python3 -m integration
         env:
           PYTHONPATH: ${{ github.workspace }}
+
+      - name: Install M17 A2A SDK
+        run: pip install -r multi_agent/requirements-a2a.txt
+
+      - name: M17 Multi-agent A2A orchestration
+        run: PYTHONPATH=. python3 -m multi_agent
+        env:
+          PYTHONPATH: ${{ github.workspace }}

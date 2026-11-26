@@ -1,0 +1,25 @@
+{
+  "controls": [
+    "registry_endpoint_allowlist",
+    "capability_contract_validation",
+    "synthetic_bearer_authentication",
+    "signed_delegation_assertion_binding",
+    "initiating_user_metadata_binding",
+    "delegation_depth_limits",
+    "delegation_cycle_detection",
+    "specialist_onward_delegation_denial",
+    "context_envelope_minimisation",
+    "mcp_boundary_via_m16_stdio",
+    "human_approval_independent_boundary"
+  ],
+  "denial_probe": {
+    "a2a_protocol_executed": false,
+    "ok": false,
+    "reason_codes": [
+      "DELEGATION_NOT_PERMITTED",
+      "SPECIALIST_ONWARD_DELEGATION_DENIED"
+    ]
+  },
+  "milestone": "M17",
+  "synthetic": true
+}

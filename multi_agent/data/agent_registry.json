@@ -1,0 +1,98 @@
+{
+  "registry_id": "NOVA-A2A-REGISTRY-001",
+  "synthetic": true,
+  "endpoint_allowlist_host": "127.0.0.1",
+  "coordinator_agent_id": "AGENT-SYN-OPS",
+  "agents": [
+    {
+      "agent_id": "AGENT-SYN-OPS",
+      "role": "coordinator",
+      "owner_persona": "P-ARC-01",
+      "loopback_port": null,
+      "data_classification": "internal",
+      "permitted_delegation_depth": 3,
+      "may_delegate_to": [
+        "AGENT-SYN-ENDPOINT",
+        "AGENT-SYN-KNOWLEDGE",
+        "AGENT-SYN-D365-OPS",
+        "AGENT-SYN-PROCUREMENT",
+        "AGENT-SYN-PARTNER",
+        "AGENT-SYN-SECURITY"
+      ],
+      "prohibited_operations": ["approve_own_financial_transaction", "bypass_authorization"]
+    },
+    {
+      "agent_id": "AGENT-SYN-ENDPOINT",
+      "role": "specialist",
+      "owner_persona": "P-SEC-01",
+      "loopback_port": 19001,
+      "data_classification": "internal",
+      "skills": [
+        "endpoint_device_assessment",
+        "endpoint_remediation_guidance",
+        "endpoint_mcp_device_compliance",
+        "governed_approved_service_request_execute",
+        "endpoint_slow_read_probe"
+      ],
+      "mcp_tools": ["nova_device_compliance_v1"],
+      "knowledge_boundary": "M7 endpoint inventory and compliance fixtures",
+      "may_delegate_to": [],
+      "prohibited_operations": ["live_intune_mutation"]
+    },
+    {
+      "agent_id": "AGENT-SYN-KNOWLEDGE",
+      "role": "specialist",
+      "owner_persona": "P-IG-01",
+      "loopback_port": 19002,
+      "data_classification": "internal",
+      "skills": ["policy_knowledge_query"],
+      "knowledge_boundary": "M11 permission-aware retrieval catalogue",
+      "may_delegate_to": [],
+      "prohibited_operations": ["unrestricted_corpus_export"]
+    },
+    {
+      "agent_id": "AGENT-SYN-D365-OPS",
+      "role": "specialist",
+      "owner_persona": "P-ARC-01",
+      "loopback_port": 19003,
+      "data_classification": "confidential",
+      "skills": ["healthcare_case_sla_assessment"],
+      "knowledge_boundary": "M14 synthetic Dynamics cases",
+      "may_delegate_to": [],
+      "prohibited_operations": ["live_dynamics_mutation"]
+    },
+    {
+      "agent_id": "AGENT-SYN-PROCUREMENT",
+      "role": "specialist",
+      "owner_persona": "P-ADM-01",
+      "loopback_port": 19004,
+      "data_classification": "confidential",
+      "skills": ["procurement_stock_assessment", "procurement_requisition_prepare"],
+      "knowledge_boundary": "M13/M14 procurement fixtures",
+      "may_delegate_to": [],
+      "prohibited_operations": ["self_approve_financial_transaction", "approve_own_requisition"]
+    },
+    {
+      "agent_id": "AGENT-SYN-PARTNER",
+      "role": "specialist",
+      "owner_persona": "P-ARC-01",
+      "loopback_port": 19005,
+      "data_classification": "confidential",
+      "skills": ["partner_service_coordination"],
+      "knowledge_boundary": "M15 partner authorisation envelopes",
+      "may_delegate_to": [],
+      "prohibited_operations": ["cross_partner_record_access"]
+    },
+    {
+      "agent_id": "AGENT-SYN-SECURITY",
+      "role": "specialist",
+      "owner_persona": "P-SEC-01",
+      "loopback_port": 19006,
+      "data_classification": "internal",
+      "skills": ["security_posture_assessment"],
+      "knowledge_boundary": "M6/M8 simulated posture",
+      "may_delegate_to": [],
+      "prohibited_operations": ["authorization_bypass", "privileged_elevation"]
+    }
+  ]
+}

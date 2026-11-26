@@ -6,6 +6,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) prin
 
 ## [Unreleased]
 
+## [0.16.0] — 2026-11-26
+
+### Added
+
+- Milestone 17 governed multi-agent orchestration: official `a2a-sdk[http-server]==1.3.1`, loopback specialist JSON-RPC agents, registry and delegation guards, SQLite orchestration store, Scenario F clinical laptop multi-agent operations, A2A-to-MCP stdio path (`tests/test_m17_a2a_orchestration.py`).
+- ADR-027; Microsoft agent ecosystem reference designs; CI step for A2A SDK and `python3 -m multi_agent`.
+
+### Status notes
+
+- Genuine local A2A JSON-RPC execution **tested**; Copilot Studio, Foundry and Agent 365 native A2A remain **reference architecture** (`native_*_a2a_verified: false`).
+- M4 canonical checksum unchanged; M2 maturity **1.15**; Copilot gate **failed** (26 blockers).
+- M16 transient read retry / ambiguous mutation timeout reconciliation **retained** for M20 (not resolved in M17).
+
 ## [0.15.0] — 2026-11-26
 
 ### Added

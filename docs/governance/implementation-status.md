@@ -26,7 +26,7 @@
 | M14 | Dynamics 365 Healthcare Operations | **implemented** (SQLite operations store, M13 inbox, paths A/B, M15 contracts) | No live Dynamics tenant |
 | M15 | Salesforce Interoperability | **implemented** (SQLite Salesforce store, outbound/inbound sync, Scenario B/G) | No live Salesforce tenant |
 | M16 | MCP Tools and REST Integration | **implemented** (stdio MCP, loopback REST, shared facade) | No live Entra; native Studio/Foundry MCP unverified |
-| M17 | Multi-Agent Orchestration | planned | |
+| M17 | Multi-Agent Orchestration | **implemented** (local A2A JSON-RPC, Scenario F) | |
 | M18 | Microsoft Foundry, Fabric and Custom App Extensions | planned | |
 | M19 | Security, Governance and Human Approval | planned | Policies seeded in M1 |
 | M20 | Agent Testing, Evaluation and Reliability | planned | |
@@ -362,5 +362,28 @@
 
 - MCP SDK `mcp==1.28.1`; protocol family includes `2025-11-25` — negotiate per official MCP specification at deploy time.
 - Copilot Studio and Foundry MCP references are **not** live-verified (`native_*_mcp_verified: false`).
-- A2A deliberately **not** implemented (M17).
+- A2A implemented locally in M17 (`a2a-sdk==1.3.1`); native Studio/Foundry A2A **not** live-verified.
 - M4 canonical checksum and M2 gate unchanged.
+
+---
+
+## Milestone 17 — Multi-agent orchestration (M17)
+
+| Component | Location | Status |
+| --- | --- | --- |
+| A2A protocol metadata | `multi_agent/data/protocol_metadata.json` | implemented |
+| Agent registry | `multi_agent/data/agent_registry.json` | implemented |
+| Specialist server pool | `multi_agent/a2a/server_pool.py` | tested |
+| Delegation client | `multi_agent/a2a/client_bridge.py` | tested |
+| Orchestration engine | `multi_agent/orchestration/engine.py` | implemented · tested |
+| SQLite task store | `multi_agent/store/database.py` | tested |
+| Scenario F | `multi_agent/scenario_f.py` | tested |
+| Evidence outputs | `multi_agent/output/*.json` | tested |
+| Unit tests | `tests/test_m17_a2a_orchestration.py` | tested |
+| ADR-027 | `docs/architecture/decisions/ADR-027-governed-a2a-multi-agent-orchestration.md` | Accepted |
+
+### M17 honesty notes
+
+- Official `a2a-sdk==1.3.1` JSON-RPC on loopback — **tested**; not Entra-integrated production agent mesh.
+- `native_copilot_studio_a2a_verified: false`; `native_foundry_a2a_verified: false`.
+- M16 read retry / mutation timeout reconciliation debt **retained** for M20.
