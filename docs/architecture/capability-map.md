@@ -23,24 +23,24 @@ Current delivery state for all rows below is **planned** unless noted. Milestone
 
 | ID | Capability | Domain | Maturity intent | Primary milestones | Current state |
 | --- | --- | --- | --- | --- | --- |
-| C01 | Tenant administration & configuration as code patterns | Microsoft 365 | Foundation | M5, M21 | planned |
-| C02 | Microsoft Graph & PowerShell automation | Microsoft 365 | Foundation | M5 | planned |
+| C01 | Tenant administration & configuration as code patterns | Microsoft 365 | Foundation | M5, M21 | **partial** — mock Graph inventory & onboarding (M5) |
+| C02 | Microsoft Graph & PowerShell automation | Microsoft 365 | Foundation | M5 | **partial** — mock client, PS scripts (M5) |
 | C03 | Current-state assessment & backlog | Architecture | Foundation | M2 | **simulated** (synthetic assessment; engine tested) |
 | C04 | Target architecture & adoption strategy | Architecture | Foundation | M3 | **implemented** (reference architecture & traceability) |
-| C05 | Synthetic healthcare enterprise dataset | Data | Foundation | M4 | planned |
-| C06 | Entra ID identity lifecycle & RBAC | Identity | Foundation | M6 | planned |
-| C07 | Conditional Access & Zero Trust controls | Identity | Foundation | M6 | planned |
-| C08 | Intune device compliance & app protection | Endpoint | Foundation | M7 | planned |
-| C09 | Defender XDR readiness | Security | Foundation | M8 | planned |
-| C10 | Security Copilot assisted SOC patterns | Security | Enablement | M8 | planned |
-| C11 | Purview labelling, DLP & audit readiness | Compliance | Foundation | M8, M9 | planned |
+| C05 | Synthetic healthcare enterprise dataset | Data | Foundation | M4 | **implemented** (generator tested) |
+| C06 | Entra ID identity lifecycle & RBAC | Identity | Foundation | M6 | implemented (simulated) |
+| C07 | Conditional Access & Zero Trust controls | Identity | Foundation | M6 | implemented (simulated) |
+| C08 | Intune device compliance & app protection | Endpoint | Foundation | M7 | implemented (simulated) |
+| C09 | Defender XDR readiness | Security | Foundation | M8 | simulated |
+| C10 | Security Copilot assisted SOC patterns | Security | Enablement | M8 | reference architecture |
+| C11 | Purview labelling, DLP & audit readiness | Compliance | Foundation | M8, M9 | simulated |
 | C12 | Teams / SharePoint / Exchange / OneDrive governance | Collaboration | Foundation | M5, M9 | planned |
-| C13 | Microsoft 365 Copilot readiness | Copilot | Enablement | M9 | planned |
-| C14 | Copilot Chat & workplace productivity scenarios | Copilot | Enablement | M10 | planned |
-| C15 | Declarative M365 knowledge agent | Agents | Differentiator | M11 | planned |
-| C16 | Copilot Studio operations concierge | Agents | Differentiator | M12 | planned |
-| C17 | Power Automate / Power Apps business workflows | Power Platform | Enablement | M13 | planned |
-| C18 | Dataverse data model for operations | Power Platform | Enablement | M13, M14 | planned |
+| C13 | Microsoft 365 Copilot readiness | Copilot | Enablement | M9 | implemented (design) |
+| C14 | Copilot Chat & workplace productivity scenarios | Copilot | Enablement | M10 | implemented (simulated) |
+| C15 | Declarative M365 knowledge agent | Agents | Differentiator | M11 | implemented (simulated) |
+| C16 | Copilot Studio operations concierge | Agents | Differentiator | M12 | implemented (local orchestration) |
+| C17 | Power Automate / Power Apps business workflows | Power Platform | Enablement | M13 | implemented (reference designs + local execution) |
+| C18 | Dataverse data model for operations | Power Platform | Enablement | M13, M14 | implemented (reference contracts + SQLite mirror) |
 | C19 | Dynamics 365 healthcare operations patterns | Business apps | Differentiator | M14 | planned |
 | C20 | Salesforce interoperability | Integration | Differentiator | M15 | planned |
 | C21 | MCP tools & REST integration | Integration | Differentiator | M16 | planned |

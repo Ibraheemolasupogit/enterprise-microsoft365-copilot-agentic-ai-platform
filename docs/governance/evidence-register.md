@@ -1,6 +1,6 @@
 # Evidence Register
 
-**Last updated:** 2026-11-24 (M3)
+**Last updated:** 2026-11-26 (M11)
 **Rule:** Only record evidence that actually exists. Do not invent results.
 
 ---
@@ -24,13 +24,54 @@
 | Evidence ID | Milestone | Claim | Type | Location | Result | Limitations |
 | --- | --- | --- | --- | --- | --- | --- |
 | EV-20261124-01 | M1 | Repository foundation artefacts exist per charter checklist | doc review | `docs/`, root markdown files | Artefacts created for M1 scope | Does not prove cloud readiness |
-| EV-20261124-02 | M1 | Repository validation checks executable | script output | `scripts/validate-repo.sh` | Local run 2026-11-24 after M3: **63 passed, 0 failed**, exit code 0 | Local/CI environment only; no tenant tests; GitHub Actions not yet executed remotely |
+| EV-20261124-02 | M1 | Repository validation checks executable | script output | `scripts/validate-repo.sh` | Local run 2026-11-26 after M6: **95 passed, 0 failed**, exit code 0 | Local/CI environment only; GitHub Actions not yet executed remotely |
 | EV-20261124-03 | M1 | Basic CI workflow defined | doc review | `.github/workflows/ci.yml` | Workflow file present | Workflow may not have run on GitHub until remote exists and push occurs |
 | EV-20261124-04 | M1 | Foundational ADRs accepted | doc review | `docs/architecture/decisions/` | ADR-001–005 present with Accepted status | Decisions not yet validated by implementation experience |
 | EV-20261124-05 | M2 | Synthetic current-state assessment is reproducible | script output | `assessment/output/current_state_assessment.json` | Engine run: overall maturity **1.15**; Copilot readiness gate **failed**; 6 critical / 6 high / 1 medium gaps | Does not prove live-tenant compliance |
 | EV-20261124-06 | M2 | Assessment engine unit tests pass | test report | `tests/test_assessment_engine.py` | `python3 -m unittest discover -s tests -v`: **24 tests, OK** (includes M3 traceability) | Local interpreter only |
 | EV-20261124-07 | M3 | M3 traceability bundle validates | script output | `assessment/output/m3_traceability_report.json` | Gate still **failed**; 13 gaps mapped; 7 scenarios; blockers=26 from M2 engine | Design-only remediations |
 | EV-20261124-08 | M3 | Traceability negative tests pass | test report | `tests/test_traceability.py` | Covered unmapped gaps, cycles, premature Copilot, invalid milestones | Synthetic bundle only |
+| EV-20261124-09 | M4 | Enterprise dataset validates | script output | `enterprise/output/manifest.json` | Seed 42; 7 scenarios; checksum stable across regeneration | Not a live tenant export |
+| EV-20261124-10 | M4 | Enterprise dataset tests pass | test report | `tests/test_enterprise_dataset.py` | Part of full unittest suite | Adversarial samples isolated |
+| EV-20261124-11 | M5 | Mock Graph inventory generated | script output | `m365/output/m365_inventory_report.json` | `python3 -m m365` | Not live Graph |
+| EV-20261124-12 | M5 | Scenario A dry-run plan | script output | `m365/output/onboarding_plan_example.json` | STAFF-SYN-00048; errors empty | Simulation-only execution |
+| EV-20261124-13 | M5 | M5 unit tests | test report | `tests/test_m365_graph.py` | Part of full unittest suite | pwsh syntax optional |
+| EV-20261126-01 | M6 | Security scenarios executable | script output | `entra/output/security_scenario_results.json` | `python3 -m entra`: **10/10** scenarios passed | Not live Entra enforcement |
+| EV-20261126-02 | M6 | M6 unit and regression tests | test report | `tests/test_entra_zero_trust.py` | `python3 -m unittest discover -s tests -q`: **76 tests, OK** (suite includes M2–M6) | Simulated controls only |
+| EV-20261126-03 | M6 | M4 checksum regression | test report | `tests/test_entra_zero_trust.py` | Body checksum `e3ba589f…662e4c` unchanged | Generator seed 42 |
+| EV-20261126-04 | M6 | Gap mapping honest status | doc review | `entra/output/gap_simulation_mapping.json` | `live_remediation_claimed: false` | Does not close Copilot blockers |
+| EV-20261126-05 | M7 | Endpoint evidence generation | script output | `intune/output/` | `python3 -m intune` writes inventory, compliance, Scenario B and lifecycle samples | Mock Graph only |
+| EV-20261126-06 | M7 | M7 unit and regression tests | test report | `tests/test_intune_endpoint.py` | **16** M7 tests OK; full suite **92** tests OK (local) | Simulated Intune only |
+| EV-20261126-07 | M7 | M4 checksum regression (M7) | test report | `tests/test_intune_endpoint.py` | Body checksum `e3ba589f…662e4c` unchanged | Generator seed 42 |
+| EV-20261126-08 | M7 | Scenario B endpoint trace | script output | `intune/output/scenario_b_endpoint_evidence.json` | Happy path passed; escalation path produces D365 stub | Not live service desk |
+| EV-20261126-09 | M8 | Defender and Purview evidence generation | script output | `defender/output/`, `purview/output/` | `python3 -m defender` writes correlation, Scenario E, oversharing and readiness JSON | Mock only |
+| EV-20261126-10 | M8 | M8 unit and regression tests | test report | `tests/test_defender_purview.py` | **20** M8 tests; full suite **115** tests OK (local) | Simulated controls |
+| EV-20261126-11 | M8 | M4 checksum regression (M8) | test report | `tests/test_defender_purview.py` | Body checksum `e3ba589f…662e4c` unchanged | Generator seed 42 |
+| EV-20261126-12 | M8 | Copilot gate honesty | script output | `defender/output/copilot_information_security_readiness.json` | `live_copilot_gate_passed: false`; blockers=26; maturity=1.15 | Does not close M2 gate |
+| EV-20261126-13 | M9 | Copilot readiness artefacts | script output | `copilot/output/` | `python3 -m copilot` writes readiness, cohort, prioritisation, ROAI JSON | Pilot design only |
+| EV-20261126-14 | M9 | M9 unit and regression tests | test report | `tests/test_copilot_readiness.py` | **17** M9 tests; full suite **132** tests OK (local) | No live rollout |
+| EV-20261126-15 | M9 | Authorised participants empty | script output | `copilot/output/pilot_cohort_proposal.json` | `authorised_participants: []` while gate failed | Expected |
+| EV-20261126-16 | M10 | Workplace scenario artefacts | script output | `copilot/output/workplace_*.json` | `python3 -m copilot` writes six-capability samples, benchmarks, security audit | Simulated only |
+| EV-20261126-17 | M10 | Scenario D executive productivity | script output | `copilot/output/scenario_d_executive_productivity.json` | `passed: true`; KPI pending PO **2400.0** GBP | Not live briefing |
+| EV-20261126-18 | M10 | M10 unit and regression tests | test report | `tests/test_workplace_copilot.py` | **19** M10 tests; full suite **151** tests OK (local) | No Copilot API |
+| EV-20261126-19 | M10 | M4 checksum regression (M10) | test report | `tests/test_workplace_copilot.py` | Body checksum `e3ba589f…662e4c` unchanged | Generator seed 42 |
+| EV-20261126-20 | M10 | Prompt catalogue coverage | doc review | `copilot/data/prompt_catalogue.json` | **6** versioned templates (all workloads) | Not deployed to tenant |
+| EV-20261126-21 | M11 | Declarative agent package structural checks | script output | `copilot/output/declarative_agent_package_validation.json` | `structural_validation_passed: true`; `official_json_schema_validated: false`; **0** actions | Not Microsoft schema validation |
+| EV-20261126-22 | M11 | Scenario C policy knowledge | script output | `copilot/output/scenario_c_policy_knowledge.json` | `passed: true`; PROC-POLICY workflow | Local retrieval only |
+| EV-20261126-23 | M11 | Knowledge evaluation benchmark | script output | `copilot/output/knowledge_agent_evaluation_report.json` | `all_cases_passed: true` | Not LLM evaluation |
+| EV-20261126-24 | M11 | M11 unit and regression tests | test report | `tests/test_knowledge_agent.py` | M11 tests; full suite OK (local) | No Copilot API |
+| EV-20261126-25 | M11 | M4 checksum regression (M11) | test report | `tests/test_knowledge_agent.py` | Body checksum `e3ba589f…662e4c` unchanged | Generator seed 42 |
+| EV-20261126-26 | M11 | Live deployment denied | script output | `copilot/output/knowledge_agent_deployment_readiness.json` | `live_deployment_permitted: false` | M2 gate failed |
+| EV-20261126-27 | M12 | Studio reference structural checks | script output | `copilot/output/operations_concierge_studio_validation.json` | `structural_validation_passed: true`; `official_schema_validated: false` | Not import-ready export |
+| EV-20261126-28 | M12 | Scenario B operations concierge | script output | `copilot/output/scenario_b_operations_concierge.json` | `passed: true`; M14 stub emitted | Not live Dynamics |
+| EV-20261126-29 | M12 | Operations evaluation benchmark | script output | `copilot/output/operations_concierge_evaluation_report.json` | `all_cases_passed: true` | Not LLM evaluation |
+| EV-20261126-30 | M12 | M12 unit and regression tests | test report | `tests/test_operations_concierge.py` | Part of full unittest suite (local) | No Copilot Studio API |
+| EV-20261126-31 | M12 | M4 checksum regression (M12) | test report | `tests/test_operations_concierge.py` | Body checksum `e3ba589f…662e4c` unchanged | Generator seed 42 |
+| EV-20261126-32 | M12 | Live Studio publication denied | script output | `copilot/output/operations_concierge_deployment_readiness.json` | `live_copilot_studio_publication_permitted: false` | M2 gate failed |
+| EV-20261126-33 | M13 | Scenario B durable workflow | script output | `power_platform/output/scenario_b_power_platform_workflow.json` | `passed: true`; correlation M7/M12/M13 | Not live Dataverse |
+| EV-20261126-34 | M13 | Procurement workflow samples | script output | `power_platform/output/procurement_workflow_samples.json` | `approved_path_passed: true` | No Dynamics PO |
+| EV-20261126-35 | M13 | M13 unit and persistence tests | test report | `tests/test_power_platform.py` | SQLite restart, authz, approval integrity | No Power Automate API |
+| EV-20261126-36 | M13 | Dataverse reference contracts | script output | `power_platform/output/dataverse_table_contracts_manifest.json` | `live_dataverse_tables_created: false` | Reference only |
 
 ---
 
@@ -39,7 +80,7 @@
 | Topic | Why pending |
 | --- | --- |
 | Live tenant assessment findings | M2 fixtures are assumed_synthetic, not Graph exports |
-| Copilot pilot outcomes | Milestones 9–10 not started |
+| Copilot pilot outcomes (measured) | M10 scenarios simulated; `realised_roai` null; live pilot not started |
 | Agent evaluation scores | Milestone 20 not started |
 | Business value uplift | Milestone 23 not started; no fabricated percentages |
 

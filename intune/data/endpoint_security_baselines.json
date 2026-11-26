@@ -1,0 +1,15 @@
+{
+  "catalogue_id": "NOVA-INTUNE-SEC-BASELINE-001",
+  "synthetic": true,
+  "baselines": [
+    {
+      "policy_id": "SEC-NOVA-DEFENDER-ATP",
+      "display_name": "Defender for Endpoint security baseline (design)",
+      "policy_kind": "endpoint_security_baseline",
+      "rules": [
+        { "type": "endpoint_protection" },
+        { "type": "device_risk", "blocked_levels": ["high", "medium"] }
+      ]
+    }
+  ]
+}

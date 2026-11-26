@@ -1,0 +1,24 @@
+{
+  "synthetic": true,
+  "flow_kind": "automated_cloud",
+  "disclaimer": "Reference design only — not an exported Power Automate solution.",
+  "display_name": "NOVA — IT service request submission",
+  "trigger": {
+    "type": "When_a_row_is_added",
+    "connector": "Microsoft Dataverse",
+    "table": "nova_servicerequest",
+    "scope": "Current environment only"
+  },
+  "connection_references": ["shared_commondataserviceforapps", "shared_office365"],
+  "environment_variables": ["nova_DefaultBusinessUnit", "nova_ITQueueId"],
+  "actions": [
+    {"step": "Validate_required_fields", "type": "Condition"},
+    {"step": "Set_status_in_approval", "type": "DataverseUpdate"},
+    {"step": "Start_approval", "type": "Approval", "approval_type": "Approve/Reject - First to respond"}
+  ],
+  "retry_policy": {"type": "exponential", "count": 4, "interval": "PT30S"},
+  "exception_branch": {
+    "on_failure": "Create nova_integrationevent type workflow_failure",
+    "notify": "Office365_Outlook_send_an_email_v2"
+  }
+}

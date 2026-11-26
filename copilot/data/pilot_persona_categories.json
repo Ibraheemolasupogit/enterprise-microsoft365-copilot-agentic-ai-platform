@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "synthetic": true,
+  "disclaimer": "Deterministic category mapping for NOVA synthetic employees only.",
+  "categories": [
+    {
+      "id": "executive_leadership",
+      "label": "Executive leadership",
+      "match": {
+        "persona_ids": ["P-ARC-01"],
+        "department_names": []
+      }
+    },
+    {
+      "id": "corporate_administration",
+      "label": "Corporate administration",
+      "match": {
+        "persona_ids": ["P-ADM-01"],
+        "department_names": []
+      }
+    },
+    {
+      "id": "human_resources",
+      "label": "Human resources",
+      "match": {
+        "persona_ids": [],
+        "department_names": ["Corporate Services"],
+        "exclude_persona_ids": ["P-ARC-01", "P-ADM-01"]
+      }
+    },
+    {
+      "id": "procurement",
+      "label": "Procurement",
+      "match": {
+        "persona_ids": [],
+        "department_names": ["Procurement"]
+      }
+    },
+    {
+      "id": "operational_management",
+      "label": "Operational management",
+      "match": {
+        "persona_ids": ["P-OPS-01"],
+        "department_names": []
+      }
+    },
+    {
+      "id": "finance",
+      "label": "Finance",
+      "match": {
+        "persona_ids": [],
+        "department_names": ["Finance"]
+      }
+    },
+    {
+      "id": "service_management",
+      "label": "Service management",
+      "match": {
+        "persona_ids": ["P-SVC-01"],
+        "department_names": []
+      }
+    }
+  ]
+}

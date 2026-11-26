@@ -1,0 +1,1 @@
+"""Milestone 7 — Endpoint management and Intune (mock-backed)."""

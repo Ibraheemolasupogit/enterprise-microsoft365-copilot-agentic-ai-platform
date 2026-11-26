@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "synthetic": true,
+  "disclaimer": "Extends M4 device facts without mutating canonical_dataset.json",
+  "devices": {
+    "DEV-SYN-00007": {
+      "ownership": "corporate",
+      "os_version": "16.2",
+      "encryption_enabled": false,
+      "endpoint_protection_active": false,
+      "security_updates_compliant": false,
+      "device_risk_level": "medium",
+      "compliance_evidence_at": "2026-10-01T08:00:00Z",
+      "scenario_anchor": "SCEN-B-laptop-lifecycle"
+    },
+    "DEV-SYN-00008": {
+      "encryption_enabled": false,
+      "security_updates_compliant": false,
+      "compliance_evidence_at": "2026-11-10T08:00:00Z"
+    },
+    "DEV-SYN-00015": {
+      "compliance_evidence_at": null,
+      "management_state": "partially_managed"
+    }
+  }
+}

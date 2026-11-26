@@ -1,0 +1,23 @@
+{
+  "governance_id": "NOVA-OPS-GOV-001",
+  "agent_id": "AGENT-SYN-OPS",
+  "synthetic": true,
+  "human_oversight": {
+    "approval_required_for_mutations": true,
+    "separation_of_duties": true,
+    "escalation_queue_id": "QUEUE-SYN-DESKTOP"
+  },
+  "audit": {
+    "action_trace_required": true,
+    "retention_reference": "docs/governance/evidence-register.md"
+  },
+  "kill_switch": {
+    "design_only": true,
+    "control": "Disable agent publication and connection references in Copilot Studio"
+  },
+  "data_handling": {
+    "classification": "internal",
+    "purview_alignment": "M8 oversharing controls",
+    "no_production_phi": true
+  }
+}

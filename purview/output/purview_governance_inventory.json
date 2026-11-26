@@ -1,0 +1,241 @@
+{
+  "dlp_policies": [
+    {
+      "action": "block_with_override",
+      "conditions": {
+        "external_recipient": true,
+        "minimum_label_priority": 3,
+        "sit_ids": [
+          "SIT-NHS-NUMBER"
+        ]
+      },
+      "copilot_scenario_coverage": "simulated",
+      "enabled": true,
+      "locations": [
+        "sharepoint",
+        "exchange",
+        "teams"
+      ],
+      "name": "Block highly confidential external share",
+      "policy_id": "DLP-NOVA-EXFIL-001"
+    },
+    {
+      "action": "audit_notify",
+      "conditions": {
+        "missing_label": true,
+        "sit_ids": [
+          "SIT-CLINICAL-TERM"
+        ]
+      },
+      "copilot_scenario_coverage": "design_only",
+      "enabled": true,
+      "locations": [
+        "teams"
+      ],
+      "name": "Warn on unlabelled clinical terms in Teams",
+      "policy_id": "DLP-NOVA-COPILOT-002"
+    },
+    {
+      "action": "block",
+      "conditions": {
+        "retention_label_conflict": true
+      },
+      "enabled": true,
+      "locations": [
+        "sharepoint"
+      ],
+      "name": "Retention hold vs delete conflict detector",
+      "policy_id": "DLP-NOVA-RET-CONFLICT-003"
+    }
+  ],
+  "document_count": 18,
+  "findings": [
+    {
+      "control_plane": "sharing",
+      "document_id": "DOC-SYN-0007",
+      "finding_id": "FIND-SHR-DOC-SYN-0007",
+      "reason_codes": [
+        "BROAD_PERMISSION"
+      ],
+      "severity": "medium"
+    },
+    {
+      "control_plane": "sharing",
+      "document_id": "DOC-SYN-0008",
+      "finding_id": "FIND-SHR-DOC-SYN-0008",
+      "reason_codes": [
+        "BROAD_PERMISSION"
+      ],
+      "severity": "medium"
+    },
+    {
+      "control_plane": "sharing",
+      "document_id": "DOC-SYN-0009",
+      "finding_id": "FIND-SHR-DOC-SYN-0009",
+      "reason_codes": [
+        "BROAD_PERMISSION"
+      ],
+      "severity": "medium"
+    },
+    {
+      "control_plane": "dlp",
+      "document_id": "DOC-SYN-0010",
+      "finding_id": "FIND-DLP-DOC-SYN-0010",
+      "reason_codes": [
+        "DLP-NOVA-EXFIL-001"
+      ],
+      "severity": "high"
+    },
+    {
+      "control_plane": "sharing",
+      "document_id": "DOC-SYN-0010",
+      "finding_id": "FIND-SHR-DOC-SYN-0010",
+      "reason_codes": [
+        "BROAD_PERMISSION"
+      ],
+      "severity": "medium"
+    },
+    {
+      "control_plane": "sharing",
+      "document_id": "DOC-SYN-0011",
+      "finding_id": "FIND-SHR-DOC-SYN-0011",
+      "reason_codes": [
+        "BROAD_PERMISSION"
+      ],
+      "severity": "medium"
+    },
+    {
+      "control_plane": "sharing",
+      "document_id": "DOC-SYN-0012",
+      "finding_id": "FIND-SHR-DOC-SYN-0012",
+      "reason_codes": [
+        "BROAD_PERMISSION"
+      ],
+      "severity": "medium"
+    },
+    {
+      "control_plane": "sharing",
+      "document_id": "DOC-SYN-0013",
+      "finding_id": "FIND-SHR-DOC-SYN-0013",
+      "reason_codes": [
+        "BROAD_PERMISSION"
+      ],
+      "severity": "medium"
+    },
+    {
+      "control_plane": "dlp",
+      "document_id": "DOC-SYN-0014",
+      "finding_id": "FIND-DLP-DOC-SYN-0014",
+      "reason_codes": [
+        "DLP-NOVA-EXFIL-001"
+      ],
+      "severity": "high"
+    },
+    {
+      "control_plane": "sharing",
+      "document_id": "DOC-SYN-0014",
+      "finding_id": "FIND-SHR-DOC-SYN-0014",
+      "reason_codes": [
+        "BROAD_PERMISSION"
+      ],
+      "severity": "medium"
+    },
+    {
+      "control_plane": "sharing",
+      "document_id": "DOC-SYN-0015",
+      "finding_id": "FIND-SHR-DOC-SYN-0015",
+      "reason_codes": [
+        "BROAD_PERMISSION"
+      ],
+      "severity": "medium"
+    },
+    {
+      "control_plane": "retention",
+      "document_id": "DOC-SYN-0015",
+      "finding_id": "FIND-RET-DOC-SYN-0015",
+      "reason_codes": [
+        "RETENTION_HOLD_CONFLICT"
+      ],
+      "severity": "high"
+    },
+    {
+      "control_plane": "sharing",
+      "document_id": "DOC-SYN-0016",
+      "finding_id": "FIND-SHR-DOC-SYN-0016",
+      "reason_codes": [
+        "BROAD_PERMISSION"
+      ],
+      "severity": "medium"
+    },
+    {
+      "control_plane": "sharing",
+      "document_id": "DOC-SYN-0017",
+      "finding_id": "FIND-SHR-DOC-SYN-0017",
+      "reason_codes": [
+        "BROAD_PERMISSION"
+      ],
+      "severity": "medium"
+    },
+    {
+      "control_plane": "dlp",
+      "document_id": "DOC-SYN-0018",
+      "finding_id": "FIND-DLP-DOC-SYN-0018",
+      "reason_codes": [
+        "DLP-NOVA-EXFIL-001"
+      ],
+      "severity": "high"
+    },
+    {
+      "control_plane": "sharing",
+      "document_id": "DOC-SYN-0018",
+      "finding_id": "FIND-SHR-DOC-SYN-0018",
+      "reason_codes": [
+        "BROAD_PERMISSION"
+      ],
+      "severity": "medium"
+    }
+  ],
+  "retention_policies": [
+    {
+      "action_at_end": "retain_then_delete",
+      "applies_to_labels": [
+        "LBL-CONFIDENTIAL",
+        "LBL-HIGHLY-CONF"
+      ],
+      "duration_years": 7,
+      "name": "IG records retention",
+      "policy_id": "RET-NOVA-IG-001"
+    },
+    {
+      "action_at_end": "delete",
+      "applies_to_labels": [
+        "LBL-INTERNAL",
+        "LBL-PUBLIC"
+      ],
+      "duration_days": 365,
+      "name": "Transient collaboration",
+      "policy_id": "RET-NOVA-TRANS-002"
+    }
+  ],
+  "sensitive_info_types": [
+    {
+      "confidence": "high",
+      "name": "UK NHS Number (synthetic pattern)",
+      "pattern_family": "numeric_identifier",
+      "sit_id": "SIT-NHS-NUMBER"
+    },
+    {
+      "confidence": "medium",
+      "name": "Credit Card Number",
+      "pattern_family": "payment_card",
+      "sit_id": "SIT-CREDIT-CARD"
+    },
+    {
+      "confidence": "low",
+      "name": "Clinical Diagnosis Keyword (fictional)",
+      "pattern_family": "healthcare_lexicon",
+      "sit_id": "SIT-CLINICAL-TERM"
+    }
+  ],
+  "synthetic": true
+}

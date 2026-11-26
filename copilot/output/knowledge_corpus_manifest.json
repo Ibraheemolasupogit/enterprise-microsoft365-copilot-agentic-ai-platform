@@ -1,0 +1,155 @@
+{
+  "clearance_order": {
+    "confidential": 2,
+    "highly_confidential": 3,
+    "internal": 1,
+    "public": 0
+  },
+  "corpus_id": "NOVA-KNOWLEDGE-CORPUS-001",
+  "coverage_domains": [
+    "employee_onboarding",
+    "it_support",
+    "information_security",
+    "device_management",
+    "procurement",
+    "information_governance",
+    "remote_working"
+  ],
+  "distinct_from_native_copilot_knowledge": true,
+  "document_bindings": [
+    {
+      "document_id": "DOC-SYN-0001",
+      "freshness_status": "current",
+      "owner_persona_id": "P-HR-01",
+      "policy_domain": "employee_onboarding",
+      "policy_key": "POL-ONBOARD",
+      "search_terms": [
+        "onboarding",
+        "new starter",
+        "induction",
+        "policy document 1"
+      ]
+    },
+    {
+      "document_id": "DOC-SYN-0002",
+      "freshness_status": "current",
+      "owner_persona_id": "P-SEC-01",
+      "policy_domain": "information_security",
+      "policy_key": "POL-INFOSEC",
+      "search_terms": [
+        "information security",
+        "classification",
+        "policy document 2"
+      ]
+    },
+    {
+      "document_id": "DOC-SYN-0003",
+      "freshness_status": "current",
+      "owner_persona_id": "P-OPS-01",
+      "policy_domain": "it_support",
+      "policy_key": "POL-IT-SUPPORT",
+      "search_terms": [
+        "it support",
+        "service desk",
+        "policy document 3"
+      ]
+    },
+    {
+      "document_id": "DOC-SYN-0004",
+      "freshness_status": "current",
+      "owner_persona_id": "P-ADM-01",
+      "policy_domain": "device_management",
+      "policy_key": "POL-DEVICE",
+      "search_terms": [
+        "device",
+        "intune",
+        "laptop",
+        "policy document 4"
+      ]
+    },
+    {
+      "document_id": "DOC-SYN-0005",
+      "freshness_status": "current",
+      "owner_persona_id": "P-FIN-01",
+      "policy_domain": "procurement",
+      "policy_key": "POL-PROCUREMENT",
+      "search_terms": [
+        "procurement",
+        "purchase",
+        "policy document 5"
+      ]
+    },
+    {
+      "document_id": "DOC-SYN-0006",
+      "freshness_status": "current",
+      "owner_persona_id": "P-IG-01",
+      "policy_domain": "information_governance",
+      "policy_key": "POL-IG",
+      "search_terms": [
+        "information governance",
+        "purview",
+        "retention",
+        "policy document 6"
+      ]
+    }
+  ],
+  "live_copilot_executed": false,
+  "m4_canonical_reference_only": true,
+  "milestone": "M11",
+  "policy_domains": [
+    "employee_onboarding",
+    "it_support",
+    "information_security",
+    "device_management",
+    "procurement",
+    "information_governance",
+    "remote_working"
+  ],
+  "retrieval_mode": "deterministic_local",
+  "role_max_clearance": {
+    "ROLE-EMPLOYEE": 2,
+    "ROLE-GLOBAL-ADMIN": 3,
+    "ROLE-GUEST-PARTNER": 0,
+    "ROLE-HELPDESK": 2,
+    "ROLE-IG-REVIEWER": 3
+  },
+  "role_policy_domain_allowlist": {
+    "ROLE-HELPDESK": [
+      "it_support",
+      "device_management"
+    ]
+  },
+  "sharepoint_rbac_notes": {
+    "sharepoint.read.site_member": "Scoped to RES-SHAREPOINT-IG governed knowledge site membership only; does not bypass document clearance, Purview DLP, copilot grounding flags or role policy-domain allowlists."
+  },
+  "supplement_bindings": [
+    {
+      "canonical_document_id": null,
+      "freshness_status": "current",
+      "owner_persona_id": "P-HR-01",
+      "policy_domain": "remote_working",
+      "policy_key": "POL-REMOTE",
+      "search_terms": [
+        "remote working",
+        "hybrid",
+        "home working"
+      ],
+      "supplement_id": "SUP-POL-REMOTE-001",
+      "version": "v2.0"
+    },
+    {
+      "canonical_document_id": "DOC-SYN-0001",
+      "freshness_status": "outdated",
+      "owner_persona_id": "P-HR-01",
+      "policy_domain": "employee_onboarding",
+      "policy_key": "POL-ONBOARD",
+      "search_terms": [
+        "onboarding",
+        "draft"
+      ],
+      "supplement_id": "SUP-POL-ONBOARD-DRAFT",
+      "version": "v0.9"
+    }
+  ],
+  "synthetic": true
+}

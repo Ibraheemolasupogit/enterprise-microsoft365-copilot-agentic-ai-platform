@@ -1,0 +1,46 @@
+{
+  "document_acl_overlays": [
+    {
+      "document_id": "DOC-SYN-0007",
+      "anonymous_link": true,
+      "external_guest_access": false,
+      "everyone_permission": true,
+      "owner_employee_id": "STAFF-SYN-00003",
+      "synthetic": true
+    },
+    {
+      "document_id": "DOC-SYN-0009",
+      "anonymous_link": false,
+      "external_guest_access": true,
+      "everyone_permission": true,
+      "owner_employee_id": null,
+      "synthetic": true
+    },
+    {
+      "document_id": "DOC-SYN-0010",
+      "anonymous_link": true,
+      "external_guest_access": false,
+      "everyone_permission": true,
+      "owner_employee_id": "STAFF-SYN-00004",
+      "synthetic": true
+    },
+    {
+      "document_id": "DOC-SYN-0015",
+      "anonymous_link": false,
+      "external_guest_access": false,
+      "everyone_permission": false,
+      "owner_employee_id": "STAFF-SYN-00005",
+      "classification_applied": false,
+      "synthetic": true
+    }
+  ],
+  "site_overlays": [
+    {
+      "resource_id": "SPO-SYN-IG-HUB",
+      "sharing_capability": "existing_guests",
+      "default_link_type": "internal",
+      "synthetic": true
+    }
+  ],
+  "synthetic": true
+}

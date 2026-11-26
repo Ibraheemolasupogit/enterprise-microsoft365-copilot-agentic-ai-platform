@@ -1,6 +1,6 @@
 # Implementation Status Register
 
-**Last updated:** 2026-11-24 (M3)
+**Last updated:** 2026-11-26 (M13)
 **Vocabulary:** implemented · tested · simulated · reference architecture · design-only · planned · blocked
 **Related ADR:** [ADR-002](../architecture/decisions/ADR-002-status-honesty-and-evidence-model.md)
 
@@ -13,16 +13,16 @@
 | M1 | Repository Foundation and Transformation Charter | **implemented** (documentation & tooling) | No cloud deployment |
 | M2 | Current-State Microsoft 365 Assessment | **implemented** (synthetic fixtures and tested engine) | Not a live tenant audit |
 | M3 | Target Architecture and Adoption Strategy | **implemented** (reference architecture, remediation & adoption mappings) | Copilot gate still failed |
-| M4 | Synthetic Healthcare Enterprise | planned | Policy exists; datasets not yet generated |
-| M5 | Microsoft 365 Administration and Graph Automation | planned | |
-| M6 | Entra ID and Zero Trust | planned | |
-| M7 | Endpoint Management and Intune | planned | |
-| M8 | Microsoft Defender and Purview Readiness | planned | |
-| M9 | Copilot Readiness and Pilot Design | planned | |
-| M10 | Workplace Copilot Productivity Scenarios | planned | |
-| M11 | Declarative Microsoft 365 Knowledge Agent | planned | |
-| M12 | Copilot Studio Operations Concierge | planned | |
-| M13 | Power Platform and Dataverse Workflows | planned | |
+| M4 | Synthetic Healthcare Enterprise | **implemented** (generator & validator tested) | Canonical dataset in `enterprise/output/` |
+| M5 | Microsoft 365 Administration and Graph Automation | **implemented** (mock Graph; simulation-only writes) | Live provider not implemented |
+| M6 | Entra ID and Zero Trust | **implemented** (simulated CA, RBAC, lifecycle) | No live Entra |
+| M7 | Endpoint Management and Intune | **implemented** (mock Graph Intune; simulated compliance) | No live enrolment |
+| M8 | Microsoft Defender and Purview Readiness | **implemented** (simulated XDR, Purview, oversharing) | M2 gate still failed |
+| M9 | Copilot Readiness and Pilot Design | **implemented** (readiness, pilot design, ROAI illustration) | M2 gate still failed |
+| M10 | Workplace Copilot Productivity Scenarios | **implemented** (six workload scenarios, Scenario D, prompt catalogue) | M2 gate still failed |
+| M11 | Declarative Microsoft 365 Knowledge Agent | **implemented** (declarative package, Scenario C, local retrieval) | M2 gate still failed |
+| M12 | Copilot Studio Operations Concierge | **implemented** (local orchestration, Scenario B, Studio reference) | M2 gate still failed |
+| M13 | Power Platform and Dataverse Workflows | **implemented** (SQLite workflow store, Scenario B integration, reference Automate designs) | No live Dataverse |
 | M14 | Dynamics 365 Healthcare Operations | planned | |
 | M15 | Salesforce Interoperability | planned | |
 | M16 | MCP Tools and REST Integration | planned | |
@@ -97,6 +97,128 @@
 
 ---
 
+## Milestone 4 artefact checklist
+
+| Artefact | Path | Status |
+| --- | --- | --- |
+| Canonical dataset | `enterprise/output/canonical_dataset.json` | simulated |
+| Manifest & checksum | `enterprise/output/manifest.json` | tested |
+| Generator / validator | `enterprise/generator/`, `enterprise/validator/` | implemented |
+| Schemas & SOR mapping | `enterprise/schemas/` | implemented |
+| Adversarial samples | `enterprise/adversarial/invalid_records.json` | isolated test fixtures |
+| Enterprise docs | `docs/enterprise/` | implemented |
+| Unit tests | `tests/test_enterprise_dataset.py` | tested |
+
+---
+
+## Milestone 5 artefact checklist
+
+| Artefact | Path | Status |
+| --- | --- | --- |
+| Graph client & providers | `m365/graph/` | implemented · tested (mock) |
+| Inventory report | `m365/output/m365_inventory_report.json` | simulated |
+| Onboarding workflow | `m365/onboarding/workflow.py` | implemented |
+| Licence engine | `m365/licensing/engine.py` | tested |
+| Simulation state | `m365/simulation/state.py` | isolated from M4 |
+| PowerShell scripts | `scripts/powershell/` | design-only / local validation |
+| Tests | `tests/test_m365_graph.py` | tested |
+| ADR-015 | `docs/architecture/decisions/ADR-015-mock-first-graph-automation.md` | Accepted |
+
+---
+
+## Milestone 6 artefact checklist
+
+| Artefact | Path | Status |
+| --- | --- | --- |
+| Identity catalogue | `entra/identity/model.py` | implemented · tested |
+| Conditional Access simulator | `entra/conditional_access/engine.py` | implemented · tested |
+| RBAC and PIM simulation | `entra/rbac/` | implemented |
+| Agent authorisation | `entra/authorization/agent.py` | implemented · tested |
+| Lifecycle workflows | `entra/lifecycle/workflow.py` | implemented · tested |
+| Security scenarios | `entra/scenarios/runner.py`, `entra/data/security_scenarios.json` | tested |
+| Scenario outputs | `entra/output/security_scenario_results.json` | simulated |
+| Entra documentation | `docs/entra/` | implemented |
+| Unit tests | `tests/test_entra_zero_trust.py` | tested |
+| ADR-016 | `docs/architecture/decisions/ADR-016-simulated-entra-zero-trust.md` | Accepted |
+
+---
+
+## Milestone 7 artefact checklist
+
+| Artefact | Path | Status |
+| --- | --- | --- |
+| Device inventory catalogue | `intune/inventory/catalogue.py` | implemented · tested |
+| Compliance engine | `intune/compliance/engine.py` | implemented · tested |
+| Lifecycle workflow | `intune/lifecycle/workflow.py` | implemented · tested |
+| Mock Graph Intune | `intune/graph/mock_provider.py` | implemented |
+| M6 integration | `intune/integration/entra.py` | tested |
+| Scenario B endpoint flow | `intune/scenarios/scenario_b.py` | tested |
+| Policy fixtures | `intune/data/` | simulated |
+| Evidence outputs | `intune/output/` | simulated |
+| Intune documentation | `docs/intune/` | implemented |
+| PowerShell report | `scripts/powershell/Get-NovaIntuneComplianceReport.ps1` | design-only / local |
+| Unit tests | `tests/test_intune_endpoint.py` | tested |
+| ADR-017 | `docs/architecture/decisions/ADR-017-mock-intune-endpoint-management.md` | Accepted |
+
+---
+
+## Milestone 8 artefact checklist
+
+| Artefact | Path | Status |
+| --- | --- | --- |
+| Incident correlation | `defender/correlation/engine.py` | implemented · tested |
+| SOC authorisation | `defender/authorization.py` | implemented · tested |
+| Scenario E workflow | `defender/scenarios/scenario_e.py` | tested |
+| Mock Graph security | `defender/graph/mock_provider.py` | simulated |
+| Purview governance engine | `purview/engine.py` | implemented · tested |
+| Oversharing assessment | `sharepoint/oversharing/engine.py` | tested |
+| Copilot IG readiness report | `defender/readiness/evaluator.py` | simulated |
+| Security Copilot architecture | `docs/defender/security-copilot-architecture.md` | reference architecture |
+| Evidence outputs | `defender/output/`, `purview/output/` | simulated |
+| Unit tests | `tests/test_defender_purview.py` | tested |
+| ADR-018 | `docs/architecture/decisions/ADR-018-mock-defender-purview-readiness.md` | Accepted |
+
+---
+
+## Milestone 9 artefact checklist
+
+| Artefact | Path | Status |
+| --- | --- | --- |
+| Integrated readiness engine | `copilot/readiness/integrated.py` | implemented · tested |
+| Pilot selection engine | `copilot/pilot/selection.py` | implemented · tested |
+| Use-case prioritisation | `copilot/usecases/prioritisation.py` | tested |
+| ROAI / TCO illustration | `copilot/evaluation/roai.py` | design-only |
+| Rollout authorization | `copilot/authorization.py` | implemented · tested |
+| Capability catalogue | `copilot/data/capability_catalogue.json` | reference architecture |
+| Pilot charter | `docs/copilot/pilot-charter.md` | design-only |
+| Operating model | `docs/copilot/operating-model.md` | design-only |
+| Evaluation framework | `docs/copilot/evaluation-framework.md` | design-only |
+| Evidence outputs | `copilot/output/` | simulated |
+| Unit tests | `tests/test_copilot_readiness.py` | tested |
+| ADR-019 | `docs/architecture/decisions/ADR-019-gated-copilot-pilot-adoption.md` | Accepted |
+
+---
+
+## Milestone 10 artefact checklist
+
+| Artefact | Path | Status |
+| --- | --- | --- |
+| Workplace scenario engine | `copilot/workplace/engine.py` | implemented · tested |
+| Executive KPI calculator | `copilot/workplace/kpi.py` | implemented · tested |
+| Knowledge grounding | `copilot/workplace/grounding.py` | implemented · tested |
+| Publication authorisation | `copilot/workplace/publication.py` | implemented · tested |
+| Scenario D | `copilot/workplace/scenarios/scenario_d.py` | tested |
+| Prompt catalogue | `copilot/data/prompt_catalogue.json` | reference architecture |
+| Workplace fixtures | `copilot/data/workplace_fixtures.json` | simulated |
+| Evaluation benchmarks | `copilot/workplace/evaluation.py` | simulated |
+| Security audit | `copilot/workplace/security_audit.py` | tested |
+| Documentation | `docs/copilot/workplace-productivity-scenarios.md` | implemented |
+| Evidence outputs | `copilot/output/workplace_*.json` | simulated |
+| Unit tests | `tests/test_workplace_copilot.py` | tested |
+| ADR-020 | `docs/architecture/decisions/ADR-020-governed-workplace-productivity.md` | Accepted |
+
+---
+
 ## Explicit non-claims
 
 - No Microsoft 365 tenant was connected, assessed live, or modified. M2 uses synthetic fixtures only.
@@ -104,3 +226,72 @@
 - No licences were purchased.
 - No business benefits were measured.
 - No security control was tested in a live environment.
+- M6 Conditional Access, PIM and lifecycle outcomes are simulated only; `entra/output/gap_simulation_mapping.json` records `remediated_in_tenant: false`.
+- M7 Intune enrolment, remediation and compliance outputs are simulated only; M4 canonical checksum is unchanged.
+- M8 Defender containment, Purview enforcement and Security Copilot summaries are simulated only; M2 Copilot gate and blocker count unchanged.
+- M9 pilot cohort and ROAI outputs are design-only; no authorised live Copilot participants; `realised_roai` is null.
+- M10 workplace outputs are simulated drafts only; Scenario D KPIs are deterministic; live Copilot execution and publication remain blocked.
+- M11 declarative agent package passes local structural checks only (`official_json_schema_validated: false`); Scenario C and evaluation benchmarks are deterministic; live agent deployment remains blocked.
+- M12 Operations Concierge uses local orchestration only (`copilot_studio_executed: false`); Copilot Studio reference configuration is not an import-ready export; Dynamics 365 case creation is not executed (`dynamics_case_persisted: false`).
+- M13 workflows persist to local SQLite only (`live_power_platform_executed: false`); Dataverse table contracts and Power Automate JSON are reference designs, not imported solutions; Dynamics 365 integration events remain `planned_m14`.
+- M5 live Graph provider and M6 live Entra limitations remain — see respective runbooks.
+
+---
+
+## Milestone 11 artefact checklist
+
+| Artefact | Path | Status |
+| --- | --- | --- |
+| Permission-aware retrieval | `copilot/knowledge_agent/retrieval.py` | implemented · tested |
+| Grounded response builder | `copilot/knowledge_agent/response.py` | implemented · tested |
+| Scenario C | `copilot/knowledge_agent/scenario_c.py` | tested |
+| Package validator | `copilot/knowledge_agent/manifest.py` | tested |
+| Evaluation benchmark | `copilot/knowledge_agent/evaluation.py` | simulated |
+| Deployment readiness | `copilot/knowledge_agent/deployment.py` | design-only |
+| Declarative package | `copilot/agent_package/nova-policy-knowledge/` | reference architecture |
+| Corpus index | `copilot/data/knowledge_corpus_index.json` | reference architecture |
+| Evaluation dataset | `copilot/data/knowledge_evaluation_dataset.json` | simulated |
+| Documentation | `docs/copilot/policy-knowledge-agent.md` | implemented |
+| Deployment runbook | `docs/copilot/declarative-agent-deployment-runbook.md` | reference architecture |
+| Evidence outputs | `copilot/output/knowledge_*.json`, `scenario_c_*.json` | simulated |
+| Unit tests | `tests/test_knowledge_agent.py` | tested |
+| ADR-021 | `docs/architecture/decisions/ADR-021-declarative-knowledge-agent.md` | Accepted |
+
+---
+
+## Milestone 12 artefact checklist
+
+| Artefact | Path | Status |
+| --- | --- | --- |
+| Orchestration engine | `copilot/operations_concierge/orchestration.py` | implemented · tested |
+| Transaction authorization | `copilot/operations_concierge/authorization.py` | implemented · tested |
+| Tool executor | `copilot/operations_concierge/tools/executor.py` | implemented · tested |
+| Scenario B (agent entry) | `copilot/operations_concierge/scenario_b.py` | tested |
+| Evaluation benchmark | `copilot/operations_concierge/evaluation.py` | simulated |
+| Deployment readiness | `copilot/operations_concierge/deployment.py` | design-only |
+| Studio reference validator | `copilot/operations_concierge/studio_manifest.py` | tested |
+| Tool and topic catalogues | `copilot/data/operations_concierge_*.json` | reference architecture |
+| Studio reference package | `copilot/studio_package/nova-operations-concierge/` | reference architecture |
+| Documentation | `docs/copilot/operations-concierge.md` | implemented |
+| Security and ALM | `docs/copilot/copilot-studio-security-alm.md` | reference architecture |
+| Evidence outputs | `copilot/output/operations_concierge_*.json`, `scenario_b_operations_concierge.json` | simulated |
+| Unit tests | `tests/test_operations_concierge.py` | tested |
+| ADR-022 | `docs/architecture/decisions/ADR-022-governed-copilot-studio-orchestration.md` | Accepted |
+
+---
+
+## Milestone 13 artefact checklist
+
+| Artefact | Path | Status |
+| --- | --- | --- |
+| Dataverse table contracts | `power_platform/data/dataverse_table_contracts.json` | reference architecture |
+| SQLite workflow store | `power_platform/store/database.py` | implemented · tested |
+| Workflow execution | `power_platform/workflows/executor.py` | implemented · tested |
+| Row-level authorisation mirror | `power_platform/authorization.py` | implemented · tested |
+| Scenario B integration | `power_platform/scenario_b.py` | tested |
+| Power Automate references | `power_platform/reference/automate/` | reference architecture |
+| Power Apps designs | `power_platform/reference/power_apps/` | reference architecture |
+| Documentation | `docs/power-platform/*.md` | implemented |
+| Evidence outputs | `power_platform/output/*.json` | simulated |
+| Unit tests | `tests/test_power_platform.py` | tested |
+| ADR-023 | `docs/architecture/decisions/ADR-023-local-dataverse-workflow-simulation.md` | Accepted |

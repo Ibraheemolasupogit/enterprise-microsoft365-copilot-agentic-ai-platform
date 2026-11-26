@@ -1,0 +1,131 @@
+{
+  "assessments": [
+    {
+      "device_id": "DEV-SYN-00001",
+      "fail_closed": true,
+      "findings": [
+        {
+          "policy_id": "CMP-NOVA-IOS-CLINICAL",
+          "policy_kind": "compliance_policy",
+          "reason_code": "OS_VERSION_BELOW_MINIMUM",
+          "state": "non_compliant"
+        }
+      ],
+      "overall_state": "non_compliant",
+      "reason_codes": [
+        "OS_VERSION_BELOW_MINIMUM"
+      ],
+      "synthetic": true
+    },
+    {
+      "device_id": "DEV-SYN-00007",
+      "fail_closed": true,
+      "findings": [
+        {
+          "policy_id": "CMP-NOVA-WIN-BASELINE",
+          "policy_kind": "compliance_policy",
+          "reason_code": "ENCRYPTION_REQUIRED",
+          "state": "non_compliant"
+        },
+        {
+          "policy_id": "CMP-NOVA-WIN-BASELINE",
+          "policy_kind": "compliance_policy",
+          "reason_code": "SECURITY_UPDATES_MISSING",
+          "state": "non_compliant"
+        },
+        {
+          "policy_id": "CMP-NOVA-WIN-BASELINE",
+          "policy_kind": "compliance_policy",
+          "reason_code": "COMPLIANCE_EVIDENCE_STALE",
+          "state": "unknown"
+        },
+        {
+          "policy_id": "CMP-NOVA-IOS-CLINICAL",
+          "policy_kind": "compliance_policy",
+          "reason_code": "ENCRYPTION_REQUIRED",
+          "state": "non_compliant"
+        },
+        {
+          "policy_id": "CMP-NOVA-IOS-CLINICAL",
+          "policy_kind": "compliance_policy",
+          "reason_code": "OS_VERSION_BELOW_MINIMUM",
+          "state": "non_compliant"
+        },
+        {
+          "policy_id": "CFG-NOVA-WIN-HARDENING",
+          "policy_kind": "configuration_profile",
+          "reason_code": "ENDPOINT_PROTECTION_INACTIVE",
+          "state": "non_compliant"
+        },
+        {
+          "policy_id": "SEC-NOVA-DEFENDER-ATP",
+          "policy_kind": "endpoint_security_baseline",
+          "reason_code": "ENDPOINT_PROTECTION_INACTIVE",
+          "state": "non_compliant"
+        },
+        {
+          "policy_id": "SEC-NOVA-DEFENDER-ATP",
+          "policy_kind": "endpoint_security_baseline",
+          "reason_code": "DEVICE_RISK_ELEVATED",
+          "state": "non_compliant"
+        }
+      ],
+      "overall_state": "non_compliant",
+      "reason_codes": [
+        "COMPLIANCE_EVIDENCE_STALE",
+        "DEVICE_RISK_ELEVATED",
+        "ENCRYPTION_REQUIRED",
+        "ENDPOINT_PROTECTION_INACTIVE",
+        "OS_VERSION_BELOW_MINIMUM",
+        "SECURITY_UPDATES_MISSING"
+      ],
+      "synthetic": true
+    },
+    {
+      "device_id": "DEV-SYN-00008",
+      "fail_closed": true,
+      "findings": [
+        {
+          "policy_id": "CMP-NOVA-WIN-BASELINE",
+          "policy_kind": "compliance_policy",
+          "reason_code": "ENCRYPTION_REQUIRED",
+          "state": "non_compliant"
+        },
+        {
+          "policy_id": "CMP-NOVA-WIN-BASELINE",
+          "policy_kind": "compliance_policy",
+          "reason_code": "SECURITY_UPDATES_MISSING",
+          "state": "non_compliant"
+        },
+        {
+          "policy_id": "CMP-NOVA-WIN-BASELINE",
+          "policy_kind": "compliance_policy",
+          "reason_code": "COMPLIANCE_EVIDENCE_STALE",
+          "state": "unknown"
+        },
+        {
+          "policy_id": "CMP-NOVA-IOS-CLINICAL",
+          "policy_kind": "compliance_policy",
+          "reason_code": "ENCRYPTION_REQUIRED",
+          "state": "non_compliant"
+        },
+        {
+          "policy_id": "CMP-NOVA-IOS-CLINICAL",
+          "policy_kind": "compliance_policy",
+          "reason_code": "OS_VERSION_BELOW_MINIMUM",
+          "state": "non_compliant"
+        }
+      ],
+      "overall_state": "non_compliant",
+      "reason_codes": [
+        "COMPLIANCE_EVIDENCE_STALE",
+        "ENCRYPTION_REQUIRED",
+        "OS_VERSION_BELOW_MINIMUM",
+        "SECURITY_UPDATES_MISSING"
+      ],
+      "synthetic": true
+    }
+  ],
+  "policy_conflicts": [],
+  "synthetic": true
+}

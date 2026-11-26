@@ -1,0 +1,25 @@
+{
+  "copilot_studio_publication_performed": false,
+  "import_ready_package_claimed": false,
+  "inventory": {
+    "agent_id": "AGENT-SYN-OPS",
+    "deterministic_action_topics": 8,
+    "generative_orchestration_topics": 1,
+    "tools_configured": 8,
+    "topics_configured": 9
+  },
+  "issues": [],
+  "official_schema_sources": [
+    "https://learn.microsoft.com/en-us/microsoft-copilot-studio/"
+  ],
+  "official_schema_validated": false,
+  "reference_configuration_only": true,
+  "remaining_validation_requirements": [
+    "Validate against authorised Copilot Studio environment",
+    "Connection reference testing with DLP policies",
+    "Solution-aware ALM export/import in non-production"
+  ],
+  "status_label": "structural-checks-passed",
+  "structural_validation_passed": true,
+  "validation_evidence": "local_structural_checks_only"
+}

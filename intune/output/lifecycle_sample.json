@@ -1,0 +1,12 @@
+{
+  "audit_event_id": null,
+  "canonical_dataset_mutated": false,
+  "device_id": "DEV-SYN-00001",
+  "idempotent_replay": false,
+  "lifecycle_phase": "compliance_evaluated",
+  "reason_codes": [
+    "OS_VERSION_BELOW_MINIMUM"
+  ],
+  "status": "assessed",
+  "synthetic": true
+}

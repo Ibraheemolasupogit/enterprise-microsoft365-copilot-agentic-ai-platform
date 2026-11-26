@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0.0",
+  "synthetic": true,
+  "disclaimer": "Logical system-of-record ownership per M3 architecture. Not deployed systems.",
+  "m3_adr_refs": ["ADR-001", "ADR-011", "ADR-012", "ADR-013"],
+  "entities": [
+    {"entity_type": "entra_user", "system_of_record": "Microsoft Entra ID", "authoritative_id_field": "entra_object_id_synthetic", "notes": "Identity hub for M365"},
+    {"entity_type": "entra_group", "system_of_record": "Microsoft Entra ID", "authoritative_id_field": "group_id", "notes": "Security and M365 groups"},
+    {"entity_type": "licence_assignment", "system_of_record": "Microsoft 365 licensing", "authoritative_id_field": "assignment_id", "notes": "Aligned to M2 SKU patterns"},
+    {"entity_type": "device", "system_of_record": "Microsoft Intune", "authoritative_id_field": "device_id", "notes": "Compliance state synthetic"},
+    {"entity_type": "teams_workspace", "system_of_record": "Microsoft Teams", "authoritative_id_field": "team_id", "notes": "Collaboration"},
+    {"entity_type": "sharepoint_resource", "system_of_record": "Microsoft SharePoint", "authoritative_id_field": "resource_id", "notes": "Sites and libraries"},
+    {"entity_type": "knowledge_document", "system_of_record": "Microsoft SharePoint", "authoritative_id_field": "document_id", "notes": "Governed knowledge; Purview labels synthetic"},
+    {"entity_type": "service_case", "system_of_record": "Dynamics 365 Customer Service", "authoritative_id_field": "case_id", "notes": "Operational cases; not clinical EPR"},
+    {"entity_type": "work_order", "system_of_record": "Dynamics 365 Field Service", "authoritative_id_field": "work_order_id", "notes": "Field operations"},
+    {"entity_type": "purchase_order", "system_of_record": "Dynamics 365 Finance", "authoritative_id_field": "po_id", "notes": "Pilot pattern; legacy ERP out of scope for mutation"},
+    {"entity_type": "purchase_requisition", "system_of_record": "Power Platform Dataverse", "authoritative_id_field": "requisition_id", "notes": "Workflow staging"},
+    {"entity_type": "salesforce_account", "system_of_record": "Salesforce", "authoritative_id_field": "sf_account_id", "notes": "Partner commercial CRM only"},
+    {"entity_type": "salesforce_contact", "system_of_record": "Salesforce", "authoritative_id_field": "sf_contact_id", "notes": "Partner contacts"},
+    {"entity_type": "partner_organisation", "system_of_record": "Dynamics 365 Customer Service", "authoritative_id_field": "partner_id", "notes": "Operational master after sync"},
+    {"entity_type": "cross_platform_mapping", "system_of_record": "Enterprise integration registry", "authoritative_id_field": "mapping_id", "notes": "Maps Salesforce to Dynamics IDs"},
+    {"entity_type": "agent_definition", "system_of_record": "NOVA agent registry", "authoritative_id_field": "agent_id", "notes": "Target: Copilot Studio / M365 agents"},
+    {"entity_type": "audit_event", "system_of_record": "Microsoft 365 Unified Audit Log", "authoritative_id_field": "audit_id", "notes": "Synthetic correlation only"},
+    {"entity_type": "employee", "system_of_record": "HR system (legacy synthetic)", "authoritative_id_field": "employee_id", "notes": "Joiner synced to Entra; not authoritative for M365 content"}
+  ],
+  "non_duplication_rules": [
+    "Clinical EPR is never authoritative in this dataset.",
+    "Partner opportunity data is authoritative in Salesforce until mapped; operational case data authoritative in Dynamics after governed sync.",
+    "Do not duplicate SharePoint document content in Dataverse except explicit metadata pointers."
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "approved_path": {
+    "correlation_id": "CORR-M13-5ea0caf70c1156d7",
+    "dynamics_persisted": false,
+    "execution_id": "WFX-b9042e559abd",
+    "idempotent_replay": false,
+    "integration_event": {
+      "correlation_id": "CORR-M13-5ea0caf70c1156d7",
+      "created_at_utc": "2026-11-26T11:09:24.254843+00:00",
+      "dynamics_persisted": 0,
+      "event_id": "EVT-e49c72eb2fc2",
+      "event_type": "procurement_requisition_ready",
+      "integration_target": "dynamics_365_finance",
+      "payload_json": "{\"correlation_id\": \"CORR-M13-5ea0caf70c1156d7\", \"dynamics_po_persisted\": false, \"implementation_status\": \"planned_m14\", \"integration_target\": \"dynamics_365_finance\", \"requisition_id\": \"REQ-SYN-DEMO-001\"}"
+    },
+    "reason_codes": [],
+    "requisition_id": "REQ-SYN-DEMO-001",
+    "service_request_id": null,
+    "status": "success"
+  },
+  "approved_path_passed": true,
+  "cancelled_path": {
+    "correlation_id": null,
+    "dynamics_persisted": false,
+    "execution_id": null,
+    "idempotent_replay": false,
+    "integration_event": null,
+    "reason_codes": [
+      "APPROVAL_CANCELLED"
+    ],
+    "requisition_id": null,
+    "service_request_id": null,
+    "status": "cancelled"
+  },
+  "dynamics_po_persisted": false,
+  "expired_path": {
+    "correlation_id": null,
+    "dynamics_persisted": false,
+    "execution_id": null,
+    "idempotent_replay": false,
+    "integration_event": null,
+    "reason_codes": [
+      "APPROVAL_EXPIRED"
+    ],
+    "requisition_id": null,
+    "service_request_id": null,
+    "status": "expired"
+  },
+  "inventory_validation_passed": true,
+  "rejected_path": {
+    "correlation_id": null,
+    "dynamics_persisted": false,
+    "execution_id": null,
+    "idempotent_replay": false,
+    "integration_event": null,
+    "reason_codes": [
+      "APPROVAL_REJECTED"
+    ],
+    "requisition_id": null,
+    "service_request_id": null,
+    "status": "rejected"
+  },
+  "synthetic": true
+}

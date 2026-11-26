@@ -1,0 +1,30 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.0/schema.json",
+  "version": "v1.0",
+  "name": "NOVA Policy Knowledge Assistant",
+  "description": "Governed read-only policy knowledge agent for NOVA Healthcare Services (synthetic programme).",
+  "instructions": "$[file('instructions/agent-instructions-v1.0.md')]",
+  "conversation_starters": [
+    {
+      "title": "Onboarding",
+      "text": "What is the onboarding process for new starters?"
+    },
+    {
+      "title": "Remote working",
+      "text": "Summarise remote and hybrid working requirements."
+    },
+    {
+      "title": "Device compliance",
+      "text": "How should IT support handle device compliance issues?"
+    }
+  ],
+  "capabilities": [
+    {
+      "name": "OneDriveAndSharePoint",
+      "items_by_sharepoint_ids": [],
+      "items_by_url": [],
+      "_note": "Tenant-specific SharePoint item IDs are configured at deployment time only; not fabricated in M11."
+    }
+  ],
+  "actions": []
+}

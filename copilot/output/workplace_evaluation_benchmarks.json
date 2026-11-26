@@ -1,0 +1,79 @@
+{
+  "baseline_tasks": [
+    {
+      "grounding_citations_present": true,
+      "human_correction_required": true,
+      "numerical_correctness_checked": false,
+      "policy_compliant_simulated": true,
+      "task_id": "TASK-POLICY-FIND",
+      "task_success_simulated": true,
+      "use_case_id": "UC-KNOWLEDGE-DISCOVERY"
+    },
+    {
+      "grounding_citations_present": true,
+      "human_correction_required": true,
+      "numerical_correctness_checked": true,
+      "policy_compliant_simulated": true,
+      "task_id": "TASK-EXEC-BRIEF",
+      "task_success_simulated": true,
+      "use_case_id": "UC-PPT-BOARD"
+    },
+    {
+      "grounding_citations_present": true,
+      "human_correction_required": true,
+      "numerical_correctness_checked": false,
+      "policy_compliant_simulated": true,
+      "task_id": "TASK-TEAMS-RECAP",
+      "task_success_simulated": true,
+      "use_case_id": "UC-TEAMS-MEETING"
+    }
+  ],
+  "disclaimer": "Deterministic synthetic benchmarks \u2014 not live Copilot pilot outcomes.",
+  "evaluation_contract_version": "1.0",
+  "kpi_validation": {
+    "all_values_deterministic": true,
+    "kpi_count": 8
+  },
+  "metrics": {
+    "METRIC-ADOPTION": {
+      "measured": false,
+      "simulated_score": null
+    },
+    "METRIC-CORRECTION": {
+      "measured": false,
+      "simulated_score": 1.0
+    },
+    "METRIC-COST-PER-TASK": {
+      "measured": false,
+      "simulated_score": null
+    },
+    "METRIC-GROUNDING": {
+      "measured": false,
+      "simulated_score": 1.0
+    },
+    "METRIC-OUTPUT-ACCURACY": {
+      "measured": false,
+      "simulated_score": 0.85
+    },
+    "METRIC-SATISFACTION": {
+      "measured": false,
+      "simulated_score": null
+    },
+    "METRIC-SEC-INCIDENT": {
+      "measured": false,
+      "simulated_score": 0.0
+    },
+    "METRIC-TASK-SUCCESS": {
+      "measured": false,
+      "simulated_score": 1.0
+    },
+    "METRIC-TASK-TIME": {
+      "measured": false,
+      "simulated_score": null
+    }
+  },
+  "productivity_savings_claimed": false,
+  "realised_roai": null,
+  "scenario_d_passed": true,
+  "synthetic": true
+}

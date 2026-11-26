@@ -1,0 +1,12 @@
+{
+  "synthetic": true,
+  "flow_kind": "scheduled_cloud",
+  "display_name": "NOVA — Approval escalation and expiry",
+  "trigger": {"type": "Recurrence", "frequency": "Hour"},
+  "actions": [
+    {"step": "List_pending_approvals", "type": "DataverseListRows", "filter": "nova_status eq pending"},
+    {"step": "Apply_expiry", "type": "Condition", "expression": "utcNow() > expires_at"},
+    {"step": "Escalate", "type": "Approval", "assign_to": "nova_DelegatedApproverGroup"}
+  ],
+  "retry_policy": {"count": 2, "interval": "PT15M"}
+}

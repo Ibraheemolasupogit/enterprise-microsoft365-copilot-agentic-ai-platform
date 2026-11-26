@@ -1,0 +1,1 @@
+"""Microsoft 365 Copilot readiness (M9), workplace scenarios (M10) and knowledge agent (M11); simulation only."""

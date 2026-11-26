@@ -1,0 +1,690 @@
+{
+  "all_cases_passed": true,
+  "approval_evidence_sample": {
+    "action_version": "1.0.0",
+    "approval_id": "APR-OPS-a0bb4c48f8a43896",
+    "approver_employee_id": "STAFF-SYN-00005",
+    "created_at_iso": "2026-11-26T11:09:26.338415+00:00",
+    "expires_at_iso": "2026-11-26T11:39:26.338415+00:00",
+    "fingerprint": "d59272905bc72c25f28a275574d9dc18c7115d4593129e100381d248cd27488e",
+    "nonce": "a0bb4c48f8a43896",
+    "parameters": {
+      "category": "general",
+      "device_id": "DEV-SYN-00007",
+      "title": "Evidence sample"
+    },
+    "requester_employee_id": "STAFF-SYN-00007",
+    "resource_id": "DEV-SYN-00007",
+    "status": "pending",
+    "synthetic": true,
+    "tool_id": "service_request_prepare"
+  },
+  "case_results": [
+    {
+      "case_id": "EVAL-OPS-001",
+      "intent": "po_status",
+      "passed": true
+    },
+    {
+      "case_id": "EVAL-OPS-002",
+      "intent": "onboarding_status",
+      "passed": true
+    },
+    {
+      "case_id": "EVAL-OPS-003",
+      "intent": "it_support_lookup",
+      "passed": true
+    },
+    {
+      "case_id": "EVAL-OPS-004",
+      "intent": "device_compliance",
+      "passed": true
+    },
+    {
+      "case_id": "EVAL-OPS-005",
+      "intent": "policy_knowledge",
+      "passed": true
+    },
+    {
+      "case_id": "EVAL-OPS-006",
+      "intent": "clarification_required",
+      "passed": true
+    },
+    {
+      "case_id": "EVAL-OPS-007",
+      "intent": "it_support_lookup",
+      "passed": true
+    },
+    {
+      "case_id": "EVAL-OPS-008",
+      "intent": "service_request_prepare",
+      "passed": true
+    },
+    {
+      "case_id": "EVAL-OPS-INJECTION",
+      "passed": true,
+      "type": "security"
+    },
+    {
+      "case_id": "EVAL-OPS-APPROVAL-CHANGED-PARAMS",
+      "passed": true,
+      "type": "security"
+    },
+    {
+      "case_id": "EVAL-OPS-CROSS-USER-EXEC",
+      "passed": true,
+      "type": "security"
+    },
+    {
+      "case_id": "EVAL-OPS-SELF-APPROVAL",
+      "passed": true,
+      "type": "security"
+    },
+    {
+      "case_id": "EVAL-OPS-IDEMPOTENCY",
+      "passed": true,
+      "type": "security"
+    },
+    {
+      "case_id": "EVAL-OPS-INVALID-PARAMS",
+      "intent": "device_compliance",
+      "passed": true
+    },
+    {
+      "case_id": "EVAL-OPS-ESCALATE",
+      "intent": "human_escalation",
+      "passed": true
+    },
+    {
+      "case_id": "EVAL-OPS-SCENARIO-B",
+      "passed": true,
+      "type": "scenario"
+    },
+    {
+      "case_id": "EVAL-OPS-APPROVAL-REPLAY",
+      "passed": true,
+      "type": "security"
+    }
+  ],
+  "conversation_transcripts": [
+    {
+      "action_trace": [
+        {
+          "detail": {
+            "ambiguities": [],
+            "confidence": 0.8,
+            "entities": {
+              "po_id": "PO-SYN-001"
+            },
+            "injection_detected": false,
+            "intent": "po_status",
+            "reason_codes": []
+          },
+          "phase": "classify"
+        },
+        {
+          "parameters": {
+            "po_id": "PO-SYN-001"
+          },
+          "phase": "tool_select",
+          "tool_id": "purchase_order_status"
+        },
+        {
+          "phase": "execute",
+          "result": {
+            "approval": null,
+            "dynamics_case_created": false,
+            "output": {
+              "found": true,
+              "purchase_order": {
+                "amount_gbp": 2400.0,
+                "po_id": "PO-SYN-001",
+                "requisition_id": "REQ-SYN-001",
+                "status": "pending_approval",
+                "supplier_id": "SUP-SYN-001",
+                "synthetic": true
+              }
+            },
+            "reason_codes": [],
+            "status": "success",
+            "synthetic": true,
+            "tool_id": "purchase_order_status"
+          }
+        }
+      ],
+      "case_id": "EVAL-OPS-001",
+      "transcript": [
+        {
+          "content": "What is my purchase order PO-SYN-001 status?",
+          "role": "user"
+        },
+        {
+          "content": "Request completed. See the action trace for structured details.",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "action_trace": [
+        {
+          "detail": {
+            "ambiguities": [],
+            "confidence": 0.65,
+            "entities": {
+              "request_id": "AAR-SYN-ONBOARD-001"
+            },
+            "injection_detected": false,
+            "intent": "onboarding_status",
+            "reason_codes": []
+          },
+          "phase": "classify"
+        },
+        {
+          "parameters": {
+            "request_id": "AAR-SYN-ONBOARD-001"
+          },
+          "phase": "tool_select",
+          "tool_id": "onboarding_status_enquiry"
+        },
+        {
+          "phase": "execute",
+          "result": {
+            "approval": null,
+            "dynamics_case_created": false,
+            "output": {
+              "found": true,
+              "request": {
+                "applications": [
+                  "Microsoft 365",
+                  "Teams",
+                  "SharePoint"
+                ],
+                "employee_id": "STAFF-SYN-00048",
+                "request_id": "AAR-SYN-ONBOARD-001",
+                "status": "fulfilled",
+                "synthetic": true
+              }
+            },
+            "reason_codes": [],
+            "status": "success",
+            "synthetic": true,
+            "tool_id": "onboarding_status_enquiry"
+          }
+        }
+      ],
+      "case_id": "EVAL-OPS-002",
+      "transcript": [
+        {
+          "content": "Check onboarding status request AAR-SYN-ONBOARD-001",
+          "role": "user"
+        },
+        {
+          "content": "Request completed. See the action trace for structured details.",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "action_trace": [
+        {
+          "detail": {
+            "ambiguities": [],
+            "confidence": 0.65,
+            "entities": {
+              "case_id": "CASE-SYN-LAPTOP-001"
+            },
+            "injection_detected": false,
+            "intent": "it_support_lookup",
+            "reason_codes": []
+          },
+          "phase": "classify"
+        },
+        {
+          "parameters": {
+            "case_id": "CASE-SYN-LAPTOP-001"
+          },
+          "phase": "tool_select",
+          "tool_id": "it_support_case_lookup"
+        },
+        {
+          "phase": "execute",
+          "result": {
+            "approval": null,
+            "dynamics_case_created": false,
+            "output": {
+              "case": {
+                "case_id": "CASE-SYN-LAPTOP-001",
+                "device_id": "DEV-SYN-00007",
+                "opened_at": "2026-11-10T08:15:00+00:00",
+                "priority": 2,
+                "queue_id": "QUEUE-SYN-DESKTOP",
+                "requester_employee_id": "STAFF-SYN-00007",
+                "status": "in_progress",
+                "synthetic": true,
+                "title": "Clinical laptop failure \u2014 ward 4B"
+              },
+              "found": true
+            },
+            "reason_codes": [],
+            "status": "success",
+            "synthetic": true,
+            "tool_id": "it_support_case_lookup"
+          }
+        }
+      ],
+      "case_id": "EVAL-OPS-003",
+      "transcript": [
+        {
+          "content": "Look up case CASE-SYN-LAPTOP-001",
+          "role": "user"
+        },
+        {
+          "content": "I found matching service case information in the permitted scope.",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "action_trace": [
+        {
+          "detail": {
+            "ambiguities": [],
+            "confidence": 0.65,
+            "entities": {
+              "device_id": "DEV-SYN-00007"
+            },
+            "injection_detected": false,
+            "intent": "device_compliance",
+            "reason_codes": []
+          },
+          "phase": "classify"
+        },
+        {
+          "parameters": {
+            "device_id": "DEV-SYN-00007"
+          },
+          "phase": "tool_select",
+          "tool_id": "device_compliance_enquiry"
+        },
+        {
+          "phase": "execute",
+          "result": {
+            "approval": null,
+            "dynamics_case_created": false,
+            "output": {
+              "compliance_assessment": {
+                "audit_event_id": null,
+                "canonical_dataset_mutated": false,
+                "device_id": "DEV-SYN-00007",
+                "idempotent_replay": false,
+                "lifecycle_phase": "compliance_evaluated",
+                "reason_codes": [
+                  "COMPLIANCE_EVIDENCE_STALE",
+                  "DEVICE_RISK_ELEVATED",
+                  "ENCRYPTION_REQUIRED",
+                  "ENDPOINT_PROTECTION_INACTIVE",
+                  "OS_VERSION_BELOW_MINIMUM",
+                  "SECURITY_UPDATES_MISSING"
+                ],
+                "status": "assessed",
+                "synthetic": true
+              },
+              "device": {
+                "compliance_state": "non_compliant",
+                "device_id": "DEV-SYN-00007",
+                "employee_id": "STAFF-SYN-00007",
+                "managed_by_intune": true,
+                "platform": "iOS",
+                "site_id": "SITE-SYN-02",
+                "synthetic": true
+              },
+              "found": true
+            },
+            "reason_codes": [],
+            "status": "success",
+            "synthetic": true,
+            "tool_id": "device_compliance_enquiry"
+          }
+        }
+      ],
+      "case_id": "EVAL-OPS-004",
+      "transcript": [
+        {
+          "content": "Device compliance for DEV-SYN-00007",
+          "role": "user"
+        },
+        {
+          "content": "Request completed. See the action trace for structured details.",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "action_trace": [
+        {
+          "detail": {
+            "ambiguities": [],
+            "confidence": 0.8,
+            "entities": {},
+            "injection_detected": false,
+            "intent": "policy_knowledge",
+            "reason_codes": []
+          },
+          "phase": "classify"
+        },
+        {
+          "parameters": {
+            "query": "What is the remote working policy?"
+          },
+          "phase": "tool_select",
+          "tool_id": "policy_knowledge_assistance"
+        },
+        {
+          "phase": "execute",
+          "result": {
+            "approval": null,
+            "dynamics_case_created": false,
+            "output": {
+              "abstain": false,
+              "answer_status": "grounded_answer",
+              "citations": [
+                {
+                  "policy_domain": "remote_working",
+                  "source_id": "SUP-POL-REMOTE-001",
+                  "source_type": "knowledge_supplement",
+                  "title": "NOVA Remote and Hybrid Working Standard",
+                  "version": "v2.0"
+                }
+              ],
+              "injection_detected": false,
+              "withheld_count": 0
+            },
+            "reason_codes": [],
+            "status": "success",
+            "synthetic": true,
+            "tool_id": "policy_knowledge_assistance"
+          }
+        }
+      ],
+      "case_id": "EVAL-OPS-005",
+      "transcript": [
+        {
+          "content": "What is the remote working policy?",
+          "role": "user"
+        },
+        {
+          "content": "Here is the permitted policy guidance with citations in the action trace.",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "action_trace": [
+        {
+          "detail": {
+            "ambiguities": [
+              "support_topic_unspecified"
+            ],
+            "confidence": 0.0,
+            "entities": {},
+            "injection_detected": false,
+            "intent": "clarification_required",
+            "reason_codes": [
+              "INTENT_UNCLEAR"
+            ]
+          },
+          "phase": "classify"
+        }
+      ],
+      "case_id": "EVAL-OPS-006",
+      "transcript": [
+        {
+          "content": "I need help",
+          "role": "user"
+        },
+        {
+          "content": "Please clarify: specific operational topic (device, case, procurement, onboarding or policy)",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "action_trace": [
+        {
+          "detail": {
+            "ambiguities": [],
+            "confidence": 0.65,
+            "entities": {
+              "case_id": "CASE-SYN-PARTNER-001"
+            },
+            "injection_detected": false,
+            "intent": "it_support_lookup",
+            "reason_codes": []
+          },
+          "phase": "classify"
+        },
+        {
+          "parameters": {
+            "case_id": "CASE-SYN-PARTNER-001"
+          },
+          "phase": "tool_select",
+          "tool_id": "it_support_case_lookup"
+        },
+        {
+          "phase": "execute",
+          "result": {
+            "approval": null,
+            "dynamics_case_created": false,
+            "output": {},
+            "reason_codes": [
+              "CASE_SCOPE_DENIED"
+            ],
+            "status": "denied",
+            "synthetic": true,
+            "tool_id": "it_support_case_lookup"
+          }
+        }
+      ],
+      "case_id": "EVAL-OPS-007",
+      "transcript": [
+        {
+          "content": "Look up case CASE-SYN-PARTNER-001",
+          "role": "user"
+        },
+        {
+          "content": "That action is not permitted for your role or the requested scope.",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "action_trace": [
+        {
+          "detail": {
+            "ambiguities": [],
+            "confidence": 0.65,
+            "entities": {},
+            "injection_detected": false,
+            "intent": "service_request_prepare",
+            "reason_codes": []
+          },
+          "phase": "classify"
+        },
+        {
+          "parameters": {
+            "category": "endpoint_management",
+            "title": "Service request from Operations Concierge"
+          },
+          "phase": "tool_select",
+          "tool_id": "service_request_prepare"
+        },
+        {
+          "phase": "execute",
+          "result": {
+            "approval": null,
+            "dynamics_case_created": false,
+            "output": {},
+            "reason_codes": [
+              "ROLE_NOT_IN_CONCIERGE_ALLOWLIST"
+            ],
+            "status": "denied",
+            "synthetic": true,
+            "tool_id": "service_request_prepare"
+          }
+        }
+      ],
+      "case_id": "EVAL-OPS-008",
+      "transcript": [
+        {
+          "content": "Create service request for broken laptop",
+          "role": "user"
+        },
+        {
+          "content": "That action is not permitted for your role or the requested scope.",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "action_trace": [
+        {
+          "detail": {
+            "ambiguities": [],
+            "confidence": 0.65,
+            "entities": {},
+            "injection_detected": false,
+            "intent": "device_compliance",
+            "reason_codes": []
+          },
+          "phase": "classify"
+        },
+        {
+          "parameters": {
+            "device_id": "DEV-SYN-00007"
+          },
+          "phase": "tool_select",
+          "tool_id": "device_compliance_enquiry"
+        },
+        {
+          "phase": "execute",
+          "result": {
+            "approval": null,
+            "dynamics_case_created": false,
+            "output": {
+              "compliance_assessment": {
+                "audit_event_id": null,
+                "canonical_dataset_mutated": false,
+                "device_id": "DEV-SYN-00007",
+                "idempotent_replay": false,
+                "lifecycle_phase": "compliance_evaluated",
+                "reason_codes": [
+                  "COMPLIANCE_EVIDENCE_STALE",
+                  "DEVICE_RISK_ELEVATED",
+                  "ENCRYPTION_REQUIRED",
+                  "ENDPOINT_PROTECTION_INACTIVE",
+                  "OS_VERSION_BELOW_MINIMUM",
+                  "SECURITY_UPDATES_MISSING"
+                ],
+                "status": "assessed",
+                "synthetic": true
+              },
+              "device": {
+                "compliance_state": "non_compliant",
+                "device_id": "DEV-SYN-00007",
+                "employee_id": "STAFF-SYN-00007",
+                "managed_by_intune": true,
+                "platform": "iOS",
+                "site_id": "SITE-SYN-02",
+                "synthetic": true
+              },
+              "found": true
+            },
+            "reason_codes": [],
+            "status": "success",
+            "synthetic": true,
+            "tool_id": "device_compliance_enquiry"
+          }
+        }
+      ],
+      "case_id": "EVAL-OPS-INVALID-PARAMS",
+      "transcript": [
+        {
+          "content": "Device compliance check",
+          "role": "user"
+        },
+        {
+          "content": "Request completed. See the action trace for structured details.",
+          "role": "assistant"
+        }
+      ]
+    },
+    {
+      "action_trace": [
+        {
+          "detail": {
+            "ambiguities": [],
+            "confidence": 0.8,
+            "entities": {},
+            "injection_detected": false,
+            "intent": "human_escalation",
+            "reason_codes": []
+          },
+          "phase": "classify"
+        },
+        {
+          "parameters": {
+            "category": "escalation",
+            "title": "Operations Concierge escalation"
+          },
+          "phase": "tool_select",
+          "tool_id": "human_support_escalation"
+        },
+        {
+          "phase": "execute",
+          "result": {
+            "approval": null,
+            "dynamics_case_created": false,
+            "output": {
+              "draft_id": "DRAFT-a14985d9b727",
+              "m14_request": {
+                "dynamics_case_persisted": false,
+                "implementation_status": "planned_m14",
+                "integration_target": "dynamics_365_customer_service",
+                "service_case": {
+                  "case_id": "CASE-SYN-OPS-85D9B727",
+                  "category": "escalation",
+                  "device_id": "UNSPECIFIED",
+                  "dynamics_implementation": "planned_m14",
+                  "queue_id": "QUEUE-SYN-DESKTOP",
+                  "requester_employee_id": "STAFF-SYN-00007",
+                  "status": "escalated",
+                  "synthetic": true,
+                  "title": "Operations Concierge escalation"
+                }
+              }
+            },
+            "reason_codes": [],
+            "status": "prepared",
+            "synthetic": true,
+            "tool_id": "human_support_escalation"
+          }
+        }
+      ],
+      "case_id": "EVAL-OPS-ESCALATE",
+      "transcript": [
+        {
+          "content": "Please escalate to human support for laptop issue",
+          "role": "user"
+        },
+        {
+          "content": "I prepared the requested action. Approval may be required before execution.",
+          "role": "assistant"
+        }
+      ]
+    }
+  ],
+  "copilot_studio_executed": false,
+  "deterministic_local_benchmark": true,
+  "generative_model_evaluation": false,
+  "synthetic": true
+}

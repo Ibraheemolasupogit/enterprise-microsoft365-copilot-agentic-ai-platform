@@ -1,0 +1,155 @@
+{
+  "scenarios_id": "NOVA-ENTRA-SECURITY-SCENARIOS-001",
+  "synthetic": true,
+  "scenarios": [
+    {
+      "scenario_id": "SEC-01",
+      "title": "Compliant employee accessing approved application",
+      "expected_decision": "allow",
+      "sign_in": {
+        "identity_id": "entra-STAFF-SYN-00002",
+        "employee_id": "STAFF-SYN-00002",
+        "identity_kind": "human",
+        "account_enabled": true,
+        "mfa_satisfied": true,
+        "device_id": "DEV-SYN-00001",
+        "application": "microsoft_365",
+        "application_sensitivity": "high",
+        "sign_in_risk_level": "none",
+        "legacy_auth": false
+      }
+    },
+    {
+      "scenario_id": "SEC-02",
+      "title": "Non-compliant clinical laptop",
+      "expected_decision": "additional_controls_required",
+      "sign_in": {
+        "identity_id": "entra-STAFF-SYN-00005",
+        "employee_id": "STAFF-SYN-00005",
+        "identity_kind": "human",
+        "account_enabled": true,
+        "mfa_satisfied": true,
+        "device_id": "DEV-SYN-00004",
+        "application": "microsoft_365",
+        "application_sensitivity": "high",
+        "sign_in_risk_level": "low",
+        "legacy_auth": false
+      }
+    },
+    {
+      "scenario_id": "SEC-03",
+      "title": "Missing MFA",
+      "expected_decision": "additional_controls_required",
+      "sign_in": {
+        "identity_id": "entra-STAFF-SYN-00003",
+        "employee_id": "STAFF-SYN-00003",
+        "identity_kind": "human",
+        "account_enabled": true,
+        "mfa_satisfied": false,
+        "device_id": "DEV-SYN-00002",
+        "application": "teams",
+        "application_sensitivity": "medium",
+        "sign_in_risk_level": "low",
+        "legacy_auth": false
+      }
+    },
+    {
+      "scenario_id": "SEC-04",
+      "title": "High-risk authentication",
+      "expected_decision": "deny",
+      "sign_in": {
+        "identity_id": "entra-STAFF-SYN-00005",
+        "employee_id": "STAFF-SYN-00005",
+        "identity_kind": "human",
+        "account_enabled": true,
+        "mfa_satisfied": true,
+        "device_id": "DEV-SYN-00005",
+        "application": "sharepoint",
+        "application_sensitivity": "high",
+        "sign_in_risk_level": "high",
+        "legacy_auth": false
+      }
+    },
+    {
+      "scenario_id": "SEC-05",
+      "title": "Unauthorized external partner on sensitive app",
+      "expected_decision": "deny",
+      "sign_in": {
+        "identity_id": "GUEST-SYN-PARTNER-001",
+        "identity_kind": "guest",
+        "account_enabled": true,
+        "mfa_satisfied": true,
+        "application": "sharepoint",
+        "application_sensitivity": "critical",
+        "sign_in_risk_level": "low",
+        "legacy_auth": false
+      }
+    },
+    {
+      "scenario_id": "SEC-06",
+      "title": "Expired privileged-role activation",
+      "expected_decision": "deny",
+      "authorization": {
+        "identity_id": "ADMIN-SYN-SEC-001",
+        "action": "directory.role.activate",
+        "role": "Security Administrator",
+        "pim_activation_id": "PIM-ACT-SYN-EXPIRED-001",
+        "now_utc": "2026-11-24T12:00:00+00:00"
+      }
+    },
+    {
+      "scenario_id": "SEC-07",
+      "title": "Excessive application permissions",
+      "expected_decision": "deny",
+      "authorization": {
+        "identity_id": "SP-SYN-REPORTING-001",
+        "principal_kind": "service_principal",
+        "action": "mail.read.all",
+        "requested_scopes": ["Mail.Read.All", "User.Read.All"]
+      }
+    },
+    {
+      "scenario_id": "SEC-08",
+      "title": "Agent attempting unauthorized access",
+      "expected_decision": "deny",
+      "authorization": {
+        "agent_id": "AGENT-SYN-OPS",
+        "run_as_identity_id": "SP-SYN-REPORTING-001",
+        "on_behalf_of_user": "STAFF-SYN-00048",
+        "action": "user.read.all",
+        "resource_id": "RES-GRAPH-READ"
+      }
+    },
+    {
+      "scenario_id": "SEC-09",
+      "title": "Disabled employee account",
+      "expected_decision": "deny",
+      "sign_in": {
+        "identity_id": "entra-STAFF-SYN-00048",
+        "employee_id": "STAFF-SYN-00048",
+        "identity_kind": "human",
+        "account_enabled": false,
+        "mfa_satisfied": true,
+        "application": "microsoft_365",
+        "application_sensitivity": "high",
+        "sign_in_risk_level": "none",
+        "legacy_auth": false
+      }
+    },
+    {
+      "scenario_id": "SEC-10",
+      "title": "Controlled emergency-access exception",
+      "expected_decision": "allow",
+      "sign_in": {
+        "identity_id": "ENTRA-SYN-EMERGENCY-001",
+        "identity_kind": "administrator",
+        "account_enabled": true,
+        "mfa_satisfied": true,
+        "application": "microsoft_365",
+        "application_sensitivity": "critical",
+        "sign_in_risk_level": "medium",
+        "legacy_auth": false
+      }
+    }
+  ]
+}

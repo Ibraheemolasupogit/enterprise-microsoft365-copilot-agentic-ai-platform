@@ -1,0 +1,202 @@
+{
+  "correlation_id": "CORR-M13-c0f235c083165662",
+  "correlation_links": {
+    "m12_concierge_session": "OPS-SESS-c62dbbfdf772",
+    "m13_service_request_id": "SR-SYN-275b39cb7d",
+    "m13_workflow_execution_id": "WFX-51606fcfc31b",
+    "m7_device_evidence": "intune/output/scenario_b_endpoint_evidence.json",
+    "m7_device_id": "DEV-SYN-00007"
+  },
+  "dynamics_case_persisted": false,
+  "failure_paths_exercised": {
+    "duplicate_submission": true,
+    "unauthorized_executor": true
+  },
+  "live_power_platform_executed": false,
+  "m12_concierge_steps": [
+    {
+      "detail": {
+        "device_id": "DEV-SYN-00007",
+        "employee_id": "STAFF-SYN-00007"
+      },
+      "outcome": "recorded",
+      "step_id": "device_failure_reported"
+    },
+    {
+      "detail": {
+        "employee_id": "STAFF-SYN-00007",
+        "mfa_registered": true
+      },
+      "outcome": "verified",
+      "step_id": "identity_verification"
+    },
+    {
+      "detail": {
+        "compliance_assessment": {
+          "audit_event_id": null,
+          "canonical_dataset_mutated": false,
+          "device_id": "DEV-SYN-00007",
+          "idempotent_replay": false,
+          "lifecycle_phase": "compliance_evaluated",
+          "reason_codes": [
+            "COMPLIANCE_EVIDENCE_STALE",
+            "DEVICE_RISK_ELEVATED",
+            "ENCRYPTION_REQUIRED",
+            "ENDPOINT_PROTECTION_INACTIVE",
+            "OS_VERSION_BELOW_MINIMUM",
+            "SECURITY_UPDATES_MISSING"
+          ],
+          "status": "assessed",
+          "synthetic": true
+        },
+        "device": {
+          "compliance_state": "non_compliant",
+          "device_id": "DEV-SYN-00007",
+          "employee_id": "STAFF-SYN-00007",
+          "managed_by_intune": true,
+          "platform": "iOS",
+          "site_id": "SITE-SYN-02",
+          "synthetic": true
+        },
+        "found": true
+      },
+      "outcome": "success",
+      "step_id": "device_lookup_and_compliance"
+    },
+    {
+      "detail": {
+        "abstain": false,
+        "citations_count": 1
+      },
+      "outcome": "grounded_answer",
+      "step_id": "troubleshooting_guidance"
+    },
+    {
+      "detail": {
+        "approval_id": "APR-OPS-d0348141952e3808",
+        "approval_status": "approved"
+      },
+      "outcome": "prepared",
+      "step_id": "service_request_preparation"
+    },
+    {
+      "detail": {
+        "dynamics_case_persisted": false,
+        "implementation_status": "planned_m14",
+        "integration_target": "dynamics_365_customer_service",
+        "service_case": {
+          "case_id": "CASE-SYN-OPS-SCEN-B",
+          "category": "endpoint_management",
+          "device_id": "DEV-SYN-00007",
+          "dynamics_implementation": "planned_m14",
+          "queue_id": "QUEUE-SYN-DESKTOP",
+          "requester_employee_id": "STAFF-SYN-00007",
+          "status": "escalated",
+          "synthetic": true,
+          "title": "Clinical laptop failure \u2014 concierge escalation"
+        }
+      },
+      "outcome": "m14_request_emitted",
+      "step_id": "human_escalation"
+    },
+    {
+      "detail": {
+        "ca_decision": "additional_controls_required",
+        "device_compliance_used": "unknown",
+        "disclaimer": "entra.conditional_access.engine",
+        "fail_closed": false,
+        "reason_codes": [
+          "DEVICE_COMPLIANCE_REQUIRED"
+        ],
+        "synthetic": true
+      },
+      "outcome": "additional_controls_required",
+      "step_id": "access_posture_check"
+    }
+  ],
+  "m13_audit_sample": [
+    {
+      "actor_employee_id": "STAFF-SYN-00007",
+      "audit_id": "AUD-79e4cdbcb4f0",
+      "created_at_utc": "2026-11-26T11:09:24.249036+00:00",
+      "detail_json": "{\"correlation_id\": \"CORR-M13-c0f235c083165662\", \"approval_id\": \"APR-OPS-ca86a88109b34496\"}",
+      "entity_logical_name": "nova_servicerequest",
+      "operation": "create",
+      "record_id": "SR-SYN-275b39cb7d"
+    }
+  ],
+  "m13_duplicate_path": {
+    "correlation_id": "CORR-M13-c0f235c083165662",
+    "dynamics_persisted": false,
+    "execution_id": "WFX-51606fcfc31b",
+    "idempotent_replay": true,
+    "integration_event": {
+      "correlation_id": "CORR-M13-c0f235c083165662",
+      "created_at_utc": "2026-11-26T11:09:24.249015+00:00",
+      "dynamics_persisted": 0,
+      "event_id": "EVT-66ce61cff617",
+      "event_type": "service_case_create_request",
+      "integration_target": "dynamics_365_customer_service",
+      "payload_json": "{\"correlation_id\": \"CORR-M13-c0f235c083165662\", \"device_evidence_ref\": \"intune/output/scenario_b_endpoint_evidence.json\", \"dynamics_case_persisted\": false, \"implementation_status\": \"planned_m14\", \"integration_target\": \"dynamics_365_customer_service\", \"m12_session_id\": \"OPS-SESS-c62dbbfdf772\", \"service_case\": {\"case_id\": \"CASE-SYN-M13-DB6D2AFF\", \"category\": \"endpoint_management\", \"device_id\": \"DEV-SYN-00007\", \"dynamics_implementation\": \"planned_m14\", \"queue_id\": \"QUEUE-SYN-DESKTOP\", \"requester_employee_id\": \"STAFF-SYN-00007\", \"status\": \"submitted\", \"synthetic\": true, \"title\": \"Clinical laptop failure \\u2014 ward support\"}, \"service_request_id\": \"SR-SYN-275b39cb7d\"}"
+    },
+    "reason_codes": [
+      "IDEMPOTENT_REPLAY"
+    ],
+    "requisition_id": null,
+    "service_request_id": "SR-SYN-275b39cb7d",
+    "status": "success"
+  },
+  "m13_unauthorized_path": {
+    "correlation_id": null,
+    "dynamics_persisted": false,
+    "execution_id": null,
+    "idempotent_replay": false,
+    "integration_event": null,
+    "reason_codes": [
+      "CROSS_USER_EXECUTION_FORBIDDEN"
+    ],
+    "requisition_id": null,
+    "service_request_id": null,
+    "status": "denied"
+  },
+  "m13_workflow_result": {
+    "correlation_id": "CORR-M13-c0f235c083165662",
+    "dynamics_persisted": false,
+    "execution_id": "WFX-51606fcfc31b",
+    "idempotent_replay": false,
+    "integration_event": {
+      "correlation_id": "CORR-M13-c0f235c083165662",
+      "created_at_utc": "2026-11-26T11:09:24.249015+00:00",
+      "dynamics_persisted": 0,
+      "event_id": "EVT-66ce61cff617",
+      "event_type": "service_case_create_request",
+      "integration_target": "dynamics_365_customer_service",
+      "payload_json": "{\"correlation_id\": \"CORR-M13-c0f235c083165662\", \"device_evidence_ref\": \"intune/output/scenario_b_endpoint_evidence.json\", \"dynamics_case_persisted\": false, \"implementation_status\": \"planned_m14\", \"integration_target\": \"dynamics_365_customer_service\", \"m12_session_id\": \"OPS-SESS-c62dbbfdf772\", \"service_case\": {\"case_id\": \"CASE-SYN-M13-DB6D2AFF\", \"category\": \"endpoint_management\", \"device_id\": \"DEV-SYN-00007\", \"dynamics_implementation\": \"planned_m14\", \"queue_id\": \"QUEUE-SYN-DESKTOP\", \"requester_employee_id\": \"STAFF-SYN-00007\", \"status\": \"submitted\", \"synthetic\": true, \"title\": \"Clinical laptop failure \\u2014 ward support\"}, \"service_request_id\": \"SR-SYN-275b39cb7d\"}"
+    },
+    "reason_codes": [],
+    "requisition_id": null,
+    "service_request_id": "SR-SYN-275b39cb7d",
+    "status": "success"
+  },
+  "m14_integration_event": {
+    "correlation_id": "CORR-M13-c0f235c083165662",
+    "created_at_utc": "2026-11-26T11:09:24.249015+00:00",
+    "dynamics_persisted": 0,
+    "event_id": "EVT-66ce61cff617",
+    "event_type": "service_case_create_request",
+    "integration_target": "dynamics_365_customer_service",
+    "payload_json": "{\"correlation_id\": \"CORR-M13-c0f235c083165662\", \"device_evidence_ref\": \"intune/output/scenario_b_endpoint_evidence.json\", \"dynamics_case_persisted\": false, \"implementation_status\": \"planned_m14\", \"integration_target\": \"dynamics_365_customer_service\", \"m12_session_id\": \"OPS-SESS-c62dbbfdf772\", \"service_case\": {\"case_id\": \"CASE-SYN-M13-DB6D2AFF\", \"category\": \"endpoint_management\", \"device_id\": \"DEV-SYN-00007\", \"dynamics_implementation\": \"planned_m14\", \"queue_id\": \"QUEUE-SYN-DESKTOP\", \"requester_employee_id\": \"STAFF-SYN-00007\", \"status\": \"submitted\", \"synthetic\": true, \"title\": \"Clinical laptop failure \\u2014 ward support\"}, \"service_request_id\": \"SR-SYN-275b39cb7d\"}"
+  },
+  "milestone": "M13",
+  "passed": true,
+  "rollout_authorization": {
+    "decision": "deny",
+    "live_rollout_permitted": false,
+    "reason_codes": [
+      "M2_COPILOT_GATE_FAILED",
+      "HUMAN_CHANGE_APPROVAL_REQUIRED"
+    ]
+  },
+  "scenario_key": "SCEN-B-laptop-lifecycle",
+  "synthetic": true
+}

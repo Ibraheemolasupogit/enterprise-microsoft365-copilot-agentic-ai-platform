@@ -1,0 +1,50 @@
+{
+  "endpoint_compliance_state": "non_compliant",
+  "identity_access_decision": "additional_controls_required",
+  "live_copilot_gate_passed": false,
+  "m2_baseline_preserved": {
+    "blocker_count": 26,
+    "copilot_gate_status": "failed",
+    "expected_blocker_count": 26,
+    "expected_maturity": 1.15,
+    "overall_maturity_score": 1.15
+  },
+  "note": "Simulated target-control validation is separate from M2 Copilot gate",
+  "oversharing_finding_count": 12,
+  "purview_finding_count": 16,
+  "retrieval_checks": [
+    {
+      "authorised_for_copilot_grounding": true,
+      "document_id": "DOC-SYN-0001",
+      "permission_aware": true
+    },
+    {
+      "authorised_for_copilot_grounding": true,
+      "document_id": "DOC-SYN-0002",
+      "permission_aware": true
+    },
+    {
+      "authorised_for_copilot_grounding": true,
+      "document_id": "DOC-SYN-0003",
+      "permission_aware": true
+    },
+    {
+      "authorised_for_copilot_grounding": true,
+      "document_id": "DOC-SYN-0004",
+      "permission_aware": true
+    },
+    {
+      "authorised_for_copilot_grounding": true,
+      "document_id": "DOC-SYN-0005",
+      "permission_aware": true
+    }
+  ],
+  "simulated_target_control_validation": {
+    "dlp_findings_addressed": false,
+    "endpoint_compliance_met": false,
+    "identity_access_aligned": false,
+    "oversharing_remediated": false,
+    "permission_aware_retrieval_checks": true
+  },
+  "synthetic": true
+}

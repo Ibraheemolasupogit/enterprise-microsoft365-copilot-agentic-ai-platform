@@ -1,0 +1,18 @@
+{
+  "evaluation_all_cases_passed": true,
+  "live_copilot_executed": false,
+  "live_deployment_permitted": false,
+  "milestone": "M11",
+  "package_official_json_schema_validated": false,
+  "package_structural_validation_passed": true,
+  "rollout_authorization": {
+    "decision": "deny",
+    "live_rollout_permitted": false,
+    "reason_codes": [
+      "M2_COPILOT_GATE_FAILED",
+      "HUMAN_CHANGE_APPROVAL_REQUIRED"
+    ]
+  },
+  "scenario_c_passed": true,
+  "synthetic": true
+}

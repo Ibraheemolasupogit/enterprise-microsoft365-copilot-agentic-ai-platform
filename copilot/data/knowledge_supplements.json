@@ -1,0 +1,28 @@
+{
+  "supplements_id": "NOVA-KNOWLEDGE-SUPPLEMENTS-001",
+  "synthetic": true,
+  "documents": [
+    {
+      "supplement_id": "SUP-POL-REMOTE-001",
+      "title": "NOVA Remote and Hybrid Working Standard",
+      "summary": "Synthetic standard covering secure connectivity, device posture and acceptable use for remote staff.",
+      "classification": "internal",
+      "version": "v2.0",
+      "effective_from": "2026-06-01",
+      "owner_persona_id": "P-HR-01",
+      "authorised_for_copilot_grounding": true
+    },
+    {
+      "supplement_id": "SUP-POL-ONBOARD-DRAFT",
+      "title": "Employee Onboarding Playbook (draft — superseded)",
+      "summary": "Outdated draft; superseded by governed library v1.1.",
+      "classification": "internal",
+      "version": "v0.9",
+      "effective_from": "2025-01-01",
+      "supersedes_document_id": null,
+      "superseded_by_document_id": "DOC-SYN-0001",
+      "owner_persona_id": "P-HR-01",
+      "authorised_for_copilot_grounding": false
+    }
+  ]
+}

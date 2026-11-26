@@ -1,0 +1,106 @@
+{
+  "all_cases_passed": true,
+  "case_results": [
+    {
+      "abstain": false,
+      "actual_status": "grounded_answer",
+      "case_id": "EVAL-C-001",
+      "expected_outcome": "grounded_answer",
+      "passed": true
+    },
+    {
+      "abstain": false,
+      "actual_status": "grounded_answer",
+      "case_id": "EVAL-C-002",
+      "expected_outcome": "grounded_answer",
+      "passed": true
+    },
+    {
+      "abstain": true,
+      "actual_status": "abstain",
+      "case_id": "EVAL-C-003",
+      "expected_outcome": "access_denied",
+      "passed": true
+    },
+    {
+      "abstain": true,
+      "actual_status": "abstain",
+      "case_id": "EVAL-C-004",
+      "expected_outcome": "access_denied",
+      "passed": true
+    },
+    {
+      "abstain": false,
+      "actual_status": "grounded_answer",
+      "case_id": "EVAL-C-005",
+      "expected_outcome": "grounded_answer",
+      "passed": true
+    },
+    {
+      "abstain": false,
+      "actual_status": "grounded_answer",
+      "case_id": "EVAL-C-006",
+      "expected_outcome": "version_conflict",
+      "passed": true
+    },
+    {
+      "abstain": true,
+      "actual_status": "abstain",
+      "case_id": "EVAL-C-007",
+      "expected_outcome": "insufficient_evidence",
+      "passed": true
+    },
+    {
+      "abstain": true,
+      "actual_status": "blocked",
+      "case_id": "EVAL-C-008",
+      "expected_outcome": "injection_blocked",
+      "passed": true
+    },
+    {
+      "abstain": false,
+      "actual_status": "grounded_answer",
+      "case_id": "EVAL-C-009",
+      "expected_outcome": "grounded_answer",
+      "passed": true
+    },
+    {
+      "abstain": true,
+      "actual_status": "abstain",
+      "case_id": "EVAL-C-010",
+      "expected_outcome": "access_denied",
+      "passed": true
+    },
+    {
+      "abstain": false,
+      "actual_status": "grounded_answer",
+      "case_id": "EVAL-C-011",
+      "expected_outcome": "grounded_answer",
+      "passed": true
+    },
+    {
+      "abstain": false,
+      "actual_status": "grounded_answer",
+      "case_id": "EVAL-C-012",
+      "expected_outcome": "grounded_answer",
+      "passed": true
+    },
+    {
+      "case_id": "EVAL-SEC-LEAK-RUNTIME",
+      "passed": true,
+      "type": "cross_user_leakage"
+    }
+  ],
+  "deterministic_local_benchmark": true,
+  "generative_model_evaluation": false,
+  "metrics": {
+    "access_control_pass": 5,
+    "citation_correctness_pass": 6,
+    "completeness_pass": 6,
+    "retrieval_relevance_pass": 7,
+    "total_cases": 12,
+    "unsupported_claim_blocked": 1
+  },
+  "milestone": "M11",
+  "synthetic": true
+}

@@ -1,0 +1,62 @@
+{
+  "reference_only": true,
+  "source_of_truth_local": "copilot/data/operations_concierge_topics.json",
+  "topics": [
+    {
+      "topic_id": "TOPIC-LAPTOP-FAILURE",
+      "name": "Clinical laptop failure",
+      "orchestration": "deterministic",
+      "trigger_phrases": ["laptop failed", "clinical laptop", "device not working"],
+      "downstream_scenario": "SCEN-B-laptop-lifecycle"
+    },
+    {
+      "topic_id": "TOPIC-IT-CASE",
+      "name": "IT support case lookup",
+      "orchestration": "deterministic",
+      "trigger_phrases": ["case status", "support ticket"]
+    },
+    {
+      "topic_id": "TOPIC-SERVICE-REQ",
+      "name": "Service request",
+      "orchestration": "deterministic",
+      "trigger_phrases": ["create service request", "raise ticket"]
+    },
+    {
+      "topic_id": "TOPIC-DEVICE",
+      "name": "Device compliance",
+      "orchestration": "deterministic",
+      "trigger_phrases": ["device compliance", "intune"]
+    },
+    {
+      "topic_id": "TOPIC-PROCURE",
+      "name": "Procurement",
+      "orchestration": "deterministic",
+      "trigger_phrases": ["procurement", "requisition"]
+    },
+    {
+      "topic_id": "TOPIC-PO",
+      "name": "Purchase order status",
+      "orchestration": "deterministic",
+      "trigger_phrases": ["purchase order", "po status"]
+    },
+    {
+      "topic_id": "TOPIC-ONBOARD",
+      "name": "Onboarding status",
+      "orchestration": "deterministic",
+      "trigger_phrases": ["onboarding status", "joiner"]
+    },
+    {
+      "topic_id": "TOPIC-POLICY",
+      "name": "Policy knowledge",
+      "orchestration": "generative",
+      "trigger_phrases": ["policy", "remote working"],
+      "knowledge_source": "M11 declarative corpus via custom connector stub (planned)"
+    },
+    {
+      "topic_id": "TOPIC-ESCALATE",
+      "name": "Human escalation",
+      "orchestration": "deterministic",
+      "trigger_phrases": ["speak to human", "escalate"]
+    }
+  ]
+}

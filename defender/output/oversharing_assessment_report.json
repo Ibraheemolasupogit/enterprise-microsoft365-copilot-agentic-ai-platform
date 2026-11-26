@@ -1,0 +1,224 @@
+{
+  "execution_note": "Remediation recommendations are not auto-executed in simulation",
+  "finding_count": 12,
+  "findings": [
+    {
+      "category": "anonymous_sharing",
+      "document_id": "DOC-SYN-0007",
+      "finding_id": "OS-FIND-DOC-SYN-0007",
+      "priority": 1,
+      "reason_codes": [
+        "ANONYMOUS_SHARING",
+        "EXCESSIVE_PERMISSIONS"
+      ],
+      "resource_id": null
+    },
+    {
+      "category": "excessive_permissions",
+      "document_id": "DOC-SYN-0009",
+      "finding_id": "OS-FIND-DOC-SYN-0009",
+      "priority": 1,
+      "reason_codes": [
+        "EXCESSIVE_PERMISSIONS",
+        "INAPPROPRIATE_EXTERNAL_ACCESS",
+        "SENSITIVE_EXPOSED_TO_BROAD_GROUPS",
+        "ORPHANED_RESOURCE_OWNERSHIP"
+      ],
+      "resource_id": null
+    },
+    {
+      "category": "anonymous_sharing",
+      "document_id": "DOC-SYN-0010",
+      "finding_id": "OS-FIND-DOC-SYN-0010",
+      "priority": 1,
+      "reason_codes": [
+        "ANONYMOUS_SHARING",
+        "EXCESSIVE_PERMISSIONS",
+        "SENSITIVE_EXPOSED_TO_BROAD_GROUPS"
+      ],
+      "resource_id": null
+    },
+    {
+      "category": "excessive_permissions",
+      "document_id": "DOC-SYN-0013",
+      "finding_id": "OS-FIND-DOC-SYN-0013",
+      "priority": 1,
+      "reason_codes": [
+        "EXCESSIVE_PERMISSIONS",
+        "SENSITIVE_EXPOSED_TO_BROAD_GROUPS"
+      ],
+      "resource_id": null
+    },
+    {
+      "category": "excessive_permissions",
+      "document_id": "DOC-SYN-0014",
+      "finding_id": "OS-FIND-DOC-SYN-0014",
+      "priority": 1,
+      "reason_codes": [
+        "EXCESSIVE_PERMISSIONS",
+        "SENSITIVE_EXPOSED_TO_BROAD_GROUPS"
+      ],
+      "resource_id": null
+    },
+    {
+      "category": "excessive_permissions",
+      "document_id": "DOC-SYN-0017",
+      "finding_id": "OS-FIND-DOC-SYN-0017",
+      "priority": 1,
+      "reason_codes": [
+        "EXCESSIVE_PERMISSIONS",
+        "SENSITIVE_EXPOSED_TO_BROAD_GROUPS"
+      ],
+      "resource_id": null
+    },
+    {
+      "category": "excessive_permissions",
+      "document_id": "DOC-SYN-0018",
+      "finding_id": "OS-FIND-DOC-SYN-0018",
+      "priority": 1,
+      "reason_codes": [
+        "EXCESSIVE_PERMISSIONS",
+        "SENSITIVE_EXPOSED_TO_BROAD_GROUPS"
+      ],
+      "resource_id": null
+    },
+    {
+      "category": "excessive_permissions",
+      "document_id": "DOC-SYN-0008",
+      "finding_id": "OS-FIND-DOC-SYN-0008",
+      "priority": 2,
+      "reason_codes": [
+        "EXCESSIVE_PERMISSIONS"
+      ],
+      "resource_id": null
+    },
+    {
+      "category": "excessive_permissions",
+      "document_id": "DOC-SYN-0011",
+      "finding_id": "OS-FIND-DOC-SYN-0011",
+      "priority": 2,
+      "reason_codes": [
+        "EXCESSIVE_PERMISSIONS"
+      ],
+      "resource_id": null
+    },
+    {
+      "category": "excessive_permissions",
+      "document_id": "DOC-SYN-0012",
+      "finding_id": "OS-FIND-DOC-SYN-0012",
+      "priority": 2,
+      "reason_codes": [
+        "EXCESSIVE_PERMISSIONS"
+      ],
+      "resource_id": null
+    },
+    {
+      "category": "excessive_permissions",
+      "document_id": "DOC-SYN-0015",
+      "finding_id": "OS-FIND-DOC-SYN-0015",
+      "priority": 2,
+      "reason_codes": [
+        "EXCESSIVE_PERMISSIONS",
+        "MISSING_CLASSIFICATION"
+      ],
+      "resource_id": null
+    },
+    {
+      "category": "excessive_permissions",
+      "document_id": "DOC-SYN-0016",
+      "finding_id": "OS-FIND-DOC-SYN-0016",
+      "priority": 2,
+      "reason_codes": [
+        "EXCESSIVE_PERMISSIONS"
+      ],
+      "resource_id": null
+    }
+  ],
+  "remediation_register": [
+    {
+      "action": "remove_anonymous_links",
+      "authorized_execution": false,
+      "finding_id": "OS-FIND-DOC-SYN-0007",
+      "reason": "Human IG approval required before permission mutation",
+      "recommendation_id": "OS-REM-OS-FIND-DOC-SYN-0007"
+    },
+    {
+      "action": "assign_document_owner",
+      "authorized_execution": false,
+      "finding_id": "OS-FIND-DOC-SYN-0009",
+      "reason": "Human IG approval required before permission mutation",
+      "recommendation_id": "OS-REM-OS-FIND-DOC-SYN-0009"
+    },
+    {
+      "action": "remove_anonymous_links",
+      "authorized_execution": false,
+      "finding_id": "OS-FIND-DOC-SYN-0010",
+      "reason": "Human IG approval required before permission mutation",
+      "recommendation_id": "OS-REM-OS-FIND-DOC-SYN-0010"
+    },
+    {
+      "action": "review_and_restrict_sharing",
+      "authorized_execution": false,
+      "finding_id": "OS-FIND-DOC-SYN-0013",
+      "reason": "Human IG approval required before permission mutation",
+      "recommendation_id": "OS-REM-OS-FIND-DOC-SYN-0013"
+    },
+    {
+      "action": "review_and_restrict_sharing",
+      "authorized_execution": false,
+      "finding_id": "OS-FIND-DOC-SYN-0014",
+      "reason": "Human IG approval required before permission mutation",
+      "recommendation_id": "OS-REM-OS-FIND-DOC-SYN-0014"
+    },
+    {
+      "action": "review_and_restrict_sharing",
+      "authorized_execution": false,
+      "finding_id": "OS-FIND-DOC-SYN-0017",
+      "reason": "Human IG approval required before permission mutation",
+      "recommendation_id": "OS-REM-OS-FIND-DOC-SYN-0017"
+    },
+    {
+      "action": "review_and_restrict_sharing",
+      "authorized_execution": false,
+      "finding_id": "OS-FIND-DOC-SYN-0018",
+      "reason": "Human IG approval required before permission mutation",
+      "recommendation_id": "OS-REM-OS-FIND-DOC-SYN-0018"
+    },
+    {
+      "action": "review_and_restrict_sharing",
+      "authorized_execution": false,
+      "finding_id": "OS-FIND-DOC-SYN-0008",
+      "reason": "Human IG approval required before permission mutation",
+      "recommendation_id": "OS-REM-OS-FIND-DOC-SYN-0008"
+    },
+    {
+      "action": "review_and_restrict_sharing",
+      "authorized_execution": false,
+      "finding_id": "OS-FIND-DOC-SYN-0011",
+      "reason": "Human IG approval required before permission mutation",
+      "recommendation_id": "OS-REM-OS-FIND-DOC-SYN-0011"
+    },
+    {
+      "action": "review_and_restrict_sharing",
+      "authorized_execution": false,
+      "finding_id": "OS-FIND-DOC-SYN-0012",
+      "reason": "Human IG approval required before permission mutation",
+      "recommendation_id": "OS-REM-OS-FIND-DOC-SYN-0012"
+    },
+    {
+      "action": "review_and_restrict_sharing",
+      "authorized_execution": false,
+      "finding_id": "OS-FIND-DOC-SYN-0015",
+      "reason": "Human IG approval required before permission mutation",
+      "recommendation_id": "OS-REM-OS-FIND-DOC-SYN-0015"
+    },
+    {
+      "action": "review_and_restrict_sharing",
+      "authorized_execution": false,
+      "finding_id": "OS-FIND-DOC-SYN-0016",
+      "reason": "Human IG approval required before permission mutation",
+      "recommendation_id": "OS-REM-OS-FIND-DOC-SYN-0016"
+    }
+  ],
+  "synthetic": true
+}

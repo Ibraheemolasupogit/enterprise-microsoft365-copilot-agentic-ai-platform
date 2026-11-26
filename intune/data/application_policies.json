@@ -1,0 +1,64 @@
+{
+  "catalogue_id": "NOVA-INTUNE-APP-001",
+  "synthetic": true,
+  "mobile_apps": [
+    {
+      "id": "APP-SYN-TEAMS",
+      "displayName": "Microsoft Teams",
+      "publisher": "Microsoft Corporation",
+      "synthetic": true
+    },
+    {
+      "id": "APP-SYN-EDGE",
+      "displayName": "Microsoft Edge",
+      "publisher": "Microsoft Corporation",
+      "synthetic": true
+    }
+  ],
+  "app_protection_policies": [
+    {
+      "id": "APP-PROT-NOVA-CLINICAL",
+      "displayName": "Clinical MAM policy",
+      "pinRequired": true,
+      "synthetic": true
+    }
+  ],
+  "assignment_policies": [
+    {
+      "policy_id": "ASN-NOVA-M365-CORE",
+      "target_group": "GRP-SYN-M365-ALL-STAFF",
+      "apps": ["APP-SYN-TEAMS", "APP-SYN-EDGE"],
+      "required": true
+    }
+  ],
+  "deployment_rings": [
+    {
+      "ring_id": "RING-PILOT",
+      "delay_days": 0,
+      "cohort": "clinical_pilot"
+    },
+    {
+      "ring_id": "RING-PRODUCTION",
+      "delay_days": 14,
+      "cohort": "all_staff"
+    }
+  ],
+  "update_management": {
+    "windows_update_rings": true,
+    "feature_update_deferral_days": 30,
+    "quality_update_deferral_days": 7,
+    "synthetic": true
+  },
+  "endpoint_security_configurations": [
+    {
+      "id": "SEC-CFG-ANTIVIRUS",
+      "template": "defender_antivirus",
+      "status": "design-only"
+    },
+    {
+      "id": "SEC-CFG-DISK-ENCRYPTION",
+      "template": "bitlocker",
+      "status": "design-only"
+    }
+  ]
+}

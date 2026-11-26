@@ -1,0 +1,94 @@
+{
+  "matrix_id": "NOVA-ENTRA-RBAC-001",
+  "synthetic": true,
+  "privileged_roles": [
+    "Global Administrator",
+    "Privileged Role Administrator",
+    "Security Administrator"
+  ],
+  "roles": [
+    {
+      "role_id": "ROLE-EMPLOYEE",
+      "display_name": "Standard Employee",
+      "actions": [
+        "user.read.self",
+        "mail.read.self",
+        "teams.join",
+        "sharepoint.read.site_member"
+      ]
+    },
+    {
+      "role_id": "ROLE-HELPDESK",
+      "display_name": "Helpdesk Operator",
+      "actions": [
+        "user.read.all",
+        "group.read.all",
+        "device.read.all",
+        "device.remediate.compliance",
+        "device.manage.lifecycle",
+        "password.reset.limited",
+        "sharepoint.read.site_member"
+      ]
+    },
+    {
+      "role_id": "ROLE-ENDPOINT-READER",
+      "display_name": "Endpoint Inventory Reader",
+      "actions": [
+        "device.read.all"
+      ]
+    },
+    {
+      "role_id": "ROLE-IG-REVIEWER",
+      "display_name": "IG Reviewer",
+      "actions": [
+        "purview.review.read",
+        "auditlog.read",
+        "sharepoint.read.labelled"
+      ]
+    },
+    {
+      "role_id": "ROLE-SEC-READER",
+      "display_name": "SOC Reader",
+      "actions": [
+        "security.alert.read",
+        "security.incident.read",
+        "auditlog.read"
+      ]
+    },
+    {
+      "role_id": "ROLE-SEC-ANALYST",
+      "display_name": "Security Analyst",
+      "actions": [
+        "security.alert.read",
+        "security.incident.read",
+        "security.incident.investigate",
+        "security.evidence.collect",
+        "security.incident.contain",
+        "security.device.isolate",
+        "security.account.disable",
+        "auditlog.read",
+        "purview.review.read"
+      ]
+    },
+    {
+      "role_id": "ROLE-GLOBAL-ADMIN",
+      "display_name": "Global Administrator",
+      "actions": ["*"],
+      "privileged": true,
+      "pim_eligible_only": true
+    }
+  ],
+  "resources": [
+    { "resource_id": "RES-M365-CORE", "sensitivity": "high" },
+    { "resource_id": "RES-TEAMS-CLINICAL", "sensitivity": "high" },
+    { "resource_id": "RES-SHAREPOINT-IG", "sensitivity": "critical" },
+    { "resource_id": "RES-GRAPH-READ", "sensitivity": "medium" }
+  ],
+  "action_resource_map": {
+    "sharepoint.read.site_member": ["RES-SHAREPOINT-IG"],
+    "sharepoint.read.labelled": ["RES-SHAREPOINT-IG"],
+    "graph.read.users": ["RES-GRAPH-READ"],
+    "user.read.all": ["RES-GRAPH-READ"],
+    "agent.invoke.mutating": ["RES-M365-CORE"]
+  }
+}

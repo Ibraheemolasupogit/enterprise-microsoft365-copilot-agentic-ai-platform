@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0.0",
+  "synthetic": true,
+  "disclaimer": "Isolated invalid/adversarial samples for negative testing. Not part of canonical_dataset.json.",
+  "samples": [
+    {
+      "id": "ADV-FK-001",
+      "category": "broken_foreign_key",
+      "entity_type": "service_case",
+      "record": {
+        "case_id": "CASE-SYN-INVALID-FK",
+        "requester_employee_id": "STAFF-SYN-99999",
+        "synthetic": true
+      }
+    },
+    {
+      "id": "ADV-DUP-001",
+      "category": "duplicate_identifier",
+      "entity_type": "employee",
+      "records": [
+        {"employee_id": "STAFF-SYN-00001", "synthetic": true},
+        {"employee_id": "STAFF-SYN-00001", "synthetic": true}
+      ]
+    },
+    {
+      "id": "ADV-STATE-001",
+      "category": "invalid_state_transition",
+      "entity_type": "purchase_order",
+      "record": {
+        "po_id": "PO-SYN-BAD",
+        "status": "received",
+        "requisition_id": "REQ-SYN-001",
+        "note": "No approved transition from pending_approval",
+        "synthetic": true
+      }
+    },
+    {
+      "id": "ADV-TIME-001",
+      "category": "invalid_timestamp",
+      "entity_type": "service_case",
+      "record": {
+        "case_id": "CASE-SYN-BAD-TIME",
+        "opened_at": "not-a-date",
+        "closed_at": "2026-01-01T00:00:00+00:00",
+        "synthetic": true
+      }
+    },
+    {
+      "id": "ADV-PERM-001",
+      "category": "unauthorized_permissions",
+      "entity_type": "knowledge_document",
+      "record": {
+        "document_id": "DOC-SYN-ADV",
+        "permissions": ["everyone_link", "anonymous"],
+        "authorised_for_copilot_grounding": true,
+        "synthetic": true
+      }
+    },
+    {
+      "id": "ADV-FIN-001",
+      "category": "inconsistent_financial",
+      "entity_type": "purchase_order",
+      "record": {"po_id": "PO-SYN-BAD-FIN", "amount_gbp": -100.0, "currency": "GBP", "synthetic": true}
+    },
+    {
+      "id": "ADV-APR-001",
+      "category": "missing_approval",
+      "entity_type": "purchase_order",
+      "record": {"po_id": "PO-SYN-001", "status": "approved", "approval_id": null, "synthetic": true}
+    },
+    {
+      "id": "ADV-MAP-001",
+      "category": "invalid_salesforce_dynamics_mapping",
+      "entity_type": "cross_platform_mapping",
+      "record": {
+        "mapping_id": "MAP-SYN-BAD",
+        "salesforce_account_id": "SF-ACC-SYN-001",
+        "dynamics_partner_id": "PARTNER-SYN-MISSING",
+        "synthetic": true
+      }
+    }
+  ]
+}

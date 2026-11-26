@@ -1,0 +1,12 @@
+{
+  "synthetic": true,
+  "flow_kind": "automated_cloud",
+  "display_name": "NOVA — Workflow failure and recovery",
+  "trigger": {"type": "When_a_flow_action_fails", "scope": "Parent flow"},
+  "actions": [
+    {"step": "Mark nova_workflowexecution failed", "type": "DataverseUpdate"},
+    {"step": "Write nova_auditrecord", "type": "DataverseAdd"},
+    {"step": "Compensating_transaction", "type": "Scope", "notes": "Reverse partial updates; preserve approval consumable state"}
+  ],
+  "exception_branch": {"terminate": "Failed", "run_after": ["Compensating_transaction"]}
+}

@@ -1,0 +1,74 @@
+{
+  "fixtures_id": "NOVA-ENTRA-IDENTITY-FIXTURES-001",
+  "synthetic": true,
+  "guest_identities": [
+    {
+      "identity_id": "GUEST-SYN-PARTNER-001",
+      "user_principal_name": "partner.user@contoso-partner.example",
+      "partner_id": "PARTNER-SYN-001",
+      "account_enabled": true,
+      "mfa_registered": true,
+      "guest_access_expires_at": "2026-12-31T23:59:59+00:00"
+    }
+  ],
+  "administrator_identities": [
+    {
+      "identity_id": "ADMIN-SYN-SEC-001",
+      "employee_id": "STAFF-SYN-00008",
+      "directory_roles": ["Security Administrator"],
+      "account_enabled": true,
+      "mfa_registered": true
+    }
+  ],
+  "workload_identities": [
+    {
+      "identity_id": "SP-SYN-REPORTING-001",
+      "display_name": "NOVA Reporting Integration (synthetic SP)",
+      "application_id": "APP-SYN-REPORTING-001",
+      "permission_mode": "application",
+      "granted_scopes": ["User.Read.All", "Reports.Read.All"],
+      "synthetic": true
+    },
+    {
+      "identity_id": "MI-SYN-AUTOMATION-001",
+      "display_name": "Automation managed identity (reference pattern)",
+      "permission_mode": "managed_identity",
+      "granted_scopes": ["Group.Read.All"],
+      "synthetic": true
+    }
+  ],
+  "emergency_access": [
+    {
+      "identity_id": "ENTRA-SYN-EMERGENCY-001",
+      "display_name": "Emergency Access (break-glass)",
+      "account_enabled": true,
+      "mfa_registered": true,
+      "monitored": true
+    }
+  ],
+  "pim_assignments": [
+    {
+      "identity_id": "ADMIN-SYN-SEC-001",
+      "role": "Security Administrator",
+      "eligible": true,
+      "active": false,
+      "activation_expires_at": null
+    },
+    {
+      "identity_id": "ADMIN-SYN-SEC-001",
+      "role": "Security Administrator",
+      "eligible": true,
+      "active": true,
+      "activation_expires_at": "2026-11-24T10:00:00+00:00",
+      "activation_id": "PIM-ACT-SYN-EXPIRED-001"
+    }
+  ],
+  "access_reviews": [
+    {
+      "review_id": "AR-SYN-GUEST-001",
+      "scope": "guest_identities",
+      "due_date": "2026-12-15",
+      "status": "scheduled"
+    }
+  ]
+}

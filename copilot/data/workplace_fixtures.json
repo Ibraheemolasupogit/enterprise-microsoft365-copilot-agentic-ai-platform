@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0",
+  "synthetic": true,
+  "milestone": "M10",
+  "disclaimer": "Synthetic workplace content for simulated Copilot scenarios only.",
+  "outlook": {
+    "message_set_id": "MAIL-SYN-EXEC-001",
+    "synthetic_summary": "Three synthetic threads: laptop escalation, partner query follow-up, and security incident status.",
+    "messages": [
+      {
+        "message_id": "MSG-SYN-001",
+        "subject": "Re: Clinical laptop failure — ward 4B",
+        "requires_action": true,
+        "suggested_owner": "STAFF-SYN-00007",
+        "has_attachment": false
+      },
+      {
+        "message_id": "MSG-SYN-002",
+        "subject": "Partner onboarding query — action required",
+        "requires_action": true,
+        "suggested_owner": "STAFF-SYN-00011",
+        "has_attachment": true
+      },
+      {
+        "message_id": "MSG-SYN-003",
+        "subject": "FW: Suspicious sign-in pattern (synthetic)",
+        "requires_action": false,
+        "suggested_owner": "STAFF-SYN-00006",
+        "has_attachment": false
+      }
+    ]
+  },
+  "teams": {
+    "meeting_id": "MTG-SYN-GOV-001",
+    "synthetic_summary": "Weekly operations governance — laptop backlog, PO approval and open incident discussed.",
+    "transcript_segments": [
+      {
+        "segment_id": "SEG-SYN-001",
+        "text": "Clinical laptop case remains in progress pending parts.",
+        "classification": "fact",
+        "owner": null
+      },
+      {
+        "segment_id": "SEG-SYN-002",
+        "text": "Approve expedited PO review for ward device replacement.",
+        "classification": "decision",
+        "owner": "STAFF-SYN-00005"
+      },
+      {
+        "segment_id": "SEG-SYN-003",
+        "text": "Security team to provide incident update by Friday.",
+        "classification": "action",
+        "owner": "STAFF-SYN-00006"
+      }
+    ]
+  },
+  "word": {
+    "base_document_id": "DOC-SYN-0003",
+    "revision_outline": [
+      "Align infection prevention section with current NHS guidance references.",
+      "Add explicit human-review clause for AI-assisted drafting.",
+      "Retain sensitivity label internal."
+    ]
+  },
+  "excel": {
+    "workbook_id": "XLS-SYN-OPS-001",
+    "synthetic_pivot_summary": "Pivot by queue shows Digital Workplace queue carrying active laptop and partner cases."
+  },
+  "powerpoint": {
+    "deck_id": "PPT-SYN-BOARD-001",
+    "outline_slides": [
+      "Title — Weekly operational summary",
+      "Service operations KPIs",
+      "Supply chain and approvals",
+      "Security incidents",
+      "Actions and decisions",
+      "Appendix — source references"
+    ],
+    "speaker_notes_stub": "KPI values sourced from M4 canonical calculator — not generative estimates."
+  },
+  "copilot_chat": {
+    "sample_query": "policy document"
+  }
+}

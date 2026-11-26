@@ -1,0 +1,56 @@
+{
+  "alerts": [
+    {
+      "alert_id": "ALERT-SYN-E01-MAIL",
+      "title": "Suspicious outbound mail pattern",
+      "source_product": "defender_for_office_365",
+      "severity_raw": "high",
+      "category": "phishing",
+      "created_at": "2026-11-14T06:05:00+00:00",
+      "entity_refs": ["STAFF-SYN-00007"],
+      "incident_id": "INC-SYN-00077",
+      "synthetic": true
+    },
+    {
+      "alert_id": "ALERT-SYN-E02-IDENTITY",
+      "title": "Impossible travel sign-in",
+      "source_product": "defender_for_identity",
+      "severity_raw": "medium",
+      "category": "compromised_identity",
+      "created_at": "2026-11-14T06:12:00+00:00",
+      "entity_refs": ["STAFF-SYN-00007", "entra-STAFF-SYN-00007"],
+      "incident_id": "INC-SYN-00077",
+      "synthetic": true
+    },
+    {
+      "alert_id": "ALERT-SYN-E03-ENDPOINT",
+      "title": "Malware behaviour on clinical laptop",
+      "source_product": "defender_for_endpoint",
+      "severity_raw": "high",
+      "category": "endpoint_malware",
+      "created_at": "2026-11-14T06:18:00+00:00",
+      "entity_refs": ["DEV-SYN-00007"],
+      "incident_id": "INC-SYN-00077",
+      "synthetic": true
+    },
+    {
+      "alert_id": "ALERT-SYN-MCAS-01",
+      "title": "Unusual cloud app consent",
+      "source_product": "defender_for_cloud_apps",
+      "severity_raw": "low",
+      "category": "oauth_consent",
+      "created_at": "2026-11-13T14:00:00+00:00",
+      "entity_refs": ["STAFF-SYN-00011"],
+      "incident_id": null,
+      "synthetic": true
+    }
+  ],
+  "product_responsibilities": {
+    "defender_xdr": "Unified incident correlation, cross-workload hunting, automated investigation orchestration",
+    "defender_for_endpoint": "Device isolation, AV, attack surface reduction, device-risk signals",
+    "defender_for_office_365": "Email and collaboration threat protection, Safe Links and Safe Attachments",
+    "defender_for_identity": "On-premises AD sign-in anomalies and lateral movement detection",
+    "defender_for_cloud_apps": "SaaS shadow IT, OAuth consent and session control"
+  },
+  "synthetic": true
+}

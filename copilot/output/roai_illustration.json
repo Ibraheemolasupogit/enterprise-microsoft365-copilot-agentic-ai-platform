@@ -1,0 +1,107 @@
+{
+  "assumption_validation_errors": [],
+  "assumptions": {
+    "adoption_champion_hours_per_month": 40,
+    "blended_hourly_rate_gbp": null,
+    "champion_hourly_rate_gbp": 45.0,
+    "copilot_licence_cost_per_seat_month_gbp": 30.0,
+    "estimated_hours_saved_per_user_month": null,
+    "months": 6,
+    "pilot_seats": 7,
+    "training_cost_one_off_gbp": 5000.0
+  },
+  "disclaimer": "Illustrative only \u2014 realised ROAI is null until genuine pilot outcomes exist.",
+  "estimated_benefit_gbp": null,
+  "estimated_roai": null,
+  "evaluation_contract": {
+    "baseline_tasks": [
+      {
+        "description": "Locate current infection prevention policy and summarise obligations",
+        "id": "TASK-POLICY-FIND",
+        "process_id": "PROC-POLICY",
+        "use_case_id": "UC-KNOWLEDGE-DISCOVERY"
+      },
+      {
+        "description": "Draft weekly operations briefing from synthetic inbox and deck inputs",
+        "id": "TASK-EXEC-BRIEF",
+        "process_id": "PROC-EXEC",
+        "use_case_id": "UC-PPT-BOARD"
+      },
+      {
+        "description": "Summarise synthetic governance meeting and extract actions",
+        "id": "TASK-TEAMS-RECAP",
+        "process_id": "PROC-EXEC",
+        "use_case_id": "UC-TEAMS-MEETING"
+      }
+    ],
+    "metrics": [
+      {
+        "baseline_source": "value_baseline",
+        "id": "METRIC-TASK-TIME",
+        "measured": false,
+        "name": "Task completion time",
+        "unit": "minutes"
+      },
+      {
+        "id": "METRIC-OUTPUT-ACCURACY",
+        "measured": false,
+        "name": "Output accuracy",
+        "unit": "score_0_5"
+      },
+      {
+        "id": "METRIC-GROUNDING",
+        "measured": false,
+        "name": "Grounding and source attribution",
+        "unit": "percent_cited"
+      },
+      {
+        "id": "METRIC-CORRECTION",
+        "measured": false,
+        "name": "Correction effort",
+        "unit": "edits_per_output"
+      },
+      {
+        "id": "METRIC-SATISFACTION",
+        "measured": false,
+        "name": "User satisfaction",
+        "unit": "score_1_5"
+      },
+      {
+        "id": "METRIC-TASK-SUCCESS",
+        "measured": false,
+        "name": "Task success",
+        "unit": "percent"
+      },
+      {
+        "id": "METRIC-ADOPTION",
+        "measured": false,
+        "name": "Adoption",
+        "unit": "active_days_per_week"
+      },
+      {
+        "id": "METRIC-SEC-INCIDENT",
+        "measured": false,
+        "name": "Security incidents",
+        "unit": "count"
+      },
+      {
+        "id": "METRIC-COST-PER-TASK",
+        "measured": false,
+        "name": "Cost per completed task",
+        "unit": "currency_gbp"
+      }
+    ]
+  },
+  "evidence_class": "design-only",
+  "productivity_savings_claimed": false,
+  "realised_benefit_gbp": null,
+  "realised_roai": null,
+  "sensitivity_analysis": {},
+  "synthetic": true,
+  "tco": {
+    "adoption_champion_cost_gbp": 10800.0,
+    "licence_cost_total_gbp": 1260.0,
+    "total_tco_gbp": 17060.0,
+    "training_cost_gbp": 5000.0
+  }
+}

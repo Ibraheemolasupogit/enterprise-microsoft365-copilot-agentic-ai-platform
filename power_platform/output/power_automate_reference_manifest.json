@@ -1,0 +1,18 @@
+{
+  "disclaimer": "Reference Power Automate designs \u2014 not genuine exported cloud flows.",
+  "flow_references": [
+    "power_platform/reference/automate/it-service-request-submission.reference.json",
+    "power_platform/reference/automate/procurement-requisition-submission.reference.json",
+    "power_platform/reference/automate/human-approval-routing.reference.json",
+    "power_platform/reference/automate/approval-escalation-expiry.reference.json",
+    "power_platform/reference/automate/workflow-failure-recovery.reference.json",
+    "power_platform/reference/automate/dynamics-365-integration.reference.json"
+  ],
+  "milestone": "M13",
+  "official_export_validated": false,
+  "power_apps_references": [
+    "power_platform/reference/power_apps/request-submission-app.design.json",
+    "power_platform/reference/power_apps/approval-interface.design.json"
+  ],
+  "synthetic": true
+}

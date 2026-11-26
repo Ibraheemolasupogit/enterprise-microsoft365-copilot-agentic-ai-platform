@@ -1,0 +1,10 @@
+{
+  "synthetic": true,
+  "disclaimer": "Representative approval canvas — not deployed.",
+  "display_name": "NOVA Approvals",
+  "screens": [
+    {"name": "PendingApprovals", "data_source": "nova_approvalrequest", "filter": "status=pending"},
+    {"name": "Decision", "actions": ["Approve", "Reject", "RequestInformation"]}
+  ],
+  "security": "User context only — no elevation via embedded connectors"
+}

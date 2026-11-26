@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "synthetic": true,
+  "disclaimer": "Baseline tasks for pilot evaluation design — no live pilot outcomes recorded.",
+  "metrics": [
+    {
+      "id": "METRIC-TASK-TIME",
+      "name": "Task completion time",
+      "unit": "minutes",
+      "baseline_source": "value_baseline",
+      "measured": false
+    },
+    {
+      "id": "METRIC-OUTPUT-ACCURACY",
+      "name": "Output accuracy",
+      "unit": "score_0_5",
+      "measured": false
+    },
+    {
+      "id": "METRIC-GROUNDING",
+      "name": "Grounding and source attribution",
+      "unit": "percent_cited",
+      "measured": false
+    },
+    {
+      "id": "METRIC-CORRECTION",
+      "name": "Correction effort",
+      "unit": "edits_per_output",
+      "measured": false
+    },
+    {
+      "id": "METRIC-SATISFACTION",
+      "name": "User satisfaction",
+      "unit": "score_1_5",
+      "measured": false
+    },
+    {
+      "id": "METRIC-TASK-SUCCESS",
+      "name": "Task success",
+      "unit": "percent",
+      "measured": false
+    },
+    {
+      "id": "METRIC-ADOPTION",
+      "name": "Adoption",
+      "unit": "active_days_per_week",
+      "measured": false
+    },
+    {
+      "id": "METRIC-SEC-INCIDENT",
+      "name": "Security incidents",
+      "unit": "count",
+      "measured": false
+    },
+    {
+      "id": "METRIC-COST-PER-TASK",
+      "name": "Cost per completed task",
+      "unit": "currency_gbp",
+      "measured": false
+    }
+  ],
+  "baseline_tasks": [
+    {
+      "id": "TASK-POLICY-FIND",
+      "description": "Locate current infection prevention policy and summarise obligations",
+      "use_case_id": "UC-KNOWLEDGE-DISCOVERY",
+      "process_id": "PROC-POLICY"
+    },
+    {
+      "id": "TASK-EXEC-BRIEF",
+      "description": "Draft weekly operations briefing from synthetic inbox and deck inputs",
+      "use_case_id": "UC-PPT-BOARD",
+      "process_id": "PROC-EXEC"
+    },
+    {
+      "id": "TASK-TEAMS-RECAP",
+      "description": "Summarise synthetic governance meeting and extract actions",
+      "use_case_id": "UC-TEAMS-MEETING",
+      "process_id": "PROC-EXEC"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "personas_id": "NOVA-KNOWLEDGE-AGENT-PERSONAS-001",
+  "synthetic": true,
+  "agent_id": "AGENT-SYN-KNOWLEDGE",
+  "personas": [
+    {
+      "persona_key": "ordinary_employee",
+      "employee_id": "STAFF-SYN-00001",
+      "entra_object_id_synthetic": "entra-STAFF-SYN-00001",
+      "role_id": "ROLE-EMPLOYEE",
+      "department": "corporate_services"
+    },
+    {
+      "persona_key": "clinical_employee",
+      "employee_id": "STAFF-SYN-00007",
+      "entra_object_id_synthetic": "entra-STAFF-SYN-00007",
+      "role_id": "ROLE-EMPLOYEE",
+      "department": "clinical_operations"
+    },
+    {
+      "persona_key": "hr_specialist",
+      "employee_id": "STAFF-SYN-00002",
+      "entra_object_id_synthetic": "entra-STAFF-SYN-00002",
+      "role_id": "ROLE-EMPLOYEE",
+      "department": "human_resources"
+    },
+    {
+      "persona_key": "endpoint_reader",
+      "employee_id": "STAFF-SYN-00004",
+      "entra_object_id_synthetic": "entra-STAFF-SYN-00004",
+      "role_id": "ROLE-ENDPOINT-READER",
+      "department": "it_operations"
+    },
+    {
+      "persona_key": "it_support",
+      "employee_id": "STAFF-SYN-00003",
+      "entra_object_id_synthetic": "entra-STAFF-SYN-00003",
+      "role_id": "ROLE-HELPDESK"
+    },
+    {
+      "persona_key": "administrator",
+      "employee_id": "STAFF-SYN-00008",
+      "entra_object_id_synthetic": "entra-STAFF-SYN-00008",
+      "role_id": "ROLE-GLOBAL-ADMIN",
+      "pim_activation_required": true
+    },
+    {
+      "persona_key": "ig_reviewer",
+      "employee_id": "STAFF-SYN-00006",
+      "entra_object_id_synthetic": "entra-STAFF-SYN-00006",
+      "role_id": "ROLE-IG-REVIEWER"
+    },
+    {
+      "persona_key": "external_partner",
+      "guest_identity_id": "GUEST-SYN-PARTNER-001",
+      "role_id": "ROLE-GUEST-PARTNER"
+    }
+  ]
+}

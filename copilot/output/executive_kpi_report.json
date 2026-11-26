@@ -1,0 +1,106 @@
+{
+  "aggregate_missing_evidence": [
+    "ESCALATION_RESOLUTION_STATUS_NOT_IN_CANONICAL",
+    "SUPPLIER_INVOICE_HISTORY_EMPTY"
+  ],
+  "kpis": [
+    {
+      "formula": "count(service_cases where status in active,in_progress)",
+      "kpi_id": "KPI-ACTIVE-CASES",
+      "missing_evidence": [],
+      "name": "Active service cases",
+      "source_refs": [
+        "CASE-SYN-LAPTOP-001",
+        "CASE-SYN-PARTNER-001"
+      ],
+      "unit": "count",
+      "value": 2
+    },
+    {
+      "formula": "count(security_incidents where status not closed)",
+      "kpi_id": "KPI-OPEN-INCIDENTS",
+      "missing_evidence": [],
+      "name": "Open security incidents",
+      "source_refs": [
+        "INC-SYN-00077"
+      ],
+      "unit": "count",
+      "value": 1
+    },
+    {
+      "formula": "count(approval_requests where status=pending)",
+      "kpi_id": "KPI-PENDING-APPROVALS",
+      "missing_evidence": [],
+      "name": "Pending approval requests",
+      "source_refs": [
+        "APR-SYN-001"
+      ],
+      "unit": "count",
+      "value": 1
+    },
+    {
+      "formula": "sum(purchase_orders.amount_gbp where status=pending_approval)",
+      "kpi_id": "KPI-PENDING-PO-GBP",
+      "missing_evidence": [],
+      "name": "Pending purchase order value",
+      "source_refs": [
+        "PO-SYN-001"
+      ],
+      "unit": "GBP",
+      "value": 2400.0
+    },
+    {
+      "formula": "sum(purchase_requisitions.quantity where status=submitted)",
+      "kpi_id": "KPI-REQ-QTY",
+      "missing_evidence": [],
+      "name": "Submitted requisition quantity (units)",
+      "source_refs": [
+        "REQ-SYN-001"
+      ],
+      "unit": "units",
+      "value": 2
+    },
+    {
+      "formula": "sum(stock_levels.quantity)",
+      "kpi_id": "KPI-STOCK-QTY",
+      "missing_evidence": [
+        "SUPPLIER_INVOICE_HISTORY_EMPTY"
+      ],
+      "name": "Stock on hand (all items)",
+      "source_refs": [
+        "STK-SYN-0001"
+      ],
+      "unit": "units",
+      "value": 3
+    },
+    {
+      "formula": "count(cases where elapsed_hours >= 0.75 * sla.target_hours)",
+      "kpi_id": "KPI-SLA-AT-RISK",
+      "missing_evidence": [],
+      "name": "Cases at SLA risk (>=75% of target elapsed)",
+      "source_refs": [
+        "CASE-SYN-LAPTOP-001",
+        "CASE-SYN-PARTNER-001"
+      ],
+      "unit": "count",
+      "value": 2
+    },
+    {
+      "formula": "count(case_escalations)",
+      "kpi_id": "KPI-OPEN-ESCALATIONS",
+      "missing_evidence": [
+        "ESCALATION_RESOLUTION_STATUS_NOT_IN_CANONICAL"
+      ],
+      "name": "Recorded case escalations",
+      "source_refs": [
+        "ESC-SYN-00001"
+      ],
+      "unit": "count",
+      "value": 1
+    }
+  ],
+  "live_copilot_executed": false,
+  "report_pack_id": "RPT-SYN-EXEC-001",
+  "scenario_now_utc": "2026-11-15T12:00:00+00:00",
+  "synthetic": true
+}

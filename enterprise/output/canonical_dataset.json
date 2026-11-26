@@ -1,0 +1,2763 @@
+{
+  "agent_governance": {
+    "agent_definitions": [
+      {
+        "agent_id": "AGENT-SYN-KNOWLEDGE",
+        "name": "Policy Knowledge Assistant (planned)",
+        "owner_persona_id": "P-IG-01",
+        "status": "design_only",
+        "synthetic": true,
+        "technical_owner_persona_id": "P-ARC-01"
+      },
+      {
+        "agent_id": "AGENT-SYN-OPS",
+        "name": "Operations Concierge (planned)",
+        "owner_persona_id": "P-OPS-01",
+        "status": "design_only",
+        "synthetic": true,
+        "technical_owner_persona_id": "P-ADM-01"
+      }
+    ],
+    "agent_executions": [
+      {
+        "agent_id": "AGENT-SYN-OPS",
+        "correlation_id": "CORR-SYN-00001",
+        "execution_id": "EXEC-SYN-00001",
+        "initiated_at": "2026-11-13T14:00:00+00:00",
+        "status": "awaiting_human_approval",
+        "synthetic": true
+      }
+    ],
+    "agent_tool_invocations": [
+      {
+        "execution_id": "EXEC-SYN-00001",
+        "invocation_id": "TOOL-SYN-00001",
+        "mutating": false,
+        "synthetic": true,
+        "tool_name": "graph_read_service_case"
+      }
+    ],
+    "audit_events": [
+      {
+        "actor_persona_id": "P-OPS-01",
+        "audit_id": "AUDIT-SYN-00001",
+        "correlation_id": "CORR-SYN-00001",
+        "event_type": "agent_tool_invocation",
+        "occurred_at": "2026-11-13T14:00:01+00:00",
+        "synthetic": true
+      }
+    ]
+  },
+  "digital_workplace": {
+    "application_access_requests": [
+      {
+        "applications": [
+          "Microsoft 365",
+          "Teams",
+          "SharePoint"
+        ],
+        "employee_id": "STAFF-SYN-00048",
+        "request_id": "AAR-SYN-ONBOARD-001",
+        "status": "fulfilled",
+        "synthetic": true
+      }
+    ],
+    "devices": [
+      {
+        "compliance_state": "compliant",
+        "device_id": "DEV-SYN-00001",
+        "employee_id": "STAFF-SYN-00002",
+        "managed_by_intune": true,
+        "platform": "Windows",
+        "site_id": "SITE-SYN-04",
+        "synthetic": true
+      },
+      {
+        "compliance_state": "compliant",
+        "device_id": "DEV-SYN-00002",
+        "employee_id": "STAFF-SYN-00003",
+        "managed_by_intune": true,
+        "platform": "Windows",
+        "site_id": "SITE-SYN-05",
+        "synthetic": true
+      },
+      {
+        "compliance_state": "compliant",
+        "device_id": "DEV-SYN-00003",
+        "employee_id": "STAFF-SYN-00004",
+        "managed_by_intune": true,
+        "platform": "Windows",
+        "site_id": "SITE-SYN-01",
+        "synthetic": true
+      },
+      {
+        "compliance_state": "non_compliant",
+        "device_id": "DEV-SYN-00004",
+        "employee_id": "STAFF-SYN-00005",
+        "managed_by_intune": true,
+        "platform": "Windows",
+        "site_id": "SITE-SYN-02",
+        "synthetic": true
+      },
+      {
+        "compliance_state": "compliant",
+        "device_id": "DEV-SYN-00005",
+        "employee_id": "STAFF-SYN-00006",
+        "managed_by_intune": true,
+        "platform": "Windows",
+        "site_id": "SITE-SYN-03",
+        "synthetic": true
+      },
+      {
+        "compliance_state": "compliant",
+        "device_id": "DEV-SYN-00006",
+        "employee_id": "STAFF-SYN-00007",
+        "managed_by_intune": false,
+        "platform": "Windows",
+        "site_id": "SITE-SYN-04",
+        "synthetic": true
+      },
+      {
+        "compliance_state": "non_compliant",
+        "device_id": "DEV-SYN-00007",
+        "employee_id": "STAFF-SYN-00007",
+        "managed_by_intune": true,
+        "platform": "iOS",
+        "site_id": "SITE-SYN-02",
+        "synthetic": true
+      },
+      {
+        "compliance_state": "non_compliant",
+        "device_id": "DEV-SYN-00008",
+        "employee_id": "STAFF-SYN-00009",
+        "managed_by_intune": true,
+        "platform": "Windows",
+        "site_id": "SITE-SYN-03",
+        "synthetic": true
+      },
+      {
+        "compliance_state": "compliant",
+        "device_id": "DEV-SYN-00009",
+        "employee_id": "STAFF-SYN-00010",
+        "managed_by_intune": true,
+        "platform": "Windows",
+        "site_id": "SITE-SYN-04",
+        "synthetic": true
+      },
+      {
+        "compliance_state": "compliant",
+        "device_id": "DEV-SYN-00010",
+        "employee_id": "STAFF-SYN-00011",
+        "managed_by_intune": true,
+        "platform": "Windows",
+        "site_id": "SITE-SYN-05",
+        "synthetic": true
+      },
+      {
+        "compliance_state": "compliant",
+        "device_id": "DEV-SYN-00011",
+        "employee_id": "STAFF-SYN-00012",
+        "managed_by_intune": true,
+        "platform": "Windows",
+        "site_id": "SITE-SYN-01",
+        "synthetic": true
+      },
+      {
+        "compliance_state": "non_compliant",
+        "device_id": "DEV-SYN-00012",
+        "employee_id": "STAFF-SYN-00013",
+        "managed_by_intune": false,
+        "platform": "Windows",
+        "site_id": "SITE-SYN-02",
+        "synthetic": true
+      },
+      {
+        "compliance_state": "compliant",
+        "device_id": "DEV-SYN-00013",
+        "employee_id": "STAFF-SYN-00014",
+        "managed_by_intune": true,
+        "platform": "Windows",
+        "site_id": "SITE-SYN-03",
+        "synthetic": true
+      },
+      {
+        "compliance_state": "compliant",
+        "device_id": "DEV-SYN-00014",
+        "employee_id": "STAFF-SYN-00015",
+        "managed_by_intune": true,
+        "platform": "iOS",
+        "site_id": "SITE-SYN-04",
+        "synthetic": true
+      },
+      {
+        "compliance_state": "compliant",
+        "device_id": "DEV-SYN-00015",
+        "employee_id": "STAFF-SYN-00016",
+        "managed_by_intune": true,
+        "platform": "Windows",
+        "site_id": "SITE-SYN-02",
+        "synthetic": true
+      },
+      {
+        "compliance_state": "non_compliant",
+        "device_id": "DEV-SYN-00016",
+        "employee_id": "STAFF-SYN-00017",
+        "managed_by_intune": true,
+        "platform": "Windows",
+        "site_id": "SITE-SYN-03",
+        "synthetic": true
+      },
+      {
+        "compliance_state": "compliant",
+        "device_id": "DEV-SYN-00017",
+        "employee_id": "STAFF-SYN-00018",
+        "managed_by_intune": true,
+        "platform": "Windows",
+        "site_id": "SITE-SYN-04",
+        "synthetic": true
+      },
+      {
+        "compliance_state": "compliant",
+        "device_id": "DEV-SYN-00018",
+        "employee_id": "STAFF-SYN-00019",
+        "managed_by_intune": false,
+        "platform": "Windows",
+        "site_id": "SITE-SYN-05",
+        "synthetic": true
+      },
+      {
+        "compliance_state": "compliant",
+        "device_id": "DEV-SYN-00019",
+        "employee_id": "STAFF-SYN-00020",
+        "managed_by_intune": true,
+        "platform": "Windows",
+        "site_id": "SITE-SYN-01",
+        "synthetic": true
+      },
+      {
+        "compliance_state": "non_compliant",
+        "device_id": "DEV-SYN-00020",
+        "employee_id": "STAFF-SYN-00021",
+        "managed_by_intune": true,
+        "platform": "Windows",
+        "site_id": "SITE-SYN-02",
+        "synthetic": true
+      },
+      {
+        "compliance_state": "compliant",
+        "device_id": "DEV-SYN-00021",
+        "employee_id": "STAFF-SYN-00022",
+        "managed_by_intune": true,
+        "platform": "iOS",
+        "site_id": "SITE-SYN-03",
+        "synthetic": true
+      },
+      {
+        "compliance_state": "compliant",
+        "device_id": "DEV-SYN-00022",
+        "employee_id": "STAFF-SYN-00023",
+        "managed_by_intune": true,
+        "platform": "Windows",
+        "site_id": "SITE-SYN-04",
+        "synthetic": true
+      },
+      {
+        "compliance_state": "compliant",
+        "device_id": "DEV-SYN-00023",
+        "employee_id": "STAFF-SYN-00024",
+        "managed_by_intune": true,
+        "platform": "Windows",
+        "site_id": "SITE-SYN-02",
+        "synthetic": true
+      },
+      {
+        "compliance_state": "non_compliant",
+        "device_id": "DEV-SYN-00024",
+        "employee_id": "STAFF-SYN-00025",
+        "managed_by_intune": false,
+        "platform": "Windows",
+        "site_id": "SITE-SYN-03",
+        "synthetic": true
+      },
+      {
+        "compliance_state": "compliant",
+        "device_id": "DEV-SYN-00025",
+        "employee_id": "STAFF-SYN-00026",
+        "managed_by_intune": true,
+        "platform": "Windows",
+        "site_id": "SITE-SYN-04",
+        "synthetic": true
+      },
+      {
+        "compliance_state": "compliant",
+        "device_id": "DEV-SYN-00026",
+        "employee_id": "STAFF-SYN-00027",
+        "managed_by_intune": true,
+        "platform": "Windows",
+        "site_id": "SITE-SYN-05",
+        "synthetic": true
+      },
+      {
+        "compliance_state": "compliant",
+        "device_id": "DEV-SYN-00027",
+        "employee_id": "STAFF-SYN-00028",
+        "managed_by_intune": true,
+        "platform": "Windows",
+        "site_id": "SITE-SYN-01",
+        "synthetic": true
+      },
+      {
+        "compliance_state": "non_compliant",
+        "device_id": "DEV-SYN-00028",
+        "employee_id": "STAFF-SYN-00029",
+        "managed_by_intune": true,
+        "platform": "iOS",
+        "site_id": "SITE-SYN-02",
+        "synthetic": true
+      },
+      {
+        "compliance_state": "compliant",
+        "device_id": "DEV-SYN-00029",
+        "employee_id": "STAFF-SYN-00030",
+        "managed_by_intune": true,
+        "platform": "Windows",
+        "site_id": "SITE-SYN-03",
+        "synthetic": true
+      },
+      {
+        "compliance_state": "compliant",
+        "device_id": "DEV-SYN-00030",
+        "employee_id": "STAFF-SYN-00031",
+        "managed_by_intune": false,
+        "platform": "Windows",
+        "site_id": "SITE-SYN-04",
+        "synthetic": true
+      },
+      {
+        "compliance_state": "compliant",
+        "device_id": "DEV-SYN-00031",
+        "employee_id": "STAFF-SYN-00032",
+        "managed_by_intune": true,
+        "platform": "Windows",
+        "site_id": "SITE-SYN-02",
+        "synthetic": true
+      },
+      {
+        "compliance_state": "non_compliant",
+        "device_id": "DEV-SYN-00032",
+        "employee_id": "STAFF-SYN-00033",
+        "managed_by_intune": true,
+        "platform": "Windows",
+        "site_id": "SITE-SYN-03",
+        "synthetic": true
+      },
+      {
+        "compliance_state": "compliant",
+        "device_id": "DEV-SYN-00033",
+        "employee_id": "STAFF-SYN-00034",
+        "managed_by_intune": true,
+        "platform": "Windows",
+        "site_id": "SITE-SYN-04",
+        "synthetic": true
+      },
+      {
+        "compliance_state": "compliant",
+        "device_id": "DEV-SYN-00034",
+        "employee_id": "STAFF-SYN-00035",
+        "managed_by_intune": true,
+        "platform": "Windows",
+        "site_id": "SITE-SYN-05",
+        "synthetic": true
+      },
+      {
+        "compliance_state": "compliant",
+        "device_id": "DEV-SYN-00035",
+        "employee_id": "STAFF-SYN-00036",
+        "managed_by_intune": true,
+        "platform": "iOS",
+        "site_id": "SITE-SYN-01",
+        "synthetic": true
+      },
+      {
+        "compliance_state": "non_compliant",
+        "device_id": "DEV-SYN-00036",
+        "employee_id": "STAFF-SYN-00037",
+        "managed_by_intune": false,
+        "platform": "Windows",
+        "site_id": "SITE-SYN-02",
+        "synthetic": true
+      },
+      {
+        "compliance_state": "compliant",
+        "device_id": "DEV-SYN-00037",
+        "employee_id": "STAFF-SYN-00038",
+        "managed_by_intune": true,
+        "platform": "Windows",
+        "site_id": "SITE-SYN-03",
+        "synthetic": true
+      },
+      {
+        "compliance_state": "compliant",
+        "device_id": "DEV-SYN-00038",
+        "employee_id": "STAFF-SYN-00039",
+        "managed_by_intune": true,
+        "platform": "Windows",
+        "site_id": "SITE-SYN-04",
+        "synthetic": true
+      },
+      {
+        "compliance_state": "compliant",
+        "device_id": "DEV-SYN-00039",
+        "employee_id": "STAFF-SYN-00040",
+        "managed_by_intune": true,
+        "platform": "Windows",
+        "site_id": "SITE-SYN-02",
+        "synthetic": true
+      },
+      {
+        "compliance_state": "non_compliant",
+        "device_id": "DEV-SYN-00040",
+        "employee_id": "STAFF-SYN-00041",
+        "managed_by_intune": true,
+        "platform": "Windows",
+        "site_id": "SITE-SYN-03",
+        "synthetic": true
+      },
+      {
+        "compliance_state": "compliant",
+        "device_id": "DEV-SYN-00041",
+        "employee_id": "STAFF-SYN-00042",
+        "managed_by_intune": true,
+        "platform": "Windows",
+        "site_id": "SITE-SYN-04",
+        "synthetic": true
+      },
+      {
+        "compliance_state": "compliant",
+        "device_id": "DEV-SYN-00042",
+        "employee_id": "STAFF-SYN-00043",
+        "managed_by_intune": false,
+        "platform": "iOS",
+        "site_id": "SITE-SYN-05",
+        "synthetic": true
+      },
+      {
+        "compliance_state": "compliant",
+        "device_id": "DEV-SYN-00043",
+        "employee_id": "STAFF-SYN-00044",
+        "managed_by_intune": true,
+        "platform": "Windows",
+        "site_id": "SITE-SYN-01",
+        "synthetic": true
+      },
+      {
+        "compliance_state": "non_compliant",
+        "device_id": "DEV-SYN-00044",
+        "employee_id": "STAFF-SYN-00045",
+        "managed_by_intune": true,
+        "platform": "Windows",
+        "site_id": "SITE-SYN-02",
+        "synthetic": true
+      },
+      {
+        "compliance_state": "compliant",
+        "device_id": "DEV-SYN-00045",
+        "employee_id": "STAFF-SYN-00046",
+        "managed_by_intune": true,
+        "platform": "Windows",
+        "site_id": "SITE-SYN-03",
+        "synthetic": true
+      },
+      {
+        "compliance_state": "compliant",
+        "device_id": "DEV-SYN-00046",
+        "employee_id": "STAFF-SYN-00047",
+        "managed_by_intune": true,
+        "platform": "Windows",
+        "site_id": "SITE-SYN-04",
+        "synthetic": true
+      },
+      {
+        "compliance_state": "compliant",
+        "device_id": "DEV-SYN-00047",
+        "employee_id": "STAFF-SYN-00048",
+        "managed_by_intune": true,
+        "platform": "Windows",
+        "site_id": "SITE-SYN-02",
+        "synthetic": true
+      },
+      {
+        "compliance_state": "non_compliant",
+        "device_id": "DEV-SYN-00048",
+        "employee_id": "STAFF-SYN-00001",
+        "managed_by_intune": false,
+        "platform": "Windows",
+        "site_id": "SITE-SYN-03",
+        "synthetic": true
+      },
+      {
+        "compliance_state": "compliant",
+        "device_id": "DEV-SYN-00049",
+        "employee_id": "STAFF-SYN-00002",
+        "managed_by_intune": true,
+        "platform": "iOS",
+        "site_id": "SITE-SYN-04",
+        "synthetic": true
+      },
+      {
+        "compliance_state": "compliant",
+        "device_id": "DEV-SYN-00050",
+        "employee_id": "STAFF-SYN-00003",
+        "managed_by_intune": true,
+        "platform": "Windows",
+        "site_id": "SITE-SYN-05",
+        "synthetic": true
+      },
+      {
+        "compliance_state": "compliant",
+        "device_id": "DEV-SYN-00051",
+        "employee_id": "STAFF-SYN-00004",
+        "managed_by_intune": true,
+        "platform": "Windows",
+        "site_id": "SITE-SYN-01",
+        "synthetic": true
+      },
+      {
+        "compliance_state": "non_compliant",
+        "device_id": "DEV-SYN-00052",
+        "employee_id": "STAFF-SYN-00005",
+        "managed_by_intune": true,
+        "platform": "Windows",
+        "site_id": "SITE-SYN-02",
+        "synthetic": true
+      }
+    ],
+    "equipment_assets": [
+      {
+        "asset_id": "ASSET-SYN-001",
+        "device_id": "DEV-SYN-00007",
+        "synthetic": true
+      }
+    ],
+    "knowledge_documents": [
+      {
+        "authorised_for_copilot_grounding": true,
+        "document_id": "DOC-SYN-0001",
+        "library_id": "LIB-SYN-GOVERNED",
+        "permissions": [
+          "read"
+        ],
+        "published_version": "v1.1",
+        "sensitivity_label": "confidential",
+        "synthetic": true,
+        "title": "Fictional Policy Document 1"
+      },
+      {
+        "authorised_for_copilot_grounding": true,
+        "document_id": "DOC-SYN-0002",
+        "library_id": "LIB-SYN-GOVERNED",
+        "permissions": [
+          "read"
+        ],
+        "published_version": "v1.2",
+        "sensitivity_label": "highly_confidential",
+        "synthetic": true,
+        "title": "Fictional Policy Document 2"
+      },
+      {
+        "authorised_for_copilot_grounding": true,
+        "document_id": "DOC-SYN-0003",
+        "library_id": "LIB-SYN-GOVERNED",
+        "permissions": [
+          "read"
+        ],
+        "published_version": "v1.3",
+        "sensitivity_label": "public",
+        "synthetic": true,
+        "title": "Fictional Policy Document 3"
+      },
+      {
+        "authorised_for_copilot_grounding": true,
+        "document_id": "DOC-SYN-0004",
+        "library_id": "LIB-SYN-GOVERNED",
+        "permissions": [
+          "read"
+        ],
+        "published_version": "v1.4",
+        "sensitivity_label": "internal",
+        "synthetic": true,
+        "title": "Fictional Policy Document 4"
+      },
+      {
+        "authorised_for_copilot_grounding": true,
+        "document_id": "DOC-SYN-0005",
+        "library_id": "LIB-SYN-GOVERNED",
+        "permissions": [
+          "read"
+        ],
+        "published_version": "v1.5",
+        "sensitivity_label": "confidential",
+        "synthetic": true,
+        "title": "Fictional Policy Document 5"
+      },
+      {
+        "authorised_for_copilot_grounding": true,
+        "document_id": "DOC-SYN-0006",
+        "library_id": "LIB-SYN-GOVERNED",
+        "permissions": [
+          "read"
+        ],
+        "published_version": "v1.6",
+        "sensitivity_label": "highly_confidential",
+        "synthetic": true,
+        "title": "Fictional Policy Document 6"
+      },
+      {
+        "authorised_for_copilot_grounding": false,
+        "document_id": "DOC-SYN-0007",
+        "library_id": "LIB-SYN-DEPT",
+        "permissions": [
+          "read",
+          "everyone_link"
+        ],
+        "published_version": "v1.7",
+        "sensitivity_label": "public",
+        "synthetic": true,
+        "title": "Fictional Policy Document 7"
+      },
+      {
+        "authorised_for_copilot_grounding": false,
+        "document_id": "DOC-SYN-0008",
+        "library_id": "LIB-SYN-DEPT",
+        "permissions": [
+          "read",
+          "everyone_link"
+        ],
+        "published_version": "v1.8",
+        "sensitivity_label": "internal",
+        "synthetic": true,
+        "title": "Fictional Policy Document 8"
+      },
+      {
+        "authorised_for_copilot_grounding": false,
+        "document_id": "DOC-SYN-0009",
+        "library_id": "LIB-SYN-DEPT",
+        "permissions": [
+          "read",
+          "everyone_link"
+        ],
+        "published_version": "v1.9",
+        "sensitivity_label": "confidential",
+        "synthetic": true,
+        "title": "Fictional Policy Document 9"
+      },
+      {
+        "authorised_for_copilot_grounding": false,
+        "document_id": "DOC-SYN-0010",
+        "library_id": "LIB-SYN-DEPT",
+        "permissions": [
+          "read",
+          "everyone_link"
+        ],
+        "published_version": "v1.10",
+        "sensitivity_label": "highly_confidential",
+        "synthetic": true,
+        "title": "Fictional Policy Document 10"
+      },
+      {
+        "authorised_for_copilot_grounding": false,
+        "document_id": "DOC-SYN-0011",
+        "library_id": "LIB-SYN-DEPT",
+        "permissions": [
+          "read",
+          "everyone_link"
+        ],
+        "published_version": "v1.11",
+        "sensitivity_label": "public",
+        "synthetic": true,
+        "title": "Fictional Policy Document 11"
+      },
+      {
+        "authorised_for_copilot_grounding": false,
+        "document_id": "DOC-SYN-0012",
+        "library_id": "LIB-SYN-DEPT",
+        "permissions": [
+          "read",
+          "everyone_link"
+        ],
+        "published_version": "v1.12",
+        "sensitivity_label": "internal",
+        "synthetic": true,
+        "title": "Fictional Policy Document 12"
+      },
+      {
+        "authorised_for_copilot_grounding": false,
+        "document_id": "DOC-SYN-0013",
+        "library_id": "LIB-SYN-DEPT",
+        "permissions": [
+          "read",
+          "everyone_link"
+        ],
+        "published_version": "v1.13",
+        "sensitivity_label": "confidential",
+        "synthetic": true,
+        "title": "Fictional Policy Document 13"
+      },
+      {
+        "authorised_for_copilot_grounding": false,
+        "document_id": "DOC-SYN-0014",
+        "library_id": "LIB-SYN-DEPT",
+        "permissions": [
+          "read",
+          "everyone_link"
+        ],
+        "published_version": "v1.14",
+        "sensitivity_label": "highly_confidential",
+        "synthetic": true,
+        "title": "Fictional Policy Document 14"
+      },
+      {
+        "authorised_for_copilot_grounding": false,
+        "document_id": "DOC-SYN-0015",
+        "library_id": "LIB-SYN-DEPT",
+        "permissions": [
+          "read",
+          "everyone_link"
+        ],
+        "published_version": "v1.15",
+        "sensitivity_label": "public",
+        "synthetic": true,
+        "title": "Fictional Policy Document 15"
+      },
+      {
+        "authorised_for_copilot_grounding": false,
+        "document_id": "DOC-SYN-0016",
+        "library_id": "LIB-SYN-DEPT",
+        "permissions": [
+          "read",
+          "everyone_link"
+        ],
+        "published_version": "v1.16",
+        "sensitivity_label": "internal",
+        "synthetic": true,
+        "title": "Fictional Policy Document 16"
+      },
+      {
+        "authorised_for_copilot_grounding": false,
+        "document_id": "DOC-SYN-0017",
+        "library_id": "LIB-SYN-DEPT",
+        "permissions": [
+          "read",
+          "everyone_link"
+        ],
+        "published_version": "v1.17",
+        "sensitivity_label": "confidential",
+        "synthetic": true,
+        "title": "Fictional Policy Document 17"
+      },
+      {
+        "authorised_for_copilot_grounding": false,
+        "document_id": "DOC-SYN-0018",
+        "library_id": "LIB-SYN-DEPT",
+        "permissions": [
+          "read",
+          "everyone_link"
+        ],
+        "published_version": "v1.18",
+        "sensitivity_label": "highly_confidential",
+        "synthetic": true,
+        "title": "Fictional Policy Document 18"
+      }
+    ],
+    "sharepoint_resources": [
+      {
+        "resource_id": "SPO-SYN-IG-HUB",
+        "resource_type": "site",
+        "sensitivity_default": "internal",
+        "synthetic": true,
+        "url_path": "/sites/governed-knowledge"
+      },
+      {
+        "parent_id": "SPO-SYN-IG-HUB",
+        "resource_id": "LIB-SYN-GOVERNED",
+        "resource_type": "library",
+        "synthetic": true
+      }
+    ],
+    "teams_workspaces": [
+      {
+        "display_name": "Operations Coordination",
+        "synthetic": true,
+        "team_id": "TEAM-SYN-OPS"
+      },
+      {
+        "display_name": "IG Working Group",
+        "synthetic": true,
+        "team_id": "TEAM-SYN-IG"
+      }
+    ]
+  },
+  "external_integration": {
+    "cross_platform_mappings": [
+      {
+        "dynamics_partner_id": "PARTNER-SYN-001",
+        "mapping_id": "MAP-SYN-001",
+        "salesforce_account_id": "SF-ACC-SYN-001",
+        "sync_status": "synthetic_csv_pattern",
+        "synthetic": true
+      }
+    ],
+    "partner_organisations": [
+      {
+        "name": "Fictional Partner HealthTech",
+        "partner_id": "PARTNER-SYN-001",
+        "synthetic": true
+      }
+    ],
+    "salesforce_accounts": [
+      {
+        "name": "Fictional Partner HealthTech",
+        "sf_account_id": "SF-ACC-SYN-001",
+        "synthetic": true
+      }
+    ],
+    "salesforce_contacts": [
+      {
+        "name": "Alex Synthetic",
+        "sf_account_id": "SF-ACC-SYN-001",
+        "sf_contact_id": "SF-CON-SYN-001",
+        "synthetic": true
+      }
+    ]
+  },
+  "identity": {
+    "entra_groups": [
+      {
+        "display_name": "All Staff",
+        "group_id": "GRP-SYN-M365-ALL-STAFF",
+        "group_type": "security"
+      },
+      {
+        "display_name": "Copilot Pilot Cohort",
+        "group_id": "GRP-SYN-COPILOT-PILOT",
+        "group_type": "security"
+      },
+      {
+        "display_name": "IG Reviewers",
+        "group_id": "GRP-SYN-IG-REVIEW",
+        "group_type": "security"
+      },
+      {
+        "display_name": "Field Engineers",
+        "group_id": "GRP-SYN-FIELD-ENG",
+        "group_type": "security"
+      }
+    ],
+    "entra_users": [
+      {
+        "account_enabled": true,
+        "employee_id": "STAFF-SYN-00001",
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00001",
+        "mfa_registered": true,
+        "synthetic": true,
+        "user_principal_name": "synthetic1@novahealthcare.example"
+      },
+      {
+        "account_enabled": true,
+        "employee_id": "STAFF-SYN-00002",
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00002",
+        "mfa_registered": true,
+        "synthetic": true,
+        "user_principal_name": "synthetic2@novahealthcare.example"
+      },
+      {
+        "account_enabled": true,
+        "employee_id": "STAFF-SYN-00003",
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00003",
+        "mfa_registered": false,
+        "synthetic": true,
+        "user_principal_name": "synthetic3@novahealthcare.example"
+      },
+      {
+        "account_enabled": true,
+        "employee_id": "STAFF-SYN-00004",
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00004",
+        "mfa_registered": true,
+        "synthetic": true,
+        "user_principal_name": "synthetic4@novahealthcare.example"
+      },
+      {
+        "account_enabled": true,
+        "employee_id": "STAFF-SYN-00005",
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00005",
+        "mfa_registered": true,
+        "synthetic": true,
+        "user_principal_name": "synthetic5@novahealthcare.example"
+      },
+      {
+        "account_enabled": true,
+        "employee_id": "STAFF-SYN-00006",
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00006",
+        "mfa_registered": false,
+        "synthetic": true,
+        "user_principal_name": "synthetic6@novahealthcare.example"
+      },
+      {
+        "account_enabled": true,
+        "employee_id": "STAFF-SYN-00007",
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00007",
+        "mfa_registered": true,
+        "synthetic": true,
+        "user_principal_name": "synthetic7@novahealthcare.example"
+      },
+      {
+        "account_enabled": true,
+        "employee_id": "STAFF-SYN-00008",
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00008",
+        "mfa_registered": true,
+        "synthetic": true,
+        "user_principal_name": "synthetic8@novahealthcare.example"
+      },
+      {
+        "account_enabled": true,
+        "employee_id": "STAFF-SYN-00009",
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00009",
+        "mfa_registered": false,
+        "synthetic": true,
+        "user_principal_name": "synthetic9@novahealthcare.example"
+      },
+      {
+        "account_enabled": true,
+        "employee_id": "STAFF-SYN-00010",
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00010",
+        "mfa_registered": true,
+        "synthetic": true,
+        "user_principal_name": "synthetic10@novahealthcare.example"
+      },
+      {
+        "account_enabled": true,
+        "employee_id": "STAFF-SYN-00011",
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00011",
+        "mfa_registered": true,
+        "synthetic": true,
+        "user_principal_name": "synthetic11@novahealthcare.example"
+      },
+      {
+        "account_enabled": true,
+        "employee_id": "STAFF-SYN-00012",
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00012",
+        "mfa_registered": false,
+        "synthetic": true,
+        "user_principal_name": "synthetic12@novahealthcare.example"
+      },
+      {
+        "account_enabled": true,
+        "employee_id": "STAFF-SYN-00013",
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00013",
+        "mfa_registered": true,
+        "synthetic": true,
+        "user_principal_name": "synthetic13@novahealthcare.example"
+      },
+      {
+        "account_enabled": true,
+        "employee_id": "STAFF-SYN-00014",
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00014",
+        "mfa_registered": true,
+        "synthetic": true,
+        "user_principal_name": "synthetic14@novahealthcare.example"
+      },
+      {
+        "account_enabled": true,
+        "employee_id": "STAFF-SYN-00015",
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00015",
+        "mfa_registered": false,
+        "synthetic": true,
+        "user_principal_name": "synthetic15@novahealthcare.example"
+      },
+      {
+        "account_enabled": true,
+        "employee_id": "STAFF-SYN-00016",
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00016",
+        "mfa_registered": true,
+        "synthetic": true,
+        "user_principal_name": "synthetic16@novahealthcare.example"
+      },
+      {
+        "account_enabled": true,
+        "employee_id": "STAFF-SYN-00017",
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00017",
+        "mfa_registered": true,
+        "synthetic": true,
+        "user_principal_name": "synthetic17@novahealthcare.example"
+      },
+      {
+        "account_enabled": true,
+        "employee_id": "STAFF-SYN-00018",
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00018",
+        "mfa_registered": false,
+        "synthetic": true,
+        "user_principal_name": "synthetic18@novahealthcare.example"
+      },
+      {
+        "account_enabled": true,
+        "employee_id": "STAFF-SYN-00019",
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00019",
+        "mfa_registered": true,
+        "synthetic": true,
+        "user_principal_name": "synthetic19@novahealthcare.example"
+      },
+      {
+        "account_enabled": true,
+        "employee_id": "STAFF-SYN-00020",
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00020",
+        "mfa_registered": true,
+        "synthetic": true,
+        "user_principal_name": "synthetic20@novahealthcare.example"
+      },
+      {
+        "account_enabled": true,
+        "employee_id": "STAFF-SYN-00021",
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00021",
+        "mfa_registered": false,
+        "synthetic": true,
+        "user_principal_name": "synthetic21@novahealthcare.example"
+      },
+      {
+        "account_enabled": true,
+        "employee_id": "STAFF-SYN-00022",
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00022",
+        "mfa_registered": true,
+        "synthetic": true,
+        "user_principal_name": "synthetic22@novahealthcare.example"
+      },
+      {
+        "account_enabled": true,
+        "employee_id": "STAFF-SYN-00023",
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00023",
+        "mfa_registered": true,
+        "synthetic": true,
+        "user_principal_name": "synthetic23@novahealthcare.example"
+      },
+      {
+        "account_enabled": true,
+        "employee_id": "STAFF-SYN-00024",
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00024",
+        "mfa_registered": false,
+        "synthetic": true,
+        "user_principal_name": "synthetic24@novahealthcare.example"
+      },
+      {
+        "account_enabled": true,
+        "employee_id": "STAFF-SYN-00025",
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00025",
+        "mfa_registered": true,
+        "synthetic": true,
+        "user_principal_name": "synthetic25@novahealthcare.example"
+      },
+      {
+        "account_enabled": true,
+        "employee_id": "STAFF-SYN-00026",
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00026",
+        "mfa_registered": true,
+        "synthetic": true,
+        "user_principal_name": "synthetic26@novahealthcare.example"
+      },
+      {
+        "account_enabled": true,
+        "employee_id": "STAFF-SYN-00027",
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00027",
+        "mfa_registered": false,
+        "synthetic": true,
+        "user_principal_name": "synthetic27@novahealthcare.example"
+      },
+      {
+        "account_enabled": true,
+        "employee_id": "STAFF-SYN-00028",
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00028",
+        "mfa_registered": true,
+        "synthetic": true,
+        "user_principal_name": "synthetic28@novahealthcare.example"
+      },
+      {
+        "account_enabled": true,
+        "employee_id": "STAFF-SYN-00029",
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00029",
+        "mfa_registered": true,
+        "synthetic": true,
+        "user_principal_name": "synthetic29@novahealthcare.example"
+      },
+      {
+        "account_enabled": true,
+        "employee_id": "STAFF-SYN-00030",
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00030",
+        "mfa_registered": false,
+        "synthetic": true,
+        "user_principal_name": "synthetic30@novahealthcare.example"
+      },
+      {
+        "account_enabled": true,
+        "employee_id": "STAFF-SYN-00031",
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00031",
+        "mfa_registered": true,
+        "synthetic": true,
+        "user_principal_name": "synthetic31@novahealthcare.example"
+      },
+      {
+        "account_enabled": true,
+        "employee_id": "STAFF-SYN-00032",
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00032",
+        "mfa_registered": true,
+        "synthetic": true,
+        "user_principal_name": "synthetic32@novahealthcare.example"
+      },
+      {
+        "account_enabled": true,
+        "employee_id": "STAFF-SYN-00033",
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00033",
+        "mfa_registered": false,
+        "synthetic": true,
+        "user_principal_name": "synthetic33@novahealthcare.example"
+      },
+      {
+        "account_enabled": true,
+        "employee_id": "STAFF-SYN-00034",
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00034",
+        "mfa_registered": true,
+        "synthetic": true,
+        "user_principal_name": "synthetic34@novahealthcare.example"
+      },
+      {
+        "account_enabled": true,
+        "employee_id": "STAFF-SYN-00035",
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00035",
+        "mfa_registered": true,
+        "synthetic": true,
+        "user_principal_name": "synthetic35@novahealthcare.example"
+      },
+      {
+        "account_enabled": true,
+        "employee_id": "STAFF-SYN-00036",
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00036",
+        "mfa_registered": false,
+        "synthetic": true,
+        "user_principal_name": "synthetic36@novahealthcare.example"
+      },
+      {
+        "account_enabled": true,
+        "employee_id": "STAFF-SYN-00037",
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00037",
+        "mfa_registered": true,
+        "synthetic": true,
+        "user_principal_name": "synthetic37@novahealthcare.example"
+      },
+      {
+        "account_enabled": true,
+        "employee_id": "STAFF-SYN-00038",
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00038",
+        "mfa_registered": true,
+        "synthetic": true,
+        "user_principal_name": "synthetic38@novahealthcare.example"
+      },
+      {
+        "account_enabled": true,
+        "employee_id": "STAFF-SYN-00039",
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00039",
+        "mfa_registered": false,
+        "synthetic": true,
+        "user_principal_name": "synthetic39@novahealthcare.example"
+      },
+      {
+        "account_enabled": true,
+        "employee_id": "STAFF-SYN-00040",
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00040",
+        "mfa_registered": true,
+        "synthetic": true,
+        "user_principal_name": "synthetic40@novahealthcare.example"
+      },
+      {
+        "account_enabled": true,
+        "employee_id": "STAFF-SYN-00041",
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00041",
+        "mfa_registered": true,
+        "synthetic": true,
+        "user_principal_name": "synthetic41@novahealthcare.example"
+      },
+      {
+        "account_enabled": true,
+        "employee_id": "STAFF-SYN-00042",
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00042",
+        "mfa_registered": false,
+        "synthetic": true,
+        "user_principal_name": "synthetic42@novahealthcare.example"
+      },
+      {
+        "account_enabled": true,
+        "employee_id": "STAFF-SYN-00043",
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00043",
+        "mfa_registered": true,
+        "synthetic": true,
+        "user_principal_name": "synthetic43@novahealthcare.example"
+      },
+      {
+        "account_enabled": true,
+        "employee_id": "STAFF-SYN-00044",
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00044",
+        "mfa_registered": true,
+        "synthetic": true,
+        "user_principal_name": "synthetic44@novahealthcare.example"
+      },
+      {
+        "account_enabled": true,
+        "employee_id": "STAFF-SYN-00045",
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00045",
+        "mfa_registered": false,
+        "synthetic": true,
+        "user_principal_name": "synthetic45@novahealthcare.example"
+      },
+      {
+        "account_enabled": true,
+        "employee_id": "STAFF-SYN-00046",
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00046",
+        "mfa_registered": true,
+        "synthetic": true,
+        "user_principal_name": "synthetic46@novahealthcare.example"
+      },
+      {
+        "account_enabled": true,
+        "employee_id": "STAFF-SYN-00047",
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00047",
+        "mfa_registered": true,
+        "synthetic": true,
+        "user_principal_name": "synthetic47@novahealthcare.example"
+      },
+      {
+        "account_enabled": true,
+        "employee_id": "STAFF-SYN-00048",
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00048",
+        "mfa_registered": false,
+        "synthetic": true,
+        "user_principal_name": "synthetic48@novahealthcare.example"
+      }
+    ],
+    "group_memberships": [
+      {
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00001",
+        "group_id": "GRP-SYN-M365-ALL-STAFF"
+      },
+      {
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00002",
+        "group_id": "GRP-SYN-M365-ALL-STAFF"
+      },
+      {
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00003",
+        "group_id": "GRP-SYN-M365-ALL-STAFF"
+      },
+      {
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00004",
+        "group_id": "GRP-SYN-M365-ALL-STAFF"
+      },
+      {
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00005",
+        "group_id": "GRP-SYN-M365-ALL-STAFF"
+      },
+      {
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00006",
+        "group_id": "GRP-SYN-M365-ALL-STAFF"
+      },
+      {
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00007",
+        "group_id": "GRP-SYN-M365-ALL-STAFF"
+      },
+      {
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00008",
+        "group_id": "GRP-SYN-M365-ALL-STAFF"
+      },
+      {
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00009",
+        "group_id": "GRP-SYN-M365-ALL-STAFF"
+      },
+      {
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00010",
+        "group_id": "GRP-SYN-M365-ALL-STAFF"
+      },
+      {
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00011",
+        "group_id": "GRP-SYN-M365-ALL-STAFF"
+      },
+      {
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00012",
+        "group_id": "GRP-SYN-M365-ALL-STAFF"
+      },
+      {
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00013",
+        "group_id": "GRP-SYN-M365-ALL-STAFF"
+      },
+      {
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00014",
+        "group_id": "GRP-SYN-M365-ALL-STAFF"
+      },
+      {
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00015",
+        "group_id": "GRP-SYN-M365-ALL-STAFF"
+      },
+      {
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00016",
+        "group_id": "GRP-SYN-M365-ALL-STAFF"
+      },
+      {
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00017",
+        "group_id": "GRP-SYN-M365-ALL-STAFF"
+      },
+      {
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00018",
+        "group_id": "GRP-SYN-M365-ALL-STAFF"
+      },
+      {
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00019",
+        "group_id": "GRP-SYN-M365-ALL-STAFF"
+      },
+      {
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00020",
+        "group_id": "GRP-SYN-M365-ALL-STAFF"
+      },
+      {
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00021",
+        "group_id": "GRP-SYN-M365-ALL-STAFF"
+      },
+      {
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00022",
+        "group_id": "GRP-SYN-M365-ALL-STAFF"
+      },
+      {
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00023",
+        "group_id": "GRP-SYN-M365-ALL-STAFF"
+      },
+      {
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00024",
+        "group_id": "GRP-SYN-M365-ALL-STAFF"
+      },
+      {
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00025",
+        "group_id": "GRP-SYN-M365-ALL-STAFF"
+      },
+      {
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00026",
+        "group_id": "GRP-SYN-M365-ALL-STAFF"
+      },
+      {
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00027",
+        "group_id": "GRP-SYN-M365-ALL-STAFF"
+      },
+      {
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00028",
+        "group_id": "GRP-SYN-M365-ALL-STAFF"
+      },
+      {
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00029",
+        "group_id": "GRP-SYN-M365-ALL-STAFF"
+      },
+      {
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00030",
+        "group_id": "GRP-SYN-M365-ALL-STAFF"
+      },
+      {
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00031",
+        "group_id": "GRP-SYN-M365-ALL-STAFF"
+      },
+      {
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00032",
+        "group_id": "GRP-SYN-M365-ALL-STAFF"
+      },
+      {
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00033",
+        "group_id": "GRP-SYN-M365-ALL-STAFF"
+      },
+      {
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00034",
+        "group_id": "GRP-SYN-M365-ALL-STAFF"
+      },
+      {
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00035",
+        "group_id": "GRP-SYN-M365-ALL-STAFF"
+      },
+      {
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00036",
+        "group_id": "GRP-SYN-M365-ALL-STAFF"
+      },
+      {
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00037",
+        "group_id": "GRP-SYN-M365-ALL-STAFF"
+      },
+      {
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00038",
+        "group_id": "GRP-SYN-M365-ALL-STAFF"
+      },
+      {
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00039",
+        "group_id": "GRP-SYN-M365-ALL-STAFF"
+      },
+      {
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00040",
+        "group_id": "GRP-SYN-M365-ALL-STAFF"
+      },
+      {
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00006",
+        "group_id": "GRP-SYN-COPILOT-PILOT"
+      }
+    ],
+    "licence_assignments": [
+      {
+        "assignment_id": "LIC-SYN-0001",
+        "copilot_assigned": false,
+        "copilot_eligible": true,
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00001",
+        "sku": "Microsoft 365 E3",
+        "synthetic": true
+      },
+      {
+        "assignment_id": "LIC-SYN-0002",
+        "copilot_assigned": false,
+        "copilot_eligible": true,
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00002",
+        "sku": "Microsoft 365 E3",
+        "synthetic": true
+      },
+      {
+        "assignment_id": "LIC-SYN-0003",
+        "copilot_assigned": false,
+        "copilot_eligible": true,
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00003",
+        "sku": "Microsoft 365 E3",
+        "synthetic": true
+      },
+      {
+        "assignment_id": "LIC-SYN-0004",
+        "copilot_assigned": false,
+        "copilot_eligible": true,
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00004",
+        "sku": "Microsoft 365 E3",
+        "synthetic": true
+      },
+      {
+        "assignment_id": "LIC-SYN-0005",
+        "copilot_assigned": false,
+        "copilot_eligible": false,
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00005",
+        "sku": "Microsoft 365 F3",
+        "synthetic": true
+      },
+      {
+        "assignment_id": "LIC-SYN-0006",
+        "copilot_assigned": false,
+        "copilot_eligible": true,
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00006",
+        "sku": "Microsoft 365 E3",
+        "synthetic": true
+      },
+      {
+        "assignment_id": "LIC-SYN-0007",
+        "copilot_assigned": false,
+        "copilot_eligible": true,
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00007",
+        "sku": "Microsoft 365 E3",
+        "synthetic": true
+      },
+      {
+        "assignment_id": "LIC-SYN-0008",
+        "copilot_assigned": false,
+        "copilot_eligible": true,
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00008",
+        "sku": "Microsoft 365 E3",
+        "synthetic": true
+      },
+      {
+        "assignment_id": "LIC-SYN-0009",
+        "copilot_assigned": false,
+        "copilot_eligible": true,
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00009",
+        "sku": "Microsoft 365 E3",
+        "synthetic": true
+      },
+      {
+        "assignment_id": "LIC-SYN-0010",
+        "copilot_assigned": false,
+        "copilot_eligible": false,
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00010",
+        "sku": "Microsoft 365 F3",
+        "synthetic": true
+      },
+      {
+        "assignment_id": "LIC-SYN-0011",
+        "copilot_assigned": false,
+        "copilot_eligible": true,
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00011",
+        "sku": "Microsoft 365 E3",
+        "synthetic": true
+      },
+      {
+        "assignment_id": "LIC-SYN-0012",
+        "copilot_assigned": false,
+        "copilot_eligible": true,
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00012",
+        "sku": "Microsoft 365 E3",
+        "synthetic": true
+      },
+      {
+        "assignment_id": "LIC-SYN-0013",
+        "copilot_assigned": false,
+        "copilot_eligible": true,
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00013",
+        "sku": "Microsoft 365 E3",
+        "synthetic": true
+      },
+      {
+        "assignment_id": "LIC-SYN-0014",
+        "copilot_assigned": false,
+        "copilot_eligible": true,
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00014",
+        "sku": "Microsoft 365 E3",
+        "synthetic": true
+      },
+      {
+        "assignment_id": "LIC-SYN-0015",
+        "copilot_assigned": false,
+        "copilot_eligible": false,
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00015",
+        "sku": "Microsoft 365 F3",
+        "synthetic": true
+      },
+      {
+        "assignment_id": "LIC-SYN-0016",
+        "copilot_assigned": false,
+        "copilot_eligible": true,
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00016",
+        "sku": "Microsoft 365 E3",
+        "synthetic": true
+      },
+      {
+        "assignment_id": "LIC-SYN-0017",
+        "copilot_assigned": false,
+        "copilot_eligible": true,
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00017",
+        "sku": "Microsoft 365 E3",
+        "synthetic": true
+      },
+      {
+        "assignment_id": "LIC-SYN-0018",
+        "copilot_assigned": false,
+        "copilot_eligible": true,
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00018",
+        "sku": "Microsoft 365 E3",
+        "synthetic": true
+      },
+      {
+        "assignment_id": "LIC-SYN-0019",
+        "copilot_assigned": false,
+        "copilot_eligible": true,
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00019",
+        "sku": "Microsoft 365 E3",
+        "synthetic": true
+      },
+      {
+        "assignment_id": "LIC-SYN-0020",
+        "copilot_assigned": false,
+        "copilot_eligible": false,
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00020",
+        "sku": "Microsoft 365 F3",
+        "synthetic": true
+      },
+      {
+        "assignment_id": "LIC-SYN-0021",
+        "copilot_assigned": false,
+        "copilot_eligible": true,
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00021",
+        "sku": "Microsoft 365 E3",
+        "synthetic": true
+      },
+      {
+        "assignment_id": "LIC-SYN-0022",
+        "copilot_assigned": false,
+        "copilot_eligible": true,
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00022",
+        "sku": "Microsoft 365 E3",
+        "synthetic": true
+      },
+      {
+        "assignment_id": "LIC-SYN-0023",
+        "copilot_assigned": false,
+        "copilot_eligible": true,
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00023",
+        "sku": "Microsoft 365 E3",
+        "synthetic": true
+      },
+      {
+        "assignment_id": "LIC-SYN-0024",
+        "copilot_assigned": false,
+        "copilot_eligible": true,
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00024",
+        "sku": "Microsoft 365 E3",
+        "synthetic": true
+      },
+      {
+        "assignment_id": "LIC-SYN-0025",
+        "copilot_assigned": false,
+        "copilot_eligible": false,
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00025",
+        "sku": "Microsoft 365 F3",
+        "synthetic": true
+      },
+      {
+        "assignment_id": "LIC-SYN-0026",
+        "copilot_assigned": false,
+        "copilot_eligible": true,
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00026",
+        "sku": "Microsoft 365 E3",
+        "synthetic": true
+      },
+      {
+        "assignment_id": "LIC-SYN-0027",
+        "copilot_assigned": false,
+        "copilot_eligible": true,
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00027",
+        "sku": "Microsoft 365 E3",
+        "synthetic": true
+      },
+      {
+        "assignment_id": "LIC-SYN-0028",
+        "copilot_assigned": false,
+        "copilot_eligible": true,
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00028",
+        "sku": "Microsoft 365 E3",
+        "synthetic": true
+      },
+      {
+        "assignment_id": "LIC-SYN-0029",
+        "copilot_assigned": false,
+        "copilot_eligible": true,
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00029",
+        "sku": "Microsoft 365 E3",
+        "synthetic": true
+      },
+      {
+        "assignment_id": "LIC-SYN-0030",
+        "copilot_assigned": false,
+        "copilot_eligible": false,
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00030",
+        "sku": "Microsoft 365 F3",
+        "synthetic": true
+      },
+      {
+        "assignment_id": "LIC-SYN-0031",
+        "copilot_assigned": false,
+        "copilot_eligible": true,
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00031",
+        "sku": "Microsoft 365 E3",
+        "synthetic": true
+      },
+      {
+        "assignment_id": "LIC-SYN-0032",
+        "copilot_assigned": false,
+        "copilot_eligible": true,
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00032",
+        "sku": "Microsoft 365 E3",
+        "synthetic": true
+      },
+      {
+        "assignment_id": "LIC-SYN-0033",
+        "copilot_assigned": false,
+        "copilot_eligible": true,
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00033",
+        "sku": "Microsoft 365 E3",
+        "synthetic": true
+      },
+      {
+        "assignment_id": "LIC-SYN-0034",
+        "copilot_assigned": false,
+        "copilot_eligible": true,
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00034",
+        "sku": "Microsoft 365 E3",
+        "synthetic": true
+      },
+      {
+        "assignment_id": "LIC-SYN-0035",
+        "copilot_assigned": false,
+        "copilot_eligible": false,
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00035",
+        "sku": "Microsoft 365 F3",
+        "synthetic": true
+      },
+      {
+        "assignment_id": "LIC-SYN-0036",
+        "copilot_assigned": false,
+        "copilot_eligible": true,
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00036",
+        "sku": "Microsoft 365 E3",
+        "synthetic": true
+      },
+      {
+        "assignment_id": "LIC-SYN-0037",
+        "copilot_assigned": false,
+        "copilot_eligible": true,
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00037",
+        "sku": "Microsoft 365 E3",
+        "synthetic": true
+      },
+      {
+        "assignment_id": "LIC-SYN-0038",
+        "copilot_assigned": false,
+        "copilot_eligible": true,
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00038",
+        "sku": "Microsoft 365 E3",
+        "synthetic": true
+      },
+      {
+        "assignment_id": "LIC-SYN-0039",
+        "copilot_assigned": false,
+        "copilot_eligible": true,
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00039",
+        "sku": "Microsoft 365 E3",
+        "synthetic": true
+      },
+      {
+        "assignment_id": "LIC-SYN-0040",
+        "copilot_assigned": false,
+        "copilot_eligible": false,
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00040",
+        "sku": "Microsoft 365 F3",
+        "synthetic": true
+      },
+      {
+        "assignment_id": "LIC-SYN-0041",
+        "copilot_assigned": false,
+        "copilot_eligible": true,
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00041",
+        "sku": "Microsoft 365 E3",
+        "synthetic": true
+      },
+      {
+        "assignment_id": "LIC-SYN-0042",
+        "copilot_assigned": false,
+        "copilot_eligible": true,
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00042",
+        "sku": "Microsoft 365 E3",
+        "synthetic": true
+      },
+      {
+        "assignment_id": "LIC-SYN-0043",
+        "copilot_assigned": false,
+        "copilot_eligible": true,
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00043",
+        "sku": "Microsoft 365 E3",
+        "synthetic": true
+      },
+      {
+        "assignment_id": "LIC-SYN-0044",
+        "copilot_assigned": false,
+        "copilot_eligible": true,
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00044",
+        "sku": "Microsoft 365 E3",
+        "synthetic": true
+      },
+      {
+        "assignment_id": "LIC-SYN-0045",
+        "copilot_assigned": false,
+        "copilot_eligible": false,
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00045",
+        "sku": "Microsoft 365 F3",
+        "synthetic": true
+      },
+      {
+        "assignment_id": "LIC-SYN-0046",
+        "copilot_assigned": false,
+        "copilot_eligible": true,
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00046",
+        "sku": "Microsoft 365 E3",
+        "synthetic": true
+      },
+      {
+        "assignment_id": "LIC-SYN-0047",
+        "copilot_assigned": false,
+        "copilot_eligible": true,
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00047",
+        "sku": "Microsoft 365 E3",
+        "synthetic": true
+      },
+      {
+        "assignment_id": "LIC-SYN-0048",
+        "copilot_assigned": false,
+        "copilot_eligible": true,
+        "entra_object_id_synthetic": "entra-STAFF-SYN-00048",
+        "sku": "Microsoft 365 E3",
+        "synthetic": true
+      }
+    ]
+  },
+  "metadata": {
+    "disclaimer": "Fictional NOVA Healthcare enterprise dataset. Not a Microsoft or Salesforce export.",
+    "generated_at": "2026-11-24T12:00:00+00:00",
+    "generator_seed": 42,
+    "scale_profile": "flagship",
+    "schema_version": "1.0.0",
+    "synthetic": true
+  },
+  "organisation": {
+    "departments": [
+      {
+        "department_id": "DEPT-SYN-01",
+        "name": "Digital and Data",
+        "site_id": "SITE-SYN-02"
+      },
+      {
+        "department_id": "DEPT-SYN-02",
+        "name": "Corporate Services",
+        "site_id": "SITE-SYN-03"
+      },
+      {
+        "department_id": "DEPT-SYN-03",
+        "name": "Acute Nursing",
+        "site_id": "SITE-SYN-04"
+      },
+      {
+        "department_id": "DEPT-SYN-04",
+        "name": "Community Care",
+        "site_id": "SITE-SYN-05"
+      },
+      {
+        "department_id": "DEPT-SYN-05",
+        "name": "Procurement",
+        "site_id": "SITE-SYN-01"
+      },
+      {
+        "department_id": "DEPT-SYN-06",
+        "name": "Finance",
+        "site_id": "SITE-SYN-02"
+      },
+      {
+        "department_id": "DEPT-SYN-07",
+        "name": "Patient Experience",
+        "site_id": "SITE-SYN-03"
+      },
+      {
+        "department_id": "DEPT-SYN-08",
+        "name": "Clinical Governance",
+        "site_id": "SITE-SYN-04"
+      }
+    ],
+    "employees": [
+      {
+        "department_id": "DEPT-SYN-02",
+        "display_name": "Synthetic Colleague 1",
+        "employee_id": "STAFF-SYN-00001",
+        "employment_status": "active",
+        "persona_id": "P-ARC-01",
+        "site_id": "SITE-SYN-03",
+        "synthetic": true
+      },
+      {
+        "department_id": "DEPT-SYN-03",
+        "display_name": "Synthetic Colleague 2",
+        "employee_id": "STAFF-SYN-00002",
+        "employment_status": "active",
+        "persona_id": "P-IG-01",
+        "site_id": "SITE-SYN-04",
+        "synthetic": true
+      },
+      {
+        "department_id": "DEPT-SYN-04",
+        "display_name": "Synthetic Colleague 3",
+        "employee_id": "STAFF-SYN-00003",
+        "employment_status": "active",
+        "persona_id": "P-SEC-01",
+        "site_id": "SITE-SYN-05",
+        "synthetic": true
+      },
+      {
+        "department_id": "DEPT-SYN-05",
+        "display_name": "Synthetic Colleague 4",
+        "employee_id": "STAFF-SYN-00004",
+        "employment_status": "active",
+        "persona_id": "P-NUR-01",
+        "site_id": "SITE-SYN-01",
+        "synthetic": true
+      },
+      {
+        "department_id": "DEPT-SYN-06",
+        "display_name": "Synthetic Colleague 5",
+        "employee_id": "STAFF-SYN-00005",
+        "employment_status": "active",
+        "persona_id": "P-OPS-01",
+        "site_id": "SITE-SYN-02",
+        "synthetic": true
+      },
+      {
+        "department_id": "DEPT-SYN-07",
+        "display_name": "Synthetic Colleague 6",
+        "employee_id": "STAFF-SYN-00006",
+        "employment_status": "active",
+        "persona_id": "P-SVC-01",
+        "site_id": "SITE-SYN-03",
+        "synthetic": true
+      },
+      {
+        "department_id": "DEPT-SYN-08",
+        "display_name": "Synthetic Colleague 7",
+        "employee_id": "STAFF-SYN-00007",
+        "employment_status": "active",
+        "persona_id": "P-FLD-01",
+        "site_id": "SITE-SYN-04",
+        "synthetic": true
+      },
+      {
+        "department_id": "DEPT-SYN-01",
+        "display_name": "Synthetic Colleague 8",
+        "employee_id": "STAFF-SYN-00008",
+        "employment_status": "active",
+        "persona_id": "P-ADM-01",
+        "site_id": "SITE-SYN-02",
+        "synthetic": true
+      },
+      {
+        "department_id": "DEPT-SYN-02",
+        "display_name": "Synthetic Colleague 9",
+        "employee_id": "STAFF-SYN-00009",
+        "employment_status": "active",
+        "persona_id": null,
+        "site_id": "SITE-SYN-03",
+        "synthetic": true
+      },
+      {
+        "department_id": "DEPT-SYN-03",
+        "display_name": "Synthetic Colleague 10",
+        "employee_id": "STAFF-SYN-00010",
+        "employment_status": "active",
+        "persona_id": null,
+        "site_id": "SITE-SYN-04",
+        "synthetic": true
+      },
+      {
+        "department_id": "DEPT-SYN-04",
+        "display_name": "Synthetic Colleague 11",
+        "employee_id": "STAFF-SYN-00011",
+        "employment_status": "active",
+        "persona_id": null,
+        "site_id": "SITE-SYN-05",
+        "synthetic": true
+      },
+      {
+        "department_id": "DEPT-SYN-05",
+        "display_name": "Synthetic Colleague 12",
+        "employee_id": "STAFF-SYN-00012",
+        "employment_status": "active",
+        "persona_id": null,
+        "site_id": "SITE-SYN-01",
+        "synthetic": true
+      },
+      {
+        "department_id": "DEPT-SYN-06",
+        "display_name": "Synthetic Colleague 13",
+        "employee_id": "STAFF-SYN-00013",
+        "employment_status": "active",
+        "persona_id": null,
+        "site_id": "SITE-SYN-02",
+        "synthetic": true
+      },
+      {
+        "department_id": "DEPT-SYN-07",
+        "display_name": "Synthetic Colleague 14",
+        "employee_id": "STAFF-SYN-00014",
+        "employment_status": "active",
+        "persona_id": null,
+        "site_id": "SITE-SYN-03",
+        "synthetic": true
+      },
+      {
+        "department_id": "DEPT-SYN-08",
+        "display_name": "Synthetic Colleague 15",
+        "employee_id": "STAFF-SYN-00015",
+        "employment_status": "active",
+        "persona_id": null,
+        "site_id": "SITE-SYN-04",
+        "synthetic": true
+      },
+      {
+        "department_id": "DEPT-SYN-01",
+        "display_name": "Synthetic Colleague 16",
+        "employee_id": "STAFF-SYN-00016",
+        "employment_status": "active",
+        "persona_id": null,
+        "site_id": "SITE-SYN-02",
+        "synthetic": true
+      },
+      {
+        "department_id": "DEPT-SYN-02",
+        "display_name": "Synthetic Colleague 17",
+        "employee_id": "STAFF-SYN-00017",
+        "employment_status": "active",
+        "persona_id": null,
+        "site_id": "SITE-SYN-03",
+        "synthetic": true
+      },
+      {
+        "department_id": "DEPT-SYN-03",
+        "display_name": "Synthetic Colleague 18",
+        "employee_id": "STAFF-SYN-00018",
+        "employment_status": "active",
+        "persona_id": null,
+        "site_id": "SITE-SYN-04",
+        "synthetic": true
+      },
+      {
+        "department_id": "DEPT-SYN-04",
+        "display_name": "Synthetic Colleague 19",
+        "employee_id": "STAFF-SYN-00019",
+        "employment_status": "active",
+        "persona_id": null,
+        "site_id": "SITE-SYN-05",
+        "synthetic": true
+      },
+      {
+        "department_id": "DEPT-SYN-05",
+        "display_name": "Synthetic Colleague 20",
+        "employee_id": "STAFF-SYN-00020",
+        "employment_status": "active",
+        "persona_id": null,
+        "site_id": "SITE-SYN-01",
+        "synthetic": true
+      },
+      {
+        "department_id": "DEPT-SYN-06",
+        "display_name": "Synthetic Colleague 21",
+        "employee_id": "STAFF-SYN-00021",
+        "employment_status": "active",
+        "persona_id": null,
+        "site_id": "SITE-SYN-02",
+        "synthetic": true
+      },
+      {
+        "department_id": "DEPT-SYN-07",
+        "display_name": "Synthetic Colleague 22",
+        "employee_id": "STAFF-SYN-00022",
+        "employment_status": "active",
+        "persona_id": null,
+        "site_id": "SITE-SYN-03",
+        "synthetic": true
+      },
+      {
+        "department_id": "DEPT-SYN-08",
+        "display_name": "Synthetic Colleague 23",
+        "employee_id": "STAFF-SYN-00023",
+        "employment_status": "active",
+        "persona_id": null,
+        "site_id": "SITE-SYN-04",
+        "synthetic": true
+      },
+      {
+        "department_id": "DEPT-SYN-01",
+        "display_name": "Synthetic Colleague 24",
+        "employee_id": "STAFF-SYN-00024",
+        "employment_status": "active",
+        "persona_id": null,
+        "site_id": "SITE-SYN-02",
+        "synthetic": true
+      },
+      {
+        "department_id": "DEPT-SYN-02",
+        "display_name": "Synthetic Colleague 25",
+        "employee_id": "STAFF-SYN-00025",
+        "employment_status": "active",
+        "persona_id": null,
+        "site_id": "SITE-SYN-03",
+        "synthetic": true
+      },
+      {
+        "department_id": "DEPT-SYN-03",
+        "display_name": "Synthetic Colleague 26",
+        "employee_id": "STAFF-SYN-00026",
+        "employment_status": "active",
+        "persona_id": null,
+        "site_id": "SITE-SYN-04",
+        "synthetic": true
+      },
+      {
+        "department_id": "DEPT-SYN-04",
+        "display_name": "Synthetic Colleague 27",
+        "employee_id": "STAFF-SYN-00027",
+        "employment_status": "active",
+        "persona_id": null,
+        "site_id": "SITE-SYN-05",
+        "synthetic": true
+      },
+      {
+        "department_id": "DEPT-SYN-05",
+        "display_name": "Synthetic Colleague 28",
+        "employee_id": "STAFF-SYN-00028",
+        "employment_status": "active",
+        "persona_id": null,
+        "site_id": "SITE-SYN-01",
+        "synthetic": true
+      },
+      {
+        "department_id": "DEPT-SYN-06",
+        "display_name": "Synthetic Colleague 29",
+        "employee_id": "STAFF-SYN-00029",
+        "employment_status": "active",
+        "persona_id": null,
+        "site_id": "SITE-SYN-02",
+        "synthetic": true
+      },
+      {
+        "department_id": "DEPT-SYN-07",
+        "display_name": "Synthetic Colleague 30",
+        "employee_id": "STAFF-SYN-00030",
+        "employment_status": "active",
+        "persona_id": null,
+        "site_id": "SITE-SYN-03",
+        "synthetic": true
+      },
+      {
+        "department_id": "DEPT-SYN-08",
+        "display_name": "Synthetic Colleague 31",
+        "employee_id": "STAFF-SYN-00031",
+        "employment_status": "active",
+        "persona_id": null,
+        "site_id": "SITE-SYN-04",
+        "synthetic": true
+      },
+      {
+        "department_id": "DEPT-SYN-01",
+        "display_name": "Synthetic Colleague 32",
+        "employee_id": "STAFF-SYN-00032",
+        "employment_status": "active",
+        "persona_id": null,
+        "site_id": "SITE-SYN-02",
+        "synthetic": true
+      },
+      {
+        "department_id": "DEPT-SYN-02",
+        "display_name": "Synthetic Colleague 33",
+        "employee_id": "STAFF-SYN-00033",
+        "employment_status": "active",
+        "persona_id": null,
+        "site_id": "SITE-SYN-03",
+        "synthetic": true
+      },
+      {
+        "department_id": "DEPT-SYN-03",
+        "display_name": "Synthetic Colleague 34",
+        "employee_id": "STAFF-SYN-00034",
+        "employment_status": "active",
+        "persona_id": null,
+        "site_id": "SITE-SYN-04",
+        "synthetic": true
+      },
+      {
+        "department_id": "DEPT-SYN-04",
+        "display_name": "Synthetic Colleague 35",
+        "employee_id": "STAFF-SYN-00035",
+        "employment_status": "active",
+        "persona_id": null,
+        "site_id": "SITE-SYN-05",
+        "synthetic": true
+      },
+      {
+        "department_id": "DEPT-SYN-05",
+        "display_name": "Synthetic Colleague 36",
+        "employee_id": "STAFF-SYN-00036",
+        "employment_status": "active",
+        "persona_id": null,
+        "site_id": "SITE-SYN-01",
+        "synthetic": true
+      },
+      {
+        "department_id": "DEPT-SYN-06",
+        "display_name": "Synthetic Colleague 37",
+        "employee_id": "STAFF-SYN-00037",
+        "employment_status": "active",
+        "persona_id": null,
+        "site_id": "SITE-SYN-02",
+        "synthetic": true
+      },
+      {
+        "department_id": "DEPT-SYN-07",
+        "display_name": "Synthetic Colleague 38",
+        "employee_id": "STAFF-SYN-00038",
+        "employment_status": "active",
+        "persona_id": null,
+        "site_id": "SITE-SYN-03",
+        "synthetic": true
+      },
+      {
+        "department_id": "DEPT-SYN-08",
+        "display_name": "Synthetic Colleague 39",
+        "employee_id": "STAFF-SYN-00039",
+        "employment_status": "active",
+        "persona_id": null,
+        "site_id": "SITE-SYN-04",
+        "synthetic": true
+      },
+      {
+        "department_id": "DEPT-SYN-01",
+        "display_name": "Synthetic Colleague 40",
+        "employee_id": "STAFF-SYN-00040",
+        "employment_status": "active",
+        "persona_id": null,
+        "site_id": "SITE-SYN-02",
+        "synthetic": true
+      },
+      {
+        "department_id": "DEPT-SYN-02",
+        "display_name": "Synthetic Colleague 41",
+        "employee_id": "STAFF-SYN-00041",
+        "employment_status": "active",
+        "persona_id": null,
+        "site_id": "SITE-SYN-03",
+        "synthetic": true
+      },
+      {
+        "department_id": "DEPT-SYN-03",
+        "display_name": "Synthetic Colleague 42",
+        "employee_id": "STAFF-SYN-00042",
+        "employment_status": "active",
+        "persona_id": null,
+        "site_id": "SITE-SYN-04",
+        "synthetic": true
+      },
+      {
+        "department_id": "DEPT-SYN-04",
+        "display_name": "Synthetic Colleague 43",
+        "employee_id": "STAFF-SYN-00043",
+        "employment_status": "active",
+        "persona_id": null,
+        "site_id": "SITE-SYN-05",
+        "synthetic": true
+      },
+      {
+        "department_id": "DEPT-SYN-05",
+        "display_name": "Synthetic Colleague 44",
+        "employee_id": "STAFF-SYN-00044",
+        "employment_status": "active",
+        "persona_id": null,
+        "site_id": "SITE-SYN-01",
+        "synthetic": true
+      },
+      {
+        "department_id": "DEPT-SYN-06",
+        "display_name": "Synthetic Colleague 45",
+        "employee_id": "STAFF-SYN-00045",
+        "employment_status": "active",
+        "persona_id": null,
+        "site_id": "SITE-SYN-02",
+        "synthetic": true
+      },
+      {
+        "department_id": "DEPT-SYN-07",
+        "display_name": "Synthetic Colleague 46",
+        "employee_id": "STAFF-SYN-00046",
+        "employment_status": "active",
+        "persona_id": null,
+        "site_id": "SITE-SYN-03",
+        "synthetic": true
+      },
+      {
+        "department_id": "DEPT-SYN-08",
+        "display_name": "Synthetic Colleague 47",
+        "employee_id": "STAFF-SYN-00047",
+        "employment_status": "active",
+        "persona_id": null,
+        "site_id": "SITE-SYN-04",
+        "synthetic": true
+      },
+      {
+        "department_id": "DEPT-SYN-01",
+        "display_name": "Synthetic Colleague 48",
+        "employee_id": "STAFF-SYN-00048",
+        "employment_status": "leavers",
+        "persona_id": null,
+        "site_id": "SITE-SYN-02",
+        "synthetic": true
+      }
+    ],
+    "persona_assignments": [
+      {
+        "employee_id": "STAFF-SYN-00001",
+        "persona_id": "P-ARC-01"
+      },
+      {
+        "employee_id": "STAFF-SYN-00002",
+        "persona_id": "P-IG-01"
+      },
+      {
+        "employee_id": "STAFF-SYN-00003",
+        "persona_id": "P-SEC-01"
+      },
+      {
+        "employee_id": "STAFF-SYN-00004",
+        "persona_id": "P-NUR-01"
+      },
+      {
+        "employee_id": "STAFF-SYN-00005",
+        "persona_id": "P-OPS-01"
+      },
+      {
+        "employee_id": "STAFF-SYN-00006",
+        "persona_id": "P-SVC-01"
+      },
+      {
+        "employee_id": "STAFF-SYN-00007",
+        "persona_id": "P-FLD-01"
+      },
+      {
+        "employee_id": "STAFF-SYN-00008",
+        "persona_id": "P-ADM-01"
+      }
+    ],
+    "personas": [
+      {
+        "persona_id": "P-ADM-01",
+        "synthetic": true,
+        "title": "M365 Administrator"
+      },
+      {
+        "persona_id": "P-ARC-01",
+        "synthetic": true,
+        "title": "Enterprise Architect"
+      },
+      {
+        "persona_id": "P-IG-01",
+        "synthetic": true,
+        "title": "Information Governance Lead"
+      },
+      {
+        "persona_id": "P-SEC-01",
+        "synthetic": true,
+        "title": "Security Analyst"
+      },
+      {
+        "persona_id": "P-NUR-01",
+        "synthetic": true,
+        "title": "Ward Sister"
+      },
+      {
+        "persona_id": "P-OPS-01",
+        "synthetic": true,
+        "title": "Operations Manager"
+      },
+      {
+        "persona_id": "P-SVC-01",
+        "synthetic": true,
+        "title": "Contact Centre Agent"
+      },
+      {
+        "persona_id": "P-FLD-01",
+        "synthetic": true,
+        "title": "Field Coordinator"
+      }
+    ],
+    "sites": [
+      {
+        "city": "London",
+        "country": "GB",
+        "name": "NOVA Riverside Hospital (fictional)",
+        "site_id": "SITE-SYN-01",
+        "synthetic": true
+      },
+      {
+        "city": "Leeds",
+        "country": "GB",
+        "name": "NOVA Northside Community (fictional)",
+        "site_id": "SITE-SYN-02",
+        "synthetic": true
+      },
+      {
+        "city": "Birmingham",
+        "country": "GB",
+        "name": "NOVA Corporate Centre (fictional)",
+        "site_id": "SITE-SYN-03",
+        "synthetic": true
+      },
+      {
+        "city": "Brighton",
+        "country": "GB",
+        "name": "NOVA Coastal Clinic (fictional)",
+        "site_id": "SITE-SYN-04",
+        "synthetic": true
+      },
+      {
+        "city": "Cardiff",
+        "country": "GB",
+        "name": "NOVA Valley Outreach (fictional)",
+        "site_id": "SITE-SYN-05",
+        "synthetic": true
+      }
+    ]
+  },
+  "scenario_fixtures": {
+    "SCEN-A-onboarding": {
+      "case_type": "normal",
+      "entity_refs": [
+        "STAFF-SYN-00048",
+        "AAR-SYN-ONBOARD-001",
+        "entra-STAFF-SYN-00048",
+        "LIC-SYN-0048"
+      ],
+      "process_id": "PROC-ONBOARD"
+    },
+    "SCEN-B-laptop-lifecycle": {
+      "case_type": "normal",
+      "entity_refs": [
+        "CASE-SYN-LAPTOP-001",
+        "DEV-SYN-00007",
+        "WO-SYN-00042",
+        "REQ-SYN-001",
+        "PO-SYN-001",
+        "APR-SYN-001",
+        "INV-SYN-LAPTOP-14"
+      ],
+      "exception_refs": [
+        "ESC-SYN-00001"
+      ],
+      "process_id": "PROC-LAPTOP"
+    },
+    "SCEN-C-policy-assistance": {
+      "case_type": "permission_aware",
+      "entity_refs": [
+        "DOC-SYN-0001",
+        "DOC-SYN-0006"
+      ],
+      "process_id": "PROC-POLICY",
+      "unauthorized_doc_ref": "DOC-SYN-0011"
+    },
+    "SCEN-D-executive-productivity": {
+      "case_type": "normal",
+      "entity_refs": [
+        "RPT-SYN-EXEC-001",
+        "STAFF-SYN-00005"
+      ],
+      "process_id": "PROC-EXEC"
+    },
+    "SCEN-E-security-incident": {
+      "case_type": "normal",
+      "entity_refs": [
+        "INC-SYN-00077",
+        "AUDIT-SYN-00001"
+      ],
+      "process_id": "PROC-SECINC"
+    },
+    "SCEN-F-multi-agent-operations": {
+      "case_type": "governed",
+      "entity_refs": [
+        "EXEC-SYN-00001",
+        "TOOL-SYN-00001",
+        "AGENT-SYN-OPS",
+        "AUDIT-SYN-00001"
+      ],
+      "note": "Governed multi-agent operations fixture",
+      "process_id": "PROC-SECINC"
+    },
+    "SCEN-G-partner-coordination": {
+      "case_type": "normal",
+      "entity_refs": [
+        "CASE-SYN-PARTNER-001",
+        "MAP-SYN-001",
+        "SF-ACC-SYN-001",
+        "PARTNER-SYN-001"
+      ],
+      "process_id": "PROC-PARTNER"
+    }
+  },
+  "service_operations": {
+    "case_escalations": [
+      {
+        "case_id": "CASE-SYN-LAPTOP-001",
+        "escalated_at": "2026-11-11T09:00:00+00:00",
+        "escalation_id": "ESC-SYN-00001",
+        "reason": "parts_delay",
+        "synthetic": true
+      }
+    ],
+    "executive_reporting": [
+      {
+        "owner_persona_id": "P-OPS-01",
+        "report_pack_id": "RPT-SYN-EXEC-001",
+        "synthetic": true,
+        "title": "Weekly operational summary"
+      }
+    ],
+    "field_engineers": [
+      {
+        "employee_id": "STAFF-SYN-00008",
+        "engineer_id": "ENG-SYN-001",
+        "synthetic": true
+      }
+    ],
+    "maintenance_records": [
+      {
+        "maintenance_id": "MNT-SYN-00042",
+        "outcome": "pending_parts",
+        "synthetic": true,
+        "work_order_id": "WO-SYN-00042"
+      }
+    ],
+    "security_incidents": [
+      {
+        "assigned_persona_id": "P-SEC-01",
+        "case_id": "INC-SYN-00077",
+        "opened_at": "2026-11-14T06:22:00+00:00",
+        "status": "investigating",
+        "synthetic": true,
+        "title": "Suspicious sign-in pattern (synthetic)"
+      }
+    ],
+    "service_cases": [
+      {
+        "case_id": "CASE-SYN-LAPTOP-001",
+        "device_id": "DEV-SYN-00007",
+        "opened_at": "2026-11-10T08:15:00+00:00",
+        "priority": 2,
+        "queue_id": "QUEUE-SYN-DESKTOP",
+        "requester_employee_id": "STAFF-SYN-00007",
+        "status": "in_progress",
+        "synthetic": true,
+        "title": "Clinical laptop failure \u2014 ward 4B"
+      },
+      {
+        "case_id": "CASE-SYN-PARTNER-001",
+        "opened_at": "2026-11-12T11:00:00+00:00",
+        "partner_id": "PARTNER-SYN-001",
+        "queue_id": "QUEUE-SYN-DESKTOP",
+        "requester_employee_id": "STAFF-SYN-00011",
+        "status": "active",
+        "synthetic": true,
+        "title": "Partner onboarding query"
+      }
+    ],
+    "service_queues": [
+      {
+        "name": "Digital Workplace",
+        "queue_id": "QUEUE-SYN-DESKTOP",
+        "sla_id": "SLA-SYN-P2"
+      }
+    ],
+    "sla_definitions": [
+      {
+        "name": "Priority 2",
+        "sla_id": "SLA-SYN-P2",
+        "synthetic": true,
+        "target_hours": 24
+      }
+    ],
+    "work_orders": [
+      {
+        "case_id": "CASE-SYN-LAPTOP-001",
+        "engineer_id": "ENG-SYN-001",
+        "scheduled_start": "2026-11-10T13:00:00+00:00",
+        "site_id": "SITE-SYN-01",
+        "status": "scheduled",
+        "synthetic": true,
+        "work_order_id": "WO-SYN-00042"
+      }
+    ]
+  },
+  "supply_chain_finance": {
+    "approval_decisions": [],
+    "approval_requests": [
+      {
+        "approval_id": "APR-SYN-001",
+        "approver_employee_id": "STAFF-SYN-00005",
+        "status": "pending",
+        "subject_id": "PO-SYN-001",
+        "subject_type": "purchase_order",
+        "synthetic": true
+      }
+    ],
+    "cost_centres": [
+      {
+        "cost_centre_id": "CC-SYN-4401",
+        "currency": "GBP",
+        "name": "Digital Devices",
+        "synthetic": true
+      }
+    ],
+    "inventory_items": [
+      {
+        "description": "Standard clinical laptop",
+        "item_id": "INV-SYN-LAPTOP-14",
+        "sku": "LAP-STD-14",
+        "synthetic": true
+      }
+    ],
+    "purchase_orders": [
+      {
+        "amount_gbp": 2400.0,
+        "po_id": "PO-SYN-001",
+        "requisition_id": "REQ-SYN-001",
+        "status": "pending_approval",
+        "supplier_id": "SUP-SYN-001",
+        "synthetic": true
+      }
+    ],
+    "purchase_requisitions": [
+      {
+        "case_id": "CASE-SYN-LAPTOP-001",
+        "cost_centre_id": "CC-SYN-4401",
+        "item_id": "INV-SYN-LAPTOP-14",
+        "quantity": 2,
+        "requisition_id": "REQ-SYN-001",
+        "status": "submitted",
+        "submitted_at": "2026-11-11T10:30:00+00:00",
+        "synthetic": true
+      }
+    ],
+    "stock_levels": [
+      {
+        "item_id": "INV-SYN-LAPTOP-14",
+        "quantity": 3,
+        "stock_id": "STK-SYN-0001",
+        "synthetic": true,
+        "warehouse_id": "WH-SYN-01"
+      }
+    ],
+    "supplier_invoices": [],
+    "suppliers": [
+      {
+        "name": "Fictional Devices Ltd",
+        "supplier_id": "SUP-SYN-001",
+        "synthetic": true
+      }
+    ],
+    "warehouses": [
+      {
+        "name": "Central Stores",
+        "site_id": "SITE-SYN-01",
+        "synthetic": true,
+        "warehouse_id": "WH-SYN-01"
+      }
+    ]
+  },
+  "system_of_record_index": {
+    "disclaimer": "Logical system-of-record ownership per M3 architecture. Not deployed systems.",
+    "entities": [
+      {
+        "authoritative_id_field": "entra_object_id_synthetic",
+        "entity_type": "entra_user",
+        "notes": "Identity hub for M365",
+        "system_of_record": "Microsoft Entra ID"
+      },
+      {
+        "authoritative_id_field": "group_id",
+        "entity_type": "entra_group",
+        "notes": "Security and M365 groups",
+        "system_of_record": "Microsoft Entra ID"
+      },
+      {
+        "authoritative_id_field": "assignment_id",
+        "entity_type": "licence_assignment",
+        "notes": "Aligned to M2 SKU patterns",
+        "system_of_record": "Microsoft 365 licensing"
+      },
+      {
+        "authoritative_id_field": "device_id",
+        "entity_type": "device",
+        "notes": "Compliance state synthetic",
+        "system_of_record": "Microsoft Intune"
+      },
+      {
+        "authoritative_id_field": "team_id",
+        "entity_type": "teams_workspace",
+        "notes": "Collaboration",
+        "system_of_record": "Microsoft Teams"
+      },
+      {
+        "authoritative_id_field": "resource_id",
+        "entity_type": "sharepoint_resource",
+        "notes": "Sites and libraries",
+        "system_of_record": "Microsoft SharePoint"
+      },
+      {
+        "authoritative_id_field": "document_id",
+        "entity_type": "knowledge_document",
+        "notes": "Governed knowledge; Purview labels synthetic",
+        "system_of_record": "Microsoft SharePoint"
+      },
+      {
+        "authoritative_id_field": "case_id",
+        "entity_type": "service_case",
+        "notes": "Operational cases; not clinical EPR",
+        "system_of_record": "Dynamics 365 Customer Service"
+      },
+      {
+        "authoritative_id_field": "work_order_id",
+        "entity_type": "work_order",
+        "notes": "Field operations",
+        "system_of_record": "Dynamics 365 Field Service"
+      },
+      {
+        "authoritative_id_field": "po_id",
+        "entity_type": "purchase_order",
+        "notes": "Pilot pattern; legacy ERP out of scope for mutation",
+        "system_of_record": "Dynamics 365 Finance"
+      },
+      {
+        "authoritative_id_field": "requisition_id",
+        "entity_type": "purchase_requisition",
+        "notes": "Workflow staging",
+        "system_of_record": "Power Platform Dataverse"
+      },
+      {
+        "authoritative_id_field": "sf_account_id",
+        "entity_type": "salesforce_account",
+        "notes": "Partner commercial CRM only",
+        "system_of_record": "Salesforce"
+      },
+      {
+        "authoritative_id_field": "sf_contact_id",
+        "entity_type": "salesforce_contact",
+        "notes": "Partner contacts",
+        "system_of_record": "Salesforce"
+      },
+      {
+        "authoritative_id_field": "partner_id",
+        "entity_type": "partner_organisation",
+        "notes": "Operational master after sync",
+        "system_of_record": "Dynamics 365 Customer Service"
+      },
+      {
+        "authoritative_id_field": "mapping_id",
+        "entity_type": "cross_platform_mapping",
+        "notes": "Maps Salesforce to Dynamics IDs",
+        "system_of_record": "Enterprise integration registry"
+      },
+      {
+        "authoritative_id_field": "agent_id",
+        "entity_type": "agent_definition",
+        "notes": "Target: Copilot Studio / M365 agents",
+        "system_of_record": "NOVA agent registry"
+      },
+      {
+        "authoritative_id_field": "audit_id",
+        "entity_type": "audit_event",
+        "notes": "Synthetic correlation only",
+        "system_of_record": "Microsoft 365 Unified Audit Log"
+      },
+      {
+        "authoritative_id_field": "employee_id",
+        "entity_type": "employee",
+        "notes": "Joiner synced to Entra; not authoritative for M365 content",
+        "system_of_record": "HR system (legacy synthetic)"
+      }
+    ],
+    "m3_adr_refs": [
+      "ADR-001",
+      "ADR-011",
+      "ADR-012",
+      "ADR-013"
+    ],
+    "non_duplication_rules": [
+      "Clinical EPR is never authoritative in this dataset.",
+      "Partner opportunity data is authoritative in Salesforce until mapped; operational case data authoritative in Dynamics after governed sync.",
+      "Do not duplicate SharePoint document content in Dataverse except explicit metadata pointers."
+    ],
+    "schema_version": "1.0.0",
+    "synthetic": true
+  }
+}

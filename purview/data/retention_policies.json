@@ -1,0 +1,27 @@
+{
+  "policies": [
+    {
+      "policy_id": "RET-NOVA-IG-001",
+      "name": "IG records retention",
+      "duration_years": 7,
+      "applies_to_labels": ["LBL-CONFIDENTIAL", "LBL-HIGHLY-CONF"],
+      "action_at_end": "retain_then_delete"
+    },
+    {
+      "policy_id": "RET-NOVA-TRANS-002",
+      "name": "Transient collaboration",
+      "duration_days": 365,
+      "applies_to_labels": ["LBL-INTERNAL", "LBL-PUBLIC"],
+      "action_at_end": "delete"
+    }
+  ],
+  "document_retention_overlays": [
+    {
+      "document_id": "DOC-SYN-0015",
+      "retention_label_id": "RET-NOVA-IG-001",
+      "delete_requested": true,
+      "synthetic": true
+    }
+  ],
+  "synthetic": true
+}

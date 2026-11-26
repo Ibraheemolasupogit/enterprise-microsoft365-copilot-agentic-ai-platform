@@ -1,0 +1,17 @@
+{
+  "synthetic": true,
+  "flow_kind": "automated_cloud",
+  "disclaimer": "Reference design only — not an exported Power Automate solution.",
+  "display_name": "NOVA — Procurement requisition submission",
+  "trigger": {
+    "type": "When_a_row_is_added",
+    "connector": "Microsoft Dataverse",
+    "table": "nova_purchaserequisition"
+  },
+  "actions": [
+    {"step": "Call_inventory_validation", "type": "HTTP", "notes": "Finance catalogue read"},
+    {"step": "Route_financial_approval", "type": "Approval", "approval_type": "Custom Responses - Sequential"},
+    {"step": "Persist_requisition", "type": "DataverseUpdate"}
+  ],
+  "environment_variables": ["nova_ProcurementThresholdGBP", "nova_FinanceApproverGroup"]
+}

@@ -1,0 +1,40 @@
+{
+  "policies": [
+    {
+      "policy_id": "DLP-NOVA-EXFIL-001",
+      "name": "Block highly confidential external share",
+      "locations": ["sharepoint", "exchange", "teams"],
+      "conditions": {
+        "minimum_label_priority": 3,
+        "sit_ids": ["SIT-NHS-NUMBER"],
+        "external_recipient": true
+      },
+      "action": "block_with_override",
+      "copilot_scenario_coverage": "simulated",
+      "enabled": true
+    },
+    {
+      "policy_id": "DLP-NOVA-COPILOT-002",
+      "name": "Warn on unlabelled clinical terms in Teams",
+      "locations": ["teams"],
+      "conditions": {
+        "sit_ids": ["SIT-CLINICAL-TERM"],
+        "missing_label": true
+      },
+      "action": "audit_notify",
+      "copilot_scenario_coverage": "design_only",
+      "enabled": true
+    },
+    {
+      "policy_id": "DLP-NOVA-RET-CONFLICT-003",
+      "name": "Retention hold vs delete conflict detector",
+      "locations": ["sharepoint"],
+      "conditions": {
+        "retention_label_conflict": true
+      },
+      "action": "block",
+      "enabled": true
+    }
+  ],
+  "synthetic": true
+}

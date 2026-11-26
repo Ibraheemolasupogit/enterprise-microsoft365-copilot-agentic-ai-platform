@@ -1,0 +1,21 @@
+{
+  "adoption_wave": "WAVE-2",
+  "m3_remediation_mapped": true,
+  "pilot_charter_reference": "docs/copilot/pilot-charter.md",
+  "rollback_criteria": [
+    "DLP or oversharing regression",
+    "Security incident attributed to Copilot usage",
+    "Failed human approval control",
+    "Licence or funding withdrawal"
+  ],
+  "rollout_authorization": {
+    "decision": "deny",
+    "live_rollout_permitted": false,
+    "reason_codes": [
+      "M2_COPILOT_GATE_FAILED",
+      "HUMAN_CHANGE_APPROVAL_REQUIRED"
+    ]
+  },
+  "synthetic": true,
+  "unresolved_gaps_marked_remediated": false
+}

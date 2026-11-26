@@ -1,0 +1,21 @@
+{
+  "catalogue_id": "NOVA-INTUNE-CONFIG-001",
+  "synthetic": true,
+  "profiles": [
+    {
+      "policy_id": "CFG-NOVA-WIN-HARDENING",
+      "display_name": "Windows hardening settings",
+      "policy_kind": "configuration_profile",
+      "rules": [
+        { "type": "endpoint_protection" },
+        { "type": "password_policy" }
+      ]
+    },
+    {
+      "policy_id": "CFG-NOVA-VPN-CLINICAL",
+      "display_name": "Clinical VPN and Wi-Fi",
+      "policy_kind": "configuration_profile",
+      "rules": [{ "type": "managed_device" }]
+    }
+  ]
+}

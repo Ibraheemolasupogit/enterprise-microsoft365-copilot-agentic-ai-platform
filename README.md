@@ -1,7 +1,7 @@
 # Enterprise Microsoft 365, Copilot & Agentic AI Transformation Platform
 
 **Organisation:** NOVA Healthcare Services (fictional UK NHS-style healthcare organisation)
-**Programme status:** Milestone 3 complete — Target Architecture and Adoption Strategy (design-only)
+**Programme status:** Milestone 11 complete — Declarative policy knowledge agent (simulated, tested locally)
 **Architectural centre:** Microsoft 365
 
 This repository is a production-style enterprise portfolio demonstrating how an established Microsoft 365 estate can be modernised into a secure, governed, AI-enabled digital workplace with integrated business applications and agentic AI capabilities.
@@ -51,16 +51,16 @@ All implementations in this repository use **synthetic healthcare enterprise dat
 | M1 | Repository Foundation and Transformation Charter | **Implemented** (design artefacts) |
 | M2 | Current-State Microsoft 365 Assessment | **Implemented** (synthetic assessment and tested engine) |
 | M3 | Target Architecture and Adoption Strategy | **Implemented** (reference architecture and tested traceability) |
-| M4 | Synthetic Healthcare Enterprise | Planned |
-| M5 | Microsoft 365 Administration and Graph Automation | Planned |
-| M6 | Entra ID and Zero Trust | Planned |
-| M7 | Endpoint Management and Intune | Planned |
-| M8 | Microsoft Defender and Purview Readiness | Planned |
-| M9 | Copilot Readiness and Pilot Design | Planned |
-| M10 | Workplace Copilot Productivity Scenarios | Planned |
-| M11 | Declarative Microsoft 365 Knowledge Agent | Planned |
-| M12 | Copilot Studio Operations Concierge | Planned |
-| M13 | Power Platform and Dataverse Workflows | Planned |
+| M4 | Synthetic Healthcare Enterprise | **Implemented** (deterministic dataset & validation) |
+| M5 | Microsoft 365 Administration and Graph Automation | **Implemented** (mock Graph, onboarding plan, licence engine) |
+| M6 | Entra ID and Zero Trust | **Implemented** (simulated CA, RBAC, lifecycle; no live Entra) |
+| M7 | Endpoint Management and Intune | **Implemented** (mock Intune; simulated lifecycle) |
+| M8 | Microsoft Defender and Purview Readiness | **Implemented** (simulated Defender, Purview, Scenario E) |
+| M9 | Copilot Readiness and Pilot Design | **Implemented** (readiness engine, pilot design, ROAI illustration) |
+| M10 | Workplace Copilot Productivity Scenarios | **Implemented** (workplace engine, Scenario D, prompt catalogue) |
+| M11 | Declarative Microsoft 365 Knowledge Agent | **Implemented** (declarative package, Scenario C, local retrieval) |
+| M12 | Copilot Studio Operations Concierge | **Implemented** (local orchestration, Scenario B, reference Studio config) |
+| M13 | Power Platform and Dataverse Workflows | **Implemented** (SQLite workflow store, reference Automate, Scenario B integration) |
 | M14 | Dynamics 365 Healthcare Operations | Planned |
 | M15 | Salesforce Interoperability | Planned |
 | M16 | MCP Tools and REST Integration | Planned |
@@ -92,6 +92,14 @@ Status vocabulary used throughout this repository: **implemented**, **tested**, 
 │   ├── architecture/         # Capability map, logical architecture, ADRs
 │   ├── governance/           # Status, evidence, risks, policies, context register
 │   └── standards/            # Documentation and engineering standards
+├── m365/                       # M5 Graph client, inventory, onboarding, licensing
+├── entra/                      # M6 identity, CA simulator, RBAC, lifecycle
+├── intune/                     # M7 endpoint inventory, compliance, Scenario B
+├── defender/                   # M8 Defender XDR, Scenario E, Copilot IG readiness
+├── copilot/                    # M9–M11 readiness, workplace scenarios, knowledge agent package
+├── purview/                    # M8 information governance engine
+├── sharepoint/                 # M8 oversharing assessment
+├── enterprise/               # M4 canonical synthetic healthcare enterprise dataset
 ├── assessment/               # M2 synthetic estate fixtures and assessment engine
 ├── tests/                    # Automated assessment tests
 ├── scripts/                  # Executable repository validation checks
@@ -111,9 +119,16 @@ Subsequent milestones will add `src/`, `infra/`, `agents/`, `evidence/` and rela
 # Regenerate M2 current-state and M3 traceability reports
 python3 -m assessment.engine
 python3 -m assessment.engine.traceability
+python3 -m enterprise.generator
+python3 -m enterprise.validator
+python3 -m m365
+python3 -m entra
+python3 -m intune
+python3 -m defender
+python3 -m copilot
 ```
 
-No cloud deployment, licence purchase or live tenant mutation is required for Milestone 1.
+No cloud deployment, licence purchase or live tenant mutation is required for local validation through M11.
 
 ---
 
@@ -137,6 +152,8 @@ No cloud deployment, licence purchase or live tenant mutation is required for Mi
 | Current-state assessment (M2) | [docs/assessment/current-state-assessment.md](docs/assessment/current-state-assessment.md) |
 | Target enterprise architecture (M3) | [docs/architecture/target-enterprise-architecture.md](docs/architecture/target-enterprise-architecture.md) |
 | Adoption strategy (M3) | [docs/adoption/adoption-strategy.md](docs/adoption/adoption-strategy.md) |
+| Synthetic enterprise dataset (M4) | [docs/enterprise/synthetic-dataset.md](docs/enterprise/synthetic-dataset.md) |
+| Graph administration (M5) | [docs/m365/graph-administration-architecture.md](docs/m365/graph-administration-architecture.md) |
 | Documentation standards | [docs/standards/documentation-standards.md](docs/standards/documentation-standards.md) |
 | Engineering standards | [docs/standards/engineering-standards.md](docs/standards/engineering-standards.md) |
 

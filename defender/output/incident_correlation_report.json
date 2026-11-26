@@ -1,0 +1,29 @@
+{
+  "alert_count": 4,
+  "incident_count": 1,
+  "incidents": [
+    {
+      "alert_ids": [
+        "ALERT-SYN-E01-MAIL",
+        "ALERT-SYN-E02-IDENTITY",
+        "ALERT-SYN-E03-ENDPOINT"
+      ],
+      "assigned_analyst_role": "P-SEC-01",
+      "canonical_case_id": "INC-SYN-00077",
+      "evidence_ids": [],
+      "incident_id": "INC-SYN-00077",
+      "severity": "high",
+      "status": "investigating",
+      "synthetic": true,
+      "title": "Suspicious sign-in pattern (synthetic)"
+    }
+  ],
+  "product_responsibilities": {
+    "defender_for_cloud_apps": "SaaS shadow IT, OAuth consent and session control",
+    "defender_for_endpoint": "Device isolation, AV, attack surface reduction, device-risk signals",
+    "defender_for_identity": "On-premises AD sign-in anomalies and lateral movement detection",
+    "defender_for_office_365": "Email and collaboration threat protection, Safe Links and Safe Attachments",
+    "defender_xdr": "Unified incident correlation, cross-workload hunting, automated investigation orchestration"
+  },
+  "synthetic": true
+}

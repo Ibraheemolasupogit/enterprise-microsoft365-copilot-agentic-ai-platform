@@ -1,0 +1,259 @@
+{
+  "canonical_dataset_reuse": "enterprise/output/canonical_dataset.json",
+  "disclaimer": "Logical Dataverse table contracts for NOVA \u2014 local schemas mirror these definitions; Dynamics 365 remains authoritative for service cases, purchase orders and supplier payments.",
+  "implementation_status": "reference_configuration",
+  "live_dataverse_tables_created": false,
+  "local_sqlite_store": "runtime/workflow_store.db",
+  "m12_action_binding": "copilot/data/operations_concierge_tools.json",
+  "milestone": "M13",
+  "publisher_prefix": "nova",
+  "synthetic": true,
+  "tables": [
+    {
+      "alternate_keys": [
+        "nova_correlationid"
+      ],
+      "attributes": [
+        {
+          "logical_name": "nova_servicerequestid",
+          "required": true,
+          "type": "Guid"
+        },
+        {
+          "logical_name": "nova_title",
+          "max_length": 200,
+          "required": true,
+          "type": "String"
+        },
+        {
+          "logical_name": "nova_category",
+          "required": true,
+          "type": "OptionSet"
+        },
+        {
+          "logical_name": "nova_deviceid",
+          "maps_m4": "digital_workplace.devices.device_id",
+          "type": "String"
+        },
+        {
+          "logical_name": "nova_requesteremployeeid",
+          "maps_m4": "identity.entra_users.employee_id",
+          "type": "String"
+        },
+        {
+          "logical_name": "nova_businessunitid",
+          "type": "String"
+        },
+        {
+          "logical_name": "nova_correlationid",
+          "required": true,
+          "type": "String"
+        },
+        {
+          "logical_name": "nova_status",
+          "required": true,
+          "type": "OptionSet"
+        }
+      ],
+      "authoritative_mapping": {
+        "dynamics_entity": "incident",
+        "mapping_status": "planned_m14",
+        "notes": "Staging request only \u2014 authoritative case remains in Dynamics 365 Customer Service"
+      },
+      "display_name": "Service Request (staging)",
+      "logical_name": "nova_servicerequest",
+      "ownership": "user_or_team",
+      "primary_key": "nova_servicerequestid",
+      "relationships": [
+        {
+          "name": "nova_actionrequest_servicerequest",
+          "related": "nova_actionrequest",
+          "type": "ManyToOne"
+        },
+        {
+          "name": "nova_approvalrequest_servicerequest",
+          "related": "nova_approvalrequest",
+          "type": "ManyToOne"
+        }
+      ],
+      "state_transitions": [
+        "draft",
+        "submitted",
+        "in_approval",
+        "approved",
+        "rejected",
+        "cancelled",
+        "completed"
+      ]
+    },
+    {
+      "alternate_keys": [
+        "nova_requisitionid"
+      ],
+      "attributes": [
+        {
+          "logical_name": "nova_requisitionid",
+          "required": true,
+          "type": "String"
+        },
+        {
+          "logical_name": "nova_itemid",
+          "maps_m4": "supply_chain_finance.inventory_items.item_id",
+          "type": "String"
+        },
+        {
+          "logical_name": "nova_quantity",
+          "required": true,
+          "type": "Integer"
+        },
+        {
+          "logical_name": "nova_costcentreid",
+          "type": "String"
+        },
+        {
+          "logical_name": "nova_amountgbpest",
+          "sensitive": true,
+          "type": "Money"
+        },
+        {
+          "logical_name": "nova_status",
+          "required": true,
+          "type": "OptionSet"
+        }
+      ],
+      "authoritative_mapping": {
+        "dynamics_entity": "msdyn_purchaseorder",
+        "mapping_status": "planned_m14",
+        "notes": "Purchase orders and payments remain in Dynamics 365 Finance"
+      },
+      "display_name": "Purchase Requisition (staging)",
+      "logical_name": "nova_purchaserequisition",
+      "ownership": "user_or_team",
+      "primary_key": "nova_purchaserequisitionid",
+      "state_transitions": [
+        "draft",
+        "validating",
+        "in_approval",
+        "approved",
+        "rejected",
+        "expired",
+        "cancelled",
+        "submitted"
+      ]
+    },
+    {
+      "alternate_keys": [
+        "nova_fingerprint"
+      ],
+      "attributes": [
+        {
+          "logical_name": "nova_fingerprint",
+          "required": true,
+          "type": "String"
+        },
+        {
+          "logical_name": "nova_toolid",
+          "maps_m12": "tool_id",
+          "type": "String"
+        },
+        {
+          "logical_name": "nova_actionversion",
+          "type": "String"
+        },
+        {
+          "logical_name": "nova_nonce",
+          "type": "String",
+          "unique": true
+        }
+      ],
+      "display_name": "Approval Request",
+      "logical_name": "nova_approvalrequest",
+      "ownership": "user",
+      "primary_key": "nova_approvalrequestid",
+      "state_transitions": [
+        "pending",
+        "approved",
+        "rejected",
+        "expired",
+        "consumed",
+        "cancelled"
+      ],
+      "validation_constraints": [
+        "separation_of_duties_requester_approver",
+        "single_use_consumption",
+        "parameter_fingerprint_immutable_after_pending"
+      ]
+    },
+    {
+      "display_name": "Approval Decision",
+      "logical_name": "nova_approvaldecision",
+      "ownership": "organisation",
+      "primary_key": "nova_approvaldecisionid",
+      "relationships": [
+        {
+          "name": "nova_decision_approval",
+          "related": "nova_approvalrequest",
+          "required": true,
+          "type": "ManyToOne"
+        }
+      ]
+    },
+    {
+      "alternate_keys": [
+        "nova_idempotencykey"
+      ],
+      "attributes": [
+        {
+          "logical_name": "nova_workflowtype",
+          "type": "String"
+        },
+        {
+          "logical_name": "nova_idempotencykey",
+          "type": "String",
+          "unique": true
+        }
+      ],
+      "display_name": "Workflow Execution",
+      "logical_name": "nova_workflowexecution",
+      "ownership": "organisation",
+      "primary_key": "nova_workflowexecutionid"
+    },
+    {
+      "alternate_keys": [
+        "nova_idempotencykey"
+      ],
+      "display_name": "Action Request",
+      "logical_name": "nova_actionrequest",
+      "notes": "Binds M12 Operations Concierge tool invocations",
+      "ownership": "user",
+      "primary_key": "nova_actionrequestid"
+    },
+    {
+      "attributes": [
+        {
+          "logical_name": "nova_integrationtarget",
+          "type": "String"
+        },
+        {
+          "logical_name": "nova_eventtype",
+          "type": "String"
+        },
+        {
+          "default": false,
+          "logical_name": "nova_dynamicspersisted",
+          "type": "Boolean"
+        }
+      ],
+      "display_name": "Integration Event",
+      "logical_name": "nova_integrationevent",
+      "ownership": "organisation",
+      "primary_key": "nova_integrationeventid"
+    },
+    {
+      "display_name": "Audit Record",
+      "logical_name": "nova_auditrecord",
+      "ownership": "organisation",
+      "primary_key": "nova_auditrecordid"
+    }
+  ]
+}

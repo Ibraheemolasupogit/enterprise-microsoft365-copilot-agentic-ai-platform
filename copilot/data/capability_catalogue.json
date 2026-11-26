@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "synthetic": true,
+  "milestone": "M9",
+  "disclaimer": "Capability descriptions are design references validated against official Microsoft documentation themes. No pricing guarantees or entitlement promises.",
+  "documentation_sources": [
+    "https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-overview",
+    "https://learn.microsoft.com/en-us/copilot/microsoft-365/chat",
+    "https://learn.microsoft.com/en-us/microsoft-copilot-service/copilot-studio-licensing",
+    "https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility-agents-overview"
+  ],
+  "capabilities": [
+    {
+      "id": "COPILOT-CHAT",
+      "name": "Microsoft 365 Copilot Chat",
+      "category": "unlicensed_chat",
+      "feature_eligibility": "Available broadly to Microsoft 365 cloud users per Microsoft product documentation; capabilities evolve independently of licensed Copilot.",
+      "licensing_assumption": "Not the licensed Microsoft 365 Copilot add-on; organisation must not assume chat replaces governed pilot seats.",
+      "technical_prerequisites": ["Microsoft 365 identity", "Supported client or web experience"],
+      "limitations": ["Does not replace full in-app Copilot experiences", "Governance and data boundaries differ from licensed Copilot"],
+      "status": "reference architecture"
+    },
+    {
+      "id": "COPILOT-LICENSED",
+      "name": "Licensed Microsoft 365 Copilot",
+      "category": "productivity_seat",
+      "feature_eligibility": "Word, Excel, PowerPoint, Outlook, Teams, Loop, and other in-app experiences per Microsoft 365 Copilot documentation.",
+      "licensing_assumption": "Requires qualifying Microsoft 365 subscription plus Copilot add-on; exact SKUs validated at procurement — not asserted here.",
+      "technical_prerequisites": [
+        "Eligible base licence (e.g. E3/E5 class per Microsoft guidance)",
+        "Entra sign-in and Conditional Access alignment",
+        "SharePoint permission hygiene",
+        "Endpoint compliance where required"
+      ],
+      "limitations": ["Inherits user permissions", "Blocked while NOVA M2 gate failed"],
+      "status": "design-only"
+    },
+    {
+      "id": "AGENT-DECLARATIVE",
+      "name": "Declarative Microsoft 365 agents",
+      "category": "declarative_agent",
+      "feature_eligibility": "Knowledge and workflow extensions declared in Microsoft 365 Copilot extensibility model.",
+      "licensing_assumption": "Consumes Copilot and Microsoft 365 entitlements per Microsoft extensibility documentation; studio costs separate.",
+      "technical_prerequisites": ["WAVE-3 gates", "Agent ownership", "Evaluation harness (M20)"],
+      "limitations": ["No custom model hosting in NOVA baseline"],
+      "status": "planned"
+    },
+    {
+      "id": "AGENT-STUDIO",
+      "name": "Copilot Studio agents",
+      "category": "copilot_studio",
+      "feature_eligibility": "Conversational agents with connectors and workflows via Copilot Studio.",
+      "licensing_assumption": "Message pack and tenant capacity per Microsoft Copilot Studio licensing documentation — illustrative only for NOVA.",
+      "technical_prerequisites": ["Dataverse or connector governance", "Human approval for transactional flows"],
+      "limitations": ["Not authorised for NOVA pilot until WAVE-4+ gates"],
+      "status": "design-only"
+    },
+    {
+      "id": "AGENT-CUSTOM",
+      "name": "Custom-engine agents",
+      "category": "custom_sdk",
+      "feature_eligibility": "Azure OpenAI, Foundry, or partner SDK orchestrations outside default M365 UX.",
+      "licensing_assumption": "Engineering, runtime, and data egress costs — TCO tracked separately (AB-100).",
+      "technical_prerequisites": ["M16–M19 controls", "Kill switch", "Audit logging"],
+      "limitations": ["Deferred per ADR-006 until governance maturity"],
+      "status": "blocked"
+    }
+  ],
+  "consumption_models": [
+    {
+      "id": "SEAT-COPILOT",
+      "description": "Per-user Microsoft 365 Copilot add-on",
+      "evidence_class": "assumed_synthetic"
+    },
+    {
+      "id": "STUDIO-MESSAGES",
+      "description": "Copilot Studio message capacity",
+      "evidence_class": "assumed_synthetic"
+    },
+    {
+      "id": "CUSTOM-RUNTIME",
+      "description": "Custom agent compute and API usage",
+      "evidence_class": "design-only"
+    }
+  ]
+}

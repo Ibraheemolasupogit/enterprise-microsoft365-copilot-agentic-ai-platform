@@ -1,0 +1,84 @@
+{
+  "baseline_tasks": [
+    {
+      "description": "Locate current infection prevention policy and summarise obligations",
+      "id": "TASK-POLICY-FIND",
+      "process_id": "PROC-POLICY",
+      "use_case_id": "UC-KNOWLEDGE-DISCOVERY"
+    },
+    {
+      "description": "Draft weekly operations briefing from synthetic inbox and deck inputs",
+      "id": "TASK-EXEC-BRIEF",
+      "process_id": "PROC-EXEC",
+      "use_case_id": "UC-PPT-BOARD"
+    },
+    {
+      "description": "Summarise synthetic governance meeting and extract actions",
+      "id": "TASK-TEAMS-RECAP",
+      "process_id": "PROC-EXEC",
+      "use_case_id": "UC-TEAMS-MEETING"
+    }
+  ],
+  "disclaimer": "Baseline tasks for pilot evaluation design \u2014 no live pilot outcomes recorded.",
+  "live_pilot_outcomes": null,
+  "metrics": [
+    {
+      "baseline_source": "value_baseline",
+      "id": "METRIC-TASK-TIME",
+      "measured": false,
+      "name": "Task completion time",
+      "unit": "minutes"
+    },
+    {
+      "id": "METRIC-OUTPUT-ACCURACY",
+      "measured": false,
+      "name": "Output accuracy",
+      "unit": "score_0_5"
+    },
+    {
+      "id": "METRIC-GROUNDING",
+      "measured": false,
+      "name": "Grounding and source attribution",
+      "unit": "percent_cited"
+    },
+    {
+      "id": "METRIC-CORRECTION",
+      "measured": false,
+      "name": "Correction effort",
+      "unit": "edits_per_output"
+    },
+    {
+      "id": "METRIC-SATISFACTION",
+      "measured": false,
+      "name": "User satisfaction",
+      "unit": "score_1_5"
+    },
+    {
+      "id": "METRIC-TASK-SUCCESS",
+      "measured": false,
+      "name": "Task success",
+      "unit": "percent"
+    },
+    {
+      "id": "METRIC-ADOPTION",
+      "measured": false,
+      "name": "Adoption",
+      "unit": "active_days_per_week"
+    },
+    {
+      "id": "METRIC-SEC-INCIDENT",
+      "measured": false,
+      "name": "Security incidents",
+      "unit": "count"
+    },
+    {
+      "id": "METRIC-COST-PER-TASK",
+      "measured": false,
+      "name": "Cost per completed task",
+      "unit": "currency_gbp"
+    }
+  ],
+  "pilot_status": "design-only",
+  "schema_version": "1.0",
+  "synthetic": true
+}

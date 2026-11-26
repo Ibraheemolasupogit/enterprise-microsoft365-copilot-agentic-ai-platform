@@ -1,0 +1,198 @@
+{
+  "authorised_participants": [],
+  "categories_represented": [
+    "corporate_administration",
+    "executive_leadership",
+    "finance",
+    "human_resources",
+    "operational_management",
+    "procurement",
+    "service_management"
+  ],
+  "category_coverage": [
+    "executive_leadership",
+    "corporate_administration",
+    "human_resources",
+    "procurement",
+    "operational_management",
+    "finance",
+    "service_management"
+  ],
+  "deployment_gate_passed": false,
+  "disclaimer": "Authorised live participants remain empty while M2 gate fails.",
+  "eligible_candidates": [],
+  "hypothetical": false,
+  "proposed_candidates": [
+    {
+      "authorised": false,
+      "category_id": "executive_leadership",
+      "checks": {
+        "copilot_eligible": true,
+        "deployment_gate_passed": false,
+        "device_id": "DEV-SYN-00048",
+        "endpoint_compliant": false,
+        "hypothetical_gates_resolved": false,
+        "identity_access_allow": false,
+        "training_ready": true
+      },
+      "eligible": false,
+      "employee_id": "STAFF-SYN-00001",
+      "proposed": true,
+      "reasons": [
+        "COPILOT_LICENCE_NOT_ASSIGNED",
+        "DEPLOYMENT_GATE_FAILED",
+        "ENDPOINT_NON_COMPLIANT",
+        "IDENTITY_ACCESS_NOT_ALIGNED",
+        "LIVE_AUTHORISATION_BLOCKED",
+        "OVERSHARING_FINDINGS_OPEN"
+      ]
+    },
+    {
+      "authorised": false,
+      "category_id": "corporate_administration",
+      "checks": {
+        "copilot_eligible": true,
+        "deployment_gate_passed": false,
+        "device_id": null,
+        "endpoint_compliant": false,
+        "hypothetical_gates_resolved": false,
+        "identity_access_allow": false,
+        "training_ready": true
+      },
+      "eligible": false,
+      "employee_id": "STAFF-SYN-00008",
+      "proposed": true,
+      "reasons": [
+        "COPILOT_LICENCE_NOT_ASSIGNED",
+        "DEPLOYMENT_GATE_FAILED",
+        "ENDPOINT_NON_COMPLIANT",
+        "IDENTITY_ACCESS_NOT_ALIGNED",
+        "LIVE_AUTHORISATION_BLOCKED",
+        "NO_MANAGED_DEVICE",
+        "OVERSHARING_FINDINGS_OPEN"
+      ]
+    },
+    {
+      "authorised": false,
+      "category_id": "human_resources",
+      "checks": {
+        "copilot_eligible": true,
+        "deployment_gate_passed": false,
+        "device_id": "DEV-SYN-00008",
+        "endpoint_compliant": false,
+        "hypothetical_gates_resolved": false,
+        "identity_access_allow": false,
+        "training_ready": false
+      },
+      "eligible": false,
+      "employee_id": "STAFF-SYN-00009",
+      "proposed": true,
+      "reasons": [
+        "COPILOT_LICENCE_NOT_ASSIGNED",
+        "DEPLOYMENT_GATE_FAILED",
+        "ENDPOINT_NON_COMPLIANT",
+        "IDENTITY_ACCESS_NOT_ALIGNED",
+        "LIVE_AUTHORISATION_BLOCKED",
+        "OVERSHARING_FINDINGS_OPEN",
+        "TRAINING_READINESS_UNKNOWN"
+      ]
+    },
+    {
+      "authorised": false,
+      "category_id": "procurement",
+      "checks": {
+        "copilot_eligible": true,
+        "deployment_gate_passed": false,
+        "device_id": "DEV-SYN-00003",
+        "endpoint_compliant": false,
+        "hypothetical_gates_resolved": false,
+        "identity_access_allow": true,
+        "training_ready": true
+      },
+      "eligible": false,
+      "employee_id": "STAFF-SYN-00004",
+      "proposed": true,
+      "reasons": [
+        "COPILOT_LICENCE_NOT_ASSIGNED",
+        "DEPLOYMENT_GATE_FAILED",
+        "ENDPOINT_NON_COMPLIANT",
+        "LIVE_AUTHORISATION_BLOCKED",
+        "OVERSHARING_FINDINGS_OPEN"
+      ]
+    },
+    {
+      "authorised": false,
+      "category_id": "operational_management",
+      "checks": {
+        "copilot_eligible": false,
+        "deployment_gate_passed": false,
+        "device_id": "DEV-SYN-00004",
+        "endpoint_compliant": false,
+        "hypothetical_gates_resolved": false,
+        "identity_access_allow": false,
+        "training_ready": true
+      },
+      "eligible": false,
+      "employee_id": "STAFF-SYN-00005",
+      "proposed": true,
+      "reasons": [
+        "COPILOT_LICENCE_NOT_ASSIGNED",
+        "COPILOT_LICENCE_NOT_ELIGIBLE",
+        "DEPLOYMENT_GATE_FAILED",
+        "ENDPOINT_NON_COMPLIANT",
+        "IDENTITY_ACCESS_NOT_ALIGNED",
+        "LIVE_AUTHORISATION_BLOCKED",
+        "OVERSHARING_FINDINGS_OPEN"
+      ]
+    },
+    {
+      "authorised": false,
+      "category_id": "finance",
+      "checks": {
+        "copilot_eligible": true,
+        "deployment_gate_passed": false,
+        "device_id": "DEV-SYN-00012",
+        "endpoint_compliant": false,
+        "hypothetical_gates_resolved": false,
+        "identity_access_allow": false,
+        "training_ready": false
+      },
+      "eligible": false,
+      "employee_id": "STAFF-SYN-00013",
+      "proposed": true,
+      "reasons": [
+        "COPILOT_LICENCE_NOT_ASSIGNED",
+        "DEPLOYMENT_GATE_FAILED",
+        "ENDPOINT_NON_COMPLIANT",
+        "IDENTITY_ACCESS_NOT_ALIGNED",
+        "LIVE_AUTHORISATION_BLOCKED",
+        "OVERSHARING_FINDINGS_OPEN",
+        "TRAINING_READINESS_UNKNOWN"
+      ]
+    },
+    {
+      "authorised": false,
+      "category_id": "service_management",
+      "checks": {
+        "copilot_eligible": true,
+        "deployment_gate_passed": false,
+        "device_id": "DEV-SYN-00005",
+        "endpoint_compliant": false,
+        "hypothetical_gates_resolved": false,
+        "identity_access_allow": true,
+        "training_ready": true
+      },
+      "eligible": false,
+      "employee_id": "STAFF-SYN-00006",
+      "proposed": true,
+      "reasons": [
+        "COPILOT_LICENCE_NOT_ASSIGNED",
+        "DEPLOYMENT_GATE_FAILED",
+        "ENDPOINT_NON_COMPLIANT",
+        "LIVE_AUTHORISATION_BLOCKED",
+        "OVERSHARING_FINDINGS_OPEN"
+      ]
+    }
+  ],
+  "synthetic": true
+}

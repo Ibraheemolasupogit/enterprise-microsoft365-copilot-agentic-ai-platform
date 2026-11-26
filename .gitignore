@@ -1,6 +1,7 @@
 # Operating systems
 .DS_Store
 Thumbs.db
+power_platform/runtime/*.db
 Desktop.ini
 
 # Editors and IDEs
@@ -70,6 +71,13 @@ temp/
 *.tmp
 
 # Test and evidence artifacts that may contain sensitive output
+m365/simulation/simulation_state.json
+m365/simulation/test_sim_state.json
+entra/simulation/lifecycle_state.json
+entra/simulation/test_lifecycle_state.json
+intune/simulation/device_state.json
+intune/simulation/test_device_state.json
+
 evidence/local/
 evidence/raw/
 *.har

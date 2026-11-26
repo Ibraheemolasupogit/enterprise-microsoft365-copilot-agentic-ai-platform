@@ -1,0 +1,110 @@
+{
+  "device_id": "DEV-SYN-00007",
+  "live_remediation_claimed": false,
+  "passed": true,
+  "scenario_key": "SCEN-B-laptop-lifecycle",
+  "service_case": null,
+  "steps": [
+    {
+      "detail": {
+        "device_id": "DEV-SYN-00007"
+      },
+      "outcome": "recorded",
+      "step_id": "device_failure_detected"
+    },
+    {
+      "detail": {
+        "phase": "compliance_evaluated",
+        "reason_codes": [
+          "COMPLIANCE_EVIDENCE_STALE",
+          "DEVICE_RISK_ELEVATED",
+          "ENCRYPTION_REQUIRED",
+          "ENDPOINT_PROTECTION_INACTIVE",
+          "OS_VERSION_BELOW_MINIMUM",
+          "SECURITY_UPDATES_MISSING"
+        ]
+      },
+      "outcome": "assessed",
+      "step_id": "compliance_assessment"
+    },
+    {
+      "detail": {
+        "ca_decision": "additional_controls_required",
+        "device_compliance_used": "unknown",
+        "disclaimer": "entra.conditional_access.engine",
+        "fail_closed": false,
+        "reason_codes": [
+          "DEVICE_COMPLIANCE_REQUIRED"
+        ],
+        "synthetic": true
+      },
+      "outcome": "additional_controls_required",
+      "step_id": "access_decision_pre_remediation"
+    },
+    {
+      "detail": {
+        "reason_codes": [
+          "LEAST_PRIVILEGE",
+          "LEAST_PRIVILEGE_DENY"
+        ]
+      },
+      "outcome": "denied",
+      "step_id": "unauthorized_remediation_attempt"
+    },
+    {
+      "detail": {
+        "audit_event_id": "f34816a4-ee19-4853-a8f5-ed511a8bae33",
+        "canonical_dataset_mutated": false,
+        "device_id": "DEV-SYN-00007",
+        "idempotent_replay": false,
+        "lifecycle_phase": "remediation_in_progress",
+        "reason_codes": [],
+        "status": "remediation_approved",
+        "synthetic": true
+      },
+      "outcome": "remediation_approved",
+      "step_id": "approved_troubleshooting_remediation_request"
+    },
+    {
+      "detail": {
+        "audit_event_id": null,
+        "canonical_dataset_mutated": false,
+        "device_id": "DEV-SYN-00007",
+        "idempotent_replay": false,
+        "lifecycle_phase": "compliance_evaluated",
+        "reason_codes": [],
+        "status": "remediated",
+        "synthetic": true
+      },
+      "outcome": "remediated",
+      "step_id": "simulated_remediation"
+    },
+    {
+      "detail": {
+        "reason_codes": []
+      },
+      "outcome": "assessed",
+      "step_id": "reassessment"
+    },
+    {
+      "detail": {
+        "ca_decision": "allow",
+        "device_compliance_used": "compliant",
+        "disclaimer": "entra.conditional_access.engine",
+        "fail_closed": false,
+        "reason_codes": [
+          "MFA_REQUIRED",
+          "CONTROLS_SATISFIED",
+          "DEVICE_COMPLIANCE_REQUIRED",
+          "CONTROLS_SATISFIED",
+          "BASELINE_ALLOW"
+        ],
+        "synthetic": true
+      },
+      "outcome": "allow",
+      "step_id": "access_restoration"
+    }
+  ],
+  "synthetic": true,
+  "unresolved_escalation": false
+}

@@ -1,0 +1,14 @@
+{
+  "synthetic": true,
+  "flow_kind": "instant_cloud",
+  "display_name": "NOVA — Human approval routing",
+  "trigger": {"type": "PowerAppsV2", "source": "request-submission-app"},
+  "conditions": [
+    "If amount > environment variable threshold → manager chain",
+    "If category = endpoint_management → IT service owner queue"
+  ],
+  "actions": [
+    {"step": "Create nova_approvalrequest", "type": "DataverseAdd"},
+    {"step": "Wait_for_an_approval", "type": "Approval"}
+  ]
+}

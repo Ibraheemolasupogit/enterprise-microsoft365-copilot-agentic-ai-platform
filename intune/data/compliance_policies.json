@@ -1,0 +1,30 @@
+{
+  "catalogue_id": "NOVA-INTUNE-COMPLIANCE-001",
+  "synthetic": true,
+  "policy_kind_default": "compliance_policy",
+  "policies": [
+    {
+      "policy_id": "CMP-NOVA-WIN-BASELINE",
+      "display_name": "NOVA Windows compliance baseline",
+      "policy_kind": "compliance_policy",
+      "rules": [
+        { "type": "encryption_required" },
+        { "type": "minimum_os_version", "platform": "Windows", "minimum_version": "10.0.22000" },
+        { "type": "security_updates" },
+        { "type": "managed_device" },
+        { "type": "compliance_evidence_fresh" }
+      ]
+    },
+    {
+      "policy_id": "CMP-NOVA-IOS-CLINICAL",
+      "display_name": "NOVA iOS clinical compliance",
+      "policy_kind": "compliance_policy",
+      "rules": [
+        { "type": "encryption_required" },
+        { "type": "minimum_os_version", "platform": "iOS", "minimum_version": "17.0" },
+        { "type": "password_policy" },
+        { "type": "device_risk", "blocked_levels": ["high"] }
+      ]
+    }
+  ]
+}

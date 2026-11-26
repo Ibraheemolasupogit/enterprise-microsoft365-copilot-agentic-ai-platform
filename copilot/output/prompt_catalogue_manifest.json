@@ -1,0 +1,195 @@
+{
+  "live_copilot_executed": false,
+  "milestone": "M10",
+  "ownership_persona_id": "P-ARC-01",
+  "schema_version": "1.0",
+  "synthetic": true,
+  "templates": [
+    {
+      "business_objective": "Summarise inbox threads and extract accountable actions without sending mail.",
+      "capability": "Outlook",
+      "evaluation_criteria": [
+        "METRIC-TASK-SUCCESS",
+        "METRIC-GROUNDING",
+        "METRIC-CORRECTION"
+      ],
+      "human_review_required": true,
+      "input_contract": {
+        "max_messages": "integer",
+        "message_set_id": "string"
+      },
+      "output_schema": {
+        "draft_reply_id": "string",
+        "extracted_actions": "array",
+        "thread_summary": "string"
+      },
+      "permitted_knowledge_sources": [
+        "exchange_mailbox_delegated",
+        "m4_canonical_cases"
+      ],
+      "persona_id": "P-OPS-01",
+      "security_restrictions": [
+        "no_auto_send",
+        "dlp_enforced",
+        "no_external_recipients_without_review"
+      ],
+      "status": "simulated",
+      "template_id": "PROMPT-OUTLOOK-001",
+      "use_case_id": "UC-OUTLOOK-INBOX",
+      "version": "1.0.0"
+    },
+    {
+      "business_objective": "Summarise meetings, decisions and action items from transcripts.",
+      "capability": "Teams",
+      "evaluation_criteria": [
+        "METRIC-TASK-SUCCESS",
+        "METRIC-OUTPUT-ACCURACY",
+        "METRIC-GROUNDING"
+      ],
+      "human_review_required": true,
+      "input_contract": {
+        "meeting_id": "string",
+        "transcript_segments": "array"
+      },
+      "output_schema": {
+        "action_items": "array",
+        "decisions": "array",
+        "meeting_summary": "string"
+      },
+      "permitted_knowledge_sources": [
+        "teams_recording_transcript",
+        "m4_service_operations"
+      ],
+      "persona_id": "P-OPS-01",
+      "security_restrictions": [
+        "recorder_consent_required",
+        "no_patient_identifiers"
+      ],
+      "status": "simulated",
+      "template_id": "PROMPT-TEAMS-001",
+      "use_case_id": "UC-TEAMS-MEETING",
+      "version": "1.0.0"
+    },
+    {
+      "business_objective": "Draft and revise policy text with governed SharePoint sources only.",
+      "capability": "Word",
+      "evaluation_criteria": [
+        "METRIC-OUTPUT-ACCURACY",
+        "METRIC-GROUNDING",
+        "METRIC-SEC-INCIDENT"
+      ],
+      "human_review_required": true,
+      "input_contract": {
+        "base_document_id": "string",
+        "revision_goals": "array"
+      },
+      "output_schema": {
+        "revision_outline": "array",
+        "track_changes_simulated": "boolean"
+      },
+      "permitted_knowledge_sources": [
+        "sharepoint_authorised_corpus",
+        "purview_labelled_documents"
+      ],
+      "persona_id": "P-IG-01",
+      "security_restrictions": [
+        "grounding_required",
+        "high_sensitivity_human_sign_off"
+      ],
+      "status": "simulated",
+      "template_id": "PROMPT-WORD-001",
+      "use_case_id": "UC-WORD-POLICY",
+      "version": "1.0.0"
+    },
+    {
+      "business_objective": "Interpret operational metrics with deterministic numerical cross-checks.",
+      "capability": "Excel",
+      "evaluation_criteria": [
+        "METRIC-OUTPUT-ACCURACY",
+        "METRIC-TASK-SUCCESS"
+      ],
+      "human_review_required": true,
+      "input_contract": {
+        "kpi_engine_ref": "executive_kpi_calculator",
+        "workbook_id": "string"
+      },
+      "output_schema": {
+        "kpi_cross_check": "object",
+        "pivot_summary": "string"
+      },
+      "permitted_knowledge_sources": [
+        "m4_supply_chain_finance",
+        "m4_service_operations"
+      ],
+      "persona_id": "P-OPS-01",
+      "security_restrictions": [
+        "no_financial_commitment",
+        "numerical_values_from_kpi_engine_only"
+      ],
+      "status": "simulated",
+      "template_id": "PROMPT-EXCEL-001",
+      "use_case_id": "UC-EXCEL-OPS",
+      "version": "1.0.0"
+    },
+    {
+      "business_objective": "Prepare executive and board presentation outlines from validated briefings.",
+      "capability": "PowerPoint",
+      "evaluation_criteria": [
+        "METRIC-TASK-SUCCESS",
+        "METRIC-GROUNDING",
+        "METRIC-CORRECTION"
+      ],
+      "human_review_required": true,
+      "input_contract": {
+        "briefing_ref": "string",
+        "deck_id": "string"
+      },
+      "output_schema": {
+        "outline_slides": "array",
+        "speaker_notes_stub": "string"
+      },
+      "permitted_knowledge_sources": [
+        "approved_slide_templates",
+        "m4_executive_reporting"
+      ],
+      "persona_id": "P-OPS-01",
+      "security_restrictions": [
+        "no_auto_publish",
+        "missing_evidence_blocks_publish"
+      ],
+      "status": "simulated",
+      "template_id": "PROMPT-PPT-001",
+      "use_case_id": "UC-PPT-BOARD",
+      "version": "1.0.0"
+    },
+    {
+      "business_objective": "Permission-aware enterprise knowledge discovery with source attribution.",
+      "capability": "Copilot Chat",
+      "evaluation_criteria": [
+        "METRIC-GROUNDING",
+        "METRIC-SEC-INCIDENT"
+      ],
+      "human_review_required": false,
+      "input_contract": {
+        "query": "string"
+      },
+      "output_schema": {
+        "permitted_hits": "array",
+        "withheld_document_ids": "array"
+      },
+      "permitted_knowledge_sources": [
+        "sharepoint_authorised_corpus",
+        "teams_context_optional"
+      ],
+      "persona_id": "P-IG-01",
+      "security_restrictions": [
+        "unauthorised_docs_withheld",
+        "prompt_injection_block"
+      ],
+      "status": "simulated",
+      "template_id": "PROMPT-CHAT-001",
+      "use_case_id": "UC-KNOWLEDGE-DISCOVERY",
+      "version": "1.0.0"
+    }
+  ]
+}

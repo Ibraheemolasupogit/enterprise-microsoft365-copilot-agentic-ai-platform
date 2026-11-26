@@ -1,0 +1,11 @@
+{
+  "synthetic": true,
+  "disclaimer": "Representative canvas app design — not deployed.",
+  "display_name": "NOVA Request Submission",
+  "screens": [
+    {"name": "Home", "controls": ["ServiceRequestGallery", "NewRequestButton"]},
+    {"name": "ServiceRequestForm", "data_source": "nova_servicerequest", "submit_flow": "it-service-request-submission"},
+    {"name": "ProcurementForm", "data_source": "nova_purchaserequisition", "validation": "inventory_catalogue"}
+  ],
+  "connection_references": ["shared_commondataserviceforapps"]
+}

@@ -132,6 +132,25 @@ else
   fail "Implementation status register missing status vocabulary"
 fi
 
+# Risk register — unique active risk identifiers (governance integrity)
+RISK_REGISTER="docs/governance/risk-register.md"
+if [[ -f "$RISK_REGISTER" ]]; then
+  ACTIVE_RISK_DUPES=$(
+    sed -n '/^## Active risks/,/^## Risk review/p' "$RISK_REGISTER" |
+      grep -E '^\| R-[0-9]+ \|' |
+      awk -F'|' '{gsub(/^ +| +$/, "", $2); print $2}' |
+      sort |
+      uniq -d
+  )
+  if [[ -z "$ACTIVE_RISK_DUPES" ]]; then
+    pass "Risk register active IDs are unique"
+  else
+    fail "Duplicate risk register IDs: $(echo "$ACTIVE_RISK_DUPES" | tr '\n' ' ')"
+  fi
+else
+  fail "Missing risk register: $RISK_REGISTER"
+fi
+
 if grep -q "mermaid" docs/architecture/logical-architecture.md; then
   pass "Logical architecture includes Mermaid diagram(s)"
 else
@@ -239,7 +258,346 @@ else
 fi
 
 # ---------------------------------------------------------------------------
-# 8. AGENTS.md milestone discipline markers
+# 8. Milestone 4 synthetic enterprise dataset
+# ---------------------------------------------------------------------------
+REQUIRED_M4=(
+  "docs/enterprise/synthetic-dataset.md"
+  "enterprise/schemas/canonical_schema.json"
+  "enterprise/schemas/system_of_record_mapping.json"
+  "enterprise/generator/engine.py"
+  "enterprise/validator/engine.py"
+  "enterprise/output/canonical_dataset.json"
+  "enterprise/output/manifest.json"
+  "enterprise/adversarial/invalid_records.json"
+  "tests/test_enterprise_dataset.py"
+)
+
+for f in "${REQUIRED_M4[@]}"; do
+  if [[ -f "$f" ]]; then
+    pass "M4 artefact exists: $f"
+  else
+    fail "Missing M4 artefact: $f"
+  fi
+done
+
+if python3 -m enterprise.generator >/dev/null 2>&1 && python3 -m enterprise.validator >/dev/null 2>&1; then
+  pass "M4 dataset generation and validation passed"
+else
+  fail "M4 dataset generation or validation failed"
+fi
+
+# ---------------------------------------------------------------------------
+# 9. Milestone 5 Graph administration
+# ---------------------------------------------------------------------------
+REQUIRED_M5=(
+  "m365/graph/client.py"
+  "m365/onboarding/workflow.py"
+  "m365/licensing/engine.py"
+  "docs/m365/graph-permissions-matrix.md"
+  "scripts/powershell/Get-NovaTenantInventory.ps1"
+  "tests/test_m365_graph.py"
+)
+
+for f in "${REQUIRED_M5[@]}"; do
+  if [[ -f "$f" ]]; then
+    pass "M5 artefact exists: $f"
+  else
+    fail "Missing M5 artefact: $f"
+  fi
+done
+
+if python3 -m m365 >/dev/null 2>&1; then
+  pass "M5 inventory and onboarding plan generation passed"
+else
+  fail "M5 module execution failed"
+fi
+
+if command -v pwsh >/dev/null 2>&1; then
+  if pwsh -NoProfile -Command '& { $null = [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path scripts/powershell/Get-NovaTenantInventory.ps1), [ref]$null, [ref]$errs); if ($errs) { exit 1 } }'; then
+    pass "PowerShell syntax check passed (pwsh)"
+  else
+    fail "PowerShell syntax check failed"
+  fi
+else
+  info "pwsh not available — PowerShell syntax not validated (limitation recorded)"
+fi
+
+# ---------------------------------------------------------------------------
+# 10. Milestone 6 Entra ID and Zero Trust
+# ---------------------------------------------------------------------------
+REQUIRED_M6=(
+  "entra/conditional_access/engine.py"
+  "entra/identity/model.py"
+  "entra/rbac/matrix.py"
+  "entra/lifecycle/workflow.py"
+  "entra/data/conditional_access_policies.json"
+  "entra/data/security_scenarios.json"
+  "docs/entra/identity-architecture.md"
+  "docs/entra/trust-boundaries.md"
+  "docs/entra/policy-catalogue.md"
+  "docs/entra/permission-matrix.md"
+  "docs/entra/lifecycle-workflows.md"
+  "docs/entra/live-entra-prerequisites.md"
+  "docs/architecture/decisions/ADR-016-simulated-entra-zero-trust.md"
+  "tests/test_entra_zero_trust.py"
+)
+
+for f in "${REQUIRED_M6[@]}"; do
+  if [[ -f "$f" ]]; then
+    pass "M6 artefact exists: $f"
+  else
+    fail "Missing M6 artefact: $f"
+  fi
+done
+
+if python3 -m entra >/dev/null 2>&1; then
+  pass "M6 security scenario generation passed"
+else
+  fail "M6 module execution failed"
+fi
+
+# ---------------------------------------------------------------------------
+# 11. Milestone 7 endpoint management and Intune
+# ---------------------------------------------------------------------------
+REQUIRED_M7=(
+  "intune/inventory/catalogue.py"
+  "intune/compliance/engine.py"
+  "intune/lifecycle/workflow.py"
+  "intune/integration/entra.py"
+  "intune/graph/mock_provider.py"
+  "intune/data/compliance_policies.json"
+  "docs/intune/endpoint-management-architecture.md"
+  "docs/intune/policy-catalogue.md"
+  "docs/intune/graph-permissions-matrix.md"
+  "docs/intune/remediation-workflow.md"
+  "docs/intune/live-intune-prerequisites.md"
+  "docs/architecture/decisions/ADR-017-mock-intune-endpoint-management.md"
+  "scripts/powershell/Get-NovaIntuneComplianceReport.ps1"
+  "tests/test_intune_endpoint.py"
+)
+
+for f in "${REQUIRED_M7[@]}"; do
+  if [[ -f "$f" ]]; then
+    pass "M7 artefact exists: $f"
+  else
+    fail "Missing M7 artefact: $f"
+  fi
+done
+
+if python3 -m intune >/dev/null 2>&1; then
+  pass "M7 endpoint evidence generation passed"
+else
+  fail "M7 module execution failed"
+fi
+
+# ---------------------------------------------------------------------------
+# 12. Milestone 8 Defender and Purview readiness
+# ---------------------------------------------------------------------------
+REQUIRED_M8=(
+  "defender/correlation/engine.py"
+  "defender/scenarios/scenario_e.py"
+  "defender/authorization.py"
+  "purview/engine.py"
+  "sharepoint/oversharing/engine.py"
+  "docs/defender/xdr-architecture.md"
+  "docs/purview/information-governance-architecture.md"
+  "docs/sharepoint/oversharing-assessment.md"
+  "docs/architecture/decisions/ADR-018-mock-defender-purview-readiness.md"
+  "scripts/powershell/Get-NovaOversharingReport.ps1"
+  "tests/test_defender_purview.py"
+)
+
+for f in "${REQUIRED_M8[@]}"; do
+  if [[ -f "$f" ]]; then
+    pass "M8 artefact exists: $f"
+  else
+    fail "Missing M8 artefact: $f"
+  fi
+done
+
+if python3 -m defender >/dev/null 2>&1; then
+  pass "M8 Defender and Purview evidence generation passed"
+else
+  fail "M8 module execution failed"
+fi
+
+# ---------------------------------------------------------------------------
+# 13. Milestone 9 Copilot readiness and pilot design
+# ---------------------------------------------------------------------------
+REQUIRED_M9=(
+  "copilot/readiness/integrated.py"
+  "copilot/pilot/selection.py"
+  "copilot/usecases/prioritisation.py"
+  "copilot/evaluation/roai.py"
+  "copilot/data/capability_catalogue.json"
+  "copilot/data/pilot_persona_categories.json"
+  "docs/copilot/capability-and-licensing.md"
+  "docs/copilot/pilot-charter.md"
+  "docs/copilot/operating-model.md"
+  "docs/copilot/evaluation-framework.md"
+  "docs/copilot/live-copilot-prerequisites.md"
+  "docs/architecture/decisions/ADR-019-gated-copilot-pilot-adoption.md"
+  "tests/test_copilot_readiness.py"
+)
+
+for f in "${REQUIRED_M9[@]}"; do
+  if [[ -f "$f" ]]; then
+    pass "M9 artefact exists: $f"
+  else
+    fail "Missing M9 artefact: $f"
+  fi
+done
+
+if python3 -m copilot >/dev/null 2>&1; then
+  pass "M9 Copilot readiness and pilot artefacts generation passed"
+else
+  fail "M9 module execution failed"
+fi
+
+# ---------------------------------------------------------------------------
+# 14. Milestone 10 Workplace Copilot productivity scenarios
+# ---------------------------------------------------------------------------
+REQUIRED_M10=(
+  "copilot/workplace/engine.py"
+  "copilot/workplace/kpi.py"
+  "copilot/workplace/grounding.py"
+  "copilot/workplace/publication.py"
+  "copilot/workplace/evaluation.py"
+  "copilot/workplace/security_audit.py"
+  "copilot/workplace/scenarios/scenario_d.py"
+  "copilot/data/workplace_fixtures.json"
+  "copilot/data/prompt_catalogue.json"
+  "docs/copilot/workplace-productivity-scenarios.md"
+  "docs/copilot/prompt-catalogue.md"
+  "docs/architecture/decisions/ADR-020-governed-workplace-productivity.md"
+  "tests/test_workplace_copilot.py"
+)
+
+for f in "${REQUIRED_M10[@]}"; do
+  if [[ -f "$f" ]]; then
+    pass "M10 artefact exists: $f"
+  else
+    fail "Missing M10 artefact: $f"
+  fi
+done
+
+if python3 -c "import json; from pathlib import Path; p=Path('copilot/output/scenario_d_executive_productivity.json'); d=json.loads(p.read_text()); assert d.get('passed') is True" 2>/dev/null; then
+  pass "M10 Scenario D executive productivity passed"
+else
+  fail "M10 Scenario D check failed (run python3 -m copilot)"
+fi
+
+# ---------------------------------------------------------------------------
+# 15. Milestone 11 Declarative knowledge agent
+# ---------------------------------------------------------------------------
+REQUIRED_M11=(
+  "copilot/knowledge_agent/retrieval.py"
+  "copilot/knowledge_agent/scenario_c.py"
+  "copilot/knowledge_agent/manifest.py"
+  "copilot/knowledge_agent/evaluation.py"
+  "copilot/knowledge_agent/deployment.py"
+  "copilot/data/knowledge_corpus_index.json"
+  "copilot/data/knowledge_evaluation_dataset.json"
+  "copilot/agent_package/nova-policy-knowledge/appPackage/declarativeAgent.json"
+  "copilot/agent_package/nova-policy-knowledge/appPackage/manifest.json"
+  "docs/copilot/policy-knowledge-agent.md"
+  "docs/copilot/declarative-agent-deployment-runbook.md"
+  "docs/architecture/decisions/ADR-021-declarative-knowledge-agent.md"
+  "tests/test_knowledge_agent.py"
+)
+
+for f in "${REQUIRED_M11[@]}"; do
+  if [[ -f "$f" ]]; then
+    pass "M11 artefact exists: $f"
+  else
+    fail "Missing M11 artefact: $f"
+  fi
+done
+
+if python3 -c "import json; from pathlib import Path; p=Path('copilot/output/scenario_c_policy_knowledge.json'); d=json.loads(p.read_text()); assert d.get('passed') is True" 2>/dev/null; then
+  pass "M11 Scenario C policy knowledge passed"
+else
+  fail "M11 Scenario C check failed (run python3 -m copilot)"
+fi
+
+if python3 -c "import json; from pathlib import Path; p=Path('copilot/output/declarative_agent_package_validation.json'); d=json.loads(p.read_text()); assert d.get('structural_validation_passed') is True; assert d.get('official_json_schema_validated') is False" 2>/dev/null; then
+  pass "M11 declarative agent package structural checks passed (official schema not claimed)"
+else
+  fail "M11 package validation check failed"
+fi
+
+# ---------------------------------------------------------------------------
+# 17. Milestone 12 Operations Concierge
+# ---------------------------------------------------------------------------
+REQUIRED_M12=(
+  "copilot/operations_concierge/orchestration.py"
+  "copilot/operations_concierge/authorization.py"
+  "copilot/operations_concierge/scenario_b.py"
+  "copilot/operations_concierge/evaluation.py"
+  "copilot/data/operations_concierge_tools.json"
+  "copilot/data/operations_concierge_topics.json"
+  "copilot/studio_package/nova-operations-concierge/agent-metadata.json"
+  "docs/copilot/operations-concierge.md"
+  "docs/copilot/copilot-studio-security-alm.md"
+  "docs/architecture/decisions/ADR-022-governed-copilot-studio-orchestration.md"
+  "tests/test_operations_concierge.py"
+)
+
+for f in "${REQUIRED_M12[@]}"; do
+  if [[ -f "$f" ]]; then
+    pass "M12 artefact exists: $f"
+  else
+    fail "Missing M12 artefact: $f"
+  fi
+done
+
+if python3 -c "import json; from pathlib import Path; p=Path('copilot/output/scenario_b_operations_concierge.json'); d=json.loads(p.read_text()); assert d.get('passed') is True" 2>/dev/null; then
+  pass "M12 Scenario B operations concierge passed"
+else
+  fail "M12 Scenario B check failed (run python3 -m copilot)"
+fi
+
+if python3 -c "import json; from pathlib import Path; p=Path('copilot/output/operations_concierge_studio_validation.json'); d=json.loads(p.read_text()); assert d.get('structural_validation_passed') is True; assert d.get('official_schema_validated') is False" 2>/dev/null; then
+  pass "M12 Copilot Studio reference configuration structural checks passed (official schema not claimed)"
+else
+  fail "M12 studio validation check failed"
+fi
+
+if python3 -c "import json; from pathlib import Path; p=Path('copilot/output/operations_concierge_evaluation_report.json'); d=json.loads(p.read_text()); assert d.get('all_cases_passed') is True" 2>/dev/null; then
+  pass "M12 operations concierge evaluation benchmark passed"
+else
+  fail "M12 evaluation check failed"
+fi
+
+# ---------------------------------------------------------------------------
+# 18. Milestone 13 Power Platform workflows
+# ---------------------------------------------------------------------------
+REQUIRED_M13=(
+  "power_platform/store/database.py"
+  "power_platform/workflows/executor.py"
+  "power_platform/data/dataverse_table_contracts.json"
+  "power_platform/scenario_b.py"
+  "docs/power-platform/dataverse-architecture.md"
+  "docs/architecture/decisions/ADR-023-local-dataverse-workflow-simulation.md"
+  "tests/test_power_platform.py"
+)
+
+for f in "${REQUIRED_M13[@]}"; do
+  if [[ -f "$f" ]]; then
+    pass "M13 artefact exists: $f"
+  else
+    fail "Missing M13 artefact: $f"
+  fi
+done
+
+if python3 -c "import json; from pathlib import Path; p=Path('power_platform/output/scenario_b_power_platform_workflow.json'); d=json.loads(p.read_text()); assert d.get('passed') is True" 2>/dev/null; then
+  pass "M13 Scenario B power platform workflow passed"
+else
+  fail "M13 Scenario B check failed (run python3 -m power_platform)"
+fi
+
+# ---------------------------------------------------------------------------
+# 19. AGENTS.md milestone discipline markers
 # ---------------------------------------------------------------------------
 if grep -q "Milestone discipline\|synthetic data\|British English" AGENTS.md; then
   pass "AGENTS.md contains core engineering constraints"

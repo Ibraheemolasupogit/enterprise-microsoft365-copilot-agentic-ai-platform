@@ -1,0 +1,8 @@
+{
+  "live_copilot_executed": false,
+  "live_rollout_permitted": false,
+  "m2_gate_passed": false,
+  "milestone": "M10",
+  "scenario_d_passed": true,
+  "synthetic": true
+}

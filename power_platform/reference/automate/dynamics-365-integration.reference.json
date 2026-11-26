@@ -1,0 +1,17 @@
+{
+  "synthetic": true,
+  "flow_kind": "automated_cloud",
+  "display_name": "NOVA — Downstream Dynamics 365 integration",
+  "trigger": {
+    "type": "When_a_row_is_added",
+    "table": "nova_integrationevent",
+    "filter": "dynamics_persisted eq false"
+  },
+  "connectors": ["Microsoft Dataverse", "Dynamics 365 Customer Service", "Dynamics 365 Finance"],
+  "actions": [
+    {"step": "Map_to_authoritative_entity", "type": "Compose", "notes": "M14 mapping — case or PO"},
+    {"step": "Create_Dynamics_record", "type": "Dynamics365", "implementation_status": "planned_m14"},
+    {"step": "Set_integration_event_persisted", "type": "DataverseUpdate"}
+  ],
+  "environment_governance": "Production flows run in managed solution with delegated DLP"
+}

@@ -1,0 +1,104 @@
+{
+  "assessments": {
+    "live_deployment": {
+      "dimensions": {
+        "agent_ownership": "non_compliant",
+        "data_residency": "non_compliant",
+        "endpoint_compliance": "non_compliant",
+        "human_approval_controls": "non_compliant",
+        "identity_conditional_access": "non_compliant",
+        "knowledge_quality": "non_compliant",
+        "licensing": "non_compliant",
+        "purview_classification_dlp": "non_compliant",
+        "security_posture": "non_compliant",
+        "sharepoint_permissions_oversharing": "non_compliant",
+        "support_operational_monitoring": "non_compliant",
+        "tenant_readiness": "non_compliant"
+      },
+      "label": "Live deployment readiness",
+      "ready": false
+    },
+    "m2_baseline": {
+      "dimensions": {
+        "agent_ownership": "non_compliant",
+        "data_residency": "unassessed",
+        "endpoint_compliance": "non_compliant",
+        "human_approval_controls": "simulated_partial",
+        "identity_conditional_access": "non_compliant",
+        "knowledge_quality": "simulated_partial",
+        "licensing": "non_compliant",
+        "purview_classification_dlp": "non_compliant",
+        "security_posture": "non_compliant",
+        "sharepoint_permissions_oversharing": "non_compliant",
+        "support_operational_monitoring": "non_compliant",
+        "tenant_readiness": "non_compliant"
+      },
+      "label": "Original M2 baseline"
+    },
+    "simulated_target_control": {
+      "dimensions": {
+        "agent_ownership": "non_compliant",
+        "data_residency": "unassessed",
+        "endpoint_compliance": "non_compliant",
+        "human_approval_controls": "simulated_partial",
+        "identity_conditional_access": "non_compliant",
+        "knowledge_quality": "simulated_partial",
+        "licensing": "non_compliant",
+        "purview_classification_dlp": "non_compliant",
+        "security_posture": "simulated_partial",
+        "sharepoint_permissions_oversharing": "non_compliant",
+        "support_operational_monitoring": "design-only",
+        "tenant_readiness": "simulated_partial"
+      },
+      "label": "Simulated target-control readiness",
+      "m8_validation": {
+        "dlp_findings_addressed": false,
+        "endpoint_compliance_met": false,
+        "identity_access_aligned": false,
+        "oversharing_remediated": false,
+        "permission_aware_retrieval_checks": true
+      }
+    }
+  },
+  "deployment_gate_status": {
+    "live_rollout_permitted": false,
+    "m2_copilot_gate_passed": false,
+    "wave_2_entry_requires": [
+      "REM-GATE-COPILOT remediated with evidence",
+      "m2_copilot_readiness_gate_passed"
+    ]
+  },
+  "disclaimer": "Unknown or missing evidence is not treated as compliance.",
+  "evidence_class": "assumed_synthetic",
+  "evidence_sources": {
+    "endpoint": {
+      "compliant_count": 38,
+      "managed_devices": 52,
+      "non_compliant_count": 14,
+      "state": "non_compliant"
+    },
+    "knowledge_quality": {
+      "authorised_for_grounding": 6,
+      "documents_total": 18,
+      "state": "simulated_partial",
+      "unmarked_permission": 0
+    },
+    "licensing": {
+      "copilot_assigned_seats": 0,
+      "copilot_eligible_seats": 39,
+      "state": "non_compliant"
+    },
+    "oversharing_finding_count": 12,
+    "purview_finding_count": 16
+  },
+  "m2_baseline_preserved": {
+    "blocker_count": 26,
+    "copilot_gate_status": "failed",
+    "expected_blocker_count": 26,
+    "expected_maturity": 1.15,
+    "overall_maturity_score": 1.15,
+    "readiness_gate_passed": false
+  },
+  "stale_or_missing_evidence_policy": "Dimensions marked unassessed must not satisfy gates.",
+  "synthetic": true
+}

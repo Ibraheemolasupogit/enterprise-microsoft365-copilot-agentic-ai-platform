@@ -1,0 +1,23 @@
+{
+  "approval_required": false,
+  "department_id": "DEPT-SYN-01",
+  "device_request": true,
+  "dry_run": true,
+  "employee_id": "STAFF-SYN-00048",
+  "errors": [],
+  "groups": [
+    "GRP-SYN-M365-ALL-STAFF"
+  ],
+  "licence_sku": "Microsoft 365 E3",
+  "privileged_role_blocked": true,
+  "request_id": "AAR-SYN-ONBOARD-001",
+  "site_id": "SITE-SYN-02",
+  "teams_workspaces": [
+    "TEAM-SYN-OPS"
+  ],
+  "usage_location": "GB",
+  "warnings": [
+    "copilot blocked: M2 readiness gate failed",
+    "leavers not eligible"
+  ]
+}

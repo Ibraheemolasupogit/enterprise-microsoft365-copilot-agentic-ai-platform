@@ -1,0 +1,80 @@
+{
+  "scenarios": [
+    {
+      "case_type": "normal",
+      "entity_refs": [
+        "STAFF-SYN-00048",
+        "AAR-SYN-ONBOARD-001",
+        "entra-STAFF-SYN-00048",
+        "LIC-SYN-0048"
+      ],
+      "process_id": "PROC-ONBOARD",
+      "scenario_key": "SCEN-A-onboarding"
+    },
+    {
+      "case_type": "normal",
+      "entity_refs": [
+        "CASE-SYN-LAPTOP-001",
+        "DEV-SYN-00007",
+        "WO-SYN-00042",
+        "REQ-SYN-001",
+        "PO-SYN-001",
+        "APR-SYN-001",
+        "INV-SYN-LAPTOP-14"
+      ],
+      "process_id": "PROC-LAPTOP",
+      "scenario_key": "SCEN-B-laptop-lifecycle"
+    },
+    {
+      "case_type": "permission_aware",
+      "entity_refs": [
+        "DOC-SYN-0001",
+        "DOC-SYN-0006"
+      ],
+      "process_id": "PROC-POLICY",
+      "scenario_key": "SCEN-C-policy-assistance"
+    },
+    {
+      "case_type": "normal",
+      "entity_refs": [
+        "RPT-SYN-EXEC-001",
+        "STAFF-SYN-00005"
+      ],
+      "process_id": "PROC-EXEC",
+      "scenario_key": "SCEN-D-executive-productivity"
+    },
+    {
+      "case_type": "normal",
+      "entity_refs": [
+        "INC-SYN-00077",
+        "AUDIT-SYN-00001"
+      ],
+      "process_id": "PROC-SECINC",
+      "scenario_key": "SCEN-E-security-incident"
+    },
+    {
+      "case_type": "governed",
+      "entity_refs": [
+        "EXEC-SYN-00001",
+        "TOOL-SYN-00001",
+        "AGENT-SYN-OPS",
+        "AUDIT-SYN-00001"
+      ],
+      "process_id": "PROC-SECINC",
+      "scenario_key": "SCEN-F-multi-agent-operations"
+    },
+    {
+      "case_type": "normal",
+      "entity_refs": [
+        "CASE-SYN-PARTNER-001",
+        "MAP-SYN-001",
+        "SF-ACC-SYN-001",
+        "PARTNER-SYN-001"
+      ],
+      "process_id": "PROC-PARTNER",
+      "scenario_key": "SCEN-G-partner-coordination"
+    }
+  ],
+  "schema_version": "1.0.0",
+  "synthetic": true
+}

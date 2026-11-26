@@ -1,0 +1,15 @@
+{
+  "capability_id": "KNOW-CAP-SHAREPOINT-001",
+  "synthetic": true,
+  "type": "OneDriveAndSharePoint",
+  "status": "reference_configuration",
+  "library_reference": {
+    "library_id": "LIB-SYN-GOVERNED",
+    "url_path": "/sites/governed-knowledge",
+    "note": "Live SharePoint site URL and item IDs are tenant-dependent; configure during authorised deployment only."
+  },
+  "indexing_mode": "sharepoint_semantic_index",
+  "permission_model": "user_delegated_with_rbac",
+  "distinct_from_local_retrieval_engine": true,
+  "local_engine_path": "copilot/knowledge_agent/retrieval.py"
+}

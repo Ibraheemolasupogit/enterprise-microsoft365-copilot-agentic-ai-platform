@@ -1,0 +1,10 @@
+{
+  "dynamics_persisted": false,
+  "live_dataverse_mutation": false,
+  "live_power_platform_executed": false,
+  "milestone": "M13",
+  "scenario_b_workflow_passed": true,
+  "schema_version": 1,
+  "sqlite_store_path": "/Users/privilege/Desktop/GitHub_repository/enterprise-microsoft365-copilot-agentic-ai-platform/power_platform/runtime/workflow_store.db",
+  "synthetic": true
+}

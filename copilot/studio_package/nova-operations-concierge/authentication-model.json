@@ -1,0 +1,20 @@
+{
+  "authentication_model_id": "NOVA-OPS-AUTHN-001",
+  "reference_only": true,
+  "user_identity": {
+    "provider": "Microsoft Entra ID",
+    "mode": "delegated_user",
+    "description": "End user chatting in Teams or web channel"
+  },
+  "connection_identity": {
+    "provider": "Microsoft Entra ID",
+    "mode": "per-user_or_invoker",
+    "description": "Connector calls use invoker connection where supported; service principals only for approved batch reads"
+  },
+  "authorization_layer": {
+    "local_engine": "copilot/operations_concierge/authorization.py",
+    "entra_rbac_matrix": "entra/data/role_permission_matrix.json",
+    "instruction_override_blocked": true
+  },
+  "synthetic": true
+}

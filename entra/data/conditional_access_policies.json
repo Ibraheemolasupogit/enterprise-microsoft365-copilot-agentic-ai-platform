@@ -1,0 +1,132 @@
+{
+  "catalogue_id": "NOVA-ENTRA-CA-CATALOGUE-001",
+  "engine": "local_simulator_not_microsoft_ca",
+  "synthetic": true,
+  "policies": [
+    {
+      "policy_id": "CA-EMERG-001",
+      "display_name": "Emergency access exclusion (break-glass)",
+      "priority": 1,
+      "state": "enabled",
+      "report_only": false,
+      "conditions": {
+        "identity_ids": ["ENTRA-SYN-EMERGENCY-001"],
+        "applications": ["all"]
+      },
+      "grant": { "effect": "allow", "reason_code": "EMERGENCY_ACCESS_ALLOWED" }
+    },
+    {
+      "policy_id": "CA-BLOCK-LEGACY-001",
+      "display_name": "Block legacy authentication",
+      "priority": 10,
+      "state": "enabled",
+      "report_only": false,
+      "conditions": { "legacy_auth": true, "applications": ["all"] },
+      "grant": { "effect": "deny", "reason_code": "LEGACY_AUTH_BLOCKED" }
+    },
+    {
+      "policy_id": "CA-BLOCK-RISK-001",
+      "display_name": "Block high sign-in risk",
+      "priority": 20,
+      "state": "enabled",
+      "report_only": false,
+      "conditions": { "sign_in_risk_levels": ["high"], "applications": ["all"] },
+      "grant": { "effect": "deny", "reason_code": "HIGH_SIGNIN_RISK" }
+    },
+    {
+      "policy_id": "CA-BLOCK-DISABLED-001",
+      "display_name": "Block disabled accounts",
+      "priority": 25,
+      "state": "enabled",
+      "report_only": false,
+      "conditions": { "account_enabled": false },
+      "grant": { "effect": "deny", "reason_code": "ACCOUNT_DISABLED" }
+    },
+    {
+      "policy_id": "CA-GUEST-SENSITIVE-001",
+      "display_name": "Block guest access to sensitive applications",
+      "priority": 30,
+      "state": "enabled",
+      "report_only": false,
+      "conditions": {
+        "identity_kinds": ["guest"],
+        "application_sensitivity": ["high", "critical"]
+      },
+      "grant": { "effect": "deny", "reason_code": "GUEST_SENSITIVE_APP_DENIED" }
+    },
+    {
+      "policy_id": "CA-ADMIN-PRIV-001",
+      "display_name": "Privileged admin session controls",
+      "priority": 40,
+      "state": "enabled",
+      "report_only": false,
+      "conditions": {
+        "directory_roles": [
+          "Global Administrator",
+          "Privileged Role Administrator",
+          "Security Administrator"
+        ],
+        "applications": ["all"]
+      },
+      "grant": {
+        "effect": "additional_controls_required",
+        "required_mfa": true,
+        "required_device_compliance": true,
+        "reason_code": "PRIVILEGED_ACCESS_CONTROLS"
+      }
+    },
+    {
+      "policy_id": "CA-REQ-MFA-001",
+      "display_name": "Require MFA for all staff apps",
+      "priority": 50,
+      "state": "enabled",
+      "report_only": false,
+      "conditions": {
+        "identity_kinds": ["human", "administrator"],
+        "applications": ["microsoft_365", "teams", "sharepoint"]
+      },
+      "grant": {
+        "effect": "additional_controls_required",
+        "required_mfa": true,
+        "reason_code": "MFA_REQUIRED"
+      }
+    },
+    {
+      "policy_id": "CA-REQ-COMPLIANT-M365-001",
+      "display_name": "Require compliant device for Microsoft 365",
+      "priority": 60,
+      "state": "enabled",
+      "report_only": false,
+      "conditions": {
+        "applications": ["microsoft_365"],
+        "application_sensitivity": ["high"]
+      },
+      "grant": {
+        "effect": "additional_controls_required",
+        "required_device_compliance": true,
+        "reason_code": "DEVICE_COMPLIANCE_REQUIRED"
+      }
+    },
+    {
+      "policy_id": "CA-ALLOW-BASELINE-001",
+      "display_name": "Allow baseline access when controls satisfied",
+      "priority": 100,
+      "state": "enabled",
+      "report_only": false,
+      "conditions": { "applications": ["all"] },
+      "grant": { "effect": "allow", "reason_code": "BASELINE_ALLOW" }
+    },
+    {
+      "policy_id": "CA-REPORT-BYOD-001",
+      "display_name": "Report-only medium sensitivity BYOD observation",
+      "priority": 200,
+      "state": "enabled",
+      "report_only": true,
+      "conditions": {
+        "device_compliance_states": ["non_compliant", "unknown"],
+        "application_sensitivity": ["medium"]
+      },
+      "grant": { "effect": "allow", "reason_code": "REPORT_ONLY_OBSERVATION" }
+    }
+  ]
+}

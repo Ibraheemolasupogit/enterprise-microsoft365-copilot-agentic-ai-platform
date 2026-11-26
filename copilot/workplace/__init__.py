@@ -1,0 +1,1 @@
+"""M10 — Workplace Copilot productivity scenarios (simulation only)."""

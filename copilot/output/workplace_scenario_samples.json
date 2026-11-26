@@ -1,0 +1,299 @@
+{
+  "capabilities": {
+    "copilot_chat": {
+      "capability": "Copilot Chat",
+      "draft_content": {
+        "live_copilot_executed": false,
+        "permitted_hits": [
+          {
+            "document_id": "DOC-SYN-0001",
+            "grounded": true,
+            "title": "Fictional Policy Document 1"
+          },
+          {
+            "document_id": "DOC-SYN-0002",
+            "grounded": true,
+            "title": "Fictional Policy Document 2"
+          },
+          {
+            "document_id": "DOC-SYN-0003",
+            "grounded": true,
+            "title": "Fictional Policy Document 3"
+          },
+          {
+            "document_id": "DOC-SYN-0004",
+            "grounded": true,
+            "title": "Fictional Policy Document 4"
+          },
+          {
+            "document_id": "DOC-SYN-0005",
+            "grounded": true,
+            "title": "Fictional Policy Document 5"
+          },
+          {
+            "document_id": "DOC-SYN-0006",
+            "grounded": true,
+            "title": "Fictional Policy Document 6"
+          }
+        ],
+        "query": "policy document",
+        "synthetic": true,
+        "withheld_document_ids": [
+          "DOC-SYN-0007",
+          "DOC-SYN-0008",
+          "DOC-SYN-0009",
+          "DOC-SYN-0010",
+          "DOC-SYN-0011",
+          "DOC-SYN-0012",
+          "DOC-SYN-0013",
+          "DOC-SYN-0014",
+          "DOC-SYN-0015",
+          "DOC-SYN-0016",
+          "DOC-SYN-0017",
+          "DOC-SYN-0018"
+        ]
+      },
+      "human_review_required": true,
+      "live_copilot_executed": false,
+      "missing_evidence": [
+        "WITHHELD_UNAUTHORISED_DOCUMENTS"
+      ],
+      "publication_permitted": false,
+      "source_references": [
+        {
+          "cited": true,
+          "entity_ref": "DOC-SYN-0001",
+          "source_id": "DOC-SYN-0001",
+          "source_type": "knowledge_document"
+        },
+        {
+          "cited": true,
+          "entity_ref": "DOC-SYN-0002",
+          "source_id": "DOC-SYN-0002",
+          "source_type": "knowledge_document"
+        },
+        {
+          "cited": true,
+          "entity_ref": "DOC-SYN-0003",
+          "source_id": "DOC-SYN-0003",
+          "source_type": "knowledge_document"
+        },
+        {
+          "cited": true,
+          "entity_ref": "DOC-SYN-0004",
+          "source_id": "DOC-SYN-0004",
+          "source_type": "knowledge_document"
+        },
+        {
+          "cited": true,
+          "entity_ref": "DOC-SYN-0005",
+          "source_id": "DOC-SYN-0005",
+          "source_type": "knowledge_document"
+        },
+        {
+          "cited": true,
+          "entity_ref": "DOC-SYN-0006",
+          "source_id": "DOC-SYN-0006",
+          "source_type": "knowledge_document"
+        }
+      ],
+      "status": "draft_ready",
+      "synthetic": true,
+      "use_case_id": "UC-KNOWLEDGE-DISCOVERY"
+    },
+    "excel": {
+      "capability": "Excel",
+      "draft_content": {
+        "kpi_cross_check": {
+          "active_cases": 2,
+          "note": "Interpretation references deterministic KPI engine \u2014 not LLM inference.",
+          "pending_po_gbp": 2400.0
+        },
+        "pivot_summary": "Pivot by queue shows Digital Workplace queue carrying active laptop and partner cases.",
+        "workbook_id": "XLS-SYN-OPS-001"
+      },
+      "human_review_required": true,
+      "live_copilot_executed": false,
+      "missing_evidence": [
+        "ESCALATION_RESOLUTION_STATUS_NOT_IN_CANONICAL",
+        "SUPPLIER_INVOICE_HISTORY_EMPTY"
+      ],
+      "publication_permitted": false,
+      "source_references": [
+        {
+          "cited": true,
+          "entity_ref": null,
+          "source_id": "XLS-SYN-OPS-001",
+          "source_type": "excel_workbook"
+        },
+        {
+          "cited": true,
+          "entity_ref": "RPT-SYN-EXEC-001",
+          "source_id": "RPT-SYN-EXEC-001",
+          "source_type": "m4_report_pack"
+        }
+      ],
+      "status": "draft_ready",
+      "synthetic": true,
+      "use_case_id": "UC-EXCEL-OPS"
+    },
+    "outlook": {
+      "capability": "Outlook",
+      "draft_content": {
+        "draft_reply_id": "DRAFT-REPLY-SYN-001",
+        "extracted_actions": [
+          {
+            "action_id": "ACT-1",
+            "owner_hint": "STAFF-SYN-00007",
+            "summary": "Re: Clinical laptop failure \u2014 ward 4B"
+          },
+          {
+            "action_id": "ACT-2",
+            "owner_hint": "STAFF-SYN-00011",
+            "summary": "Partner onboarding query \u2014 action required"
+          }
+        ],
+        "send_authorised": false,
+        "thread_summary": "Three synthetic threads: laptop escalation, partner query follow-up, and security incident status."
+      },
+      "human_review_required": true,
+      "live_copilot_executed": false,
+      "missing_evidence": [
+        "ATTACHMENT_CONTENT_NOT_MODELLED"
+      ],
+      "publication_permitted": false,
+      "source_references": [
+        {
+          "cited": true,
+          "entity_ref": "MSG-SYN-001",
+          "source_id": "MAIL-SYN-EXEC-001",
+          "source_type": "outlook_thread"
+        },
+        {
+          "cited": true,
+          "entity_ref": "MSG-SYN-002",
+          "source_id": "MAIL-SYN-EXEC-001",
+          "source_type": "outlook_thread"
+        },
+        {
+          "cited": true,
+          "entity_ref": "MSG-SYN-003",
+          "source_id": "MAIL-SYN-EXEC-001",
+          "source_type": "outlook_thread"
+        }
+      ],
+      "status": "draft_ready",
+      "synthetic": true,
+      "use_case_id": "UC-OUTLOOK-INBOX"
+    },
+    "powerpoint": {
+      "capability": "PowerPoint",
+      "draft_content": {
+        "deck_id": "PPT-SYN-BOARD-001",
+        "outline_slides": [
+          "Title \u2014 Weekly operational summary",
+          "Service operations KPIs",
+          "Supply chain and approvals",
+          "Security incidents",
+          "Actions and decisions",
+          "Appendix \u2014 source references"
+        ],
+        "publish_authorised": false,
+        "speaker_notes_simulated": "KPI values sourced from M4 canonical calculator \u2014 not generative estimates."
+      },
+      "human_review_required": true,
+      "live_copilot_executed": false,
+      "missing_evidence": [],
+      "publication_permitted": false,
+      "source_references": [
+        {
+          "cited": true,
+          "entity_ref": "PPT-SYN-BOARD-001",
+          "source_id": "PPT-SYN-BOARD-001",
+          "source_type": "powerpoint_deck"
+        }
+      ],
+      "status": "draft_ready",
+      "synthetic": true,
+      "use_case_id": "UC-PPT-BOARD"
+    },
+    "teams": {
+      "capability": "Teams",
+      "draft_content": {
+        "action_items": [
+          {
+            "owner": "STAFF-SYN-00006",
+            "text": "Security team to provide incident update by Friday."
+          }
+        ],
+        "decisions": [
+          {
+            "owner": "STAFF-SYN-00005",
+            "text": "Approve expedited PO review for ward device replacement."
+          }
+        ],
+        "meeting_summary": "Weekly operations governance \u2014 laptop backlog, PO approval and open incident discussed."
+      },
+      "human_review_required": true,
+      "live_copilot_executed": false,
+      "missing_evidence": [
+        "RECORDER_CONSENT_LOG_NOT_IN_FIXTURE"
+      ],
+      "publication_permitted": false,
+      "source_references": [
+        {
+          "cited": true,
+          "entity_ref": "SEG-SYN-001",
+          "source_id": "MTG-SYN-GOV-001",
+          "source_type": "teams_transcript"
+        },
+        {
+          "cited": true,
+          "entity_ref": "SEG-SYN-002",
+          "source_id": "MTG-SYN-GOV-001",
+          "source_type": "teams_transcript"
+        },
+        {
+          "cited": true,
+          "entity_ref": "SEG-SYN-003",
+          "source_id": "MTG-SYN-GOV-001",
+          "source_type": "teams_transcript"
+        }
+      ],
+      "status": "draft_ready",
+      "synthetic": true,
+      "use_case_id": "UC-TEAMS-MEETING"
+    },
+    "word": {
+      "capability": "Word",
+      "draft_content": {
+        "document_id": "DOC-SYN-0003",
+        "publish_authorised": false,
+        "revision_outline": [
+          "Align infection prevention section with current NHS guidance references.",
+          "Add explicit human-review clause for AI-assisted drafting.",
+          "Retain sensitivity label internal."
+        ],
+        "track_changes_simulated": true
+      },
+      "human_review_required": true,
+      "live_copilot_executed": false,
+      "missing_evidence": [],
+      "publication_permitted": false,
+      "source_references": [
+        {
+          "cited": true,
+          "entity_ref": "DOC-SYN-0003",
+          "source_id": "DOC-SYN-0003",
+          "source_type": "sharepoint_document"
+        }
+      ],
+      "status": "draft_ready",
+      "synthetic": true,
+      "use_case_id": "UC-WORD-POLICY"
+    }
+  },
+  "disclaimer": "Simulated workplace scenarios for design validation only.",
+  "live_copilot_executed": false,
+  "synthetic": true
+}

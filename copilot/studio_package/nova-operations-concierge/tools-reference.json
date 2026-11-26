@@ -1,0 +1,14 @@
+{
+  "reference_only": true,
+  "source_of_truth_local": "copilot/data/operations_concierge_tools.json",
+  "tools": [
+    { "tool_id": "it_support_case_lookup", "connector_class": "Custom / Dataverse read (M13)" },
+    { "tool_id": "service_request_prepare", "connector_class": "Custom action + approval (M13/M19)" },
+    { "tool_id": "device_compliance_enquiry", "connector_class": "Microsoft Graph Intune read" },
+    { "tool_id": "procurement_request_prepare", "connector_class": "Dataverse requisition draft (M13)" },
+    { "tool_id": "purchase_order_status", "connector_class": "Finance / D365 read (M14)" },
+    { "tool_id": "onboarding_status_enquiry", "connector_class": "Dataverse HR read (M13)" },
+    { "tool_id": "policy_knowledge_assistance", "connector_class": "M11 knowledge bridge (read-only)" },
+    { "tool_id": "human_support_escalation", "connector_class": "Dynamics 365 Case API (M14)" }
+  ]
+}

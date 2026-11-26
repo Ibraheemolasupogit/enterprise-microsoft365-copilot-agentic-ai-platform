@@ -1,0 +1,14 @@
+{
+  "agent_id": "AGENT-SYN-OPS",
+  "display_name": "NOVA Operations Concierge",
+  "package_type": "reference_configuration",
+  "schema_note": "Structural reference for Copilot Studio design — not a validated solution export",
+  "synthetic": true,
+  "milestone": "M12",
+  "owner_persona_id": "P-OPS-01",
+  "technical_owner_persona_id": "P-SEC-02",
+  "governance_tier": "transactional",
+  "generative_orchestration": "topic_bounded",
+  "live_copilot_studio_publication": false,
+  "microsoft_documentation": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/"
+}

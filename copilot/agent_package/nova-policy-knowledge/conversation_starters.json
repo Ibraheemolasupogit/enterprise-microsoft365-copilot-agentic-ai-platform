@@ -1,0 +1,27 @@
+{
+  "starters_id": "NOVA-KNOWLEDGE-STARTERS-001",
+  "version": "1.0",
+  "synthetic": true,
+  "starters": [
+    {
+      "id": "CS-ONBOARD-001",
+      "title": "New starter onboarding",
+      "text": "What steps should a new employee complete in their first week?"
+    },
+    {
+      "id": "CS-REMOTE-001",
+      "title": "Remote working",
+      "text": "What are the requirements for hybrid and remote working?"
+    },
+    {
+      "id": "CS-DEVICE-001",
+      "title": "Device compliance",
+      "text": "How do I report a non-compliant corporate device?"
+    },
+    {
+      "id": "CS-PROC-001",
+      "title": "Procurement",
+      "text": "What is the approval path for a standard purchase request?"
+    }
+  ]
+}

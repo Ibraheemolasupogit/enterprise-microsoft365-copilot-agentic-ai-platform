@@ -20,6 +20,15 @@ ADRs capture material architectural and programme decisions for the NOVA Healthc
 | [ADR-012](ADR-012-dynamics-vs-salesforce-ownership.md) | Dynamics 365 versus Salesforce ownership | Accepted |
 | [ADR-013](ADR-013-local-simulation-vs-live-integration.md) | Local simulation versus live integration | Accepted |
 | [ADR-014](ADR-014-prebuilt-vs-custom-business-agents.md) | Prebuilt versus custom business agents | Accepted |
+| [ADR-015](ADR-015-mock-first-graph-automation.md) | Mock-first Graph automation | Accepted |
+| [ADR-016](ADR-016-simulated-entra-zero-trust.md) | Simulated Entra ID and Zero Trust | Accepted |
+| [ADR-017](ADR-017-mock-intune-endpoint-management.md) | Mock-first Intune and endpoint lifecycle | Accepted |
+| [ADR-018](ADR-018-mock-defender-purview-readiness.md) | Mock-first Defender XDR and Purview readiness | Accepted |
+| [ADR-019](ADR-019-gated-copilot-pilot-adoption.md) | Gated Copilot pilot adoption | Accepted |
+| [ADR-020](ADR-020-governed-workplace-productivity.md) | Governed workplace productivity and human-reviewed outputs | Accepted |
+| [ADR-021](ADR-021-declarative-knowledge-agent.md) | Declarative knowledge agent and permission-aware retrieval | Accepted |
+| [ADR-022](ADR-022-governed-copilot-studio-orchestration.md) | Governed Copilot Studio orchestration and transactional boundaries | Accepted |
+| [ADR-023](ADR-023-local-dataverse-workflow-simulation.md) | Local Dataverse workflow simulation with SQLite persistence | Accepted |
 
 ## ADR template
 

@@ -1,0 +1,153 @@
+{
+  "incident_id": "INC-SYN-00077",
+  "live_containment_claimed": false,
+  "passed": true,
+  "scenario_key": "SCEN-E-security-incident",
+  "security_copilot_executed": false,
+  "steps": [
+    {
+      "detail": {
+        "alert_ids": [
+          "ALERT-SYN-E01-MAIL",
+          "ALERT-SYN-E02-IDENTITY",
+          "ALERT-SYN-E03-ENDPOINT"
+        ],
+        "severity": "high"
+      },
+      "outcome": "recorded",
+      "step_id": "security_signal_ingested"
+    },
+    {
+      "detail": {
+        "assigned_role_id": "ROLE-SEC-ANALYST",
+        "escalation_required": true,
+        "incident_id": "INC-SYN-00077",
+        "reason_codes": [
+          "MULTI_WORKLOAD_CORRELATION",
+          "ESCALATE_HIGH_SEVERITY"
+        ],
+        "severity": "high"
+      },
+      "outcome": "triaged",
+      "step_id": "incident_triage"
+    },
+    {
+      "detail": {
+        "decision": "allow",
+        "reason_codes": [
+          "SOC_READ_AUTHORIZED"
+        ],
+        "synthetic": true
+      },
+      "outcome": "allow",
+      "step_id": "read_authorization"
+    },
+    {
+      "detail": {
+        "authorization": {
+          "decision": "allow",
+          "reason_codes": [
+            "INVESTIGATION_AUTHORIZED"
+          ],
+          "synthetic": true
+        },
+        "evidence": {
+          "evidence_id": "EVID-INC-SYN-00077",
+          "incident_id": "INC-SYN-00077",
+          "items": [
+            {
+              "alert_ids": [
+                "ALERT-SYN-E01-MAIL",
+                "ALERT-SYN-E02-IDENTITY",
+                "ALERT-SYN-E03-ENDPOINT"
+              ],
+              "type": "alert_bundle"
+            },
+            {
+              "audit_id": "AUDIT-SYN-00001",
+              "type": "audit_event_ref"
+            },
+            {
+              "detail": {
+                "compliance_state": "non_compliant",
+                "defender_workload": "defender_for_endpoint",
+                "device_id": "DEV-SYN-00007",
+                "reason_codes": [
+                  "COMPLIANCE_EVIDENCE_STALE",
+                  "DEVICE_RISK_ELEVATED",
+                  "ENCRYPTION_REQUIRED",
+                  "ENDPOINT_PROTECTION_INACTIVE",
+                  "OS_VERSION_BELOW_MINIMUM",
+                  "SECURITY_UPDATES_MISSING"
+                ],
+                "synthetic": true
+              },
+              "type": "endpoint_risk"
+            }
+          ],
+          "sources": [
+            "defender_xdr",
+            "defender_for_identity",
+            "defender_for_endpoint"
+          ]
+        }
+      },
+      "outcome": "collected",
+      "step_id": "evidence_retrieval"
+    },
+    {
+      "detail": {
+        "grounding_evidence_id": "EVID-INC-SYN-00077",
+        "incident_id": "INC-SYN-00077",
+        "note": "Not Security Copilot execution",
+        "requires_human_review": true,
+        "security_copilot_executed": false,
+        "simulation_only": true,
+        "summary_text": "Synthetic correlated incident INC-SYN-00077: 3 alerts across mail, identity and endpoint workloads. Recommend contain device and reset credentials pending approval."
+      },
+      "outcome": "simulated",
+      "step_id": "ai_assisted_summary_simulation"
+    },
+    {
+      "detail": {
+        "escalation": true,
+        "severity": "high"
+      },
+      "outcome": "recorded",
+      "step_id": "analyst_assessment"
+    },
+    {
+      "detail": {
+        "decision": "deny",
+        "reason_codes": [
+          "LEAST_PRIVILEGE",
+          "LEAST_PRIVILEGE_DENY"
+        ],
+        "synthetic": true
+      },
+      "outcome": "deny",
+      "step_id": "unauthorized_containment_attempt"
+    },
+    {
+      "detail": {
+        "decision": "allow",
+        "reason_codes": [
+          "CONTAINMENT_AUTHORIZED_SIMULATED"
+        ],
+        "synthetic": true
+      },
+      "outcome": "approved_simulated",
+      "step_id": "approved_containment"
+    },
+    {
+      "detail": {
+        "audit_event_id": "AUDIT-SYN-00001",
+        "containment_authorized": true,
+        "incident_id": "INC-SYN-00077"
+      },
+      "outcome": "recorded",
+      "step_id": "audit_evidence"
+    }
+  ],
+  "synthetic": true
+}

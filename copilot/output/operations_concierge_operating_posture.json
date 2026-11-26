@@ -1,0 +1,19 @@
+{
+  "agent_id": "AGENT-SYN-OPS",
+  "copilot_studio_executed": false,
+  "evaluation_all_cases_passed": true,
+  "live_copilot_studio_publication_permitted": false,
+  "m2_gate_passed": false,
+  "milestone": "M12",
+  "rollout_authorization": {
+    "decision": "deny",
+    "live_rollout_permitted": false,
+    "reason_codes": [
+      "M2_COPILOT_GATE_FAILED",
+      "HUMAN_CHANGE_APPROVAL_REQUIRED"
+    ]
+  },
+  "scenario_b_passed": true,
+  "studio_structural_validation_passed": true,
+  "synthetic": true
+}

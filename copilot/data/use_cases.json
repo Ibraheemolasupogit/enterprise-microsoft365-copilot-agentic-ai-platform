@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "synthetic": true,
+  "disclaimer": "Prioritisation scores are synthetic planning inputs — not measured business returns.",
+  "use_cases": [
+    {
+      "id": "UC-TEAMS-MEETING",
+      "name": "Teams meeting summarisation and actions",
+      "workloads": ["Teams", "Outlook"],
+      "process_id": "PROC-EXEC",
+      "data_sensitivity": "medium",
+      "horizon": "H2"
+    },
+    {
+      "id": "UC-OUTLOOK-INBOX",
+      "name": "Outlook prioritisation and draft responses",
+      "workloads": ["Outlook"],
+      "process_id": "PROC-EXEC",
+      "data_sensitivity": "medium",
+      "horizon": "H2"
+    },
+    {
+      "id": "UC-WORD-POLICY",
+      "name": "Word policy draft assistance",
+      "workloads": ["Word", "SharePoint"],
+      "process_id": "PROC-POLICY",
+      "data_sensitivity": "high",
+      "horizon": "H2"
+    },
+    {
+      "id": "UC-EXCEL-OPS",
+      "name": "Excel operational metrics explanation",
+      "workloads": ["Excel"],
+      "process_id": "PROC-EXEC",
+      "data_sensitivity": "medium",
+      "horizon": "H2"
+    },
+    {
+      "id": "UC-PPT-BOARD",
+      "name": "PowerPoint board pack refinement",
+      "workloads": ["PowerPoint"],
+      "process_id": "PROC-EXEC",
+      "data_sensitivity": "medium",
+      "horizon": "H2"
+    },
+    {
+      "id": "UC-KNOWLEDGE-DISCOVERY",
+      "name": "Enterprise knowledge discovery",
+      "workloads": ["Teams", "SharePoint"],
+      "process_id": "PROC-POLICY",
+      "data_sensitivity": "high",
+      "horizon": "H2"
+    }
+  ],
+  "criteria_weights": {
+    "business_value": 0.2,
+    "feasibility": 0.15,
+    "implementation_effort": 0.1,
+    "data_sensitivity": 0.15,
+    "governance_risk": 0.15,
+    "adoption_readiness": 0.1,
+    "estimated_cost": 0.05,
+    "dependency_complexity": 0.1
+  }
+}

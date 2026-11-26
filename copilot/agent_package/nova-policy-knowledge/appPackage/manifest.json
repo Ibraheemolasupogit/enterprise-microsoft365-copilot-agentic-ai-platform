@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.19/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.19",
+  "version": "1.0.0",
+  "id": "00000000-0000-4000-8000-NOVAPOLICY01",
+  "packageName": "com.novahealthcare.policyknowledge.synthetic",
+  "name": {
+    "short": "NOVA Policy Knowledge",
+    "full": "NOVA Policy Knowledge Assistant (programme reference)"
+  },
+  "description": {
+    "short": "Governed policy knowledge (reference package)",
+    "full": "Reference declarative agent package for the NOVA transformation programme. Not deployed to a live tenant."
+  },
+  "developer": {
+    "name": "NOVA Healthcare Services (fictional)",
+    "websiteUrl": "https://example.invalid/nova",
+    "privacyUrl": "https://example.invalid/nova/privacy",
+    "termsOfUseUrl": "https://example.invalid/nova/terms"
+  },
+  "accentColor": "#0078D4",
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "bots": [],
+  "copilotAgents": {
+    "declarativeAgents": [
+      {
+        "id": "novaPolicyKnowledgeAgent",
+        "file": "declarativeAgent.json"
+      }
+    ]
+  },
+  "validDomains": []
+}

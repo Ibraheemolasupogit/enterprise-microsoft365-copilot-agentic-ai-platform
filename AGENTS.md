@@ -58,8 +58,8 @@ Build a coherent **Enterprise Microsoft 365, Copilot & Agentic AI Transformation
 
 ## Milestone context (current)
 
-**Current milestone:** M3 — Target Architecture and Adoption Strategy (complete)
-**Next milestone:** M4 — Synthetic Healthcare Enterprise
+**Current milestone:** M13 — Power Platform and Dataverse Workflows (complete)
+**Next milestone:** M14 — Dynamics 365 Healthcare Operations
 
 When asked to continue the programme, default to the next incomplete milestone unless the user specifies otherwise. Always STOP when the requested milestone is complete unless further work is authorised.
 
@@ -87,6 +87,23 @@ When asked to continue the programme, default to the next incomplete milestone u
 4. Review consistency, security and architectural coherence; fix deficiencies.
 5. Report: completion status, files created/changed, ADRs, validation results, risks, git status summary, proposed commit message, readiness for the next milestone.
 6. Do **not** commit or push unless explicitly authorised.
+
+### Milestone report metadata (mandatory in final agent report)
+
+Record execution metadata **separately** from deterministic programme evidence (synthetic dataset timestamps, assessment manifests, scenario JSON fixtures).
+
+| Field | Rule |
+| --- | --- |
+| Start timestamp (UTC) | From the operating system at milestone work start; if not captured at start, state **not recorded** — do not invent. |
+| Completion timestamp (UTC) | From the operating system when reporting; use `date -u` or equivalent. |
+| Elapsed execution time | Compute only when both start and completion UTC timestamps were captured; otherwise state **not computed**. |
+| Model used | Agent model name if the environment exposes it; otherwise **not available**. |
+| Usage consumption | Token or billing metrics only when the environment exposes them; otherwise **not available**. |
+| Validation results | Actual command output summaries (`unittest`, `validate-repo.sh`, whitespace checks). |
+| Git baseline | Branch name, cleanliness, and diff scope at report time (no fabricated commit hashes). |
+| Commit status | Whether a commit or push occurred and whether the user authorised it. |
+
+Never replace or alter fixed synthetic evidence timestamps (for example M4 `generated_at` or manifest checksums) with live execution timestamps.
 
 ---
 

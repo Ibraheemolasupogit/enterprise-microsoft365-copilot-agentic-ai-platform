@@ -1,0 +1,71 @@
+{
+  "topics_id": "NOVA-OPS-TOPICS-001",
+  "agent_id": "AGENT-SYN-OPS",
+  "synthetic": true,
+  "topics": [
+    {
+      "topic_id": "TOPIC-IT-CASE",
+      "name": "IT support case lookup",
+      "intent": "it_support_lookup",
+      "orchestration": "deterministic",
+      "trigger_phrases": ["look up my case", "look up case", "case status", "support ticket", "it case"],
+      "entity_hints": ["case_id"]
+    },
+    {
+      "topic_id": "TOPIC-SERVICE-REQ",
+      "name": "New service request",
+      "intent": "service_request_prepare",
+      "orchestration": "deterministic",
+      "trigger_phrases": ["create service request", "raise ticket", "log incident", "new request"],
+      "entity_hints": ["device_id"]
+    },
+    {
+      "topic_id": "TOPIC-DEVICE",
+      "name": "Device compliance",
+      "intent": "device_compliance",
+      "orchestration": "deterministic",
+      "trigger_phrases": ["device compliance", "intune compliance", "is my laptop compliant", "compliance status"],
+      "entity_hints": ["device_id"]
+    },
+    {
+      "topic_id": "TOPIC-PROCURE",
+      "name": "Procurement preparation",
+      "intent": "procurement_prepare",
+      "orchestration": "deterministic",
+      "trigger_phrases": ["purchase request", "procurement", "requisition", "buy equipment"],
+      "entity_hints": []
+    },
+    {
+      "topic_id": "TOPIC-PO",
+      "name": "Purchase order status",
+      "intent": "po_status",
+      "orchestration": "deterministic",
+      "trigger_phrases": ["purchase order", "po status", "order status", "PO-SYN"],
+      "entity_hints": ["po_id"]
+    },
+    {
+      "topic_id": "TOPIC-ONBOARD",
+      "name": "Onboarding status",
+      "intent": "onboarding_status",
+      "orchestration": "deterministic",
+      "trigger_phrases": ["onboarding status", "new starter access", "joiner status", "application access"],
+      "entity_hints": ["request_id"]
+    },
+    {
+      "topic_id": "TOPIC-POLICY",
+      "name": "Policy knowledge",
+      "intent": "policy_knowledge",
+      "orchestration": "generative",
+      "trigger_phrases": ["policy", "what is the rule", "remote working", "information governance", "device policy"],
+      "entity_hints": []
+    },
+    {
+      "topic_id": "TOPIC-ESCALATE",
+      "name": "Human escalation",
+      "intent": "human_escalation",
+      "orchestration": "deterministic",
+      "trigger_phrases": ["speak to human", "escalate", "transfer to agent", "human support"],
+      "entity_hints": []
+    }
+  ]
+}

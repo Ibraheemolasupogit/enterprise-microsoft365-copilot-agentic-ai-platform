@@ -1,0 +1,44 @@
+{
+  "assignment_policies": [
+    {
+      "apps": [
+        "APP-SYN-TEAMS",
+        "APP-SYN-EDGE"
+      ],
+      "policy_id": "ASN-NOVA-M365-CORE",
+      "required": true,
+      "target_group": "GRP-SYN-M365-ALL-STAFF"
+    }
+  ],
+  "deployment_rings": [
+    {
+      "cohort": "clinical_pilot",
+      "delay_days": 0,
+      "ring_id": "RING-PILOT"
+    },
+    {
+      "cohort": "all_staff",
+      "delay_days": 14,
+      "ring_id": "RING-PRODUCTION"
+    }
+  ],
+  "endpoint_security_configurations": [
+    {
+      "id": "SEC-CFG-ANTIVIRUS",
+      "status": "design-only",
+      "template": "defender_antivirus"
+    },
+    {
+      "id": "SEC-CFG-DISK-ENCRYPTION",
+      "status": "design-only",
+      "template": "bitlocker"
+    }
+  ],
+  "synthetic": true,
+  "update_management": {
+    "feature_update_deferral_days": 30,
+    "quality_update_deferral_days": 7,
+    "synthetic": true,
+    "windows_update_rings": true
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "ab100_themes": [
+    "Horizon-based ROAI",
+    "AI maturity assessment (M2 baseline)",
+    "TCO elements (licence + adoption)",
+    "Prebuilt versus custom selection (ADR-006)",
+    "Stakeholder accountability (persona owners)",
+    "Business-value measurement deferred to pilot"
+  ],
+  "criteria_weights": {
+    "adoption_readiness": 0.1,
+    "business_value": 0.2,
+    "data_sensitivity": 0.15,
+    "dependency_complexity": 0.1,
+    "estimated_cost": 0.05,
+    "feasibility": 0.15,
+    "governance_risk": 0.15,
+    "implementation_effort": 0.1
+  },
+  "disclaimer": "Scores are planning estimates \u2014 not realised ROAI or productivity claims.",
+  "double_counting_policy": "Benefits tied to single flagship process per wave.",
+  "prioritised_use_cases": [
+    {
+      "benefit_type": "estimated",
+      "data_sensitivity": "medium",
+      "horizon": "H2",
+      "id": "UC-EXCEL-OPS",
+      "measured_outcome": null,
+      "name": "Excel operational metrics explanation",
+      "process_id": "PROC-EXEC",
+      "rank": 1,
+      "scores": {
+        "adoption_readiness": 0.25,
+        "business_value": 0.7999999999999999,
+        "data_sensitivity": 0.85,
+        "dependency_complexity": 0.55,
+        "estimated_cost": 0.4,
+        "feasibility": 0.35,
+        "governance_risk": 0.6,
+        "implementation_effort": 0.7
+      },
+      "weighted_priority": 0.6,
+      "workloads": [
+        "Excel"
+      ]
+    },
+    {
+      "benefit_type": "estimated",
+      "data_sensitivity": "medium",
+      "horizon": "H2",
+      "id": "UC-OUTLOOK-INBOX",
+      "measured_outcome": null,
+      "name": "Outlook prioritisation and draft responses",
+      "process_id": "PROC-EXEC",
+      "rank": 2,
+      "scores": {
+        "adoption_readiness": 0.25,
+        "business_value": 0.7999999999999999,
+        "data_sensitivity": 0.85,
+        "dependency_complexity": 0.55,
+        "estimated_cost": 0.4,
+        "feasibility": 0.35,
+        "governance_risk": 0.6,
+        "implementation_effort": 0.7
+      },
+      "weighted_priority": 0.6,
+      "workloads": [
+        "Outlook"
+      ]
+    },
+    {
+      "benefit_type": "estimated",
+      "data_sensitivity": "medium",
+      "horizon": "H2",
+      "id": "UC-PPT-BOARD",
+      "measured_outcome": null,
+      "name": "PowerPoint board pack refinement",
+      "process_id": "PROC-EXEC",
+      "rank": 3,
+      "scores": {
+        "adoption_readiness": 0.25,
+        "business_value": 0.7999999999999999,
+        "data_sensitivity": 0.85,
+        "dependency_complexity": 0.55,
+        "estimated_cost": 0.4,
+        "feasibility": 0.35,
+        "governance_risk": 0.6,
+        "implementation_effort": 0.7
+      },
+      "weighted_priority": 0.6,
+      "workloads": [
+        "PowerPoint"
+      ]
+    },
+    {
+      "benefit_type": "estimated",
+      "data_sensitivity": "medium",
+      "horizon": "H2",
+      "id": "UC-TEAMS-MEETING",
+      "measured_outcome": null,
+      "name": "Teams meeting summarisation and actions",
+      "process_id": "PROC-EXEC",
+      "rank": 4,
+      "scores": {
+        "adoption_readiness": 0.25,
+        "business_value": 0.7999999999999999,
+        "data_sensitivity": 0.85,
+        "dependency_complexity": 0.55,
+        "estimated_cost": 0.4,
+        "feasibility": 0.35,
+        "governance_risk": 0.6,
+        "implementation_effort": 0.7
+      },
+      "weighted_priority": 0.6,
+      "workloads": [
+        "Teams",
+        "Outlook"
+      ]
+    },
+    {
+      "benefit_type": "estimated",
+      "data_sensitivity": "high",
+      "horizon": "H2",
+      "id": "UC-WORD-POLICY",
+      "measured_outcome": null,
+      "name": "Word policy draft assistance",
+      "process_id": "PROC-POLICY",
+      "rank": 5,
+      "scores": {
+        "adoption_readiness": 0.25,
+        "business_value": 0.7999999999999999,
+        "data_sensitivity": 0.65,
+        "dependency_complexity": 0.55,
+        "estimated_cost": 0.4,
+        "feasibility": 0.35,
+        "governance_risk": 0.3,
+        "implementation_effort": 0.55
+      },
+      "weighted_priority": 0.51,
+      "workloads": [
+        "Word",
+        "SharePoint"
+      ]
+    },
+    {
+      "benefit_type": "estimated",
+      "data_sensitivity": "high",
+      "horizon": "H2",
+      "id": "UC-KNOWLEDGE-DISCOVERY",
+      "measured_outcome": null,
+      "name": "Enterprise knowledge discovery",
+      "process_id": "PROC-POLICY",
+      "rank": 6,
+      "scores": {
+        "adoption_readiness": 0.25,
+        "business_value": 0.7999999999999999,
+        "data_sensitivity": 0.65,
+        "dependency_complexity": 0.35,
+        "estimated_cost": 0.4,
+        "feasibility": 0.35,
+        "governance_risk": 0.3,
+        "implementation_effort": 0.55
+      },
+      "weighted_priority": 0.49,
+      "workloads": [
+        "Teams",
+        "SharePoint"
+      ]
+    }
+  ],
+  "synthetic": true
+}

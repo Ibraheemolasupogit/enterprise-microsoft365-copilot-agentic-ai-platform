@@ -1,0 +1,17 @@
+{
+  "package_id": "NOVA-DECLARATIVE-PKG-001",
+  "milestone": "M11",
+  "synthetic": true,
+  "validation_status": "local_structural_checks_only",
+  "official_json_schema_validated": false,
+  "tenant_deployment": "denied",
+  "fabricated_tenant_artefacts": false,
+  "agents_toolkit_convention": "appPackage/",
+  "agent_id": "AGENT-SYN-KNOWLEDGE",
+  "read_only": true,
+  "mutating_actions": [],
+  "knowledge_sources": [
+    "enterprise/output/canonical_dataset.json",
+    "copilot/data/knowledge_supplements.json"
+  ]
+}

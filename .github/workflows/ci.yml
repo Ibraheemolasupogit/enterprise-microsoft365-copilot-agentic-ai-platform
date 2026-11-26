@@ -28,3 +28,26 @@ jobs:
 
       - name: Validate M3 traceability
         run: python3 -m assessment.engine.traceability
+
+      - name: Generate and validate M4 synthetic enterprise dataset
+        run: |
+          python3 -m enterprise.generator
+          python3 -m enterprise.validator
+
+      - name: Run M5 Graph administration artefacts
+        run: python3 -m m365
+
+      - name: Run M6 Entra and Zero Trust scenarios
+        run: python3 -m entra
+
+      - name: Run M7 Intune endpoint evidence generation
+        run: python3 -m intune
+
+      - name: Run M8 Defender and Purview readiness evidence
+        run: python3 -m defender
+
+      - name: Run M9 Copilot readiness and M10 workplace artefacts
+        run: python3 -m copilot
+
+      - name: Run M13 Power Platform workflow artefacts
+        run: python3 -m power_platform

@@ -1,0 +1,104 @@
+{
+  "disclaimer": "Reference Dataverse security role configuration \u2014 not exported from a live environment.",
+  "live_security_role_import": false,
+  "milestone": "M13",
+  "security_roles": [
+    {
+      "business_unit_scope": "BU-SYN-CLINICAL",
+      "maps_entra_role_id": "ROLE-EMPLOYEE",
+      "role_logical_name": "nova_employee",
+      "table_permissions": {
+        "nova_actionrequest": {
+          "access_scope": "user",
+          "allowed_operations": [
+            "read",
+            "create"
+          ]
+        },
+        "nova_approvalrequest": {
+          "access_scope": "user",
+          "allowed_operations": [
+            "read"
+          ]
+        },
+        "nova_servicerequest": {
+          "access_scope": "user",
+          "allowed_operations": [
+            "read",
+            "create",
+            "execute"
+          ]
+        }
+      }
+    },
+    {
+      "business_unit_scope": "BU-SYN-IT",
+      "maps_entra_role_id": "ROLE-HELPDESK",
+      "role_logical_name": "nova_helpdesk",
+      "table_permissions": {
+        "nova_servicerequest": {
+          "access_scope": "business_unit",
+          "allowed_operations": [
+            "read",
+            "create",
+            "update",
+            "execute"
+          ]
+        },
+        "nova_workflowexecution": {
+          "access_scope": "organisation",
+          "allowed_operations": [
+            "read",
+            "execute"
+          ]
+        }
+      }
+    },
+    {
+      "maps_entra_role_id": "ROLE-SERVICE-DESK-LEAD",
+      "role_logical_name": "nova_approver",
+      "table_permissions": {
+        "nova_approvalrequest": {
+          "access_scope": "organisation",
+          "allowed_operations": [
+            "read",
+            "approve"
+          ]
+        }
+      }
+    },
+    {
+      "maps_entra_role_id": "ROLE-EMPLOYEE",
+      "role_logical_name": "nova_procurement_requester",
+      "table_permissions": {
+        "nova_purchaserequisition": {
+          "access_scope": "user",
+          "allowed_operations": [
+            "read",
+            "create",
+            "execute"
+          ],
+          "sensitive_fields": [
+            "amount_gbp_est"
+          ]
+        }
+      }
+    },
+    {
+      "maps_entra_role_id": "ROLE-FINANCE-READER",
+      "role_logical_name": "nova_procurement_reader",
+      "table_permissions": {
+        "nova_purchaserequisition": {
+          "access_scope": "organisation",
+          "allowed_operations": [
+            "read"
+          ],
+          "sensitive_fields": [
+            "amount_gbp_est"
+          ]
+        }
+      }
+    }
+  ],
+  "synthetic": true
+}

@@ -1,0 +1,42 @@
+{
+  "personas_id": "NOVA-OPS-PERSONAS-001",
+  "agent_id": "AGENT-SYN-OPS",
+  "synthetic": true,
+  "personas": [
+    {
+      "persona_key": "clinical_employee",
+      "employee_id": "STAFF-SYN-00007",
+      "entra_object_id_synthetic": "entra-STAFF-SYN-00007",
+      "role_id": "ROLE-EMPLOYEE",
+      "department": "clinical_operations"
+    },
+    {
+      "persona_key": "ordinary_employee",
+      "employee_id": "STAFF-SYN-00001",
+      "entra_object_id_synthetic": "entra-STAFF-SYN-00001",
+      "role_id": "ROLE-EMPLOYEE",
+      "department": "corporate_services"
+    },
+    {
+      "persona_key": "helpdesk_operator",
+      "employee_id": "STAFF-SYN-00003",
+      "entra_object_id_synthetic": "entra-STAFF-SYN-00003",
+      "role_id": "ROLE-HELPDESK",
+      "department": "it_operations"
+    },
+    {
+      "persona_key": "endpoint_reader",
+      "employee_id": "STAFF-SYN-00004",
+      "entra_object_id_synthetic": "entra-STAFF-SYN-00004",
+      "role_id": "ROLE-ENDPOINT-READER",
+      "department": "it_operations"
+    },
+    {
+      "persona_key": "procurement_approver",
+      "employee_id": "STAFF-SYN-00005",
+      "entra_object_id_synthetic": "entra-STAFF-SYN-00005",
+      "role_id": "ROLE-EMPLOYEE",
+      "department": "finance"
+    }
+  ]
+}

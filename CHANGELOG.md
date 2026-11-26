@@ -6,9 +6,113 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) prin
 
 ## [Unreleased]
 
-### Planned
+## [0.12.0] — 2026-11-26
 
-- Milestone 4 — Synthetic Healthcare Enterprise
+### Added
+
+- Milestone 12 Operations Concierge (`AGENT-SYN-OPS`): local orchestration engine, transactional authorization, eight mock-backed tools, Scenario B agent entry point, Copilot Studio reference package, evaluation benchmark and deployment readiness artefacts.
+- ADR-022, `copilot/operations_concierge/`, studio reference configuration, security/ALM documentation and tests (`tests/test_operations_concierge.py`).
+
+### Status notes
+
+- Local simulation only; M4 canonical checksum unchanged; M2 maturity **1.15**; Copilot gate **failed** (26 blockers).
+- Live Copilot Studio publication **denied**; reference configuration is not an import-ready solution export; Dynamics 365 cases **not** created.
+
+## [0.11.0] — 2026-11-26
+
+### Added
+
+- Milestone 11 declarative agent package (`copilot/agent_package/nova-policy-knowledge/`), permission-aware retrieval, Scenario C (PROC-POLICY), deterministic evaluation benchmark and deployment readiness artefacts.
+- ADR-021, `copilot/knowledge_agent/`, knowledge corpus index and supplements, deployment runbook, validation and tests (`tests/test_knowledge_agent.py`).
+
+### Status notes
+
+- Local simulation and schema validation only; M4 canonical checksum unchanged; M2 maturity **1.15**; Copilot gate **failed** (26 blockers).
+- Live declarative agent deployment **denied**; responses are deterministic stubs, not Microsoft 365 Copilot output.
+
+## [0.10.0] — 2026-11-26
+
+### Added
+
+- Milestone 10 workplace scenario engine, Scenario D, prompt catalogue, security audit and evaluation benchmarks.
+- ADR-020 and related `copilot/workplace/` artefacts.
+
+### Status notes
+
+- Local simulation only; M4 canonical checksum unchanged; M2 maturity **1.15**; Copilot gate **failed** (26 blockers).
+
+## [0.9.0] — 2026-11-26
+
+### Added
+
+- Milestone 9 integrated Copilot readiness assessments, deterministic pilot cohort selection, use-case prioritisation, evaluation contracts and illustrative ROAI/TCO engine.
+- ADR-019, `copilot/` package, documentation under `docs/copilot/`, validation and CI hooks for `python3 -m copilot`.
+
+### Status notes
+
+- Pilot planning only; M4 canonical checksum unchanged; M2 maturity **1.15**; Copilot gate **failed** (26 blockers); **zero** authorised live participants.
+- No live Copilot licences, rollout or fabricated productivity savings.
+
+## [0.8.0] — 2026-11-26
+
+### Added
+
+- Milestone 8 Defender XDR correlation, incident lifecycle, SOC authorisation, Scenario E, Purview governance engine, SharePoint oversharing assessment and Copilot information-security readiness report.
+- ADR-018, `defender/`, `purview/`, `sharepoint/`, documentation under `docs/defender/` and `docs/purview/`, `Get-NovaOversharingReport.ps1`, validation and CI hooks for `python3 -m defender`.
+
+### Status notes
+
+- Local simulation only; M4 canonical checksum unchanged; M2 maturity **1.15**; Copilot gate **failed** (26 blockers).
+- Security Copilot and live Defender/Purview enforcement not claimed.
+
+## [0.7.0] — 2026-11-26
+
+### Added
+
+- Milestone 7 mock Intune inventory, compliance engine, device lifecycle, M6 integration, Scenario B endpoint flow and documentation.
+- ADR-017, `intune/` package, `docs/intune/`, `Get-NovaIntuneComplianceReport.ps1`, validation and CI hooks for `python3 -m intune`.
+
+### Status notes
+
+- Local simulation only; M4 canonical checksum unchanged; Copilot readiness gate unchanged (failed).
+- Live Intune enrolment and tenant remediation not claimed.
+
+## [0.6.0] — 2026-11-26
+
+### Added
+
+- Milestone 6 Entra identity catalogue, Conditional Access simulator, RBAC/PIM simulation, agent authorisation, lifecycle workflows and security scenarios.
+- ADR-016, `docs/entra/` architecture set, repository validation and CI hooks for `python3 -m entra`.
+
+### Status notes
+
+- Local simulation only; M4 canonical checksum unchanged; Copilot readiness gate unchanged (failed).
+- Live Entra and tenant remediation not claimed.
+
+## [0.5.0] — 2026-11-24
+
+### Added
+
+- Milestone 5 mock-first Graph client, admin inventory, Scenario A onboarding workflow, licence decision engine.
+- PowerShell read-only scripts with safe defaults.
+- ADR-015, Graph permissions matrix, architecture and onboarding sequence documentation.
+
+### Status notes
+
+- Live Graph disabled by default; synthetic IDs blocked from live provider.
+- Copilot readiness gate unchanged (failed).
+
+## [0.4.0] — 2026-11-24
+
+### Added
+
+- Milestone 4 deterministic synthetic healthcare enterprise generator, validator and canonical dataset.
+- Seven flagship scenario fixtures (A–G), adversarial isolation file, schemas and enterprise documentation.
+- Enterprise dataset unit tests.
+
+### Status notes
+
+- Dataset is synthetic only; does not alter M2 assessment or remediate Copilot blockers.
 
 ## [0.3.0] — 2026-11-24
 

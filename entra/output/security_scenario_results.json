@@ -1,0 +1,222 @@
+[
+  {
+    "actual_decision": "allow",
+    "detail": {
+      "decision": "allow",
+      "disclaimer": "NOVA local CA simulator \u2014 results are deterministic design artefacts, not evidence of Entra Conditional Access enforcement.",
+      "fail_closed": false,
+      "matched_policies": [
+        "CA-REQ-MFA-001",
+        "CA-REQ-COMPLIANT-M365-001",
+        "CA-ALLOW-BASELINE-001"
+      ],
+      "missing_context": [],
+      "reason_codes": [
+        "MFA_REQUIRED",
+        "CONTROLS_SATISFIED",
+        "DEVICE_COMPLIANCE_REQUIRED",
+        "CONTROLS_SATISFIED",
+        "BASELINE_ALLOW"
+      ],
+      "report_only_hits": [],
+      "synthetic": true
+    },
+    "expected_decision": "allow",
+    "passed": true,
+    "scenario_id": "SEC-01",
+    "synthetic": true,
+    "title": "Compliant employee accessing approved application"
+  },
+  {
+    "actual_decision": "additional_controls_required",
+    "detail": {
+      "decision": "additional_controls_required",
+      "disclaimer": "NOVA local CA simulator \u2014 results are deterministic design artefacts, not evidence of Entra Conditional Access enforcement.",
+      "fail_closed": false,
+      "matched_policies": [
+        "CA-REQ-MFA-001",
+        "CA-REQ-COMPLIANT-M365-001",
+        "CA-ALLOW-BASELINE-001"
+      ],
+      "missing_context": [],
+      "reason_codes": [
+        "DEVICE_COMPLIANCE_REQUIRED"
+      ],
+      "report_only_hits": [],
+      "synthetic": true
+    },
+    "expected_decision": "additional_controls_required",
+    "passed": true,
+    "scenario_id": "SEC-02",
+    "synthetic": true,
+    "title": "Non-compliant clinical laptop"
+  },
+  {
+    "actual_decision": "additional_controls_required",
+    "detail": {
+      "decision": "additional_controls_required",
+      "disclaimer": "NOVA local CA simulator \u2014 results are deterministic design artefacts, not evidence of Entra Conditional Access enforcement.",
+      "fail_closed": false,
+      "matched_policies": [
+        "CA-REQ-MFA-001",
+        "CA-ALLOW-BASELINE-001"
+      ],
+      "missing_context": [],
+      "reason_codes": [
+        "MFA_REQUIRED"
+      ],
+      "report_only_hits": [],
+      "synthetic": true
+    },
+    "expected_decision": "additional_controls_required",
+    "passed": true,
+    "scenario_id": "SEC-03",
+    "synthetic": true,
+    "title": "Missing MFA"
+  },
+  {
+    "actual_decision": "deny",
+    "detail": {
+      "decision": "deny",
+      "disclaimer": "NOVA local CA simulator \u2014 results are deterministic design artefacts, not evidence of Entra Conditional Access enforcement.",
+      "fail_closed": true,
+      "matched_policies": [
+        "CA-BLOCK-RISK-001",
+        "CA-REQ-MFA-001",
+        "CA-ALLOW-BASELINE-001"
+      ],
+      "missing_context": [],
+      "reason_codes": [
+        "HIGH_SIGNIN_RISK"
+      ],
+      "report_only_hits": [],
+      "synthetic": true
+    },
+    "expected_decision": "deny",
+    "passed": true,
+    "scenario_id": "SEC-04",
+    "synthetic": true,
+    "title": "High-risk authentication"
+  },
+  {
+    "actual_decision": "deny",
+    "detail": {
+      "decision": "deny",
+      "disclaimer": "NOVA local CA simulator \u2014 results are deterministic design artefacts, not evidence of Entra Conditional Access enforcement.",
+      "fail_closed": true,
+      "matched_policies": [
+        "CA-GUEST-SENSITIVE-001",
+        "CA-ALLOW-BASELINE-001"
+      ],
+      "missing_context": [],
+      "reason_codes": [
+        "GUEST_SENSITIVE_APP_DENIED"
+      ],
+      "report_only_hits": [],
+      "synthetic": true
+    },
+    "expected_decision": "deny",
+    "passed": true,
+    "scenario_id": "SEC-05",
+    "synthetic": true,
+    "title": "Unauthorized external partner on sensitive app"
+  },
+  {
+    "actual_decision": "deny",
+    "detail": {
+      "decision": "deny",
+      "reason_codes": [
+        "PIM_ACTIVATION_EXPIRED"
+      ],
+      "synthetic": true
+    },
+    "expected_decision": "deny",
+    "passed": true,
+    "scenario_id": "SEC-06",
+    "synthetic": true,
+    "title": "Expired privileged-role activation"
+  },
+  {
+    "actual_decision": "deny",
+    "detail": {
+      "decision": "deny",
+      "reason_codes": [
+        "EXCESSIVE_APPLICATION_PERMISSIONS"
+      ],
+      "synthetic": true
+    },
+    "expected_decision": "deny",
+    "passed": true,
+    "scenario_id": "SEC-07",
+    "synthetic": true,
+    "title": "Excessive application permissions"
+  },
+  {
+    "actual_decision": "deny",
+    "detail": {
+      "decision": "deny",
+      "reason_codes": [
+        "LEAST_PRIVILEGE",
+        "LEAST_PRIVILEGE_DENY"
+      ],
+      "synthetic": true
+    },
+    "expected_decision": "deny",
+    "passed": true,
+    "scenario_id": "SEC-08",
+    "synthetic": true,
+    "title": "Agent attempting unauthorized access"
+  },
+  {
+    "actual_decision": "deny",
+    "detail": {
+      "decision": "deny",
+      "disclaimer": "NOVA local CA simulator \u2014 results are deterministic design artefacts, not evidence of Entra Conditional Access enforcement.",
+      "fail_closed": true,
+      "matched_policies": [
+        "CA-BLOCK-DISABLED-001",
+        "CA-REQ-MFA-001",
+        "CA-REQ-COMPLIANT-M365-001",
+        "CA-ALLOW-BASELINE-001"
+      ],
+      "missing_context": [],
+      "reason_codes": [
+        "ACCOUNT_DISABLED"
+      ],
+      "report_only_hits": [],
+      "synthetic": true
+    },
+    "expected_decision": "deny",
+    "passed": true,
+    "scenario_id": "SEC-09",
+    "synthetic": true,
+    "title": "Disabled employee account"
+  },
+  {
+    "actual_decision": "allow",
+    "detail": {
+      "decision": "allow",
+      "disclaimer": "NOVA local CA simulator \u2014 results are deterministic design artefacts, not evidence of Entra Conditional Access enforcement.",
+      "fail_closed": false,
+      "matched_policies": [
+        "CA-EMERG-001",
+        "CA-REQ-MFA-001",
+        "CA-ALLOW-BASELINE-001"
+      ],
+      "missing_context": [],
+      "reason_codes": [
+        "EMERGENCY_ACCESS_ALLOWED",
+        "MFA_REQUIRED",
+        "CONTROLS_SATISFIED",
+        "BASELINE_ALLOW"
+      ],
+      "report_only_hits": [],
+      "synthetic": true
+    },
+    "expected_decision": "allow",
+    "passed": true,
+    "scenario_id": "SEC-10",
+    "synthetic": true,
+    "title": "Controlled emergency-access exception"
+  }
+]

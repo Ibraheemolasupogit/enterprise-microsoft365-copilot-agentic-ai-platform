@@ -1,0 +1,605 @@
+{
+  "devices": [
+    {
+      "compliance_state": "compliant",
+      "device_id": "DEV-SYN-00001",
+      "employee_id": "STAFF-SYN-00002",
+      "managed_by_intune": true,
+      "platform": "Windows",
+      "site_id": "SITE-SYN-04",
+      "synthetic": true
+    },
+    {
+      "compliance_state": "compliant",
+      "device_id": "DEV-SYN-00002",
+      "employee_id": "STAFF-SYN-00003",
+      "managed_by_intune": true,
+      "platform": "Windows",
+      "site_id": "SITE-SYN-05",
+      "synthetic": true
+    },
+    {
+      "compliance_state": "compliant",
+      "device_id": "DEV-SYN-00003",
+      "employee_id": "STAFF-SYN-00004",
+      "managed_by_intune": true,
+      "platform": "Windows",
+      "site_id": "SITE-SYN-01",
+      "synthetic": true
+    },
+    {
+      "compliance_state": "non_compliant",
+      "device_id": "DEV-SYN-00004",
+      "employee_id": "STAFF-SYN-00005",
+      "managed_by_intune": true,
+      "platform": "Windows",
+      "site_id": "SITE-SYN-02",
+      "synthetic": true
+    },
+    {
+      "compliance_state": "compliant",
+      "device_id": "DEV-SYN-00005",
+      "employee_id": "STAFF-SYN-00006",
+      "managed_by_intune": true,
+      "platform": "Windows",
+      "site_id": "SITE-SYN-03",
+      "synthetic": true
+    },
+    {
+      "compliance_state": "compliant",
+      "device_id": "DEV-SYN-00006",
+      "employee_id": "STAFF-SYN-00007",
+      "managed_by_intune": false,
+      "platform": "Windows",
+      "site_id": "SITE-SYN-04",
+      "synthetic": true
+    },
+    {
+      "compliance_state": "non_compliant",
+      "device_id": "DEV-SYN-00007",
+      "employee_id": "STAFF-SYN-00007",
+      "managed_by_intune": true,
+      "platform": "iOS",
+      "site_id": "SITE-SYN-02",
+      "synthetic": true
+    },
+    {
+      "compliance_state": "non_compliant",
+      "device_id": "DEV-SYN-00008",
+      "employee_id": "STAFF-SYN-00009",
+      "managed_by_intune": true,
+      "platform": "Windows",
+      "site_id": "SITE-SYN-03",
+      "synthetic": true
+    },
+    {
+      "compliance_state": "compliant",
+      "device_id": "DEV-SYN-00009",
+      "employee_id": "STAFF-SYN-00010",
+      "managed_by_intune": true,
+      "platform": "Windows",
+      "site_id": "SITE-SYN-04",
+      "synthetic": true
+    },
+    {
+      "compliance_state": "compliant",
+      "device_id": "DEV-SYN-00010",
+      "employee_id": "STAFF-SYN-00011",
+      "managed_by_intune": true,
+      "platform": "Windows",
+      "site_id": "SITE-SYN-05",
+      "synthetic": true
+    },
+    {
+      "compliance_state": "compliant",
+      "device_id": "DEV-SYN-00011",
+      "employee_id": "STAFF-SYN-00012",
+      "managed_by_intune": true,
+      "platform": "Windows",
+      "site_id": "SITE-SYN-01",
+      "synthetic": true
+    },
+    {
+      "compliance_state": "non_compliant",
+      "device_id": "DEV-SYN-00012",
+      "employee_id": "STAFF-SYN-00013",
+      "managed_by_intune": false,
+      "platform": "Windows",
+      "site_id": "SITE-SYN-02",
+      "synthetic": true
+    },
+    {
+      "compliance_state": "compliant",
+      "device_id": "DEV-SYN-00013",
+      "employee_id": "STAFF-SYN-00014",
+      "managed_by_intune": true,
+      "platform": "Windows",
+      "site_id": "SITE-SYN-03",
+      "synthetic": true
+    },
+    {
+      "compliance_state": "compliant",
+      "device_id": "DEV-SYN-00014",
+      "employee_id": "STAFF-SYN-00015",
+      "managed_by_intune": true,
+      "platform": "iOS",
+      "site_id": "SITE-SYN-04",
+      "synthetic": true
+    },
+    {
+      "compliance_state": "compliant",
+      "device_id": "DEV-SYN-00015",
+      "employee_id": "STAFF-SYN-00016",
+      "managed_by_intune": true,
+      "platform": "Windows",
+      "site_id": "SITE-SYN-02",
+      "synthetic": true
+    },
+    {
+      "compliance_state": "non_compliant",
+      "device_id": "DEV-SYN-00016",
+      "employee_id": "STAFF-SYN-00017",
+      "managed_by_intune": true,
+      "platform": "Windows",
+      "site_id": "SITE-SYN-03",
+      "synthetic": true
+    },
+    {
+      "compliance_state": "compliant",
+      "device_id": "DEV-SYN-00017",
+      "employee_id": "STAFF-SYN-00018",
+      "managed_by_intune": true,
+      "platform": "Windows",
+      "site_id": "SITE-SYN-04",
+      "synthetic": true
+    },
+    {
+      "compliance_state": "compliant",
+      "device_id": "DEV-SYN-00018",
+      "employee_id": "STAFF-SYN-00019",
+      "managed_by_intune": false,
+      "platform": "Windows",
+      "site_id": "SITE-SYN-05",
+      "synthetic": true
+    },
+    {
+      "compliance_state": "compliant",
+      "device_id": "DEV-SYN-00019",
+      "employee_id": "STAFF-SYN-00020",
+      "managed_by_intune": true,
+      "platform": "Windows",
+      "site_id": "SITE-SYN-01",
+      "synthetic": true
+    },
+    {
+      "compliance_state": "non_compliant",
+      "device_id": "DEV-SYN-00020",
+      "employee_id": "STAFF-SYN-00021",
+      "managed_by_intune": true,
+      "platform": "Windows",
+      "site_id": "SITE-SYN-02",
+      "synthetic": true
+    },
+    {
+      "compliance_state": "compliant",
+      "device_id": "DEV-SYN-00021",
+      "employee_id": "STAFF-SYN-00022",
+      "managed_by_intune": true,
+      "platform": "iOS",
+      "site_id": "SITE-SYN-03",
+      "synthetic": true
+    },
+    {
+      "compliance_state": "compliant",
+      "device_id": "DEV-SYN-00022",
+      "employee_id": "STAFF-SYN-00023",
+      "managed_by_intune": true,
+      "platform": "Windows",
+      "site_id": "SITE-SYN-04",
+      "synthetic": true
+    },
+    {
+      "compliance_state": "compliant",
+      "device_id": "DEV-SYN-00023",
+      "employee_id": "STAFF-SYN-00024",
+      "managed_by_intune": true,
+      "platform": "Windows",
+      "site_id": "SITE-SYN-02",
+      "synthetic": true
+    },
+    {
+      "compliance_state": "non_compliant",
+      "device_id": "DEV-SYN-00024",
+      "employee_id": "STAFF-SYN-00025",
+      "managed_by_intune": false,
+      "platform": "Windows",
+      "site_id": "SITE-SYN-03",
+      "synthetic": true
+    },
+    {
+      "compliance_state": "compliant",
+      "device_id": "DEV-SYN-00025",
+      "employee_id": "STAFF-SYN-00026",
+      "managed_by_intune": true,
+      "platform": "Windows",
+      "site_id": "SITE-SYN-04",
+      "synthetic": true
+    },
+    {
+      "compliance_state": "compliant",
+      "device_id": "DEV-SYN-00026",
+      "employee_id": "STAFF-SYN-00027",
+      "managed_by_intune": true,
+      "platform": "Windows",
+      "site_id": "SITE-SYN-05",
+      "synthetic": true
+    },
+    {
+      "compliance_state": "compliant",
+      "device_id": "DEV-SYN-00027",
+      "employee_id": "STAFF-SYN-00028",
+      "managed_by_intune": true,
+      "platform": "Windows",
+      "site_id": "SITE-SYN-01",
+      "synthetic": true
+    },
+    {
+      "compliance_state": "non_compliant",
+      "device_id": "DEV-SYN-00028",
+      "employee_id": "STAFF-SYN-00029",
+      "managed_by_intune": true,
+      "platform": "iOS",
+      "site_id": "SITE-SYN-02",
+      "synthetic": true
+    },
+    {
+      "compliance_state": "compliant",
+      "device_id": "DEV-SYN-00029",
+      "employee_id": "STAFF-SYN-00030",
+      "managed_by_intune": true,
+      "platform": "Windows",
+      "site_id": "SITE-SYN-03",
+      "synthetic": true
+    },
+    {
+      "compliance_state": "compliant",
+      "device_id": "DEV-SYN-00030",
+      "employee_id": "STAFF-SYN-00031",
+      "managed_by_intune": false,
+      "platform": "Windows",
+      "site_id": "SITE-SYN-04",
+      "synthetic": true
+    },
+    {
+      "compliance_state": "compliant",
+      "device_id": "DEV-SYN-00031",
+      "employee_id": "STAFF-SYN-00032",
+      "managed_by_intune": true,
+      "platform": "Windows",
+      "site_id": "SITE-SYN-02",
+      "synthetic": true
+    },
+    {
+      "compliance_state": "non_compliant",
+      "device_id": "DEV-SYN-00032",
+      "employee_id": "STAFF-SYN-00033",
+      "managed_by_intune": true,
+      "platform": "Windows",
+      "site_id": "SITE-SYN-03",
+      "synthetic": true
+    },
+    {
+      "compliance_state": "compliant",
+      "device_id": "DEV-SYN-00033",
+      "employee_id": "STAFF-SYN-00034",
+      "managed_by_intune": true,
+      "platform": "Windows",
+      "site_id": "SITE-SYN-04",
+      "synthetic": true
+    },
+    {
+      "compliance_state": "compliant",
+      "device_id": "DEV-SYN-00034",
+      "employee_id": "STAFF-SYN-00035",
+      "managed_by_intune": true,
+      "platform": "Windows",
+      "site_id": "SITE-SYN-05",
+      "synthetic": true
+    },
+    {
+      "compliance_state": "compliant",
+      "device_id": "DEV-SYN-00035",
+      "employee_id": "STAFF-SYN-00036",
+      "managed_by_intune": true,
+      "platform": "iOS",
+      "site_id": "SITE-SYN-01",
+      "synthetic": true
+    },
+    {
+      "compliance_state": "non_compliant",
+      "device_id": "DEV-SYN-00036",
+      "employee_id": "STAFF-SYN-00037",
+      "managed_by_intune": false,
+      "platform": "Windows",
+      "site_id": "SITE-SYN-02",
+      "synthetic": true
+    },
+    {
+      "compliance_state": "compliant",
+      "device_id": "DEV-SYN-00037",
+      "employee_id": "STAFF-SYN-00038",
+      "managed_by_intune": true,
+      "platform": "Windows",
+      "site_id": "SITE-SYN-03",
+      "synthetic": true
+    },
+    {
+      "compliance_state": "compliant",
+      "device_id": "DEV-SYN-00038",
+      "employee_id": "STAFF-SYN-00039",
+      "managed_by_intune": true,
+      "platform": "Windows",
+      "site_id": "SITE-SYN-04",
+      "synthetic": true
+    },
+    {
+      "compliance_state": "compliant",
+      "device_id": "DEV-SYN-00039",
+      "employee_id": "STAFF-SYN-00040",
+      "managed_by_intune": true,
+      "platform": "Windows",
+      "site_id": "SITE-SYN-02",
+      "synthetic": true
+    },
+    {
+      "compliance_state": "non_compliant",
+      "device_id": "DEV-SYN-00040",
+      "employee_id": "STAFF-SYN-00041",
+      "managed_by_intune": true,
+      "platform": "Windows",
+      "site_id": "SITE-SYN-03",
+      "synthetic": true
+    },
+    {
+      "compliance_state": "compliant",
+      "device_id": "DEV-SYN-00041",
+      "employee_id": "STAFF-SYN-00042",
+      "managed_by_intune": true,
+      "platform": "Windows",
+      "site_id": "SITE-SYN-04",
+      "synthetic": true
+    },
+    {
+      "compliance_state": "compliant",
+      "device_id": "DEV-SYN-00042",
+      "employee_id": "STAFF-SYN-00043",
+      "managed_by_intune": false,
+      "platform": "iOS",
+      "site_id": "SITE-SYN-05",
+      "synthetic": true
+    },
+    {
+      "compliance_state": "compliant",
+      "device_id": "DEV-SYN-00043",
+      "employee_id": "STAFF-SYN-00044",
+      "managed_by_intune": true,
+      "platform": "Windows",
+      "site_id": "SITE-SYN-01",
+      "synthetic": true
+    },
+    {
+      "compliance_state": "non_compliant",
+      "device_id": "DEV-SYN-00044",
+      "employee_id": "STAFF-SYN-00045",
+      "managed_by_intune": true,
+      "platform": "Windows",
+      "site_id": "SITE-SYN-02",
+      "synthetic": true
+    },
+    {
+      "compliance_state": "compliant",
+      "device_id": "DEV-SYN-00045",
+      "employee_id": "STAFF-SYN-00046",
+      "managed_by_intune": true,
+      "platform": "Windows",
+      "site_id": "SITE-SYN-03",
+      "synthetic": true
+    },
+    {
+      "compliance_state": "compliant",
+      "device_id": "DEV-SYN-00046",
+      "employee_id": "STAFF-SYN-00047",
+      "managed_by_intune": true,
+      "platform": "Windows",
+      "site_id": "SITE-SYN-04",
+      "synthetic": true
+    },
+    {
+      "compliance_state": "compliant",
+      "device_id": "DEV-SYN-00047",
+      "employee_id": "STAFF-SYN-00048",
+      "managed_by_intune": true,
+      "platform": "Windows",
+      "site_id": "SITE-SYN-02",
+      "synthetic": true
+    },
+    {
+      "compliance_state": "non_compliant",
+      "device_id": "DEV-SYN-00048",
+      "employee_id": "STAFF-SYN-00001",
+      "managed_by_intune": false,
+      "platform": "Windows",
+      "site_id": "SITE-SYN-03",
+      "synthetic": true
+    },
+    {
+      "compliance_state": "compliant",
+      "device_id": "DEV-SYN-00049",
+      "employee_id": "STAFF-SYN-00002",
+      "managed_by_intune": true,
+      "platform": "iOS",
+      "site_id": "SITE-SYN-04",
+      "synthetic": true
+    },
+    {
+      "compliance_state": "compliant",
+      "device_id": "DEV-SYN-00050",
+      "employee_id": "STAFF-SYN-00003",
+      "managed_by_intune": true,
+      "platform": "Windows",
+      "site_id": "SITE-SYN-05",
+      "synthetic": true
+    },
+    {
+      "compliance_state": "compliant",
+      "device_id": "DEV-SYN-00051",
+      "employee_id": "STAFF-SYN-00004",
+      "managed_by_intune": true,
+      "platform": "Windows",
+      "site_id": "SITE-SYN-01",
+      "synthetic": true
+    },
+    {
+      "compliance_state": "non_compliant",
+      "device_id": "DEV-SYN-00052",
+      "employee_id": "STAFF-SYN-00005",
+      "managed_by_intune": true,
+      "platform": "Windows",
+      "site_id": "SITE-SYN-02",
+      "synthetic": true
+    }
+  ],
+  "directory_roles": {
+    "value": [
+      {
+        "description": "Synthetic standing role (M2 gap)",
+        "displayName": "Global Administrator",
+        "id": "role-global-admin"
+      }
+    ]
+  },
+  "disclaimer": "Deterministic report from mock Graph provider and M4 data",
+  "entra_groups": [
+    {
+      "display_name": "All Staff",
+      "group_id": "GRP-SYN-M365-ALL-STAFF",
+      "group_type": "security"
+    },
+    {
+      "display_name": "Copilot Pilot Cohort",
+      "group_id": "GRP-SYN-COPILOT-PILOT",
+      "group_type": "security"
+    },
+    {
+      "display_name": "IG Reviewers",
+      "group_id": "GRP-SYN-IG-REVIEW",
+      "group_type": "security"
+    },
+    {
+      "display_name": "Field Engineers",
+      "group_id": "GRP-SYN-FIELD-ENG",
+      "group_type": "security"
+    }
+  ],
+  "groups_summary": {
+    "@odata.context": "mock",
+    "value": [
+      {
+        "displayName": "All Staff",
+        "groupTypes": [
+          "Unified"
+        ],
+        "id": "GRP-SYN-M365-ALL-STAFF",
+        "securityEnabled": true
+      },
+      {
+        "displayName": "Copilot Pilot Cohort",
+        "groupTypes": [
+          "Unified"
+        ],
+        "id": "GRP-SYN-COPILOT-PILOT",
+        "securityEnabled": true
+      },
+      {
+        "displayName": "IG Reviewers",
+        "groupTypes": [
+          "Unified"
+        ],
+        "id": "GRP-SYN-IG-REVIEW",
+        "securityEnabled": true
+      },
+      {
+        "displayName": "Field Engineers",
+        "groupTypes": [
+          "Unified"
+        ],
+        "id": "GRP-SYN-FIELD-ENG",
+        "securityEnabled": true
+      }
+    ]
+  },
+  "licence_assignments_count": 48,
+  "organization": {
+    "value": [
+      {
+        "countryLetterCode": "GB",
+        "displayName": "NOVA Healthcare Services (fictional)",
+        "id": "mock-org-id",
+        "preferredLanguage": "en-GB"
+      }
+    ]
+  },
+  "sharepoint_resources": [
+    {
+      "resource_id": "SPO-SYN-IG-HUB",
+      "resource_type": "site",
+      "sensitivity_default": "internal",
+      "synthetic": true,
+      "url_path": "/sites/governed-knowledge"
+    },
+    {
+      "parent_id": "SPO-SYN-IG-HUB",
+      "resource_id": "LIB-SYN-GOVERNED",
+      "resource_type": "library",
+      "synthetic": true
+    }
+  ],
+  "subscribed_skus": {
+    "value": [
+      {
+        "capabilityStatus": "Enabled",
+        "consumedUnits": 48,
+        "prepaidUnits": {
+          "enabled": 8200
+        },
+        "servicePlans": [],
+        "skuId": "mock-e3",
+        "skuPartNumber": "SPE_E3"
+      },
+      {
+        "capabilityStatus": "Suspended",
+        "consumedUnits": 0,
+        "prepaidUnits": {
+          "enabled": 0
+        },
+        "skuId": "mock-copilot",
+        "skuPartNumber": "Microsoft_365_Copilot"
+      }
+    ]
+  },
+  "synthetic": true,
+  "teams_workspaces": [
+    {
+      "display_name": "Operations Coordination",
+      "synthetic": true,
+      "team_id": "TEAM-SYN-OPS"
+    },
+    {
+      "display_name": "IG Working Group",
+      "synthetic": true,
+      "team_id": "TEAM-SYN-IG"
+    }
+  ],
+  "users_sample_count": 10,
+  "users_total_mock": 48
+}

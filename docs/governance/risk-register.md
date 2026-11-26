@@ -1,6 +1,6 @@
 # Initial Risk Register
 
-**Last updated:** 2026-11-24
+**Last updated:** 2026-11-26
 **Status:** implemented (register); risk treatments largely design-only
 **Scoring:** Impact × Likelihood on a 1–5 scale; Score = Impact × Likelihood
 
@@ -32,6 +32,14 @@
 | R-13 | Synthetic M2 scores mistaken for a live audit | 4 | 3 | 12 | Medium | Disclaimer on every fixture and report; status labels; gate explicitly failed | P-ARC-01 | Open |
 | R-14 | M3 target architecture perceived as implemented controls | 4 | 3 | 12 | Medium | All remediations remediated=false; traceability report states gate failed | P-ARC-01 | Open |
 | R-15 | Adoption wave sequencing slips ahead of WAVE-0 evidence | 3 | 3 | 9 | Medium | Engine blocks Copilot waves without gate criteria; REM-GATE-COPILOT dependencies | P-IG-01 | Open |
+| R-16 | Synthetic M4 data mistaken for production exports | 3 | 3 | 9 | Medium | Disclaimers, SYN id patterns, separate adversarial file | P-ARC-01 | Open |
+| R-17 | Accidental live Graph enablement with synthetic IDs | 5 | 2 | 10 | Medium | NOVA_M365_LIVE_ENABLED gate; assert_no_live_synthetic_identity | P-ADM-01 | Open |
+| R-18 | Simulated Intune compliance mistaken for live enforcement | 4 | 3 | 12 | Medium | ADR-017; disclaimers on outputs; stale-evidence fail-closed | P-SEC-01 | Open |
+| R-19 | M9 pilot design mistaken for authorised Copilot rollout | 4 | 3 | 12 | Medium | `copilot/authorization.py` gate; empty authorised cohort; ADR-019 | P-ARC-01 | Open |
+| R-20 | M10 simulated workplace outputs mistaken for live Copilot execution | 4 | 3 | 12 | Medium | ADR-020; `live_copilot_executed: false` on all outputs; publication gate | P-ARC-01 | Open |
+| R-21 | M11 local retrieval mistaken for native Copilot knowledge or live agent | 4 | 3 | 12 | Medium | ADR-021; `local_retrieval_only` flags; deployment denied; abstention controls | P-ARC-01 | Open |
+| R-22 | M12 local orchestration mistaken for live Copilot Studio or Dynamics execution | 4 | 3 | 12 | Medium | ADR-022; `copilot_studio_executed: false`; `dynamics_case_persisted: false`; publication denied | P-ARC-01 | Open |
+| R-23 | M13 SQLite workflow store mistaken for live Dataverse or Power Automate | 4 | 3 | 12 | Medium | ADR-023; `live_power_platform_executed: false`; reference JSON disclaimers; no solution import claimed | P-ARC-01 | Open |
 
 ---
 

@@ -1,0 +1,26 @@
+{
+  "starters_id": "NOVA-OPS-STARTERS-001",
+  "synthetic": true,
+  "starters": [
+    {
+      "title": "Laptop not working",
+      "text": "My clinical laptop failed and I cannot sign in to ward systems."
+    },
+    {
+      "title": "Case status",
+      "text": "What is the status of my IT support case CASE-SYN-LAPTOP-001?"
+    },
+    {
+      "title": "Device compliance",
+      "text": "Is my device DEV-SYN-00007 compliant with Intune policies?"
+    },
+    {
+      "title": "Policy question",
+      "text": "What is the NOVA policy for remote working?"
+    },
+    {
+      "title": "Purchase order",
+      "text": "Show the status of purchase order PO-SYN-001."
+    }
+  ]
+}

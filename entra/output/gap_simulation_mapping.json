@@ -1,0 +1,32 @@
+{
+  "live_remediation_claimed": false,
+  "mappings": [
+    {
+      "control_ids": [
+        "CTL-ZT-01",
+        "CTL-ZT-02"
+      ],
+      "gap_id": "GAP-06",
+      "remediated_in_tenant": false,
+      "simulated_artefacts": [
+        "conditional_access_policies.json",
+        "ConditionalAccessEngine"
+      ],
+      "status": "simulated"
+    },
+    {
+      "control_ids": [
+        "CTL-EP-02",
+        "CTL-EP-03"
+      ],
+      "gap_id": "GAP-07",
+      "remediated_in_tenant": false,
+      "simulated_artefacts": [
+        "device_compliance_for_employee",
+        "SEC-02"
+      ],
+      "status": "simulated"
+    }
+  ],
+  "synthetic": true
+}

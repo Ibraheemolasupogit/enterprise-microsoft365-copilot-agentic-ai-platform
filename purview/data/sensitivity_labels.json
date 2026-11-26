@@ -1,0 +1,44 @@
+{
+  "label_catalogue_id": "NOVA-PURVIEW-LABELS-001",
+  "labels": [
+    {
+      "label_id": "LBL-PUBLIC",
+      "name": "Public",
+      "priority": 0,
+      "encryption_required": false,
+      "external_sharing_allowed": true,
+      "copilot_grounding_default": "allow_with_policy"
+    },
+    {
+      "label_id": "LBL-INTERNAL",
+      "name": "Internal",
+      "priority": 1,
+      "encryption_required": false,
+      "external_sharing_allowed": false,
+      "copilot_grounding_default": "allow_with_policy"
+    },
+    {
+      "label_id": "LBL-CONFIDENTIAL",
+      "name": "Confidential",
+      "priority": 2,
+      "encryption_required": true,
+      "external_sharing_allowed": false,
+      "copilot_grounding_default": "deny_without_approval"
+    },
+    {
+      "label_id": "LBL-HIGHLY-CONF",
+      "name": "Highly Confidential",
+      "priority": 3,
+      "encryption_required": true,
+      "external_sharing_allowed": false,
+      "copilot_grounding_default": "deny"
+    }
+  ],
+  "label_to_canonical_map": {
+    "public": "LBL-PUBLIC",
+    "internal": "LBL-INTERNAL",
+    "confidential": "LBL-CONFIDENTIAL",
+    "highly_confidential": "LBL-HIGHLY-CONF"
+  },
+  "synthetic": true
+}

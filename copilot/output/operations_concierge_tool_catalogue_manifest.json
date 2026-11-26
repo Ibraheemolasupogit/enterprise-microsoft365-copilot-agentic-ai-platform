@@ -1,0 +1,192 @@
+{
+  "agent_id": "AGENT-SYN-OPS",
+  "catalogue_id": "NOVA-OPS-TOOLS-001",
+  "copilot_studio_executed": false,
+  "milestone": "M12",
+  "synthetic": true,
+  "tools": [
+    {
+      "action_version": "1.0.0",
+      "allowed_phases": [
+        "read"
+      ],
+      "concierge_roles_allowed": [
+        "ROLE-EMPLOYEE",
+        "ROLE-HELPDESK",
+        "ROLE-ENDPOINT-READER"
+      ],
+      "dataverse_contract": "implemented_m13_local",
+      "description": "Read existing service desk cases within requester or helpdesk scope.",
+      "display_name": "IT support case lookup",
+      "dynamics_contract": "planned_m14",
+      "mutation": false,
+      "rbac_action": "user.read.self",
+      "required_fields": [],
+      "requires_approval": false,
+      "self_scope_fallback": true,
+      "tool_id": "it_support_case_lookup"
+    },
+    {
+      "action_version": "1.0.0",
+      "allowed_phases": [
+        "prepare",
+        "request_approval",
+        "approve",
+        "execute",
+        "cancel"
+      ],
+      "concierge_roles_allowed": [
+        "ROLE-EMPLOYEE",
+        "ROLE-HELPDESK"
+      ],
+      "dataverse_contract": "implemented_m13_local",
+      "default_approver_employee_id": "STAFF-SYN-00005",
+      "default_approver_role": "ROLE-EMPLOYEE",
+      "description": "Prepare a new service request draft; execution requires approval.",
+      "display_name": "Service request preparation",
+      "dynamics_contract": "planned_m14",
+      "mutation": true,
+      "rbac_action": "user.read.self",
+      "required_fields": [
+        "title",
+        "category"
+      ],
+      "requires_approval": true,
+      "separation_of_duties": true,
+      "tool_id": "service_request_prepare"
+    },
+    {
+      "action_version": "1.0.0",
+      "allowed_phases": [
+        "read"
+      ],
+      "concierge_roles_allowed": [
+        "ROLE-EMPLOYEE",
+        "ROLE-HELPDESK",
+        "ROLE-ENDPOINT-READER"
+      ],
+      "dataverse_contract": null,
+      "description": "Read Intune compliance posture for an assigned corporate device.",
+      "display_name": "Device compliance enquiry",
+      "dynamics_contract": null,
+      "mutation": false,
+      "rbac_action": "device.read.all",
+      "required_fields": [
+        "device_id"
+      ],
+      "requires_approval": false,
+      "self_scope_fallback": true,
+      "tool_id": "device_compliance_enquiry"
+    },
+    {
+      "action_version": "1.0.0",
+      "allowed_phases": [
+        "prepare",
+        "request_approval",
+        "approve",
+        "execute",
+        "cancel"
+      ],
+      "concierge_roles_allowed": [
+        "ROLE-EMPLOYEE",
+        "ROLE-HELPDESK"
+      ],
+      "dataverse_contract": "implemented_m13_local",
+      "default_approver_employee_id": "STAFF-SYN-00005",
+      "description": "Prepare a purchase requisition draft (no PO execution in M12).",
+      "display_name": "Procurement request preparation",
+      "dynamics_contract": "planned_m14",
+      "mutation": true,
+      "rbac_action": "user.read.self",
+      "required_fields": [
+        "item_id",
+        "quantity"
+      ],
+      "requires_approval": true,
+      "separation_of_duties": true,
+      "tool_id": "procurement_request_prepare"
+    },
+    {
+      "action_version": "1.0.0",
+      "allowed_phases": [
+        "read"
+      ],
+      "concierge_roles_allowed": [
+        "ROLE-EMPLOYEE",
+        "ROLE-HELPDESK"
+      ],
+      "dataverse_contract": "implemented_m13_local",
+      "description": "Read synthetic PO status from canonical supply chain finance data.",
+      "display_name": "Purchase order status",
+      "dynamics_contract": "planned_m14",
+      "mutation": false,
+      "rbac_action": "user.read.self",
+      "required_fields": [],
+      "requires_approval": false,
+      "tool_id": "purchase_order_status"
+    },
+    {
+      "action_version": "1.0.0",
+      "allowed_phases": [
+        "read"
+      ],
+      "concierge_roles_allowed": [
+        "ROLE-EMPLOYEE",
+        "ROLE-HELPDESK"
+      ],
+      "dataverse_contract": "implemented_m13_local",
+      "description": "Read application access request status for joiners.",
+      "display_name": "Onboarding status enquiry",
+      "dynamics_contract": null,
+      "mutation": false,
+      "rbac_action": null,
+      "required_fields": [],
+      "requires_approval": false,
+      "tool_id": "onboarding_status_enquiry"
+    },
+    {
+      "action_version": "1.0.0",
+      "allowed_phases": [
+        "read"
+      ],
+      "concierge_roles_allowed": [
+        "ROLE-EMPLOYEE",
+        "ROLE-HELPDESK",
+        "ROLE-IG-REVIEWER"
+      ],
+      "dataverse_contract": null,
+      "description": "Permission-aware policy retrieval via M11 engine (not native Studio knowledge).",
+      "display_name": "Policy knowledge assistance",
+      "dynamics_contract": null,
+      "mutation": false,
+      "rbac_action": "sharepoint.read.site_member",
+      "required_fields": [
+        "query"
+      ],
+      "requires_approval": false,
+      "tool_id": "policy_knowledge_assistance"
+    },
+    {
+      "action_version": "1.0.0",
+      "allowed_phases": [
+        "prepare",
+        "execute"
+      ],
+      "concierge_roles_allowed": [
+        "ROLE-EMPLOYEE",
+        "ROLE-HELPDESK"
+      ],
+      "dataverse_contract": "implemented_m13_local",
+      "description": "Route to human support and emit M14 service case request stub.",
+      "display_name": "Human support escalation",
+      "dynamics_contract": "planned_m14",
+      "mutation": true,
+      "rbac_action": "user.read.self",
+      "required_fields": [
+        "title"
+      ],
+      "requires_approval": false,
+      "tool_id": "human_support_escalation"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "catalogue_id": "NOVA-PURVIEW-SIT-001",
+  "types": [
+    {
+      "sit_id": "SIT-NHS-NUMBER",
+      "name": "UK NHS Number (synthetic pattern)",
+      "pattern_family": "numeric_identifier",
+      "confidence": "high"
+    },
+    {
+      "sit_id": "SIT-CREDIT-CARD",
+      "name": "Credit Card Number",
+      "pattern_family": "payment_card",
+      "confidence": "medium"
+    },
+    {
+      "sit_id": "SIT-CLINICAL-TERM",
+      "name": "Clinical Diagnosis Keyword (fictional)",
+      "pattern_family": "healthcare_lexicon",
+      "confidence": "low"
+    }
+  ],
+  "synthetic": true
+}
