@@ -51,3 +51,6 @@ jobs:
 
       - name: Run M13 Power Platform workflow artefacts
         run: python3 -m power_platform
+
+      - name: M14 Dynamics 365 simulation
+        run: python3 -m dynamics365

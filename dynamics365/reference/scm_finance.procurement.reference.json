@@ -1,0 +1,7 @@
+{
+  "synthetic": true,
+  "product": "Dynamics 365 Supply Chain Management",
+  "milestone": "M14",
+  "procurement_flow": ["requisition", "purchase_order", "receipt", "invoice_match"],
+  "currency_minor_units": "GBP_pence"
+}

@@ -1,0 +1,20 @@
+{
+  "synthetic": true,
+  "milestone": "M14",
+  "engineers": [
+    {
+      "employee_id": "STAFF-SYN-00005",
+      "display_name": "Synthetic field engineer A",
+      "active": true,
+      "queue_ids": ["QUEUE-SYN-DESKTOP", "QUEUE-SYN-WARD"],
+      "skill_categories": ["spares", "endpoint_management"]
+    },
+    {
+      "employee_id": "STAFF-SYN-00011",
+      "display_name": "Synthetic field engineer B",
+      "active": true,
+      "queue_ids": ["QUEUE-SYN-DESKTOP"],
+      "skill_categories": ["devices"]
+    }
+  ]
+}

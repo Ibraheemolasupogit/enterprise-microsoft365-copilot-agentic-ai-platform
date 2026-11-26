@@ -1,0 +1,21 @@
+{
+  "synthetic": true,
+  "milestone": "M14",
+  "item_supplier_map": [
+    {
+      "item_id": "INV-SYN-MOTHERBOARD-07",
+      "supplier_id": "SUP-SYN-TECH-01",
+      "lead_time_days": 5
+    },
+    {
+      "item_id": "INV-SYN-BATTERY-07",
+      "supplier_id": "SUP-SYN-TECH-01",
+      "lead_time_days": 2
+    },
+    {
+      "item_id": "INV-SYN-LAPTOP-14",
+      "supplier_id": "SUP-SYN-DEVICE-02",
+      "lead_time_days": 10
+    }
+  ]
+}

@@ -6,6 +6,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) prin
 
 ## [Unreleased]
 
+## [0.13.0] — 2026-11-26
+
+### Added
+
+- Milestone 14 Dynamics 365 healthcare operations simulation: SQLite store, M13 integration inbox, Customer Service / Field Service / inventory / procurement / finance modules, Scenario B paths A and B, M15 outbound contracts, reference designs and tests (`tests/test_dynamics365.py`, `tests/test_dynamics365_transaction_integrity.py`).
+- ADR-024, `dynamics365/`, architecture and workflow documentation under `docs/dynamics365/`.
+
+### Status notes
+
+- Local simulation only; M4 canonical checksum unchanged; M2 maturity **1.15**; Copilot gate **failed** (26 blockers).
+- Live Dynamics 365 mutation **not** executed; M15 Salesforce sync remains contract-only.
+
 ## [0.12.0] — 2026-11-26
 
 ### Added

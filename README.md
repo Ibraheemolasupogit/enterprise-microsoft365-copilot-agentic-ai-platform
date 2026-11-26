@@ -61,7 +61,7 @@ All implementations in this repository use **synthetic healthcare enterprise dat
 | M11 | Declarative Microsoft 365 Knowledge Agent | **Implemented** (declarative package, Scenario C, local retrieval) |
 | M12 | Copilot Studio Operations Concierge | **Implemented** (local orchestration, Scenario B, reference Studio config) |
 | M13 | Power Platform and Dataverse Workflows | **Implemented** (SQLite workflow store, reference Automate, Scenario B integration) |
-| M14 | Dynamics 365 Healthcare Operations | Planned |
+| M14 | Dynamics 365 Healthcare Operations | **Implemented** (local Customer Service, Field Service, SCM/finance simulation) |
 | M15 | Salesforce Interoperability | Planned |
 | M16 | MCP Tools and REST Integration | Planned |
 | M17 | Multi-Agent Orchestration | Planned |

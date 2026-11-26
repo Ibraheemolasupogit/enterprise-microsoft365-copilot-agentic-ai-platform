@@ -1,0 +1,13 @@
+{
+  "live_dynamics_executed": false,
+  "milestone": "M14",
+  "reference_artefacts": [
+    "reference/customer_service.case.reference.json",
+    "reference/field_service.workorder.reference.json",
+    "reference/scm_finance.procurement.reference.json",
+    "reference/business_central.alt_erp.reference.json",
+    "reference/customer_voice.survey.reference.json",
+    "reference/power_automate/case-to-workorder.reference.json"
+  ],
+  "synthetic": true
+}

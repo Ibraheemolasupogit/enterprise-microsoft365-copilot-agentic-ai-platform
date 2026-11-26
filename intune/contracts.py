@@ -123,7 +123,7 @@ class ServiceCaseContractStub:
             "status": self.status,
             "queue_id": self.queue_id,
             "synthetic": self.synthetic,
-            "dynamics_implementation": "planned_m14",
+            "dynamics_implementation": "m14_local_simulation",
         }
 
 

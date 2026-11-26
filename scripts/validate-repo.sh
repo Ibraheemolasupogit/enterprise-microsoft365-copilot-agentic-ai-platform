@@ -597,6 +597,33 @@ else
 fi
 
 # ---------------------------------------------------------------------------
+# 20. Milestone 14 Dynamics 365 healthcare operations
+# ---------------------------------------------------------------------------
+REQUIRED_M14=(
+  "dynamics365/store/database.py"
+  "dynamics365/integration/m13_inbox.py"
+  "dynamics365/scenario_b.py"
+  "dynamics365/data/inventory_catalog.json"
+  "docs/dynamics365/application-architecture.md"
+  "docs/architecture/decisions/ADR-024-local-dynamics-365-operations-simulation.md"
+  "tests/test_dynamics365.py"
+)
+
+for f in "${REQUIRED_M14[@]}"; do
+  if [[ -f "$f" ]]; then
+    pass "M14 artefact exists: $f"
+  else
+    fail "Missing M14 artefact: $f"
+  fi
+done
+
+if python3 -c "import json; from pathlib import Path; p=Path('dynamics365/output/scenario_b_dynamics365_operations.json'); d=json.loads(p.read_text()); assert d.get('passed') is True" 2>/dev/null; then
+  pass "M14 Scenario B dynamics operations passed"
+else
+  fail "M14 Scenario B check failed (run python3 -m dynamics365)"
+fi
+
+# ---------------------------------------------------------------------------
 # 19. AGENTS.md milestone discipline markers
 # ---------------------------------------------------------------------------
 if grep -q "Milestone discipline\|synthetic data\|British English" AGENTS.md; then

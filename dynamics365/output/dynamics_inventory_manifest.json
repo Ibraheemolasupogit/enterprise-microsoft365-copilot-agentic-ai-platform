@@ -1,0 +1,35 @@
+{
+  "items": [
+    {
+      "category": "spares",
+      "display_name": "Clinical laptop battery pack (synthetic)",
+      "item_id": "INV-SYN-BATTERY-07",
+      "quantity_on_hand": 12,
+      "reorder_level": 4,
+      "unit_cost_minor_gbp": 8900,
+      "warehouse_id": "WH-SYN-CENTRAL"
+    },
+    {
+      "category": "spares",
+      "display_name": "Clinical laptop motherboard (synthetic)",
+      "item_id": "INV-SYN-MOTHERBOARD-07",
+      "quantity_on_hand": 0,
+      "reorder_level": 2,
+      "unit_cost_minor_gbp": 245000,
+      "warehouse_id": "WH-SYN-CENTRAL"
+    },
+    {
+      "category": "devices",
+      "display_name": "Standard clinical laptop (synthetic)",
+      "item_id": "INV-SYN-LAPTOP-14",
+      "quantity_on_hand": 8,
+      "reorder_level": 3,
+      "unit_cost_minor_gbp": 120000,
+      "warehouse_id": "WH-SYN-CENTRAL"
+    }
+  ],
+  "live_supply_chain_sync": false,
+  "milestone": "M14",
+  "synthetic": true,
+  "warehouse_id": "WH-SYN-CENTRAL"
+}

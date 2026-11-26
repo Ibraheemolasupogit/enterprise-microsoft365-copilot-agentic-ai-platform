@@ -34,5 +34,5 @@ class OperationsConciergeDeploymentReadiness:
             "solution_export_import_executed": False,
             "prerequisites_reference": "docs/copilot/copilot-studio-security-alm.md",
             "dataverse_implementation": "planned_m13",
-            "dynamics_integration": "planned_m14",
+            "dynamics_integration": "implemented_m14",
         }

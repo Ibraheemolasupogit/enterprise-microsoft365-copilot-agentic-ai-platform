@@ -1,0 +1,11 @@
+{
+  "synthetic": true,
+  "disclaimer": "Reference Power Automate design — not a cloud export.",
+  "milestone": "M14",
+  "trigger": "d365_case_status_active",
+  "actions": [
+    {"step": "Evaluate_SLA", "type": "Compose"},
+    {"step": "Create_work_order", "type": "Dynamics365", "notes": "Field Service connector"},
+    {"step": "Reserve_inventory", "type": "Custom_Connector", "notes": "M14 SQLite mirror in local simulation"}
+  ]
+}

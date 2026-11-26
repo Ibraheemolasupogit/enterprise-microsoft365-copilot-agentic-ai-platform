@@ -1,0 +1,9 @@
+{
+  "synthetic": true,
+  "entity": "incident",
+  "product": "Dynamics 365 Customer Service",
+  "milestone": "M14",
+  "notes": "Reference case schema for NOVA healthcare endpoint failures — not exported from live.",
+  "required_fields": ["title", "caseorigincode", "prioritycode", "customerid", "nova_device_id"],
+  "queues": ["QUEUE-SYN-DESKTOP"]
+}

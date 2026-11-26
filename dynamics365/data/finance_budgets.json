@@ -1,0 +1,19 @@
+{
+  "synthetic": true,
+  "milestone": "M14",
+  "disclaimer": "Amounts in integer minor GBP units (pence).",
+  "budget_lines": [
+    {
+      "cost_centre_id": "CC-SYN-4401",
+      "annual_budget_minor_gbp": 500000000,
+      "committed_minor_gbp": 0,
+      "spent_minor_gbp": 0
+    },
+    {
+      "cost_centre_id": "CC-SYN-4402",
+      "annual_budget_minor_gbp": 120000000,
+      "committed_minor_gbp": 0,
+      "spent_minor_gbp": 0
+    }
+  ]
+}

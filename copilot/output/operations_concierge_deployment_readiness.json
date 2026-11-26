@@ -2,7 +2,7 @@
   "agent_id": "AGENT-SYN-OPS",
   "copilot_studio_executed": false,
   "dataverse_implementation": "planned_m13",
-  "dynamics_integration": "planned_m14",
+  "dynamics_integration": "implemented_m14",
   "live_copilot_studio_publication_permitted": false,
   "m2_blocker_count": 26,
   "m2_gate_passed": false,

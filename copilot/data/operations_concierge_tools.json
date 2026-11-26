@@ -16,7 +16,7 @@
       "concierge_roles_allowed": ["ROLE-EMPLOYEE", "ROLE-HELPDESK", "ROLE-ENDPOINT-READER"],
       "required_fields": [],
       "dataverse_contract": "implemented_m13_local",
-      "dynamics_contract": "planned_m14"
+      "dynamics_contract": "implemented_m14"
     },
     {
       "tool_id": "service_request_prepare",
@@ -33,7 +33,7 @@
       "default_approver_role": "ROLE-EMPLOYEE",
       "default_approver_employee_id": "STAFF-SYN-00005",
       "dataverse_contract": "implemented_m13_local",
-      "dynamics_contract": "planned_m14"
+      "dynamics_contract": "implemented_m14"
     },
     {
       "tool_id": "device_compliance_enquiry",
@@ -64,7 +64,7 @@
       "required_fields": ["item_id", "quantity"],
       "default_approver_employee_id": "STAFF-SYN-00005",
       "dataverse_contract": "implemented_m13_local",
-      "dynamics_contract": "planned_m14"
+      "dynamics_contract": "implemented_m14"
     },
     {
       "tool_id": "purchase_order_status",
@@ -78,7 +78,7 @@
       "concierge_roles_allowed": ["ROLE-EMPLOYEE", "ROLE-HELPDESK"],
       "required_fields": [],
       "dataverse_contract": "implemented_m13_local",
-      "dynamics_contract": "planned_m14"
+      "dynamics_contract": "implemented_m14"
     },
     {
       "tool_id": "onboarding_status_enquiry",
@@ -120,7 +120,7 @@
       "concierge_roles_allowed": ["ROLE-EMPLOYEE", "ROLE-HELPDESK"],
       "required_fields": ["title"],
       "dataverse_contract": "implemented_m13_local",
-      "dynamics_contract": "planned_m14"
+      "dynamics_contract": "implemented_m14"
     }
   ]
 }

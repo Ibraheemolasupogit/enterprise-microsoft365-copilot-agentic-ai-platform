@@ -1,6 +1,6 @@
 # Implementation Status Register
 
-**Last updated:** 2026-11-26 (M13)
+**Last updated:** 2026-11-26 (M14)
 **Vocabulary:** implemented · tested · simulated · reference architecture · design-only · planned · blocked
 **Related ADR:** [ADR-002](../architecture/decisions/ADR-002-status-honesty-and-evidence-model.md)
 
@@ -23,7 +23,7 @@
 | M11 | Declarative Microsoft 365 Knowledge Agent | **implemented** (declarative package, Scenario C, local retrieval) | M2 gate still failed |
 | M12 | Copilot Studio Operations Concierge | **implemented** (local orchestration, Scenario B, Studio reference) | M2 gate still failed |
 | M13 | Power Platform and Dataverse Workflows | **implemented** (SQLite workflow store, Scenario B integration, reference Automate designs) | No live Dataverse |
-| M14 | Dynamics 365 Healthcare Operations | planned | |
+| M14 | Dynamics 365 Healthcare Operations | **implemented** (SQLite operations store, M13 inbox, paths A/B, M15 contracts) | No live Dynamics tenant |
 | M15 | Salesforce Interoperability | planned | |
 | M16 | MCP Tools and REST Integration | planned | |
 | M17 | Multi-Agent Orchestration | planned | |
@@ -233,7 +233,8 @@
 - M10 workplace outputs are simulated drafts only; Scenario D KPIs are deterministic; live Copilot execution and publication remain blocked.
 - M11 declarative agent package passes local structural checks only (`official_json_schema_validated: false`); Scenario C and evaluation benchmarks are deterministic; live agent deployment remains blocked.
 - M12 Operations Concierge uses local orchestration only (`copilot_studio_executed: false`); Copilot Studio reference configuration is not an import-ready export; Dynamics 365 case creation is not executed (`dynamics_case_persisted: false`).
-- M13 workflows persist to local SQLite only (`live_power_platform_executed: false`); Dataverse table contracts and Power Automate JSON are reference designs, not imported solutions; Dynamics 365 integration events remain `planned_m14`.
+- M13 workflows persist to local SQLite only (`live_power_platform_executed: false`); Dataverse table contracts and Power Automate JSON are reference designs, not imported solutions; M14 consumes integration events locally (`live_dynamics_executed: false`).
+- M14 operations persist to local SQLite only (`live_dynamics_executed: false`); reference Customer Service, Field Service and ERP JSON are not exported solutions; M15 Salesforce sync events are typed contracts only (`salesforce_record_persisted: false`).
 - M5 live Graph provider and M6 live Entra limitations remain — see respective runbooks.
 
 ---
@@ -295,3 +296,23 @@
 | Evidence outputs | `power_platform/output/*.json` | simulated |
 | Unit tests | `tests/test_power_platform.py` | tested |
 | ADR-023 | `docs/architecture/decisions/ADR-023-local-dataverse-workflow-simulation.md` | Accepted |
+
+---
+
+## Milestone 14 artefact checklist
+
+| Artefact | Path | Status |
+| --- | --- | --- |
+| Dynamics SQLite store | `dynamics365/store/database.py` | implemented · tested |
+| M13 integration inbox | `dynamics365/integration/m13_inbox.py` | implemented · tested |
+| Customer Service cases | `dynamics365/customer_service.py` | implemented · tested |
+| Field Service work orders | `dynamics365/field_service.py` | implemented · tested |
+| Inventory and procurement | `dynamics365/inventory.py`, `dynamics365/procurement.py` | implemented · tested |
+| Finance controls | `dynamics365/finance.py` | implemented · tested |
+| Scenario B paths A/B | `dynamics365/scenario_b.py`, `dynamics365/orchestrator.py` | tested |
+| M15 outbound contracts | `dynamics365/integration/m15_contracts.py` | design-only |
+| Reference configurations | `dynamics365/reference/` | reference architecture |
+| Documentation | `docs/dynamics365/*.md` | implemented |
+| Evidence outputs | `dynamics365/output/*.json` | simulated |
+| Unit tests | `tests/test_dynamics365.py`, `tests/test_dynamics365_transaction_integrity.py` | tested |
+| ADR-024 | `docs/architecture/decisions/ADR-024-local-dynamics-365-operations-simulation.md` | Accepted |

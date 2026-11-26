@@ -1,0 +1,7 @@
+{
+  "synthetic": true,
+  "product": "Dynamics 365 Customer Voice",
+  "milestone": "M14",
+  "survey_trigger": "case_resolved",
+  "implementation_status": "design-only"
+}

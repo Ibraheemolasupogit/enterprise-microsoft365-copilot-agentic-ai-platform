@@ -1,0 +1,171 @@
+{
+  "correlation_id": "CORR-M13-617e9f3927195088",
+  "correlation_links": {
+    "m13_correlation_id": "CORR-M13-617e9f3927195088",
+    "m14_case_id": "CASE-9720242B07CE",
+    "m14_m13_event_id": "EVT-c621c1da98fa",
+    "m7_device_id": "DEV-SYN-00007",
+    "m7_employee_id": "STAFF-SYN-00007"
+  },
+  "dynamics_case_persisted": true,
+  "failure_paths_exercised": {
+    "duplicate_m13_consumption_idempotent": true,
+    "unauthorized_case_create": {
+      "denied": true,
+      "reason_codes": [
+        "TABLE_OPERATION_DENIED"
+      ]
+    }
+  },
+  "live_dynamics_executed": false,
+  "m13_integration_consumption": {
+    "case_id": "CASE-9720242B07CE",
+    "correlation_id": "CORR-M13-617e9f3927195088",
+    "event_id": "EVT-c621c1da98fa",
+    "idempotent_replay": false,
+    "reason_codes": [
+      "CASE_CREATED"
+    ],
+    "status": "success"
+  },
+  "m13_workflow_passed": true,
+  "m15_outbound_emitted": true,
+  "m7_endpoint_steps": {
+    "device_id": "DEV-SYN-00007",
+    "live_remediation_claimed": false,
+    "passed": true,
+    "scenario_key": "SCEN-B-laptop-lifecycle",
+    "service_case": {
+      "case_id": "CASE-SYN-SCEN-B-ESCALATION",
+      "category": "endpoint_management",
+      "device_id": "DEV-SYN-00007",
+      "dynamics_implementation": "m14_local_simulation",
+      "queue_id": "QUEUE-SYN-IT-SUPPORT",
+      "requester_employee_id": "STAFF-SYN-00007",
+      "status": "escalated",
+      "synthetic": true,
+      "title": "Clinical laptop compliance unresolved \u2014 service desk escalation"
+    },
+    "steps": [
+      {
+        "detail": {
+          "device_id": "DEV-SYN-00007"
+        },
+        "outcome": "recorded",
+        "step_id": "device_failure_detected"
+      },
+      {
+        "detail": {
+          "phase": "compliance_evaluated",
+          "reason_codes": [
+            "COMPLIANCE_EVIDENCE_STALE",
+            "DEVICE_RISK_ELEVATED",
+            "ENCRYPTION_REQUIRED",
+            "ENDPOINT_PROTECTION_INACTIVE",
+            "OS_VERSION_BELOW_MINIMUM",
+            "SECURITY_UPDATES_MISSING"
+          ]
+        },
+        "outcome": "assessed",
+        "step_id": "compliance_assessment"
+      },
+      {
+        "detail": {
+          "ca_decision": "additional_controls_required",
+          "device_compliance_used": "unknown",
+          "disclaimer": "entra.conditional_access.engine",
+          "fail_closed": false,
+          "reason_codes": [
+            "DEVICE_COMPLIANCE_REQUIRED"
+          ],
+          "synthetic": true
+        },
+        "outcome": "additional_controls_required",
+        "step_id": "access_decision_pre_remediation"
+      },
+      {
+        "detail": {
+          "reason_codes": [
+            "LEAST_PRIVILEGE",
+            "LEAST_PRIVILEGE_DENY"
+          ]
+        },
+        "outcome": "denied",
+        "step_id": "unauthorized_remediation_attempt"
+      },
+      {
+        "detail": {
+          "audit_event_id": "33f0b6a0-54d2-4b19-89b1-757f1f0142ee",
+          "canonical_dataset_mutated": false,
+          "device_id": "DEV-SYN-00007",
+          "idempotent_replay": false,
+          "lifecycle_phase": "remediation_in_progress",
+          "reason_codes": [],
+          "status": "remediation_approved",
+          "synthetic": true
+        },
+        "outcome": "remediation_approved",
+        "step_id": "approved_troubleshooting_remediation_request"
+      },
+      {
+        "detail": {
+          "case_id": "CASE-SYN-SCEN-B-ESCALATION",
+          "category": "endpoint_management",
+          "device_id": "DEV-SYN-00007",
+          "dynamics_implementation": "m14_local_simulation",
+          "queue_id": "QUEUE-SYN-IT-SUPPORT",
+          "requester_employee_id": "STAFF-SYN-00007",
+          "status": "escalated",
+          "synthetic": true,
+          "title": "Clinical laptop compliance unresolved \u2014 service desk escalation"
+        },
+        "outcome": "escalated",
+        "step_id": "service_desk_escalation"
+      }
+    ],
+    "synthetic": true,
+    "unresolved_escalation": true
+  },
+  "milestone": "M14",
+  "passed": true,
+  "path_a_stock_available": {
+    "case_status": "closed",
+    "compliance_state": "compliant",
+    "feedback_id": "FB-2E7FE602AACD",
+    "m15_event_id": "OUT-CF9EC888782B",
+    "part_item_id": "INV-SYN-BATTERY-07",
+    "path_key": "path_a_stock_available",
+    "po_id": null,
+    "reason_codes": [
+      "CASE_CLOSED"
+    ],
+    "reservation_id": "RSV-D1F29E0818C1",
+    "status": "success",
+    "work_order_id": "WO-CAFC1F20FAA6"
+  },
+  "path_b_procurement": {
+    "case_status": "closed",
+    "compliance_state": "compliant",
+    "feedback_id": "FB-D9AA30AE89E9",
+    "m15_event_id": "OUT-9DDC6645FA9F",
+    "part_item_id": "INV-SYN-MOTHERBOARD-07",
+    "path_key": "path_b_procurement",
+    "po_id": "PO-A2F7F306D185",
+    "reason_codes": [
+      "CASE_CLOSED"
+    ],
+    "reservation_id": "RSV-CEC221844005",
+    "status": "success",
+    "work_order_id": "WO-304C5800BCF5"
+  },
+  "rollout_authorization": {
+    "decision": "deny",
+    "live_rollout_permitted": false,
+    "reason_codes": [
+      "M2_COPILOT_GATE_FAILED",
+      "HUMAN_CHANGE_APPROVAL_REQUIRED"
+    ]
+  },
+  "scenario_key": "SCEN-B-laptop-lifecycle-d365",
+  "synthetic": true
+}

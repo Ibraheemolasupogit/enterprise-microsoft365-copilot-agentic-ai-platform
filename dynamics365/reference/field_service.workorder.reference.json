@@ -1,0 +1,8 @@
+{
+  "synthetic": true,
+  "entity": "msdyn_workorder",
+  "product": "Dynamics 365 Field Service",
+  "milestone": "M14",
+  "scheduling_policy": "synthetic_nearest_engineer",
+  "status_codes": ["scheduled", "in_progress", "completed"]
+}

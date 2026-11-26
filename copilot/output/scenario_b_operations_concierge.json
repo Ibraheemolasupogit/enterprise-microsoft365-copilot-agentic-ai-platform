@@ -49,7 +49,7 @@
           "category": "endpoint_management",
           "dataverse_contract": "planned_m13",
           "device_id": "DEV-SYN-00007",
-          "draft_id": "DRAFT-9b3bc5539a84",
+          "draft_id": "DRAFT-6124a458d5f6",
           "dynamics_case_persisted": false,
           "requester_employee_id": "STAFF-SYN-00007",
           "title": "Clinical laptop failure \u2014 ward support"
@@ -73,13 +73,13 @@
   },
   "m14_service_case_request": {
     "dynamics_case_persisted": false,
-    "implementation_status": "planned_m14",
+    "implementation_status": "implemented_m14",
     "integration_target": "dynamics_365_customer_service",
     "service_case": {
       "case_id": "CASE-SYN-OPS-SCEN-B",
       "category": "endpoint_management",
       "device_id": "DEV-SYN-00007",
-      "dynamics_implementation": "planned_m14",
+      "dynamics_implementation": "m14_local_simulation",
       "queue_id": "QUEUE-SYN-DESKTOP",
       "requester_employee_id": "STAFF-SYN-00007",
       "status": "escalated",
@@ -158,7 +158,7 @@
     },
     {
       "detail": {
-        "approval_id": "APR-OPS-ed72cbb42b293938",
+        "approval_id": "APR-OPS-078461624e90ead9",
         "approval_status": "approved"
       },
       "outcome": "prepared",
@@ -167,13 +167,13 @@
     {
       "detail": {
         "dynamics_case_persisted": false,
-        "implementation_status": "planned_m14",
+        "implementation_status": "implemented_m14",
         "integration_target": "dynamics_365_customer_service",
         "service_case": {
           "case_id": "CASE-SYN-OPS-SCEN-B",
           "category": "endpoint_management",
           "device_id": "DEV-SYN-00007",
-          "dynamics_implementation": "planned_m14",
+          "dynamics_implementation": "m14_local_simulation",
           "queue_id": "QUEUE-SYN-DESKTOP",
           "requester_employee_id": "STAFF-SYN-00007",
           "status": "escalated",

@@ -72,6 +72,9 @@
 | EV-20261126-34 | M13 | Procurement workflow samples | script output | `power_platform/output/procurement_workflow_samples.json` | `approved_path_passed: true` | No Dynamics PO |
 | EV-20261126-35 | M13 | M13 unit and persistence tests | test report | `tests/test_power_platform.py` | SQLite restart, authz, approval integrity | No Power Automate API |
 | EV-20261126-36 | M13 | Dataverse reference contracts | script output | `power_platform/output/dataverse_table_contracts_manifest.json` | `live_dataverse_tables_created: false` | Reference only |
+| EV-20261126-37 | M14 | Scenario B dynamics operations | script output | `dynamics365/output/scenario_b_dynamics365_operations.json` | `passed: true`; paths A/B | Not live Dynamics |
+| EV-20261126-38 | M14 | M14 transaction integrity | test report | `tests/test_dynamics365_transaction_integrity.py` | Concurrency, rollback, invoice match | No Dynamics API |
+| EV-20261126-39 | M14 | M13 inbox idempotency | code review | `dynamics365/integration/m13_inbox.py` | `mark_integration_event_persisted` paired | Synthetic events only |
 
 ---
 

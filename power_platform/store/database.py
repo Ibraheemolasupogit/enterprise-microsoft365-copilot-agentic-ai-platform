@@ -588,6 +588,29 @@ class WorkflowDatabase:
             ).fetchall()
         return [dict(r) for r in rows]
 
+    def list_integration_events_pending_dynamics(self) -> list[dict[str, Any]]:
+        with self._connect() as conn:
+            rows = conn.execute(
+                """
+                SELECT * FROM nova_integrationevent
+                WHERE dynamics_persisted = 0
+                ORDER BY created_at_utc
+                """
+            ).fetchall()
+        return [dict(r) for r in rows]
+
+    def mark_integration_event_persisted(self, event_id: str) -> bool:
+        with self.transaction() as conn:
+            updated = conn.execute(
+                """
+                UPDATE nova_integrationevent
+                SET dynamics_persisted = 1
+                WHERE event_id = ? AND dynamics_persisted = 0
+                """,
+                (event_id,),
+            )
+            return updated.rowcount == 1
+
     def get_service_request(self, service_request_id: str) -> dict[str, Any] | None:
         with self._connect() as conn:
             row = conn.execute(

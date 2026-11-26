@@ -53,7 +53,7 @@
     },
     {
       "detail": {
-        "audit_event_id": "f34816a4-ee19-4853-a8f5-ed511a8bae33",
+        "audit_event_id": "d907afe0-201c-4f93-8273-621b62cc8e88",
         "canonical_dataset_mutated": false,
         "device_id": "DEV-SYN-00007",
         "idempotent_replay": false,

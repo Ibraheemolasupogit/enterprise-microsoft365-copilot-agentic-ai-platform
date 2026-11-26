@@ -1,0 +1,23 @@
+{
+  "synthetic": true,
+  "milestone": "M14",
+  "default_rule_id": "SLA-DEFAULT",
+  "sla_rules": [
+    {
+      "rule_id": "SLA-ENDPOINT-DESKTOP",
+      "category": "endpoint_management",
+      "queue_id": "QUEUE-SYN-DESKTOP",
+      "priority": "high",
+      "first_response_hours": 2,
+      "resolve_hours": 24
+    },
+    {
+      "rule_id": "SLA-DEFAULT",
+      "category": "general",
+      "queue_id": "QUEUE-SYN-DESKTOP",
+      "priority": "normal",
+      "first_response_hours": 8,
+      "resolve_hours": 72
+    }
+  ]
+}

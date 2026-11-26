@@ -1,0 +1,109 @@
+{
+  "disclaimer": "Reference Dynamics 365 security role configuration \u2014 not exported from a live environment.",
+  "live_dynamics_role_import": false,
+  "milestone": "M14",
+  "security_roles": [
+    {
+      "business_unit_scope": "BU-SYN-IT",
+      "maps_entra_role_id": "ROLE-HELPDESK",
+      "role_logical_name": "d365_integration",
+      "table_permissions": {
+        "d365_case": {
+          "access_scope": "organisation",
+          "allowed_operations": [
+            "read",
+            "create",
+            "update"
+          ]
+        }
+      }
+    },
+    {
+      "maps_entra_role_id": "ROLE-HELPDESK",
+      "role_logical_name": "d365_helpdesk_agent",
+      "table_permissions": {
+        "d365_case": {
+          "access_scope": "business_unit",
+          "allowed_operations": [
+            "read",
+            "create",
+            "update",
+            "execute"
+          ]
+        }
+      }
+    },
+    {
+      "maps_entra_role_id": "ROLE-FIELD-ENGINEER",
+      "role_logical_name": "d365_field_engineer",
+      "table_permissions": {
+        "d365_inventory_item": {
+          "access_scope": "organisation",
+          "allowed_operations": [
+            "read",
+            "reserve"
+          ]
+        },
+        "d365_workorder": {
+          "access_scope": "organisation",
+          "allowed_operations": [
+            "read",
+            "create",
+            "update",
+            "execute"
+          ]
+        }
+      }
+    },
+    {
+      "maps_entra_role_id": "ROLE-PROCUREMENT",
+      "role_logical_name": "d365_procurement_officer",
+      "table_permissions": {
+        "d365_procurement_order": {
+          "access_scope": "organisation",
+          "allowed_operations": [
+            "read",
+            "create",
+            "execute"
+          ]
+        }
+      }
+    },
+    {
+      "maps_entra_role_id": "ROLE-FINANCE-APPROVER",
+      "role_logical_name": "d365_finance_approver",
+      "table_permissions": {
+        "d365_finance_budget_line": {
+          "access_scope": "organisation",
+          "allowed_operations": [
+            "read",
+            "commit"
+          ],
+          "sensitive_fields": [
+            "annual_budget_minor_gbp"
+          ]
+        },
+        "d365_finance_invoice_match": {
+          "access_scope": "organisation",
+          "allowed_operations": [
+            "read",
+            "create"
+          ]
+        }
+      }
+    },
+    {
+      "maps_entra_role_id": "ROLE-EMPLOYEE",
+      "role_logical_name": "nova_employee",
+      "table_permissions": {
+        "d365_case": {
+          "access_scope": "user",
+          "allowed_operations": [
+            "read"
+          ]
+        }
+      }
+    }
+  ],
+  "synthetic": true
+}

@@ -1,0 +1,7 @@
+{
+  "synthetic": true,
+  "product": "Business Central",
+  "milestone": "M14",
+  "implementation_status": "reference_architecture",
+  "notes": "Alternative ERP pattern documented for finance consolidation — not selected for Scenario B."
+}

@@ -204,7 +204,7 @@ class M14ServiceCaseRequest:
 
     stub: ServiceCaseContractStub
     integration_target: str = "dynamics_365_customer_service"
-    implementation_status: str = "planned_m14"
+    implementation_status: str = "implemented_m14"
 
     def to_dict(self) -> dict[str, Any]:
         return {

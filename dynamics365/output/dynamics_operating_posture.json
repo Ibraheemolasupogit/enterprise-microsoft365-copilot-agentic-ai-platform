@@ -1,0 +1,10 @@
+{
+  "case_count": 1,
+  "live_dynamics_executed": false,
+  "m15_outbound_events": 0,
+  "milestone": "M14",
+  "scenario_b_passed": true,
+  "schema_version": 1,
+  "sqlite_store_path": "/Users/privilege/Desktop/GitHub_repository/enterprise-microsoft365-copilot-agentic-ai-platform/dynamics365/runtime/dynamics_store.db",
+  "synthetic": true
+}
