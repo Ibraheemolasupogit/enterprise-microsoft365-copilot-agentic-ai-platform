@@ -1,0 +1,91 @@
+{
+  "disclaimer": "Reference Salesforce permission model \u2014 not deployed metadata.",
+  "integration_identity": {
+    "least_privilege_notes": "Create/read Case and custom objects only; no Account delete",
+    "oauth_flow": "client_credentials_with_certificate",
+    "username_reference": "integration.novahealthcare@partner.example"
+  },
+  "live_salesforce_security_configured": false,
+  "security_roles": [
+    {
+      "field_allowlist_outbound": [
+        "external_case_id",
+        "correlation_id",
+        "subject",
+        "status",
+        "priority",
+        "permitted_device_ref",
+        "service_summary",
+        "sf_account_id"
+      ],
+      "object_permissions": {
+        "Account": [
+          "read"
+        ],
+        "Asset": [
+          "read"
+        ],
+        "Case": [
+          "create",
+          "read",
+          "update"
+        ],
+        "Case_Activity__c": [
+          "create",
+          "read"
+        ],
+        "Contact": [
+          "read"
+        ],
+        "External_Service_Request__c": [
+          "create",
+          "read",
+          "update"
+        ]
+      },
+      "role_logical_name": "sf_integration_service"
+    },
+    {
+      "field_allowlist_inbound": [
+        "partner_status",
+        "maintenance_progress",
+        "parts_availability",
+        "estimated_completion_at_utc",
+        "repair_confirmed",
+        "external_feedback_summary"
+      ],
+      "object_permissions": {
+        "Case": [
+          "read",
+          "update"
+        ],
+        "Case_Activity__c": [
+          "create",
+          "read"
+        ]
+      },
+      "partner_account_scope": [
+        "SF-ACC-SYN-001"
+      ],
+      "role_logical_name": "partner_field_engineer"
+    },
+    {
+      "object_permissions": {},
+      "partner_account_scope": [
+        "SF-ACC-SYN-999"
+      ],
+      "role_logical_name": "unauthorized_partner"
+    },
+    {
+      "object_permissions": {
+        "Case": [
+          "read"
+        ]
+      },
+      "reconciliation_permissions": {
+        "redrive_outbound": true
+      },
+      "role_logical_name": "sf_reconciliation_operator"
+    }
+  ]
+}

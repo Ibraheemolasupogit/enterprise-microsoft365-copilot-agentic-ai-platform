@@ -280,6 +280,101 @@ class DynamicsDatabase:
             ),
         )
 
+    def list_unacknowledged_outbound_events(self, *, event_type: str = "salesforce_case_sync") -> list[dict[str, Any]]:
+        with self._connect() as conn:
+            rows = conn.execute(
+                """
+                SELECT e.*
+                FROM d365_outbound_event e
+                LEFT JOIN d365_outbound_consumption c ON c.outbound_event_id = e.event_id
+                WHERE e.event_type = ?
+                  AND (c.outbound_event_id IS NULL OR c.state != 'acknowledged')
+                ORDER BY e.created_at_utc
+                """,
+                (event_type,),
+            ).fetchall()
+        return [dict(r) for r in rows]
+
+    def get_outbound_consumption(self, outbound_event_id: str) -> dict[str, Any] | None:
+        with self._connect() as conn:
+            row = conn.execute(
+                "SELECT * FROM d365_outbound_consumption WHERE outbound_event_id = ?",
+                (outbound_event_id,),
+            ).fetchone()
+        return dict(row) if row else None
+
+    def claim_outbound_consumption(
+        self,
+        conn: sqlite3.Connection,
+        *,
+        outbound_event_id: str,
+        correlation_id: str,
+        d365_case_id: str,
+        idempotency_key: str,
+    ) -> tuple[bool, dict[str, Any] | None]:
+        row = conn.execute(
+            "SELECT * FROM d365_outbound_consumption WHERE outbound_event_id = ?",
+            (outbound_event_id,),
+        ).fetchone()
+        if row:
+            return False, dict(row)
+        try:
+            conn.execute(
+                """
+                INSERT INTO d365_outbound_consumption(
+                    outbound_event_id, correlation_id, d365_case_id, state,
+                    reason_codes_json, idempotency_key, created_at_utc
+                ) VALUES (?, ?, ?, 'processing', '[]', ?, ?)
+                """,
+                (outbound_event_id, correlation_id, d365_case_id, idempotency_key, _utc_now()),
+            )
+            return True, None
+        except sqlite3.IntegrityError:
+            alt = conn.execute(
+                "SELECT * FROM d365_outbound_consumption WHERE idempotency_key = ?",
+                (idempotency_key,),
+            ).fetchone()
+            return False, dict(alt) if alt else None
+
+    def mark_outbound_sf_persisted(
+        self,
+        conn: sqlite3.Connection,
+        *,
+        outbound_event_id: str,
+        sf_case_id: str,
+    ) -> None:
+        conn.execute(
+            """
+            UPDATE d365_outbound_consumption
+            SET state = 'sf_persisted', sf_case_id = ?, sf_persisted_at_utc = ?
+            WHERE outbound_event_id = ?
+            """,
+            (sf_case_id, _utc_now(), outbound_event_id),
+        )
+
+    def mark_outbound_acknowledged(
+        self,
+        conn: sqlite3.Connection,
+        *,
+        outbound_event_id: str,
+    ) -> None:
+        conn.execute(
+            """
+            UPDATE d365_outbound_consumption
+            SET state = 'acknowledged', acknowledged_at_utc = ?
+            WHERE outbound_event_id = ?
+            """,
+            (_utc_now(), outbound_event_id),
+        )
+
+    def get_partner_snapshot(self, case_id: str) -> dict[str, Any] | None:
+        with self._connect() as conn:
+            row = conn.execute(
+                "SELECT * FROM d365_partner_field_snapshot WHERE case_id = ?",
+                (case_id,),
+            ).fetchone()
+        return dict(row) if row else None
+
     def count_rows(self, table: str) -> int:
         allowed = {
             "d365_case",
@@ -291,6 +386,8 @@ class DynamicsDatabase:
             "d365_finance_invoice_match",
             "d365_integration_consumption",
             "d365_outbound_event",
+            "d365_outbound_consumption",
+            "d365_partner_field_snapshot",
             "d365_auditrecord",
             "d365_finance_po_commit",
             "d365_goods_receipt",

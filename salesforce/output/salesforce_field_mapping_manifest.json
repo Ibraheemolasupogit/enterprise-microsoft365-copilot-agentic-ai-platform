@@ -1,0 +1,65 @@
+{
+  "denied_inbound_fields": [
+    "internal_case_status",
+    "finance_approval",
+    "budget_commit",
+    "cost_centre_id",
+    "procurement_amount",
+    "employee_email",
+    "employee_salary",
+    "clinical_record"
+  ],
+  "disclaimer": "Dynamics 365 to Salesforce field mappings \u2014 synthetic programme only.",
+  "dynamics_to_salesforce": [
+    {
+      "d365_field": "case_id",
+      "notes": "Authoritative Dynamics identifier carried as external key",
+      "sf_field": "external_case_id"
+    },
+    {
+      "d365_field": "correlation_id",
+      "notes": "Cross-platform correlation",
+      "sf_field": "correlation_id"
+    },
+    {
+      "d365_field": "title",
+      "notes": "Case title",
+      "sf_field": "subject"
+    },
+    {
+      "d365_field": "status",
+      "notes": "Mapped via status translation table",
+      "sf_field": "status"
+    },
+    {
+      "d365_field": "priority",
+      "notes": "Service priority",
+      "sf_field": "priority"
+    },
+    {
+      "d365_field": "device_id",
+      "notes": "Device reference only \u2014 no full inventory export",
+      "sf_field": "permitted_device_ref"
+    },
+    {
+      "d365_field": "partner_id",
+      "notes": "Resolved via cross-platform mapping registry",
+      "sf_field": "sf_account_id"
+    }
+  ],
+  "inbound_partner_allowlist": [
+    "partner_status",
+    "maintenance_progress",
+    "parts_availability",
+    "estimated_completion_at_utc",
+    "repair_confirmed",
+    "external_feedback_summary"
+  ],
+  "live_salesforce_metadata_import": false,
+  "status_translation": {
+    "active": "Open",
+    "closed": "Closed",
+    "in_progress": "In Progress",
+    "on_hold": "On Hold"
+  }
+}

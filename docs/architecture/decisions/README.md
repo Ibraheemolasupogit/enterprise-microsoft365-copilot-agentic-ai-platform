@@ -29,6 +29,8 @@ ADRs capture material architectural and programme decisions for the NOVA Healthc
 | [ADR-021](ADR-021-declarative-knowledge-agent.md) | Declarative knowledge agent and permission-aware retrieval | Accepted |
 | [ADR-022](ADR-022-governed-copilot-studio-orchestration.md) | Governed Copilot Studio orchestration and transactional boundaries | Accepted |
 | [ADR-023](ADR-023-local-dataverse-workflow-simulation.md) | Local Dataverse workflow simulation with SQLite persistence | Accepted |
+| [ADR-024](ADR-024-local-dynamics-365-operations-simulation.md) | Local Dynamics 365 healthcare operations simulation | Accepted |
+| [ADR-025](ADR-025-governed-salesforce-interoperability.md) | Governed Salesforce interoperability | Accepted |
 
 ## ADR template
 

@@ -1,0 +1,13 @@
+{
+  "live_salesforce_executed": false,
+  "milestone": "M15",
+  "reference_artefacts": [
+    "object_field_mappings.reference.json",
+    "permission_sets.reference.json",
+    "rest_api_contracts.reference.json",
+    "power_automate_salesforce_connector.reference.json"
+  ],
+  "scenario_b_passed": true,
+  "scenario_g_passed": true,
+  "synthetic": true
+}

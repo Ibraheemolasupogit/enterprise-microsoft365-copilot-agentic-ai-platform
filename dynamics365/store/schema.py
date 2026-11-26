@@ -1,6 +1,6 @@
 """Local SQLite schema — reference mirror of Dynamics 365 healthcare operations tables."""
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 
 DDL_STATEMENTS: tuple[str, ...] = (
     """
@@ -178,5 +178,41 @@ DDL_STATEMENTS: tuple[str, ...] = (
         amount_minor_gbp INTEGER NOT NULL,
         created_at_utc TEXT NOT NULL
     )
+    """,
+    """
+    CREATE TABLE IF NOT EXISTS d365_outbound_consumption (
+        outbound_event_id TEXT PRIMARY KEY,
+        correlation_id TEXT NOT NULL,
+        d365_case_id TEXT,
+        sf_case_id TEXT,
+        state TEXT NOT NULL,
+        reason_codes_json TEXT NOT NULL DEFAULT '[]',
+        idempotency_key TEXT UNIQUE,
+        created_at_utc TEXT NOT NULL,
+        sf_persisted_at_utc TEXT,
+        acknowledged_at_utc TEXT
+    )
+    """,
+    """
+    CREATE TABLE IF NOT EXISTS d365_partner_field_snapshot (
+        case_id TEXT PRIMARY KEY,
+        partner_account_id TEXT NOT NULL,
+        partner_status TEXT,
+        maintenance_progress TEXT,
+        parts_availability TEXT,
+        estimated_completion_at_utc TEXT,
+        repair_confirmed INTEGER NOT NULL DEFAULT 0,
+        external_feedback_summary TEXT,
+        last_inbound_message_id TEXT,
+        message_sequence INTEGER NOT NULL DEFAULT 0,
+        row_version INTEGER NOT NULL DEFAULT 1,
+        updated_at_utc TEXT NOT NULL,
+        FOREIGN KEY (case_id) REFERENCES d365_case(case_id)
+    )
+    """,
+    """
+    CREATE UNIQUE INDEX IF NOT EXISTS idx_partner_inbound_message
+    ON d365_partner_field_snapshot(last_inbound_message_id)
+    WHERE last_inbound_message_id IS NOT NULL
     """,
 )

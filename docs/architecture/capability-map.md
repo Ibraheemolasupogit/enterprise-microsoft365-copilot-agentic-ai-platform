@@ -42,7 +42,7 @@ Current delivery state for all rows below is **planned** unless noted. Milestone
 | C17 | Power Automate / Power Apps business workflows | Power Platform | Enablement | M13 | implemented (reference designs + local execution) |
 | C18 | Dataverse data model for operations | Power Platform | Enablement | M13, M14 | implemented (reference contracts + SQLite mirror) |
 | C19 | Dynamics 365 healthcare operations patterns | Business apps | Differentiator | M14 | implemented (local simulation + reference designs) |
-| C20 | Salesforce interoperability | Integration | Differentiator | M15 | planned |
+| C20 | Salesforce interoperability | Integration | Differentiator | M15 | implemented (simulated) |
 | C21 | MCP tools & REST integration | Integration | Differentiator | M16 | planned |
 | C22 | Multi-agent orchestration (incl. A2A concepts) | Agents | Differentiator | M17 | planned |
 | C23 | Microsoft Foundry extensions | Platform AI | Differentiator | M18 | planned |

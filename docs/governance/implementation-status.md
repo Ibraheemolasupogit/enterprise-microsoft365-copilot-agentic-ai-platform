@@ -1,6 +1,6 @@
 # Implementation Status Register
 
-**Last updated:** 2026-11-26 (M14)
+**Last updated:** 2026-11-26 (M15)
 **Vocabulary:** implemented · tested · simulated · reference architecture · design-only · planned · blocked
 **Related ADR:** [ADR-002](../architecture/decisions/ADR-002-status-honesty-and-evidence-model.md)
 
@@ -24,7 +24,7 @@
 | M12 | Copilot Studio Operations Concierge | **implemented** (local orchestration, Scenario B, Studio reference) | M2 gate still failed |
 | M13 | Power Platform and Dataverse Workflows | **implemented** (SQLite workflow store, Scenario B integration, reference Automate designs) | No live Dataverse |
 | M14 | Dynamics 365 Healthcare Operations | **implemented** (SQLite operations store, M13 inbox, paths A/B, M15 contracts) | No live Dynamics tenant |
-| M15 | Salesforce Interoperability | planned | |
+| M15 | Salesforce Interoperability | **implemented** (SQLite Salesforce store, outbound/inbound sync, Scenario B/G) | No live Salesforce tenant |
 | M16 | MCP Tools and REST Integration | planned | |
 | M17 | Multi-Agent Orchestration | planned | |
 | M18 | Microsoft Foundry, Fabric and Custom App Extensions | planned | |
@@ -234,7 +234,8 @@
 - M11 declarative agent package passes local structural checks only (`official_json_schema_validated: false`); Scenario C and evaluation benchmarks are deterministic; live agent deployment remains blocked.
 - M12 Operations Concierge uses local orchestration only (`copilot_studio_executed: false`); Copilot Studio reference configuration is not an import-ready export; Dynamics 365 case creation is not executed (`dynamics_case_persisted: false`).
 - M13 workflows persist to local SQLite only (`live_power_platform_executed: false`); Dataverse table contracts and Power Automate JSON are reference designs, not imported solutions; M14 consumes integration events locally (`live_dynamics_executed: false`).
-- M14 operations persist to local SQLite only (`live_dynamics_executed: false`); reference Customer Service, Field Service and ERP JSON are not exported solutions; M15 Salesforce sync events are typed contracts only (`salesforce_record_persisted: false`).
+- M14 operations persist to local SQLite only (`live_dynamics_executed: false`); reference Customer Service, Field Service and ERP JSON are not exported solutions.
+- M15 Salesforce sync persists to local SQLite only (`live_salesforce_executed: false`); REST/Automate JSON is reference architecture; partner updates cannot mutate finance or close NOVA cases from inbound messages alone.
 - M5 live Graph provider and M6 live Entra limitations remain — see respective runbooks.
 
 ---
@@ -310,9 +311,29 @@
 | Inventory and procurement | `dynamics365/inventory.py`, `dynamics365/procurement.py` | implemented · tested |
 | Finance controls | `dynamics365/finance.py` | implemented · tested |
 | Scenario B paths A/B | `dynamics365/scenario_b.py`, `dynamics365/orchestrator.py` | tested |
-| M15 outbound contracts | `dynamics365/integration/m15_contracts.py` | design-only |
+| M15 outbound contracts | `dynamics365/integration/m15_contracts.py` | implemented (emit) · consumed by M15 |
 | Reference configurations | `dynamics365/reference/` | reference architecture |
 | Documentation | `docs/dynamics365/*.md` | implemented |
 | Evidence outputs | `dynamics365/output/*.json` | simulated |
 | Unit tests | `tests/test_dynamics365.py`, `tests/test_dynamics365_transaction_integrity.py` | tested |
 | ADR-024 | `docs/architecture/decisions/ADR-024-local-dynamics-365-operations-simulation.md` | Accepted |
+
+---
+
+## Milestone 15 artefact checklist
+
+| Artefact | Path | Status |
+| --- | --- | --- |
+| Salesforce SQLite store | `salesforce/store/database.py` | implemented · tested |
+| Outbound processor | `salesforce/integration/outbound_processor.py` | implemented · tested |
+| Inbound processor | `salesforce/integration/inbound_processor.py` | implemented · tested |
+| Provider boundary | `salesforce/provider/sqlite_provider.py`, `live_connector.py` | implemented · tested |
+| Data contracts | `salesforce/data/*.json` | reference architecture |
+| Partner inbound (Dynamics) | `dynamics365/partner_inbound.py` | implemented · tested |
+| Scenario B extension | `salesforce/scenario_b.py` | tested |
+| Scenario G | `salesforce/scenario_g.py` | tested |
+| Reference configurations | `salesforce/reference/` | reference architecture |
+| Documentation | `docs/salesforce/*.md` | implemented |
+| Evidence outputs | `salesforce/output/*.json` | simulated |
+| Unit tests | `tests/test_salesforce.py` | tested |
+| ADR-025 | `docs/architecture/decisions/ADR-025-governed-salesforce-interoperability.md` | Accepted |

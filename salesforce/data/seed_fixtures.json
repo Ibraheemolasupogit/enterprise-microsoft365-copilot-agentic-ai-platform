@@ -1,0 +1,27 @@
+{
+  "synthetic": true,
+  "accounts": [
+    {
+      "dynamics_partner_id": "PARTNER-SYN-001",
+      "name": "Fictional Partner HealthTech",
+      "sf_account_id": "SF-ACC-SYN-001"
+    }
+  ],
+  "assets": [
+    {
+      "external_device_ref": "DEV-SYN-00007",
+      "name": "Synthetic clinical laptop asset",
+      "sf_account_id": "SF-ACC-SYN-001",
+      "sf_asset_id": "SF-AST-SYN-001"
+    }
+  ],
+  "contacts": [
+    {
+      "name": "Alex Synthetic",
+      "sf_account_id": "SF-ACC-SYN-001",
+      "sf_contact_id": "SF-CON-SYN-001"
+    }
+  ],
+  "default_partner_account_id": "SF-ACC-SYN-001",
+  "default_partner_contact_id": "SF-CON-SYN-001"
+}

@@ -6,6 +6,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) prin
 
 ## [Unreleased]
 
+## [0.14.0] — 2026-11-26
+
+### Added
+
+- Milestone 15 Salesforce interoperability: SQLite provider, Dynamics outbound/inbound processors, Scenario B and Scenario G, reference REST/Automate artefacts, governance documentation and tests (`tests/test_salesforce.py`).
+- ADR-025; Dynamics schema extensions for outbound consumption and partner field snapshots; Git ignore rules for runtime SQLite databases.
+
+### Changed
+
+- Removed tracked `dynamics365/runtime/dynamics_store.db` from version control (rebuilt via `python3 -m dynamics365`).
+
+### Status notes
+
+- Local simulation only; M4 canonical checksum unchanged; M2 maturity **1.15**; Copilot gate **failed** (26 blockers).
+- Live Salesforce API execution **not** performed (`live_salesforce_executed: false`).
+
 ## [0.13.0] — 2026-11-26
 
 ### Added

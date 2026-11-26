@@ -1,0 +1,14 @@
+{
+  "disclaimer": "Reference permission sets — not deployed to a Salesforce org.",
+  "integrationPermissionSet": {
+    "label": "NOVA Integration Service",
+    "objectPermissions": [
+      {"object": "Case", "create": true, "read": true, "edit": true, "delete": false},
+      {"object": "Account", "read": true}
+    ]
+  },
+  "partnerPermissionSet": {
+    "label": "Partner Field Engineer",
+    "fieldRestrictions": "Allowlisted partner update fields only via API policy"
+  }
+}

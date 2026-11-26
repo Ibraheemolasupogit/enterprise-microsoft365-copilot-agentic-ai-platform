@@ -1,0 +1,19 @@
+{
+  "disclaimer": "Reference Power Automate flow — not an importable solution package.",
+  "synthetic": true,
+  "flowName": "NOVA-Dynamics-to-Salesforce-Case-Sync",
+  "trigger": {
+    "type": "When a row is added or modified",
+    "connector": "Microsoft Dataverse",
+    "table": "incident"
+  },
+  "actions": [
+    {"connector": "Salesforce", "operation": "Create record", "object": "Case"},
+    {"connector": "Dataverse", "operation": "Update row", "field": "Partner sync correlation"}
+  ],
+  "connectionReferences": {
+    "salesforce": "conn-ref-salesforce-oauth-cert",
+    "dataverse": "conn-ref-nova-dataverse"
+  },
+  "environmentVariables": ["NOVA_SF_API_VERSION", "NOVA_PARTNER_ROUTING_TABLE"]
+}

@@ -1,0 +1,11 @@
+{
+  "integration_history_count": 0,
+  "live_salesforce_executed": false,
+  "milestone": "M15",
+  "scenario_b_passed": true,
+  "scenario_g_passed": true,
+  "schema_version": 2,
+  "sf_case_count": 0,
+  "sqlite_store_path": "/Users/privilege/Desktop/GitHub_repository/enterprise-microsoft365-copilot-agentic-ai-platform/salesforce/runtime/salesforce_store.db",
+  "synthetic": true
+}

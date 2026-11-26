@@ -1,0 +1,97 @@
+{
+  "correlation_id": "CORR-SCEN-G-C60A9C2A",
+  "dead_letter_count": 0,
+  "duplicate_outbound": {
+    "correlation_id": "CORR-SCEN-G-C60A9C2A",
+    "event_id": "OUT-3E3B6E0DA070",
+    "idempotent_replay": true,
+    "reason_codes": [
+      "IDEMPOTENT_ACKNOWLEDGED"
+    ],
+    "sf_case_id": "SF-CASE-06717455FD",
+    "status": "success"
+  },
+  "live_salesforce_executed": false,
+  "milestone": "M15",
+  "outbound_first_attempt": {
+    "correlation_id": "CORR-SCEN-G-C60A9C2A",
+    "event_id": "OUT-3E3B6E0DA070",
+    "idempotent_replay": false,
+    "reason_codes": [
+      "SF_PERSISTED_AWAITING_DYNAMICS_ACK"
+    ],
+    "sf_case_id": "SF-CASE-06717455FD",
+    "status": "pending_ack"
+  },
+  "outbound_retry": {
+    "correlation_id": "CORR-SCEN-G-C60A9C2A",
+    "event_id": "OUT-3E3B6E0DA070",
+    "idempotent_replay": false,
+    "reason_codes": [
+      "SYNC_COMPLETE"
+    ],
+    "sf_case_id": "SF-CASE-06717455FD",
+    "status": "success"
+  },
+  "partner_messages": {
+    "acknowledgement": {
+      "idempotent_replay": false,
+      "inbound_message_id": "MSG-G-ACK",
+      "reason_codes": [
+        "PARTNER_FIELDS_APPLIED"
+      ],
+      "status": "success"
+    },
+    "duplicate": {
+      "idempotent_replay": true,
+      "inbound_message_id": "MSG-G-ACK",
+      "reason_codes": [
+        "IDEMPOTENT_INBOUND"
+      ],
+      "status": "success"
+    },
+    "finance_denied": {
+      "idempotent_replay": false,
+      "inbound_message_id": "MSG-G-FIN",
+      "reason_codes": [
+        "DENIED_INBOUND_FIELD",
+        "finance_approval"
+      ],
+      "status": "denied"
+    },
+    "progress": {
+      "idempotent_replay": false,
+      "inbound_message_id": "MSG-G-PROGRESS",
+      "reason_codes": [
+        "PARTNER_FIELDS_APPLIED"
+      ],
+      "status": "success"
+    },
+    "unauthorized_partner": {
+      "idempotent_replay": false,
+      "inbound_message_id": "MSG-G-BAD-PARTNER",
+      "reason_codes": [
+        "PARTNER_ROLE_NO_PERMISSIONS"
+      ],
+      "status": "denied"
+    }
+  },
+  "passed": true,
+  "reconciliation_snapshot": {
+    "case_id": "CASE-28232447A1CC",
+    "estimated_completion_at_utc": "2026-11-28T18:00:00+00:00",
+    "external_feedback_summary": null,
+    "last_inbound_message_id": "MSG-G-PROGRESS",
+    "maintenance_progress": "Parts ordered",
+    "message_sequence": 2,
+    "partner_account_id": "SF-ACC-SYN-001",
+    "partner_status": null,
+    "parts_availability": "Backorder 2 days",
+    "repair_confirmed": 0,
+    "row_version": 2,
+    "updated_at_utc": "2026-11-26T11:49:52.923456+00:00"
+  },
+  "scenario_key": "SCEN-G-partner-coordination",
+  "sf_case_count": 1,
+  "synthetic": true
+}

@@ -1,0 +1,13 @@
+{
+  "disclaimer": "Design artefact — not import-ready Salesforce metadata.",
+  "synthetic": true,
+  "standardCaseFields": {
+    "Dynamics_Case_Id__c": "Text(50) external key",
+    "Correlation_Id__c": "Text(64)",
+    "Permitted_Device_Ref__c": "Text(32)"
+  },
+  "customObjects": {
+    "External_Service_Request__c": "Partner-visible service request shadow",
+    "Case_Activity__c": "Partner maintenance timeline"
+  }
+}

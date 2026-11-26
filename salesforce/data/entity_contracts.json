@@ -1,0 +1,56 @@
+{
+  "disclaimer": "Fictional NOVA Healthcare M15 data contracts. Not a Salesforce metadata export.",
+  "schema_version": 1,
+  "standard_objects": {
+    "Account": {
+      "primary_key": "sf_account_id",
+      "sor": "Salesforce",
+      "required_fields": ["sf_account_id", "name"]
+    },
+    "Contact": {
+      "primary_key": "sf_contact_id",
+      "sor": "Salesforce",
+      "required_fields": ["sf_contact_id", "sf_account_id", "name"]
+    },
+    "Case": {
+      "primary_key": "sf_case_id",
+      "sor": "Salesforce",
+      "required_fields": [
+        "external_case_id",
+        "correlation_id",
+        "subject",
+        "status",
+        "priority",
+        "sf_account_id"
+      ]
+    },
+    "Asset": {
+      "primary_key": "sf_asset_id",
+      "sor": "Salesforce",
+      "required_fields": ["sf_asset_id", "external_device_ref", "sf_account_id", "name"]
+    }
+  },
+  "custom_objects": {
+    "External_Service_Request__c": {
+      "primary_key": "record_id",
+      "notes": "Partner-facing service request shadow of Dynamics case",
+      "required_fields": ["external_case_id", "correlation_id", "request_status"]
+    },
+    "Case_Activity__c": {
+      "primary_key": "activity_id",
+      "notes": "Partner maintenance timeline",
+      "required_fields": ["sf_case_id", "activity_type", "message_sequence"]
+    }
+  },
+  "outbound_event_contract": {
+    "event_type": "salesforce_case_sync",
+    "required_fields": [
+      "case_id",
+      "correlation_id",
+      "title",
+      "status",
+      "requester_employee_id",
+      "integration_target"
+    ]
+  }
+}

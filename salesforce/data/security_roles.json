@@ -1,0 +1,62 @@
+{
+  "disclaimer": "Reference Salesforce permission model — not deployed metadata.",
+  "live_salesforce_security_configured": false,
+  "integration_identity": {
+    "username_reference": "integration.novahealthcare@partner.example",
+    "oauth_flow": "client_credentials_with_certificate",
+    "least_privilege_notes": "Create/read Case and custom objects only; no Account delete"
+  },
+  "security_roles": [
+    {
+      "role_logical_name": "sf_integration_service",
+      "object_permissions": {
+        "Case": ["create", "read", "update"],
+        "Account": ["read"],
+        "Contact": ["read"],
+        "Asset": ["read"],
+        "External_Service_Request__c": ["create", "read", "update"],
+        "Case_Activity__c": ["create", "read"]
+      },
+      "field_allowlist_outbound": [
+        "external_case_id",
+        "correlation_id",
+        "subject",
+        "status",
+        "priority",
+        "permitted_device_ref",
+        "service_summary",
+        "sf_account_id"
+      ]
+    },
+    {
+      "role_logical_name": "partner_field_engineer",
+      "object_permissions": {
+        "Case": ["read", "update"],
+        "Case_Activity__c": ["create", "read"]
+      },
+      "field_allowlist_inbound": [
+        "partner_status",
+        "maintenance_progress",
+        "parts_availability",
+        "estimated_completion_at_utc",
+        "repair_confirmed",
+        "external_feedback_summary"
+      ],
+      "partner_account_scope": ["SF-ACC-SYN-001"]
+    },
+    {
+      "role_logical_name": "unauthorized_partner",
+      "object_permissions": {},
+      "partner_account_scope": ["SF-ACC-SYN-999"]
+    },
+    {
+      "role_logical_name": "sf_reconciliation_operator",
+      "object_permissions": {
+        "Case": ["read"]
+      },
+      "reconciliation_permissions": {
+        "redrive_outbound": true
+      }
+    }
+  ]
+}

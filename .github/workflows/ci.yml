@@ -54,3 +54,6 @@ jobs:
 
       - name: M14 Dynamics 365 simulation
         run: python3 -m dynamics365
+
+      - name: M15 Salesforce interoperability simulation
+        run: python3 -m salesforce

@@ -58,8 +58,8 @@ Build a coherent **Enterprise Microsoft 365, Copilot & Agentic AI Transformation
 
 ## Milestone context (current)
 
-**Current milestone:** M14 — Dynamics 365 Healthcare Operations (complete)
-**Next milestone:** M15 — Salesforce Interoperability
+**Current milestone:** M15 — Salesforce Interoperability (complete)
+**Next milestone:** M16 — MCP Tools and REST Integration
 
 When asked to continue the programme, default to the next incomplete milestone unless the user specifies otherwise. Always STOP when the requested milestone is complete unless further work is authorised.
 

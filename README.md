@@ -1,7 +1,7 @@
 # Enterprise Microsoft 365, Copilot & Agentic AI Transformation Platform
 
 **Organisation:** NOVA Healthcare Services (fictional UK NHS-style healthcare organisation)
-**Programme status:** Milestone 11 complete — Declarative policy knowledge agent (simulated, tested locally)
+**Programme status:** Milestone 15 complete — Salesforce interoperability (simulated, tested locally)
 **Architectural centre:** Microsoft 365
 
 This repository is a production-style enterprise portfolio demonstrating how an established Microsoft 365 estate can be modernised into a secure, governed, AI-enabled digital workplace with integrated business applications and agentic AI capabilities.
@@ -62,7 +62,7 @@ All implementations in this repository use **synthetic healthcare enterprise dat
 | M12 | Copilot Studio Operations Concierge | **Implemented** (local orchestration, Scenario B, reference Studio config) |
 | M13 | Power Platform and Dataverse Workflows | **Implemented** (SQLite workflow store, reference Automate, Scenario B integration) |
 | M14 | Dynamics 365 Healthcare Operations | **Implemented** (local Customer Service, Field Service, SCM/finance simulation) |
-| M15 | Salesforce Interoperability | Planned |
+| M15 | Salesforce Interoperability | **Implemented** (local sync simulation, Scenario B/G, reference connectors) |
 | M16 | MCP Tools and REST Integration | Planned |
 | M17 | Multi-Agent Orchestration | Planned |
 | M18 | Microsoft Foundry, Fabric and Custom App Extensions | Planned |

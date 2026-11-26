@@ -624,6 +624,46 @@ else
 fi
 
 # ---------------------------------------------------------------------------
+# 21. Milestone 15 Salesforce interoperability
+# ---------------------------------------------------------------------------
+REQUIRED_M15=(
+  "salesforce/store/database.py"
+  "salesforce/integration/outbound_processor.py"
+  "salesforce/scenario_b.py"
+  "salesforce/scenario_g.py"
+  "salesforce/data/field_mappings.json"
+  "docs/salesforce/integration-architecture.md"
+  "docs/architecture/decisions/ADR-025-governed-salesforce-interoperability.md"
+  "tests/test_salesforce.py"
+)
+
+for f in "${REQUIRED_M15[@]}"; do
+  if [[ -f "$f" ]]; then
+    pass "M15 artefact exists: $f"
+  else
+    fail "Missing M15 artefact: $f"
+  fi
+done
+
+if python3 -c "import json; from pathlib import Path; p=Path('salesforce/output/scenario_b_salesforce_interoperability.json'); d=json.loads(p.read_text()); assert d.get('passed') is True" 2>/dev/null; then
+  pass "M15 Scenario B Salesforce interoperability passed"
+else
+  fail "M15 Scenario B check failed (run python3 -m salesforce)"
+fi
+
+if python3 -c "import json; from pathlib import Path; p=Path('salesforce/output/scenario_g_partner_coordination.json'); d=json.loads(p.read_text()); assert d.get('passed') is True" 2>/dev/null; then
+  pass "M15 Scenario G partner coordination passed"
+else
+  fail "M15 Scenario G check failed (run python3 -m salesforce)"
+fi
+
+if git ls-files --error-unmatch dynamics365/runtime/dynamics_store.db >/dev/null 2>&1; then
+  fail "Mutable dynamics365 runtime database must not be tracked in Git"
+else
+  pass "dynamics365/runtime/dynamics_store.db not tracked"
+fi
+
+# ---------------------------------------------------------------------------
 # 19. AGENTS.md milestone discipline markers
 # ---------------------------------------------------------------------------
 if grep -q "Milestone discipline\|synthetic data\|British English" AGENTS.md; then

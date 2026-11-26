@@ -1,0 +1,18 @@
+{
+  "disclaimer": "Illustrative REST shapes validated against Salesforce REST API documentation patterns — not executed.",
+  "upsertCaseByExternalId": {
+    "method": "PATCH",
+    "path": "/services/data/v62.0/sobjects/Case/Dynamics_Case_Id__c/{externalCaseId}",
+    "requestBodyExample": {
+      "Subject": "Synthetic partner sync",
+      "Status": "Open",
+      "Priority": "High",
+      "AccountId": "001XXXXXXXXXXXX"
+    },
+    "responseExample": {
+      "id": "500XXXXXXXXXXXX",
+      "success": true,
+      "errors": []
+    }
+  }
+}

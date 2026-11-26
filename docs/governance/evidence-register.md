@@ -75,6 +75,12 @@
 | EV-20261126-37 | M14 | Scenario B dynamics operations | script output | `dynamics365/output/scenario_b_dynamics365_operations.json` | `passed: true`; paths A/B | Not live Dynamics |
 | EV-20261126-38 | M14 | M14 transaction integrity | test report | `tests/test_dynamics365_transaction_integrity.py` | Concurrency, rollback, invoice match | No Dynamics API |
 | EV-20261126-39 | M14 | M13 inbox idempotency | code review | `dynamics365/integration/m13_inbox.py` | `mark_integration_event_persisted` paired | Synthetic events only |
+| EV-20261126-40 | M15 | Scenario B Salesforce interoperability | script output | `salesforce/output/scenario_b_salesforce_interoperability.json` | `passed: true`; M14 correlation retained | Not live Salesforce |
+| EV-20261126-41 | M15 | Scenario G partner coordination | script output | `salesforce/output/scenario_g_partner_coordination.json` | `passed: true`; duplicate and authz paths | Not live Salesforce |
+| EV-20261126-42 | M15 | M15 unit and regression tests | test report | `tests/test_salesforce.py` | Scenarios, ack failure drill, M4 checksum | No Salesforce API |
+| EV-20261126-43 | M15 | Runtime DB hygiene | validation script | `scripts/validate-repo.sh` | `dynamics_store.db` untracked; `.gitignore` updated | Stores rebuilt locally |
+| EV-20261126-44 | M15 | Security and integration-reliability audit | test report | `tests/test_m15_completion_audit.py` | 15 audit tests; mapping allowlist hardening | No live Salesforce |
+| EV-20261126-45 | M15 | Retry, quarantine and redrive correction | test report | `tests/test_m15_reliability_correction.py` | 9 reliability tests; bounded backoff | No external scheduler |
 
 ---
 
