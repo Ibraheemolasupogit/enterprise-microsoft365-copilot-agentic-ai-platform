@@ -1,0 +1,22 @@
+{
+  "controls": [
+    "model_allowlist_enforcement",
+    "analytical_query_allowlist",
+    "raw_sql_prohibited",
+    "initiating_user_authorization",
+    "custom_app_identity_spoofing_denial",
+    "model_output_cannot_bypass_approval",
+    "permission_aware_analytical_access",
+    "prompt_injection_blocked",
+    "grounding_citation_required"
+  ],
+  "milestone": "M18",
+  "model_policy_snapshot": {
+    "instruction_id": "INST-SPECIALIST-OPERATIONAL-V1",
+    "model_id": "nova-synthetic-specialist-v1",
+    "ok": true,
+    "policy_id": "POLICY-DEFAULT-UK-CONFIDENTIAL",
+    "reason_codes": []
+  },
+  "synthetic": true
+}

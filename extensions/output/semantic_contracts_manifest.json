@@ -1,0 +1,91 @@
+{
+  "contract_id": "NOVA-FABRIC-SEMANTIC-001",
+  "entity_relationships": [
+    {
+      "cardinality": "one_to_many",
+      "from": "service_case",
+      "to": "work_order"
+    },
+    {
+      "cardinality": "zero_to_one",
+      "from": "service_case",
+      "to": "procurement_order"
+    },
+    {
+      "cardinality": "zero_to_one",
+      "from": "service_case",
+      "to": "partner_case"
+    }
+  ],
+  "governed_terminology": {
+    "endpoint_compliance": "Intune-evaluated compliance state for managed devices.",
+    "partner_exception": "Salesforce partner service record in unresolved exception state.",
+    "procurement_commitment": "Approved purchase order or requisition awaiting fulfilment.",
+    "service_case": "Operational customer service case managed in Dynamics 365 Customer Service.",
+    "sla_breach_risk": "Case not resolved and within configured hours of SLA due timestamp."
+  },
+  "metric_definitions": [
+    {
+      "calculation_status": "simulated_local",
+      "metric_id": "METRIC-SLA-AT-RISK-COUNT",
+      "name": "Service cases at SLA risk",
+      "unit": "count"
+    },
+    {
+      "calculation_status": "simulated_local",
+      "metric_id": "METRIC-ENDPOINT-COMPLIANT-PCT",
+      "name": "Managed endpoints compliant",
+      "unit": "percent"
+    },
+    {
+      "calculation_status": "simulated_local",
+      "metric_id": "METRIC-PROCUREMENT-PENDING-VALUE-GBP",
+      "name": "Pending procurement value",
+      "unit": "GBP"
+    },
+    {
+      "calculation_status": "simulated_local",
+      "metric_id": "METRIC-BUDGET-COMMITTED-PCT",
+      "name": "Budget committed percentage",
+      "unit": "percent"
+    },
+    {
+      "calculation_status": "baseline_synthetic",
+      "metric_id": "METRIC-COPILOT-GATE-BLOCKERS",
+      "name": "Copilot readiness blockers",
+      "unit": "count"
+    },
+    {
+      "calculation_status": "simulated_local",
+      "metric_id": "METRIC-PARTNER-EXCEPTION-COUNT",
+      "name": "Unresolved partner exceptions",
+      "unit": "count"
+    },
+    {
+      "calculation_status": "baseline_synthetic",
+      "metric_id": "METRIC-OPEN-SECURITY-INCIDENTS",
+      "name": "Open security incidents",
+      "unit": "count"
+    },
+    {
+      "calculation_status": "simulated_local_or_missing",
+      "metric_id": "METRIC-WORKORDER-AVG-HOURS",
+      "name": "Average work order completion hours",
+      "unit": "hours"
+    },
+    {
+      "calculation_status": "baseline_synthetic",
+      "metric_id": "METRIC-ACTIVE-CASE-COUNT",
+      "name": "Active service cases",
+      "unit": "count"
+    },
+    {
+      "calculation_status": "cannot_calculate",
+      "metric_id": "METRIC-HR-PAYROLL-VARIANCE",
+      "missing_reason": "No sanctioned HR payroll feed in local simulation.",
+      "name": "HR payroll variance",
+      "unit": "GBP"
+    }
+  ],
+  "synthetic": true
+}

@@ -1,0 +1,65 @@
+{
+  "authorised_request": {
+    "body": {
+      "abstained": false,
+      "correlation_id": null,
+      "native_fabric_data_agent_verified": false,
+      "ok": true,
+      "query_id": "Q-COPILOT-ROLLOUT-EVIDENCE",
+      "question_key": "copilot_rollout_evidence",
+      "reason_codes": [],
+      "result": {
+        "calculated_at_utc": "2026-11-15T12:00:00+00:00",
+        "metrics": [
+          {
+            "metric_id": "METRIC-COPILOT-GATE-BLOCKERS",
+            "unit": "count",
+            "value": 26
+          }
+        ],
+        "missing_data": [],
+        "ok": true,
+        "provenance": [
+          "assessment/output/current_state_assessment.json"
+        ],
+        "query_id": "Q-COPILOT-ROLLOUT-EVIDENCE",
+        "reason_codes": [],
+        "rows": [
+          {
+            "maturity_score": 1.15,
+            "readiness_gate_passed": false
+          }
+        ],
+        "synthetic": true
+      },
+      "synthetic": true,
+      "terminology_resolved": {
+        "service_case": "Operational customer service case managed in Dynamics 365 Customer Service."
+      }
+    },
+    "status": 200
+  },
+  "native_m365_app_published": false,
+  "passed": true,
+  "scenario_key": "SCEN-CUSTOM-APP-GOVERNED-ACCESS",
+  "synthetic": true,
+  "unauthorised_request": {
+    "body": {
+      "abstained": false,
+      "correlation_id": null,
+      "native_fabric_data_agent_verified": false,
+      "ok": false,
+      "query_id": "Q-SECURITY-INCIDENT-TREND",
+      "question_key": "security_incident_trend",
+      "reason_codes": [
+        "ANALYTICAL_ACCESS_DENIED"
+      ],
+      "result": null,
+      "synthetic": true,
+      "terminology_resolved": {
+        "service_case": "Operational customer service case managed in Dynamics 365 Customer Service."
+      }
+    },
+    "status": 403
+  }
+}

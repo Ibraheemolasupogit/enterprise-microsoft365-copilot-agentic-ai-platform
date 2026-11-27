@@ -1,0 +1,225 @@
+{
+  "native_fabric_executed": false,
+  "queries": [
+    {
+      "calculated_at_utc": "2026-11-15T12:00:00+00:00",
+      "metrics": [
+        {
+          "metric_id": "METRIC-COPILOT-GATE-BLOCKERS",
+          "unit": "count",
+          "value": 26
+        }
+      ],
+      "missing_data": [],
+      "ok": true,
+      "provenance": [
+        "assessment/output/current_state_assessment.json"
+      ],
+      "query_id": "Q-COPILOT-ROLLOUT-EVIDENCE",
+      "reason_codes": [],
+      "rows": [
+        {
+          "maturity_score": 1.15,
+          "readiness_gate_passed": false
+        }
+      ],
+      "synthetic": true
+    },
+    {
+      "calculated_at_utc": "2026-11-15T12:00:00+00:00",
+      "metrics": [
+        {
+          "denominator": 43,
+          "metric_id": "METRIC-ENDPOINT-COMPLIANT-PCT",
+          "numerator": 33,
+          "source": "simulated_local",
+          "unit": "percent",
+          "value": 76.74
+        }
+      ],
+      "missing_data": [],
+      "ok": true,
+      "provenance": [
+        "enterprise/output/canonical_dataset.json"
+      ],
+      "query_id": "Q-ENDPOINT-COMPLIANCE",
+      "reason_codes": [],
+      "rows": [
+        {
+          "compliance_state": "compliant",
+          "device_id": "DEV-SYN-00001"
+        },
+        {
+          "compliance_state": "compliant",
+          "device_id": "DEV-SYN-00002"
+        },
+        {
+          "compliance_state": "compliant",
+          "device_id": "DEV-SYN-00003"
+        },
+        {
+          "compliance_state": "non_compliant",
+          "device_id": "DEV-SYN-00004"
+        },
+        {
+          "compliance_state": "compliant",
+          "device_id": "DEV-SYN-00005"
+        },
+        {
+          "compliance_state": "unknown",
+          "device_id": "DEV-SYN-00007"
+        },
+        {
+          "compliance_state": "unknown",
+          "device_id": "DEV-SYN-00008"
+        },
+        {
+          "compliance_state": "compliant",
+          "device_id": "DEV-SYN-00009"
+        },
+        {
+          "compliance_state": "compliant",
+          "device_id": "DEV-SYN-00010"
+        },
+        {
+          "compliance_state": "compliant",
+          "device_id": "DEV-SYN-00011"
+        },
+        {
+          "compliance_state": "compliant",
+          "device_id": "DEV-SYN-00013"
+        },
+        {
+          "compliance_state": "compliant",
+          "device_id": "DEV-SYN-00014"
+        },
+        {
+          "compliance_state": "non_compliant",
+          "device_id": "DEV-SYN-00016"
+        },
+        {
+          "compliance_state": "compliant",
+          "device_id": "DEV-SYN-00017"
+        },
+        {
+          "compliance_state": "compliant",
+          "device_id": "DEV-SYN-00019"
+        },
+        {
+          "compliance_state": "non_compliant",
+          "device_id": "DEV-SYN-00020"
+        },
+        {
+          "compliance_state": "compliant",
+          "device_id": "DEV-SYN-00021"
+        },
+        {
+          "compliance_state": "compliant",
+          "device_id": "DEV-SYN-00022"
+        },
+        {
+          "compliance_state": "compliant",
+          "device_id": "DEV-SYN-00023"
+        },
+        {
+          "compliance_state": "compliant",
+          "device_id": "DEV-SYN-00025"
+        },
+        {
+          "compliance_state": "compliant",
+          "device_id": "DEV-SYN-00026"
+        },
+        {
+          "compliance_state": "compliant",
+          "device_id": "DEV-SYN-00027"
+        },
+        {
+          "compliance_state": "non_compliant",
+          "device_id": "DEV-SYN-00028"
+        },
+        {
+          "compliance_state": "compliant",
+          "device_id": "DEV-SYN-00029"
+        },
+        {
+          "compliance_state": "compliant",
+          "device_id": "DEV-SYN-00031"
+        },
+        {
+          "compliance_state": "non_compliant",
+          "device_id": "DEV-SYN-00032"
+        },
+        {
+          "compliance_state": "compliant",
+          "device_id": "DEV-SYN-00033"
+        },
+        {
+          "compliance_state": "compliant",
+          "device_id": "DEV-SYN-00034"
+        },
+        {
+          "compliance_state": "compliant",
+          "device_id": "DEV-SYN-00035"
+        },
+        {
+          "compliance_state": "compliant",
+          "device_id": "DEV-SYN-00037"
+        },
+        {
+          "compliance_state": "compliant",
+          "device_id": "DEV-SYN-00038"
+        },
+        {
+          "compliance_state": "compliant",
+          "device_id": "DEV-SYN-00039"
+        },
+        {
+          "compliance_state": "non_compliant",
+          "device_id": "DEV-SYN-00040"
+        },
+        {
+          "compliance_state": "compliant",
+          "device_id": "DEV-SYN-00041"
+        },
+        {
+          "compliance_state": "compliant",
+          "device_id": "DEV-SYN-00043"
+        },
+        {
+          "compliance_state": "non_compliant",
+          "device_id": "DEV-SYN-00044"
+        },
+        {
+          "compliance_state": "compliant",
+          "device_id": "DEV-SYN-00045"
+        },
+        {
+          "compliance_state": "compliant",
+          "device_id": "DEV-SYN-00046"
+        },
+        {
+          "compliance_state": "compliant",
+          "device_id": "DEV-SYN-00047"
+        },
+        {
+          "compliance_state": "compliant",
+          "device_id": "DEV-SYN-00049"
+        },
+        {
+          "compliance_state": "compliant",
+          "device_id": "DEV-SYN-00050"
+        },
+        {
+          "compliance_state": "compliant",
+          "device_id": "DEV-SYN-00051"
+        },
+        {
+          "compliance_state": "non_compliant",
+          "device_id": "DEV-SYN-00052"
+        }
+      ],
+      "synthetic": true
+    }
+  ],
+  "synthetic": true
+}

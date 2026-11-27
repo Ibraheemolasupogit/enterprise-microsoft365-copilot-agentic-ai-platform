@@ -1,0 +1,1 @@
+"""Foundry-style specialist extension (local simulation)."""

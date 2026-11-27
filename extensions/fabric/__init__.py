@@ -1,0 +1,1 @@
+"""Fabric-style analytical intelligence (local simulation)."""

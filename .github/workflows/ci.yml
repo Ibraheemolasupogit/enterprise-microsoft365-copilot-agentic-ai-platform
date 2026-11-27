@@ -73,3 +73,9 @@ jobs:
         run: PYTHONPATH=. python3 -m multi_agent
         env:
           PYTHONPATH: ${{ github.workspace }}
+
+      - name: M18 Foundry, Fabric and custom application extensions
+        run: PYTHONPATH=. python3 -m extensions
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+          NOVA_A2A_DELEGATION_SIGNING_KEY: synthetic-ci-m18-key

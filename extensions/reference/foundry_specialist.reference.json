@@ -1,0 +1,11 @@
+{
+  "synthetic": true,
+  "status": "reference_architecture",
+  "native_foundry_execution_verified": false,
+  "disclaimer": "Representative Microsoft Foundry specialist agent configuration — not deployed.",
+  "deployment": {
+    "region": "uksouth",
+    "workload_identity": "reference:entra_workload_identity",
+    "knowledge_integration": "reference:mcp_tools_and_indexed_knowledge"
+  }
+}

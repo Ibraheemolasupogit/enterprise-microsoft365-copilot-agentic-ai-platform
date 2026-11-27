@@ -1,0 +1,9 @@
+{
+  "synthetic": true,
+  "status": "reference_architecture",
+  "native_m365_agents_sdk_verified": false,
+  "disclaimer": "Representative Microsoft 365 Agents SDK hosting pattern — local HTTP app substitutes for Teams publication.",
+  "entry_points": ["teams", "microsoft365_app"],
+  "identity": "reference:entra_delegated_access",
+  "local_substitute": "extensions/custom_app/app.py"
+}

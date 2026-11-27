@@ -1,6 +1,6 @@
 # Implementation Status Register
 
-**Last updated:** 2026-11-26 (M16)
+**Last updated:** 2026-11-26 (M18)
 **Vocabulary:** implemented · tested · simulated · reference architecture · design-only · planned · blocked
 **Related ADR:** [ADR-002](../architecture/decisions/ADR-002-status-honesty-and-evidence-model.md)
 
@@ -27,7 +27,7 @@
 | M15 | Salesforce Interoperability | **implemented** (SQLite Salesforce store, outbound/inbound sync, Scenario B/G) | No live Salesforce tenant |
 | M16 | MCP Tools and REST Integration | **implemented** (stdio MCP, loopback REST, shared facade) | No live Entra; native Studio/Foundry MCP unverified |
 | M17 | Multi-Agent Orchestration | **implemented** (local A2A JSON-RPC, Scenario F) | |
-| M18 | Microsoft Foundry, Fabric and Custom App Extensions | planned | |
+| M18 | Microsoft Foundry, Fabric and Custom App Extensions | **implemented** (Foundry fixture, allowlisted analytics, custom app) | Native Foundry/Fabric/SDK unverified |
 | M19 | Security, Governance and Human Approval | planned | Policies seeded in M1 |
 | M20 | Agent Testing, Evaluation and Reliability | planned | |
 | M21 | GitHub CI/CD and Platform ALM | planned | Basic CI present in M1 only |
@@ -387,3 +387,29 @@
 - Official `a2a-sdk==1.3.1` JSON-RPC on loopback — **tested**; not Entra-integrated production agent mesh.
 - `native_copilot_studio_a2a_verified: false`; `native_foundry_a2a_verified: false`.
 - M16 read retry / mutation timeout reconciliation debt **retained** for M20.
+
+---
+
+## Milestone 18 — Foundry, Fabric and custom application extensions (M18)
+
+| Component | Location | Status |
+| --- | --- | --- |
+| Extension decision framework | `docs/extensions/extension-decision-framework.md` | implemented |
+| Model catalogue and governance | `extensions/foundry/governance.py`, `extensions/data/model_catalogue.json` | tested |
+| Deterministic Foundry provider | `extensions/foundry/providers/deterministic_fixture.py` | tested |
+| Fabric analytical engine | `extensions/fabric/analytical_engine.py` | tested |
+| Fabric data agent | `extensions/fabric/data_agent.py` | tested |
+| Custom application | `extensions/custom_app/app.py` | tested |
+| Scenario D extension | `extensions/scenarios/scenario_d.py` | tested |
+| Scenario F extension | `extensions/scenarios/scenario_f.py` | tested |
+| Custom app scenario | `extensions/scenarios/custom_app.py` | tested |
+| Evidence outputs | `extensions/output/*.json` | tested |
+| Unit tests | `tests/test_m18_extensions.py`, `tests/test_m18_completion_audit.py` | tested |
+| ADR-028 | `docs/architecture/decisions/ADR-028-foundry-fabric-custom-application-extensions.md` | Accepted |
+
+### M18 honesty notes
+
+- Deterministic model fixture only — **not** live Azure OpenAI/Foundry execution (`live_foundry_executed: false`).
+- Allowlisted SQLite/canonical analytics — **not** native Fabric data agent (`native_fabric_data_agent_verified: false`).
+- Loopback custom HTTP app — **not** Microsoft 365 app publication (`native_m365_app_published: false`).
+- M16/M17 reliability and verification debt **retained** for M19/M20.

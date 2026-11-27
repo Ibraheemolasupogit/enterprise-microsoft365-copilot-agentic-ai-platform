@@ -1,0 +1,58 @@
+{
+  "audit_type": "targeted_completion",
+  "metric_comparisons": [
+    {
+      "actual": 76.74,
+      "denominator": 43,
+      "expected": 76.74,
+      "limitations": "Simulated Intune overlay; stale evidence may affect CA elsewhere",
+      "metric": "endpoint_compliance",
+      "numerator": 33,
+      "source": "enterprise/output/canonical_dataset.json"
+    },
+    {
+      "actual": 1,
+      "expected": 1,
+      "limitations": "Simulated local inventory mirror",
+      "metric": "inventory_unavailable",
+      "source": "dynamics365/runtime/dynamics_store.db"
+    },
+    {
+      "actual": 0.0,
+      "expected": 0.0,
+      "limitations": "Pending approval statuses only",
+      "metric": "procurement_pending_gbp",
+      "source": "dynamics365/runtime/dynamics_store.db"
+    },
+    {
+      "actual": 1,
+      "expected": 1,
+      "limitations": "M4 baseline; status open or investigating",
+      "metric": "open_security_incidents",
+      "source": "enterprise/output/canonical_dataset.json"
+    },
+    {
+      "actual": 26,
+      "expected": 26,
+      "limitations": "M2 synthetic gate; not live tenant",
+      "metric": "copilot_gate_blockers",
+      "source": "assessment/engine/report.py"
+    },
+    {
+      "actual": 2,
+      "expected": 2,
+      "limitations": "canonical_baseline distinct from simulated_local SQLite count",
+      "metric": "active_service_cases_baseline",
+      "source": "enterprise/output/canonical_dataset.json"
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "limitations": "Uses fixed SCENARIO_NOW snapshot",
+      "metric": "sla_at_risk",
+      "source": "dynamics365/runtime/dynamics_store.db"
+    }
+  ],
+  "milestone": "M18",
+  "synthetic": true
+}

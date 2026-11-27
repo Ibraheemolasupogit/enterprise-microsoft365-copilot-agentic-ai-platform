@@ -6,6 +6,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) prin
 
 ## [Unreleased]
 
+## [0.17.0] — 2026-11-26
+
+### Added
+
+- Milestone 18 extensions: governed model catalogue and deterministic Foundry specialist provider, allowlisted Fabric-style analytical engine and data agent, organisational context contracts, loopback custom application, Scenarios D/F extensions and custom app scenario (`tests/test_m18_extensions.py`, `tests/test_m18_completion_audit.py`).
+- ADR-028; extension decision framework; platform reference documentation; CI step `python3 -m extensions`.
+
+### Status notes
+
+- Local specialist synthesis and analytical queries **tested**; native Foundry, Fabric data agent and Microsoft 365 Agents SDK publication remain **reference architecture** (`native_*_verified: false`).
+- M4 canonical checksum unchanged; M2 maturity **1.15**; Copilot gate **failed** (26 blockers).
+- M16/M17 reliability and verification debt **retained** for M19/M20.
+
 ## [0.16.0] — 2026-11-26
 
 ### Added

@@ -1,0 +1,45 @@
+{
+  "synthetic": true,
+  "disclaimer": "M18 custom application transport fixtures — extends M16 patterns.",
+  "identities": [
+    {
+      "fixture_token": "FIXTURE-TOKEN-EMPLOYEE-00007",
+      "identity_kind": "initiating_user",
+      "employee_id": "STAFF-SYN-00007",
+      "concierge_role_id": "ROLE-EMPLOYEE",
+      "analytical_role_id": "ROLE-EMPLOYEE"
+    },
+    {
+      "fixture_token": "FIXTURE-TOKEN-HELPDESK-00005",
+      "identity_kind": "initiating_user",
+      "employee_id": "STAFF-SYN-00005",
+      "concierge_role_id": "ROLE-HELPDESK",
+      "analytical_role_id": "ROLE-HELPDESK"
+    },
+    {
+      "fixture_token": "FIXTURE-TOKEN-EXEC-00005",
+      "identity_kind": "initiating_user",
+      "employee_id": "STAFF-SYN-00005",
+      "concierge_role_id": "ROLE-EXEC-OPS",
+      "analytical_role_id": "ROLE-EXEC-OPS"
+    },
+    {
+      "fixture_token": "FIXTURE-TOKEN-FINANCE-00009",
+      "identity_kind": "initiating_user",
+      "employee_id": "STAFF-SYN-00009",
+      "concierge_role_id": "ROLE-FINANCE-ANALYST",
+      "analytical_role_id": "ROLE-FINANCE-ANALYST"
+    },
+    {
+      "fixture_token": "FIXTURE-TOKEN-CUSTOM-APP-SERVICE",
+      "identity_kind": "custom_app_service",
+      "employee_id": null,
+      "requires_initiating_user_header": true,
+      "service_principal_id": "SP-SYN-CUSTOM-APP-001"
+    }
+  ],
+  "headers": {
+    "initiating_user": "X-NOVA-Initiating-User",
+    "correlation_id": "X-Correlation-Id"
+  }
+}

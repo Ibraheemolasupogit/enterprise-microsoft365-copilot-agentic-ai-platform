@@ -1,7 +1,7 @@
 {
-  "correlation_id": "CORR-M16-G-7A096197",
+  "correlation_id": "CORR-M16-G-EB9FD1F1",
   "cross_partner_denied": {
-    "execution_id": "EX-8405CAF5F044",
+    "execution_id": "EX-772F4A8CD3B3",
     "output": null,
     "reason_codes": [
       "PARTNER_ACCOUNT_DENIED"
@@ -10,12 +10,12 @@
   },
   "dynamics_system_of_record": true,
   "partner_read_allowed": {
-    "execution_id": "EX-4120D5ED9328",
+    "execution_id": "EX-7ED2B4DB6B72",
     "output": {
       "found": true,
       "partner_service": {
-        "correlation_id": "CORR-M16-G-7A096197",
-        "external_case_id": "CASE-930443B6AC5F",
+        "correlation_id": "CORR-M16-G-EB9FD1F1",
+        "external_case_id": "CASE-088FB39DFB0B",
         "partner_account_id": "SF-ACC-SYN-001",
         "service_summary": "Synthetic partner sync for Partner coordination MCP test",
         "status": "Open",
@@ -27,13 +27,13 @@
   },
   "passed": true,
   "salesforce_sync": {
-    "correlation_id": "CORR-M16-G-7A096197",
-    "event_id": "OUT-83BBA620B4AE",
+    "correlation_id": "CORR-M16-G-EB9FD1F1",
+    "event_id": "OUT-F705AC27FD3D",
     "idempotent_replay": false,
     "reason_codes": [
       "SYNC_COMPLETE"
     ],
-    "sf_case_id": "SF-CASE-324D0ABA95",
+    "sf_case_id": "SF-CASE-59EB40CD66",
     "status": "success"
   },
   "scenario_key": "SCEN-G-partner-coordination-m16",

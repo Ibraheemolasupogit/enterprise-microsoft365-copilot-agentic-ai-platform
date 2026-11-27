@@ -1,0 +1,99 @@
+{
+  "catalogue_id": "NOVA-FABRIC-QUERY-CATALOGUE-001",
+  "synthetic": true,
+  "disclaimer": "Allowlisted analytical queries only — unrestricted SQL generation is prohibited.",
+  "queries": [
+    {
+      "query_id": "Q-SLA-AT-RISK",
+      "business_question_key": "operational_sla_at_risk",
+      "metric_ids": ["METRIC-SLA-AT-RISK-COUNT"],
+      "data_classification": "internal",
+      "metric_owner": "P-ARC-01",
+      "refresh_expectation_hours": 4,
+      "lineage": ["dynamics365/runtime/dynamics_store.db", "enterprise/output/canonical_dataset.json"]
+    },
+    {
+      "query_id": "Q-ENDPOINT-COMPLIANCE",
+      "business_question_key": "endpoint_compliance_position",
+      "metric_ids": ["METRIC-ENDPOINT-COMPLIANT-PCT"],
+      "data_classification": "internal",
+      "metric_owner": "P-SEC-01",
+      "refresh_expectation_hours": 24,
+      "lineage": ["enterprise/output/canonical_dataset.json", "intune/data/device_overlays.json"]
+    },
+    {
+      "query_id": "Q-PROCUREMENT-ATTENTION",
+      "business_question_key": "procurement_commitments_attention",
+      "metric_ids": ["METRIC-PROCUREMENT-PENDING-VALUE-GBP"],
+      "data_classification": "confidential",
+      "metric_owner": "P-ADM-01",
+      "refresh_expectation_hours": 24,
+      "lineage": ["dynamics365/runtime/dynamics_store.db"]
+    },
+    {
+      "query_id": "Q-BUDGET-COMMITMENTS",
+      "business_question_key": "budget_commitments",
+      "metric_ids": ["METRIC-BUDGET-COMMITTED-PCT"],
+      "data_classification": "confidential",
+      "metric_owner": "P-ADM-01",
+      "metric_tags": ["finance_detail"],
+      "refresh_expectation_hours": 168,
+      "lineage": ["dynamics365/runtime/dynamics_store.db"]
+    },
+    {
+      "query_id": "Q-COPILOT-ROLLOUT-EVIDENCE",
+      "business_question_key": "copilot_rollout_evidence",
+      "metric_ids": ["METRIC-COPILOT-GATE-BLOCKERS"],
+      "data_classification": "internal",
+      "metric_owner": "P-IG-01",
+      "refresh_expectation_hours": 168,
+      "lineage": ["assessment/output/current_state_assessment.json"]
+    },
+    {
+      "query_id": "Q-PARTNER-EXCEPTIONS-OPEN",
+      "business_question_key": "partner_exceptions_unresolved",
+      "metric_ids": ["METRIC-PARTNER-EXCEPTION-COUNT"],
+      "data_classification": "confidential",
+      "metric_owner": "P-ARC-01",
+      "refresh_expectation_hours": 24,
+      "lineage": ["salesforce/runtime/salesforce_store.db"]
+    },
+    {
+      "query_id": "Q-SECURITY-INCIDENT-TREND",
+      "business_question_key": "security_incident_trend",
+      "metric_ids": ["METRIC-OPEN-SECURITY-INCIDENTS"],
+      "data_classification": "confidential",
+      "metric_owner": "P-SEC-01",
+      "metric_tags": ["security_incident_detail"],
+      "refresh_expectation_hours": 12,
+      "lineage": ["enterprise/output/canonical_dataset.json"]
+    },
+    {
+      "query_id": "Q-WORKORDER-TURNAROUND",
+      "business_question_key": "workorder_turnaround",
+      "metric_ids": ["METRIC-WORKORDER-AVG-HOURS"],
+      "data_classification": "internal",
+      "metric_owner": "P-ARC-01",
+      "refresh_expectation_hours": 24,
+      "lineage": ["dynamics365/runtime/dynamics_store.db"]
+    },
+    {
+      "query_id": "Q-INVENTORY-AVAILABILITY",
+      "business_question_key": "inventory_availability",
+      "metric_ids": ["METRIC-INVENTORY-UNAVAILABLE-COUNT"],
+      "data_classification": "internal",
+      "metric_owner": "P-ADM-01",
+      "refresh_expectation_hours": 24,
+      "lineage": ["dynamics365/runtime/dynamics_store.db", "dynamics365/data/inventory_catalog.json"]
+    },
+    {
+      "query_id": "Q-SERVICE-CASE-PERFORMANCE",
+      "business_question_key": "service_case_performance",
+      "metric_ids": ["METRIC-ACTIVE-CASE-COUNT"],
+      "data_classification": "internal",
+      "metric_owner": "P-ARC-01",
+      "refresh_expectation_hours": 4,
+      "lineage": ["enterprise/output/canonical_dataset.json", "dynamics365/runtime/dynamics_store.db"]
+    }
+  ]
+}

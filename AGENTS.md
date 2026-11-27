@@ -58,8 +58,8 @@ Build a coherent **Enterprise Microsoft 365, Copilot & Agentic AI Transformation
 
 ## Milestone context (current)
 
-**Current milestone:** M17 — Multi-Agent Orchestration (complete)
-**Next milestone:** M18 — Microsoft Foundry and Fabric Extensions
+**Current milestone:** M18 — Microsoft Foundry, Fabric and Custom App Extensions (complete)
+**Next milestone:** M19 — Security, Governance and Human Approval
 
 When asked to continue the programme, default to the next incomplete milestone unless the user specifies otherwise. Always STOP when the requested milestone is complete unless further work is authorised.
 

@@ -1,0 +1,94 @@
+{
+  "native_foundry_execution_verified": false,
+  "scenario_d_foundry": {
+    "citations": [
+      {
+        "authority": "M2_assessment",
+        "excerpt_ref": "copilot_gate",
+        "source_id": "assessment/output/current_state_assessment.json"
+      },
+      {
+        "authority": "M10_workplace",
+        "excerpt_ref": "briefing",
+        "source_id": "copilot/output/scenario_d_executive_productivity.json"
+      },
+      {
+        "authority": "M11_knowledge_index",
+        "excerpt_ref": "Fictional Policy Document 4",
+        "source_id": "DOC-SYN-0004"
+      }
+    ],
+    "failure_class": null,
+    "human_escalation_required": true,
+    "instruction_id": "INST-SPECIALIST-OPERATIONAL-V1",
+    "model_id": "nova-synthetic-specialist-v1",
+    "ok": true,
+    "provider_id": "deterministic_fixture",
+    "reason_codes": [],
+    "recommendations": [
+      {
+        "confidence": "medium",
+        "recommendation_id": "REC-SYN-001",
+        "requires_human_review": true,
+        "summary": "Verify endpoint compliance evidence and escalate to helpdesk if encryption absent."
+      }
+    ],
+    "risks": [
+      "endpoint_noncompliance",
+      "sla_pressure"
+    ],
+    "summary": "SYNTHETIC-FIXTURE synthesis for operational_incident_summarisation (digest a3bf5232e605) \u2014 deterministic template, not live LLM output.",
+    "synthetic_reasoning": true,
+    "token_estimate": {
+      "input_tokens_estimated": 1320,
+      "output_tokens_estimated": 450
+    },
+    "uncertainties": []
+  },
+  "scenario_f_foundry": {
+    "citations": [
+      {
+        "authority": "M17_orchestration",
+        "excerpt_ref": "delegation",
+        "source_id": "multi_agent/output/scenario_f_multi_agent_operations.json"
+      },
+      {
+        "authority": "M18_analytical",
+        "excerpt_ref": "metric",
+        "source_id": "Q-ENDPOINT-COMPLIANCE"
+      },
+      {
+        "authority": "M11_knowledge_index",
+        "excerpt_ref": "Fictional Policy Document 4",
+        "source_id": "DOC-SYN-0004"
+      }
+    ],
+    "failure_class": null,
+    "human_escalation_required": true,
+    "instruction_id": "INST-SPECIALIST-OPERATIONAL-V1",
+    "model_id": "nova-synthetic-specialist-v1",
+    "ok": true,
+    "provider_id": "deterministic_fixture",
+    "reason_codes": [],
+    "recommendations": [
+      {
+        "confidence": "medium",
+        "recommendation_id": "REC-SYN-001",
+        "requires_human_review": true,
+        "summary": "Verify endpoint compliance evidence and escalate to helpdesk if encryption absent."
+      }
+    ],
+    "risks": [
+      "endpoint_noncompliance",
+      "sla_pressure"
+    ],
+    "summary": "SYNTHETIC-FIXTURE synthesis for operational_incident_summarisation (digest 4915d919763b) \u2014 deterministic template, not live LLM output.",
+    "synthetic_reasoning": true,
+    "token_estimate": {
+      "input_tokens_estimated": 1320,
+      "output_tokens_estimated": 450
+    },
+    "uncertainties": []
+  },
+  "synthetic": true
+}

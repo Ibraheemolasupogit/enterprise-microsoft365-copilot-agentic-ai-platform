@@ -3,8 +3,8 @@
   "live_entra_oauth_integrated": false,
   "metrics_summary": {
     "average_latency_ms": {
-      "nova_approved_action_execute_v1": 0.4006670060334727,
-      "nova_salesforce_partner_service_v1": 0.17068749730242416
+      "nova_approved_action_execute_v1": 0.439415976870805,
+      "nova_salesforce_partner_service_v1": 0.2558130072429776
     },
     "counts": {
       "nova_approved_action_execute_v1:denied": 1,

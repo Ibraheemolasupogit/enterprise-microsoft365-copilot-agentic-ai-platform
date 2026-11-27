@@ -756,6 +756,47 @@ else
 fi
 
 # ---------------------------------------------------------------------------
+# 24. Milestone 18 Foundry, Fabric and custom application extensions
+# ---------------------------------------------------------------------------
+REQUIRED_M18=(
+  "extensions/foundry/specialist.py"
+  "extensions/foundry/governance.py"
+  "extensions/fabric/analytical_engine.py"
+  "extensions/fabric/data_agent.py"
+  "extensions/custom_app/app.py"
+  "extensions/custom_app/html_ui.py"
+  "extensions/data/model_catalogue.json"
+  "extensions/data/query_catalogue.json"
+  "extensions/scenarios/scenario_d.py"
+  "extensions/scenarios/scenario_f.py"
+  "docs/extensions/extension-decision-framework.md"
+  "docs/architecture/decisions/ADR-028-foundry-fabric-custom-application-extensions.md"
+  "tests/test_m18_extensions.py"
+  "tests/test_m18_completion_audit.py"
+  "tests/test_m18_targeted_audit.py"
+)
+
+for f in "${REQUIRED_M18[@]}"; do
+  if [[ -f "$f" ]]; then
+    pass "M18 artefact exists: $f"
+  else
+    fail "Missing M18 artefact: $f"
+  fi
+done
+
+if PYTHONPATH=. python3 -m extensions >/dev/null 2>&1; then
+  pass "M18 extension scenarios and evidence generation passed"
+else
+  fail "M18 check failed (run PYTHONPATH=. python3 -m extensions)"
+fi
+
+if git ls-files --error-unmatch extensions/runtime/*.db >/dev/null 2>&1; then
+  fail "Mutable extensions runtime database must not be tracked in Git"
+else
+  pass "extensions/runtime/*.db not tracked"
+fi
+
+# ---------------------------------------------------------------------------
 # 19. AGENTS.md milestone discipline markers
 # ---------------------------------------------------------------------------
 if grep -q "Milestone discipline\|synthetic data\|British English" AGENTS.md; then

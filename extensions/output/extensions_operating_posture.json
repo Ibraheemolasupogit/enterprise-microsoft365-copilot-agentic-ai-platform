@@ -1,0 +1,28 @@
+{
+  "custom_app_passed": true,
+  "live_fabric_executed": false,
+  "live_foundry_executed": false,
+  "metrics_summary": {
+    "analytical_abstention": 0,
+    "analytical_query_denied": 1,
+    "analytical_query_success": 6,
+    "grounding_incomplete": 0,
+    "measured_local_latency_ms_avg": 1.7,
+    "model_policy_denials": 0,
+    "provider_failures": 0,
+    "specialist_invocations": 2,
+    "structured_output_validation_failures": 0,
+    "synthetic_input_tokens_estimated": 2640,
+    "synthetic_output_tokens_estimated": 900
+  },
+  "milestone": "M18",
+  "native_m365_app_published": false,
+  "reference_artefacts": [
+    "reference/foundry_specialist.reference.json",
+    "reference/fabric_data_agent.reference.json",
+    "reference/m365_agents_sdk.reference.json"
+  ],
+  "scenario_d_passed": true,
+  "scenario_f_passed": true,
+  "synthetic": true
+}

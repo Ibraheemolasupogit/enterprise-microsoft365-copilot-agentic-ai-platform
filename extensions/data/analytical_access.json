@@ -1,0 +1,39 @@
+{
+  "synthetic": true,
+  "role_query_permissions": {
+    "ROLE-HELPDESK": {
+      "allowed_query_ids": [
+        "Q-SLA-AT-RISK",
+        "Q-ENDPOINT-COMPLIANCE",
+        "Q-WORKORDER-TURNAROUND",
+        "Q-PARTNER-EXCEPTIONS-OPEN",
+        "Q-INVENTORY-AVAILABILITY"
+      ],
+      "denied_metric_tags": ["finance_detail", "hr_payroll"]
+    },
+    "ROLE-EMPLOYEE": {
+      "allowed_query_ids": ["Q-ENDPOINT-COMPLIANCE"],
+      "denied_metric_tags": ["finance_detail", "hr_payroll", "security_incident_detail"]
+    },
+    "ROLE-EXEC-OPS": {
+      "allowed_query_ids": [
+        "Q-SLA-AT-RISK",
+        "Q-ENDPOINT-COMPLIANCE",
+        "Q-PROCUREMENT-ATTENTION",
+        "Q-BUDGET-COMMITMENTS",
+        "Q-COPILOT-ROLLOUT-EVIDENCE",
+        "Q-PARTNER-EXCEPTIONS-OPEN",
+        "Q-SECURITY-INCIDENT-TREND",
+        "Q-WORKORDER-TURNAROUND",
+        "Q-SERVICE-CASE-PERFORMANCE",
+        "Q-INVENTORY-AVAILABILITY"
+      ],
+      "denied_metric_tags": ["hr_payroll"]
+    },
+    "ROLE-FINANCE-ANALYST": {
+      "allowed_query_ids": ["Q-BUDGET-COMMITMENTS", "Q-PROCUREMENT-ATTENTION"],
+      "denied_metric_tags": ["security_incident_detail"]
+    }
+  },
+  "default_denied": ["hr_payroll"]
+}

@@ -65,7 +65,7 @@ All implementations in this repository use **synthetic healthcare enterprise dat
 | M15 | Salesforce Interoperability | **Implemented** (local sync simulation, Scenario B/G, reference connectors) |
 | M16 | MCP Tools and REST Integration | **Implemented** (stdio MCP server, loopback REST, OpenAPI, Scenario B/G) |
 | M17 | Multi-Agent Orchestration | **Implemented** (local A2A JSON-RPC, Scenario F) |
-| M18 | Microsoft Foundry, Fabric and Custom App Extensions | Planned |
+| M18 | Microsoft Foundry, Fabric and Custom App Extensions | **Implemented** (Foundry fixture, allowlisted Fabric analytics, custom loopback app) |
 | M19 | Security, Governance and Human Approval | Planned |
 | M20 | Agent Testing, Evaluation and Reliability | Planned |
 | M21 | GitHub CI/CD and Platform ALM | Planned |

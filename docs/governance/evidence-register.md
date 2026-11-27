@@ -92,6 +92,12 @@
 | EV-20261126-54 | M17 | Scenario F multi-agent operations | script output | `multi_agent/output/scenario_f_multi_agent_operations.json` | `passed: true`; A2A-to-MCP path | Synthetic operators |
 | EV-20261126-55 | M17 | Orchestration security evaluation | script output | `multi_agent/output/orchestration_security_evaluation.json` | Delegation denial; envelope controls | Loopback only |
 | EV-20261126-56 | M17 | Agent registry manifest | script output | `multi_agent/output/agent_registry_manifest.json` | Seven agents; capability contracts | Not production registry |
+| EV-20261126-57 | M18 | Scenario D executive intelligence extension | script output | `extensions/output/scenario_d_executive_operational_intelligence.json` | `passed: true`; analytical + Foundry synthesis | Not live Fabric/Foundry |
+| EV-20261126-58 | M18 | Scenario F specialist intelligence extension | script output | `extensions/output/scenario_f_specialist_intelligence_extension.json` | `passed: true`; A2A preserved | Not live Foundry |
+| EV-20261126-59 | M18 | Custom application governed access | script output | `extensions/output/custom_app_governed_access.json` | Authorised 200; unauthorised 403 | Loopback HTTP only |
+| EV-20261126-60 | M18 | M18 extension test suite | test report | `tests/test_m18_extensions.py` | Model, analytical, scenario tests | No external LLM APIs |
+| EV-20261126-61 | M18 | M18 completion audit | test report | `tests/test_m18_completion_audit.py` | Baseline gates; R-27 present | Synthetic fixtures |
+| EV-20261127-62 | M18 | M18 targeted completion audit | test report | `tests/test_m18_targeted_audit.py`; `extensions/output/m18_targeted_audit_report.json` | Metric cross-check; grounding; UI; approval bypass; Scenario F path | No native Fabric/Foundry |
 
 ---
 

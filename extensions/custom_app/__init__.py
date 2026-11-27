@@ -1,0 +1,1 @@
+"""Custom local application extension."""

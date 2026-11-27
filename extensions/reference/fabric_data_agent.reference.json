@@ -1,0 +1,8 @@
+{
+  "synthetic": true,
+  "status": "reference_architecture",
+  "native_fabric_data_agent_verified": false,
+  "disclaimer": "Representative Fabric data agent configuration — local allowlisted queries substitute for native execution.",
+  "semantic_model": "reference:fabric_semantic_model",
+  "governed_query_catalogue": "extensions/data/query_catalogue.json"
+}

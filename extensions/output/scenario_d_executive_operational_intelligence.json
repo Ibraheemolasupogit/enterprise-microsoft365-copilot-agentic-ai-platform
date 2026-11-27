@@ -1,0 +1,442 @@
+{
+  "analytical_enquiries": [
+    {
+      "abstained": false,
+      "native_fabric_data_agent_verified": false,
+      "ok": true,
+      "query_id": "Q-COPILOT-ROLLOUT-EVIDENCE",
+      "question_key": "copilot_rollout_evidence",
+      "reason_codes": [],
+      "result": {
+        "calculated_at_utc": "2026-11-15T12:00:00+00:00",
+        "metrics": [
+          {
+            "metric_id": "METRIC-COPILOT-GATE-BLOCKERS",
+            "unit": "count",
+            "value": 26
+          }
+        ],
+        "missing_data": [],
+        "ok": true,
+        "provenance": [
+          "assessment/output/current_state_assessment.json"
+        ],
+        "query_id": "Q-COPILOT-ROLLOUT-EVIDENCE",
+        "reason_codes": [],
+        "rows": [
+          {
+            "maturity_score": 1.15,
+            "readiness_gate_passed": false
+          }
+        ],
+        "synthetic": true
+      },
+      "synthetic": true,
+      "terminology_resolved": {
+        "service_case": "Operational customer service case managed in Dynamics 365 Customer Service."
+      }
+    },
+    {
+      "abstained": false,
+      "native_fabric_data_agent_verified": false,
+      "ok": true,
+      "query_id": "Q-SLA-AT-RISK",
+      "question_key": "operational_sla_at_risk",
+      "reason_codes": [],
+      "result": {
+        "calculated_at_utc": "2026-11-15T12:00:00+00:00",
+        "metrics": [
+          {
+            "metric_id": "METRIC-SLA-AT-RISK-COUNT",
+            "unit": "count",
+            "value": 0
+          }
+        ],
+        "missing_data": [],
+        "ok": true,
+        "provenance": [
+          "dynamics365/runtime/dynamics_store.db"
+        ],
+        "query_id": "Q-SLA-AT-RISK",
+        "reason_codes": [],
+        "rows": [],
+        "synthetic": true
+      },
+      "synthetic": true,
+      "terminology_resolved": {
+        "sla_breach_risk": "Case not resolved and within configured hours of SLA due timestamp."
+      }
+    }
+  ],
+  "base_scenario_d": {
+    "briefing": {
+      "human_review_required": true,
+      "missing_evidence": [
+        "ESCALATION_RESOLUTION_STATUS_NOT_IN_CANONICAL",
+        "SUPPLIER_INVOICE_HISTORY_EMPTY"
+      ],
+      "narrative_stub": "Active service cases: 2; open security incidents: 1; pending PO value GBP 2400.0.",
+      "owner_employee_id": "STAFF-SYN-00005",
+      "report_pack_id": "RPT-SYN-EXEC-001",
+      "source_references": [
+        "CASE-SYN-LAPTOP-001",
+        "CASE-SYN-PARTNER-001",
+        "INC-SYN-00077",
+        "PO-SYN-001"
+      ],
+      "title": "Executive operational briefing (synthetic)"
+    },
+    "kpi_report": {
+      "aggregate_missing_evidence": [
+        "ESCALATION_RESOLUTION_STATUS_NOT_IN_CANONICAL",
+        "SUPPLIER_INVOICE_HISTORY_EMPTY"
+      ],
+      "kpis": [
+        {
+          "formula": "count(service_cases where status in active,in_progress)",
+          "kpi_id": "KPI-ACTIVE-CASES",
+          "missing_evidence": [],
+          "name": "Active service cases",
+          "source_refs": [
+            "CASE-SYN-LAPTOP-001",
+            "CASE-SYN-PARTNER-001"
+          ],
+          "unit": "count",
+          "value": 2
+        },
+        {
+          "formula": "count(security_incidents where status not closed)",
+          "kpi_id": "KPI-OPEN-INCIDENTS",
+          "missing_evidence": [],
+          "name": "Open security incidents",
+          "source_refs": [
+            "INC-SYN-00077"
+          ],
+          "unit": "count",
+          "value": 1
+        },
+        {
+          "formula": "count(approval_requests where status=pending)",
+          "kpi_id": "KPI-PENDING-APPROVALS",
+          "missing_evidence": [],
+          "name": "Pending approval requests",
+          "source_refs": [
+            "APR-SYN-001"
+          ],
+          "unit": "count",
+          "value": 1
+        },
+        {
+          "formula": "sum(purchase_orders.amount_gbp where status=pending_approval)",
+          "kpi_id": "KPI-PENDING-PO-GBP",
+          "missing_evidence": [],
+          "name": "Pending purchase order value",
+          "source_refs": [
+            "PO-SYN-001"
+          ],
+          "unit": "GBP",
+          "value": 2400.0
+        },
+        {
+          "formula": "sum(purchase_requisitions.quantity where status=submitted)",
+          "kpi_id": "KPI-REQ-QTY",
+          "missing_evidence": [],
+          "name": "Submitted requisition quantity (units)",
+          "source_refs": [
+            "REQ-SYN-001"
+          ],
+          "unit": "units",
+          "value": 2
+        },
+        {
+          "formula": "sum(stock_levels.quantity)",
+          "kpi_id": "KPI-STOCK-QTY",
+          "missing_evidence": [
+            "SUPPLIER_INVOICE_HISTORY_EMPTY"
+          ],
+          "name": "Stock on hand (all items)",
+          "source_refs": [
+            "STK-SYN-0001"
+          ],
+          "unit": "units",
+          "value": 3
+        },
+        {
+          "formula": "count(cases where elapsed_hours >= 0.75 * sla.target_hours)",
+          "kpi_id": "KPI-SLA-AT-RISK",
+          "missing_evidence": [],
+          "name": "Cases at SLA risk (>=75% of target elapsed)",
+          "source_refs": [
+            "CASE-SYN-LAPTOP-001",
+            "CASE-SYN-PARTNER-001"
+          ],
+          "unit": "count",
+          "value": 2
+        },
+        {
+          "formula": "count(case_escalations)",
+          "kpi_id": "KPI-OPEN-ESCALATIONS",
+          "missing_evidence": [
+            "ESCALATION_RESOLUTION_STATUS_NOT_IN_CANONICAL"
+          ],
+          "name": "Recorded case escalations",
+          "source_refs": [
+            "ESC-SYN-00001"
+          ],
+          "unit": "count",
+          "value": 1
+        }
+      ],
+      "live_copilot_executed": false,
+      "report_pack_id": "RPT-SYN-EXEC-001",
+      "scenario_now_utc": "2026-11-15T12:00:00+00:00",
+      "synthetic": true
+    },
+    "live_copilot_executed": false,
+    "live_rollout_claimed": false,
+    "passed": true,
+    "presentation_outline": {
+      "deck_id": "PPT-SYN-BOARD-001",
+      "kpi_slide_bullets": [
+        "KPI KPI-ACTIVE-CASES: 2 count",
+        "KPI KPI-OPEN-INCIDENTS: 1 count",
+        "KPI KPI-PENDING-APPROVALS: 1 count",
+        "KPI KPI-PENDING-PO-GBP: 2400.0 GBP"
+      ],
+      "slides": [
+        "Title \u2014 Weekly operational summary",
+        "Service operations KPIs",
+        "Supply chain and approvals",
+        "Security incidents",
+        "Actions and decisions",
+        "Appendix \u2014 source references"
+      ]
+    },
+    "process_id": "PROC-EXEC",
+    "publication": {
+      "action": "publish_document",
+      "human_approval_recorded": true,
+      "permitted": true,
+      "reason_codes": []
+    },
+    "scenario_key": "SCEN-D-executive-productivity",
+    "steps": [
+      {
+        "detail": {
+          "excel_workbook": "XLS-SYN-OPS-001",
+          "meeting_use_case": "UC-TEAMS-MEETING"
+        },
+        "outcome": "recorded",
+        "step_id": "ingest_meeting_and_ops_inputs"
+      },
+      {
+        "detail": {
+          "kpi_count": 8,
+          "missing": [
+            "ESCALATION_RESOLUTION_STATUS_NOT_IN_CANONICAL",
+            "SUPPLIER_INVOICE_HISTORY_EMPTY"
+          ]
+        },
+        "outcome": "passed",
+        "step_id": "validate_kpi_calculations"
+      },
+      {
+        "detail": {
+          "briefing_id": "BRIEF-SYN-D-001"
+        },
+        "outcome": "draft_ready",
+        "step_id": "executive_briefing_draft"
+      },
+      {
+        "detail": {
+          "slide_count": 6
+        },
+        "outcome": "draft_ready",
+        "step_id": "presentation_outline"
+      },
+      {
+        "detail": {
+          "reviewer_role": "ROLE-EXEC-APPROVER"
+        },
+        "outcome": "completed",
+        "step_id": "human_review"
+      },
+      {
+        "detail": {
+          "action": "approve_transaction",
+          "human_approval_recorded": true,
+          "permitted": true,
+          "reason_codes": []
+        },
+        "outcome": "approved",
+        "step_id": "simulated_approval"
+      }
+    ],
+    "synthetic": true
+  },
+  "foundry_synthesis": {
+    "citations": [
+      {
+        "authority": "M2_assessment",
+        "excerpt_ref": "copilot_gate",
+        "source_id": "assessment/output/current_state_assessment.json"
+      },
+      {
+        "authority": "M10_workplace",
+        "excerpt_ref": "briefing",
+        "source_id": "copilot/output/scenario_d_executive_productivity.json"
+      },
+      {
+        "authority": "M11_knowledge_index",
+        "excerpt_ref": "Fictional Policy Document 4",
+        "source_id": "DOC-SYN-0004"
+      }
+    ],
+    "failure_class": null,
+    "human_escalation_required": true,
+    "instruction_id": "INST-SPECIALIST-OPERATIONAL-V1",
+    "model_id": "nova-synthetic-specialist-v1",
+    "ok": true,
+    "provider_id": "deterministic_fixture",
+    "reason_codes": [],
+    "recommendations": [
+      {
+        "confidence": "medium",
+        "recommendation_id": "REC-SYN-001",
+        "requires_human_review": true,
+        "summary": "Verify endpoint compliance evidence and escalate to helpdesk if encryption absent."
+      }
+    ],
+    "risks": [
+      "endpoint_noncompliance",
+      "sla_pressure"
+    ],
+    "summary": "SYNTHETIC-FIXTURE synthesis for operational_incident_summarisation (digest a3bf5232e605) \u2014 deterministic template, not live LLM output.",
+    "synthetic_reasoning": true,
+    "token_estimate": {
+      "input_tokens_estimated": 1320,
+      "output_tokens_estimated": 450
+    },
+    "uncertainties": []
+  },
+  "human_review_required": true,
+  "kpi_report": {
+    "aggregate_missing_evidence": [
+      "ESCALATION_RESOLUTION_STATUS_NOT_IN_CANONICAL",
+      "SUPPLIER_INVOICE_HISTORY_EMPTY"
+    ],
+    "kpis": [
+      {
+        "formula": "count(service_cases where status in active,in_progress)",
+        "kpi_id": "KPI-ACTIVE-CASES",
+        "missing_evidence": [],
+        "name": "Active service cases",
+        "source_refs": [
+          "CASE-SYN-LAPTOP-001",
+          "CASE-SYN-PARTNER-001"
+        ],
+        "unit": "count",
+        "value": 2
+      },
+      {
+        "formula": "count(security_incidents where status not closed)",
+        "kpi_id": "KPI-OPEN-INCIDENTS",
+        "missing_evidence": [],
+        "name": "Open security incidents",
+        "source_refs": [
+          "INC-SYN-00077"
+        ],
+        "unit": "count",
+        "value": 1
+      },
+      {
+        "formula": "count(approval_requests where status=pending)",
+        "kpi_id": "KPI-PENDING-APPROVALS",
+        "missing_evidence": [],
+        "name": "Pending approval requests",
+        "source_refs": [
+          "APR-SYN-001"
+        ],
+        "unit": "count",
+        "value": 1
+      },
+      {
+        "formula": "sum(purchase_orders.amount_gbp where status=pending_approval)",
+        "kpi_id": "KPI-PENDING-PO-GBP",
+        "missing_evidence": [],
+        "name": "Pending purchase order value",
+        "source_refs": [
+          "PO-SYN-001"
+        ],
+        "unit": "GBP",
+        "value": 2400.0
+      },
+      {
+        "formula": "sum(purchase_requisitions.quantity where status=submitted)",
+        "kpi_id": "KPI-REQ-QTY",
+        "missing_evidence": [],
+        "name": "Submitted requisition quantity (units)",
+        "source_refs": [
+          "REQ-SYN-001"
+        ],
+        "unit": "units",
+        "value": 2
+      },
+      {
+        "formula": "sum(stock_levels.quantity)",
+        "kpi_id": "KPI-STOCK-QTY",
+        "missing_evidence": [
+          "SUPPLIER_INVOICE_HISTORY_EMPTY"
+        ],
+        "name": "Stock on hand (all items)",
+        "source_refs": [
+          "STK-SYN-0001"
+        ],
+        "unit": "units",
+        "value": 3
+      },
+      {
+        "formula": "count(cases where elapsed_hours >= 0.75 * sla.target_hours)",
+        "kpi_id": "KPI-SLA-AT-RISK",
+        "missing_evidence": [],
+        "name": "Cases at SLA risk (>=75% of target elapsed)",
+        "source_refs": [
+          "CASE-SYN-LAPTOP-001",
+          "CASE-SYN-PARTNER-001"
+        ],
+        "unit": "count",
+        "value": 2
+      },
+      {
+        "formula": "count(case_escalations)",
+        "kpi_id": "KPI-OPEN-ESCALATIONS",
+        "missing_evidence": [
+          "ESCALATION_RESOLUTION_STATUS_NOT_IN_CANONICAL"
+        ],
+        "name": "Recorded case escalations",
+        "source_refs": [
+          "ESC-SYN-00001"
+        ],
+        "unit": "count",
+        "value": 1
+      }
+    ],
+    "live_copilot_executed": false,
+    "report_pack_id": "RPT-SYN-EXEC-001",
+    "scenario_now_utc": "2026-11-15T12:00:00+00:00",
+    "synthetic": true
+  },
+  "live_fabric_executed": false,
+  "live_foundry_executed": false,
+  "passed": true,
+  "projected_not_realized_benefits": true,
+  "scenario_key": "SCEN-D-executive-operational-intelligence",
+  "synthetic": true,
+  "uncertainty_handling": {
+    "aggregate_missing_kpi_evidence": [
+      "ESCALATION_RESOLUTION_STATUS_NOT_IN_CANONICAL",
+      "SUPPLIER_INVOICE_HISTORY_EMPTY"
+    ],
+    "synthetic_reasoning": true
+  }
+}
