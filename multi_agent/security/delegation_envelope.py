@@ -40,6 +40,9 @@ class DelegationAssertion:
     delegation_depth: int
     delegation_chain: tuple[str, ...]
     fixture_key: str
+    audience: str
+    issuer_agent_id: str
+    permitted_operation: str
     signature: str
 
     def claims_dict(self) -> dict[str, Any]:
@@ -47,11 +50,14 @@ class DelegationAssertion:
             "assertion_id": self.assertion_id,
             "issued_at": self.issued_at,
             "expires_at": self.expires_at,
+            "issuer_agent_id": self.issuer_agent_id,
             "initiating_employee_id": self.initiating_employee_id,
             "coordinating_agent_id": self.coordinating_agent_id,
             "receiving_agent_id": self.receiving_agent_id,
             "skill_id": self.skill_id,
+            "permitted_operation": self.permitted_operation,
             "resource_scope": self.resource_scope,
+            "audience": self.audience,
             "correlation_id": self.correlation_id,
             "orchestration_id": self.orchestration_id,
             "delegation_depth": self.delegation_depth,
@@ -81,6 +87,9 @@ class DelegationAssertion:
             delegation_depth=int(data["delegation_depth"]),
             delegation_chain=tuple(str(x) for x in chain),
             fixture_key=str(data.get("fixture_key") or token_to_fixture_key(str(data.get("fixture_token", ""))) or ""),
+            audience=str(data.get("audience") or data.get("receiving_agent_id", "")),
+            issuer_agent_id=str(data.get("issuer_agent_id") or data.get("coordinating_agent_id", "")),
+            permitted_operation=str(data.get("permitted_operation") or f"skill:{data.get('skill_id', '')}"),
             signature=str(data.get("signature", "")),
         )
 
@@ -167,15 +176,20 @@ class DelegationEnvelopeAuthority:
             raise RuntimeError("UNKNOWN_FIXTURE_TOKEN")
         now = _utc_now()
         expires = now + timedelta(seconds=self._ttl_seconds)
+        permitted_operation = f"skill:{skill_id}"
+        audience = receiving_agent_id
         claims = {
             "assertion_id": f"DA-{uuid.uuid4().hex}",
             "issued_at": now.isoformat(),
             "expires_at": expires.isoformat(),
+            "issuer_agent_id": coordinating_agent_id,
             "initiating_employee_id": initiating_employee_id,
             "coordinating_agent_id": coordinating_agent_id,
             "receiving_agent_id": receiving_agent_id,
             "skill_id": skill_id,
+            "permitted_operation": permitted_operation,
             "resource_scope": resource_scope,
+            "audience": audience,
             "correlation_id": correlation_id,
             "orchestration_id": orchestration_id,
             "delegation_depth": delegation_depth,
@@ -197,6 +211,9 @@ class DelegationEnvelopeAuthority:
             delegation_depth=claims["delegation_depth"],
             delegation_chain=tuple(claims["delegation_chain"]),
             fixture_key=claims["fixture_key"],
+            audience=claims["audience"],
+            issuer_agent_id=claims["issuer_agent_id"],
+            permitted_operation=claims["permitted_operation"],
             signature=signature,
         )
 
@@ -240,6 +257,12 @@ class DelegationEnvelopeAuthority:
             reasons.append("DELEGATION_TARGET_AGENT_MISMATCH")
         if assertion.skill_id != skill_id:
             reasons.append("DELEGATION_SKILL_MISMATCH")
+        if assertion.audience != receiving_agent_id:
+            reasons.append("DELEGATION_AUDIENCE_MISMATCH")
+        if assertion.issuer_agent_id != assertion.coordinating_agent_id:
+            reasons.append("DELEGATION_ISSUER_MISMATCH")
+        if assertion.permitted_operation != f"skill:{skill_id}":
+            reasons.append("DELEGATION_OPERATION_MISMATCH")
 
         if assertion.receiving_agent_id in assertion.delegation_chain[:-1]:
             reasons.append("DELEGATION_CYCLE_DETECTED")

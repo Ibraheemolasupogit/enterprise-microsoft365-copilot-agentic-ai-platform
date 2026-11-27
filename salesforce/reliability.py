@@ -26,6 +26,14 @@ def utc_iso_from_clock(clock: Callable[[], float]) -> str:
     return datetime.fromtimestamp(clock(), tz=timezone.utc).isoformat()
 
 
+def _sanitise_scalar(value: object) -> object:
+    from security_assurance.audit_contract import sanitise_error_message
+
+    if isinstance(value, str):
+        return sanitise_error_message(value)
+    return value
+
+
 def sanitise_failure_detail(detail: dict) -> dict:
     """Drop sensitive or oversized payload fragments from persisted failure records."""
     safe: dict = {}
@@ -33,11 +41,15 @@ def sanitise_failure_detail(detail: dict) -> dict:
         if key in SENSITIVE_DETAIL_KEYS:
             continue
         if isinstance(value, dict):
-            nested = {k: v for k, v in value.items() if k not in SENSITIVE_DETAIL_KEYS}
+            nested = {
+                k: _sanitise_scalar(v) if not isinstance(v, dict) else v
+                for k, v in value.items()
+                if k not in SENSITIVE_DETAIL_KEYS
+            }
             if nested:
                 safe[key] = nested
         else:
-            safe[key] = value
+            safe[key] = _sanitise_scalar(value)
     return safe
 
 

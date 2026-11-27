@@ -98,6 +98,10 @@
 | EV-20261126-60 | M18 | M18 extension test suite | test report | `tests/test_m18_extensions.py` | Model, analytical, scenario tests | No external LLM APIs |
 | EV-20261126-61 | M18 | M18 completion audit | test report | `tests/test_m18_completion_audit.py` | Baseline gates; R-27 present | Synthetic fixtures |
 | EV-20261127-62 | M18 | M18 targeted completion audit | test report | `tests/test_m18_targeted_audit.py`; `extensions/output/m18_targeted_audit_report.json` | Metric cross-check; grounding; UI; approval bypass; Scenario F path | No native Fabric/Foundry |
+| EV-20261127-63 | M19 | Security evaluation suite | test report | `tests/test_m19_security_assurance.py`; `security_assurance/output/security_evaluation_report.json` | Scenarios B,C,E,F,G; delegation; approval; partner correction | Local synthetic assurance |
+| EV-20261127-64 | M19 | Local security readiness assessment | script output | `security_assurance/output/local_security_readiness_assessment.json` | Gate criteria; M2 gate unchanged | Not production authorisation |
+| EV-20261127-65 | M19 | M19 completion audit | test report | `tests/test_m19_completion_audit.py` | Baseline gates; R-28 present; posture honesty | Synthetic fixtures |
+| EV-20261127-66 | M19 | M19 targeted security completion audit | test report | `tests/test_m19_targeted_audit.py` | Intune isolation; gate failure cases; browser CSRF; forged approval counts | Order audit via `NOVA_M19_ORDER_AUDIT=1` |
 
 ---
 

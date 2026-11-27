@@ -1,0 +1,506 @@
+{
+  "catalogue_id": "NOVA-SEC-CTRL-001",
+  "synthetic": true,
+  "controls": [
+    {
+      "control_id": "SEC-ENTRA-001",
+      "version": "1.0.0",
+      "business_purpose": "Identity authentication",
+      "policy_owner": "P-SEC-01",
+      "applicable_systems": [
+        "entra",
+        "microsoft_365"
+      ],
+      "enforcement_mechanism": "Conditional access simulation",
+      "enforcement_class": "simulated",
+      "test_references": [
+        "tests/test_entra_zero_trust.py"
+      ],
+      "evidence_references": [
+        "security_assurance/output/security_evaluation_report.json"
+      ],
+      "implementation_status": "simulated",
+      "residual_limitations": "Local synthetic portfolio \u2014 not production Entra/Purview enforcement",
+      "framework_mappings": {
+        "zero_trust": "verify_explicitly",
+        "nist_ai_rmf": "govern_map_measure",
+        "owasp_agentic": "tool_authorization"
+      }
+    },
+    {
+      "control_id": "SEC-ENTRA-002",
+      "version": "1.0.0",
+      "business_purpose": "RBAC least privilege",
+      "policy_owner": "P-SEC-01",
+      "applicable_systems": [
+        "entra",
+        "microsoft_365"
+      ],
+      "enforcement_mechanism": "Default deny RBAC matrix",
+      "enforcement_class": "tested",
+      "test_references": [
+        "tests/test_entra_zero_trust.py"
+      ],
+      "evidence_references": [
+        "security_assurance/output/security_evaluation_report.json"
+      ],
+      "implementation_status": "tested",
+      "residual_limitations": "Local synthetic portfolio \u2014 not production Entra/Purview enforcement",
+      "framework_mappings": {
+        "zero_trust": "verify_explicitly",
+        "nist_ai_rmf": "govern_map_measure",
+        "owasp_agentic": "tool_authorization"
+      }
+    },
+    {
+      "control_id": "SEC-INTUNE-001",
+      "version": "1.0.0",
+      "business_purpose": "Endpoint compliance read",
+      "policy_owner": "P-SEC-01",
+      "applicable_systems": [
+        "intune",
+        "microsoft_365"
+      ],
+      "enforcement_mechanism": "device.read.all separation",
+      "enforcement_class": "tested",
+      "test_references": [
+        "tests/test_intune_endpoint.py"
+      ],
+      "evidence_references": [
+        "security_assurance/output/security_evaluation_report.json"
+      ],
+      "implementation_status": "tested",
+      "residual_limitations": "Local synthetic portfolio \u2014 not production Entra/Purview enforcement",
+      "framework_mappings": {
+        "zero_trust": "verify_explicitly",
+        "nist_ai_rmf": "govern_map_measure",
+        "owasp_agentic": "tool_authorization"
+      }
+    },
+    {
+      "control_id": "SEC-INTUNE-002",
+      "version": "1.0.0",
+      "business_purpose": "Lifecycle action granularity",
+      "policy_owner": "P-SEC-01",
+      "applicable_systems": [
+        "intune",
+        "microsoft_365"
+      ],
+      "enforcement_mechanism": "Finer lifecycle RBAC",
+      "enforcement_class": "tested",
+      "test_references": [
+        "tests/test_m19_security_assurance.py"
+      ],
+      "evidence_references": [
+        "security_assurance/output/security_evaluation_report.json"
+      ],
+      "implementation_status": "tested",
+      "residual_limitations": "Local synthetic portfolio \u2014 not production Entra/Purview enforcement",
+      "framework_mappings": {
+        "zero_trust": "verify_explicitly",
+        "nist_ai_rmf": "govern_map_measure",
+        "owasp_agentic": "tool_authorization"
+      }
+    },
+    {
+      "control_id": "SEC-APPROVAL-001",
+      "version": "1.0.0",
+      "business_purpose": "Human approval mandatory",
+      "policy_owner": "P-SEC-01",
+      "applicable_systems": [
+        "power_platform",
+        "microsoft_365"
+      ],
+      "enforcement_mechanism": "M13 SQLite approval backend",
+      "enforcement_class": "tested",
+      "test_references": [
+        "tests/test_power_platform_transaction_integrity.py"
+      ],
+      "evidence_references": [
+        "security_assurance/output/security_evaluation_report.json"
+      ],
+      "implementation_status": "tested",
+      "residual_limitations": "Local synthetic portfolio \u2014 not production Entra/Purview enforcement",
+      "framework_mappings": {
+        "zero_trust": "verify_explicitly",
+        "nist_ai_rmf": "govern_map_measure",
+        "owasp_agentic": "tool_authorization"
+      }
+    },
+    {
+      "control_id": "SEC-APPROVAL-002",
+      "version": "1.0.0",
+      "business_purpose": "Approval parameter binding",
+      "policy_owner": "P-SEC-01",
+      "applicable_systems": [
+        "copilot",
+        "microsoft_365"
+      ],
+      "enforcement_mechanism": "Fingerprint enforcement",
+      "enforcement_class": "tested",
+      "test_references": [
+        "tests/test_m17_completion_audit.py"
+      ],
+      "evidence_references": [
+        "security_assurance/output/security_evaluation_report.json"
+      ],
+      "implementation_status": "tested",
+      "residual_limitations": "Local synthetic portfolio \u2014 not production Entra/Purview enforcement",
+      "framework_mappings": {
+        "zero_trust": "verify_explicitly",
+        "nist_ai_rmf": "govern_map_measure",
+        "owasp_agentic": "tool_authorization"
+      }
+    },
+    {
+      "control_id": "SEC-KNOW-001",
+      "version": "1.0.0",
+      "business_purpose": "Pre-retrieval authorization",
+      "policy_owner": "P-SEC-01",
+      "applicable_systems": [
+        "copilot",
+        "microsoft_365"
+      ],
+      "enforcement_mechanism": "M11 knowledge agent",
+      "enforcement_class": "tested",
+      "test_references": [
+        "tests/test_knowledge_agent.py"
+      ],
+      "evidence_references": [
+        "security_assurance/output/security_evaluation_report.json"
+      ],
+      "implementation_status": "tested",
+      "residual_limitations": "Local synthetic portfolio \u2014 not production Entra/Purview enforcement",
+      "framework_mappings": {
+        "zero_trust": "verify_explicitly",
+        "nist_ai_rmf": "govern_map_measure",
+        "owasp_agentic": "tool_authorization"
+      }
+    },
+    {
+      "control_id": "SEC-KNOW-002",
+      "version": "1.0.0",
+      "business_purpose": "Citation leakage prevention",
+      "policy_owner": "P-SEC-01",
+      "applicable_systems": [
+        "copilot",
+        "microsoft_365"
+      ],
+      "enforcement_mechanism": "Withheld source metadata",
+      "enforcement_class": "tested",
+      "test_references": [
+        "tests/test_knowledge_agent.py"
+      ],
+      "evidence_references": [
+        "security_assurance/output/security_evaluation_report.json"
+      ],
+      "implementation_status": "tested",
+      "residual_limitations": "Local synthetic portfolio \u2014 not production Entra/Purview enforcement",
+      "framework_mappings": {
+        "zero_trust": "verify_explicitly",
+        "nist_ai_rmf": "govern_map_measure",
+        "owasp_agentic": "tool_authorization"
+      }
+    },
+    {
+      "control_id": "SEC-DELEG-001",
+      "version": "1.0.0",
+      "business_purpose": "Signed delegation assertions",
+      "policy_owner": "P-SEC-01",
+      "applicable_systems": [
+        "multi_agent",
+        "microsoft_365"
+      ],
+      "enforcement_mechanism": "HMAC synthetic boundary",
+      "enforcement_class": "tested",
+      "test_references": [
+        "tests/test_m17_completion_audit.py"
+      ],
+      "evidence_references": [
+        "security_assurance/output/security_evaluation_report.json"
+      ],
+      "implementation_status": "tested",
+      "residual_limitations": "Local synthetic portfolio \u2014 not production Entra/Purview enforcement",
+      "framework_mappings": {
+        "zero_trust": "verify_explicitly",
+        "nist_ai_rmf": "govern_map_measure",
+        "owasp_agentic": "tool_authorization"
+      }
+    },
+    {
+      "control_id": "SEC-DELEG-002",
+      "version": "1.0.0",
+      "business_purpose": "Task access assertions",
+      "policy_owner": "P-SEC-01",
+      "applicable_systems": [
+        "multi_agent",
+        "microsoft_365"
+      ],
+      "enforcement_mechanism": "GetTask/CancelTask auth",
+      "enforcement_class": "tested",
+      "test_references": [
+        "tests/test_m17_completion_audit.py"
+      ],
+      "evidence_references": [
+        "security_assurance/output/security_evaluation_report.json"
+      ],
+      "implementation_status": "tested",
+      "residual_limitations": "Local synthetic portfolio \u2014 not production Entra/Purview enforcement",
+      "framework_mappings": {
+        "zero_trust": "verify_explicitly",
+        "nist_ai_rmf": "govern_map_measure",
+        "owasp_agentic": "tool_authorization"
+      }
+    },
+    {
+      "control_id": "SEC-MCP-001",
+      "version": "1.0.0",
+      "business_purpose": "MCP input limits",
+      "policy_owner": "P-SEC-01",
+      "applicable_systems": [
+        "integration",
+        "microsoft_365"
+      ],
+      "enforcement_mechanism": "Payload size guardrails",
+      "enforcement_class": "tested",
+      "test_references": [
+        "tests/test_m16_completion_audit.py"
+      ],
+      "evidence_references": [
+        "security_assurance/output/security_evaluation_report.json"
+      ],
+      "implementation_status": "tested",
+      "residual_limitations": "Local synthetic portfolio \u2014 not production Entra/Purview enforcement",
+      "framework_mappings": {
+        "zero_trust": "verify_explicitly",
+        "nist_ai_rmf": "govern_map_measure",
+        "owasp_agentic": "tool_authorization"
+      }
+    },
+    {
+      "control_id": "SEC-REST-001",
+      "version": "1.0.0",
+      "business_purpose": "Loopback REST binding",
+      "policy_owner": "P-SEC-01",
+      "applicable_systems": [
+        "integration",
+        "microsoft_365"
+      ],
+      "enforcement_mechanism": "127.0.0.1 only",
+      "enforcement_class": "implemented",
+      "test_references": [
+        "integration/rest/server.py"
+      ],
+      "evidence_references": [
+        "security_assurance/output/security_evaluation_report.json"
+      ],
+      "implementation_status": "implemented",
+      "residual_limitations": "Local synthetic portfolio \u2014 not production Entra/Purview enforcement",
+      "framework_mappings": {
+        "zero_trust": "verify_explicitly",
+        "nist_ai_rmf": "govern_map_measure",
+        "owasp_agentic": "tool_authorization"
+      }
+    },
+    {
+      "control_id": "SEC-SF-001",
+      "version": "1.0.0",
+      "business_purpose": "Partner field allowlists",
+      "policy_owner": "P-SEC-01",
+      "applicable_systems": [
+        "salesforce",
+        "microsoft_365"
+      ],
+      "enforcement_mechanism": "M15 authorization",
+      "enforcement_class": "tested",
+      "test_references": [
+        "tests/test_salesforce.py"
+      ],
+      "evidence_references": [
+        "security_assurance/output/security_evaluation_report.json"
+      ],
+      "implementation_status": "tested",
+      "residual_limitations": "Local synthetic portfolio \u2014 not production Entra/Purview enforcement",
+      "framework_mappings": {
+        "zero_trust": "verify_explicitly",
+        "nist_ai_rmf": "govern_map_measure",
+        "owasp_agentic": "tool_authorization"
+      }
+    },
+    {
+      "control_id": "SEC-SF-002",
+      "version": "1.0.0",
+      "business_purpose": "Outbox correction control",
+      "policy_owner": "P-SEC-01",
+      "applicable_systems": [
+        "salesforce",
+        "microsoft_365"
+      ],
+      "enforcement_mechanism": "Allowlisted corrections",
+      "enforcement_class": "tested",
+      "test_references": [
+        "tests/test_m19_security_assurance.py"
+      ],
+      "evidence_references": [
+        "security_assurance/output/security_evaluation_report.json"
+      ],
+      "implementation_status": "tested",
+      "residual_limitations": "Local synthetic portfolio \u2014 not production Entra/Purview enforcement",
+      "framework_mappings": {
+        "zero_trust": "verify_explicitly",
+        "nist_ai_rmf": "govern_map_measure",
+        "owasp_agentic": "tool_authorization"
+      }
+    },
+    {
+      "control_id": "SEC-MODEL-001",
+      "version": "1.0.0",
+      "business_purpose": "Approved model catalogue",
+      "policy_owner": "P-SEC-01",
+      "applicable_systems": [
+        "extensions",
+        "microsoft_365"
+      ],
+      "enforcement_mechanism": "M18 governance",
+      "enforcement_class": "tested",
+      "test_references": [
+        "tests/test_m18_extensions.py"
+      ],
+      "evidence_references": [
+        "security_assurance/output/security_evaluation_report.json"
+      ],
+      "implementation_status": "tested",
+      "residual_limitations": "Local synthetic portfolio \u2014 not production Entra/Purview enforcement",
+      "framework_mappings": {
+        "zero_trust": "verify_explicitly",
+        "nist_ai_rmf": "govern_map_measure",
+        "owasp_agentic": "tool_authorization"
+      }
+    },
+    {
+      "control_id": "SEC-ANALYTICS-001",
+      "version": "1.0.0",
+      "business_purpose": "Allowlisted queries",
+      "policy_owner": "P-SEC-01",
+      "applicable_systems": [
+        "extensions",
+        "microsoft_365"
+      ],
+      "enforcement_mechanism": "No arbitrary SQL",
+      "enforcement_class": "tested",
+      "test_references": [
+        "tests/test_m18_targeted_audit.py"
+      ],
+      "evidence_references": [
+        "security_assurance/output/security_evaluation_report.json"
+      ],
+      "implementation_status": "tested",
+      "residual_limitations": "Local synthetic portfolio \u2014 not production Entra/Purview enforcement",
+      "framework_mappings": {
+        "zero_trust": "verify_explicitly",
+        "nist_ai_rmf": "govern_map_measure",
+        "owasp_agentic": "tool_authorization"
+      }
+    },
+    {
+      "control_id": "SEC-APP-001",
+      "version": "1.0.0",
+      "business_purpose": "Custom app authentication",
+      "policy_owner": "P-SEC-01",
+      "applicable_systems": [
+        "extensions",
+        "microsoft_365"
+      ],
+      "enforcement_mechanism": "Fixture bearer + session",
+      "enforcement_class": "tested",
+      "test_references": [
+        "tests/test_m19_security_assurance.py"
+      ],
+      "evidence_references": [
+        "security_assurance/output/security_evaluation_report.json"
+      ],
+      "implementation_status": "tested",
+      "residual_limitations": "Local synthetic portfolio \u2014 not production Entra/Purview enforcement",
+      "framework_mappings": {
+        "zero_trust": "verify_explicitly",
+        "nist_ai_rmf": "govern_map_measure",
+        "owasp_agentic": "tool_authorization"
+      }
+    },
+    {
+      "control_id": "SEC-AUDIT-001",
+      "version": "1.0.0",
+      "business_purpose": "Audit sanitization contract",
+      "policy_owner": "P-SEC-01",
+      "applicable_systems": [
+        "security_assurance",
+        "microsoft_365"
+      ],
+      "enforcement_mechanism": "M19 audit contract",
+      "enforcement_class": "implemented",
+      "test_references": [
+        "security_assurance/audit_contract.py"
+      ],
+      "evidence_references": [
+        "security_assurance/output/security_evaluation_report.json"
+      ],
+      "implementation_status": "implemented",
+      "residual_limitations": "Local synthetic portfolio \u2014 not production Entra/Purview enforcement",
+      "framework_mappings": {
+        "zero_trust": "verify_explicitly",
+        "nist_ai_rmf": "govern_map_measure",
+        "owasp_agentic": "tool_authorization"
+      }
+    },
+    {
+      "control_id": "SEC-PURVIEW-001",
+      "version": "1.0.0",
+      "business_purpose": "Sensitivity / DLP simulation",
+      "policy_owner": "P-SEC-01",
+      "applicable_systems": [
+        "purview",
+        "microsoft_365"
+      ],
+      "enforcement_mechanism": "Purview engine",
+      "enforcement_class": "simulated",
+      "test_references": [
+        "tests/test_defender_purview.py"
+      ],
+      "evidence_references": [
+        "security_assurance/output/security_evaluation_report.json"
+      ],
+      "implementation_status": "simulated",
+      "residual_limitations": "Local synthetic portfolio \u2014 not production Entra/Purview enforcement",
+      "framework_mappings": {
+        "zero_trust": "verify_explicitly",
+        "nist_ai_rmf": "govern_map_measure",
+        "owasp_agentic": "tool_authorization"
+      }
+    },
+    {
+      "control_id": "SEC-ZT-001",
+      "version": "1.0.0",
+      "business_purpose": "Zero Trust verify explicitly",
+      "policy_owner": "P-SEC-01",
+      "applicable_systems": [
+        "entra",
+        "microsoft_365"
+      ],
+      "enforcement_mechanism": "Reference only native",
+      "enforcement_class": "reference architecture",
+      "test_references": [
+        "docs/architecture/target-enterprise-architecture.md"
+      ],
+      "evidence_references": [
+        "security_assurance/output/security_evaluation_report.json"
+      ],
+      "implementation_status": "simulated",
+      "residual_limitations": "Local synthetic portfolio \u2014 not production Entra/Purview enforcement",
+      "framework_mappings": {
+        "zero_trust": "verify_explicitly",
+        "nist_ai_rmf": "govern_map_measure",
+        "owasp_agentic": "tool_authorization"
+      }
+    }
+  ]
+}

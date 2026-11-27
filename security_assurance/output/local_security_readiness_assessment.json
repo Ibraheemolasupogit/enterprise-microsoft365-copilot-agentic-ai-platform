@@ -1,0 +1,110 @@
+{
+  "assessment_id": "NOVA-M19-LOCAL-SECURITY-GATE",
+  "controls_tested_ratio": "17/20",
+  "copilot_rollout_readiness_changed": false,
+  "criteria": [
+    {
+      "evidence": "tests/test_m19_security_assurance.py",
+      "gate_id": "GATE-AUTHN",
+      "name": "Authentication before protected execution",
+      "passed": true,
+      "residual_notes": "Synthetic fixture authentication only",
+      "status_label": "tested"
+    },
+    {
+      "evidence": "security_assurance/data/principal_capability_matrix.json",
+      "gate_id": "GATE-LEAST-PRIV",
+      "name": "Least privilege and RBAC default deny",
+      "passed": true,
+      "residual_notes": "Simulated Entra RBAC matrix",
+      "status_label": "tested"
+    },
+    {
+      "evidence": "tests/test_m19_security_assurance.py",
+      "gate_id": "GATE-APPROVAL",
+      "name": "Approval integrity and transactional enforcement",
+      "passed": true,
+      "residual_notes": "SQLite M13 backend",
+      "status_label": "tested"
+    },
+    {
+      "evidence": "copilot/knowledge_agent",
+      "gate_id": "GATE-KNOWLEDGE",
+      "name": "Knowledge and evidence authorization",
+      "passed": true,
+      "residual_notes": "Local retrieval \u2014 not native Copilot",
+      "status_label": "tested"
+    },
+    {
+      "evidence": "multi_agent/security",
+      "gate_id": "GATE-DELEGATION",
+      "name": "Delegation and task access assertions",
+      "passed": true,
+      "residual_notes": "Synthetic HMAC \u2014 not Entra workload identity",
+      "status_label": "tested"
+    },
+    {
+      "evidence": "salesforce",
+      "gate_id": "GATE-PARTNER",
+      "name": "External partner isolation and sanitization",
+      "passed": true,
+      "residual_notes": "No live Salesforce tenant",
+      "status_label": "tested"
+    },
+    {
+      "evidence": "security_assurance/audit_contract.py",
+      "gate_id": "GATE-AUDIT",
+      "name": "Audit sanitization",
+      "passed": true,
+      "residual_notes": "Local audit records are not immutable SIEM",
+      "status_label": "implemented"
+    },
+    {
+      "evidence": "security_assurance/output/evidence_integrity_manifest.json",
+      "gate_id": "GATE-EVIDENCE",
+      "name": "Evidence integrity manifest",
+      "passed": true,
+      "residual_notes": "Local hash manifest \u2014 not production immutable audit",
+      "status_label": "tested"
+    },
+    {
+      "evidence": "security_assurance/data/human_approval_policy.json",
+      "gate_id": "GATE-HUMAN-POLICY",
+      "name": "Human approval policy bound to enforcement",
+      "passed": true,
+      "residual_notes": "Policy categories mapped to TransactionAuthorizationEngine",
+      "status_label": "tested"
+    }
+  ],
+  "criteria_passed": 9,
+  "criteria_total": 9,
+  "disclaimer": "Passing local M19 tests does not approve Copilot rollout or production deployment.",
+  "high_impact_open_findings": [
+    {
+      "owner": "P-SEC-01",
+      "risk_id": "RR-M19-001",
+      "severity": "High",
+      "status": "Open",
+      "title": "Synthetic HMAC delegation not Entra workload identity"
+    },
+    {
+      "owner": "P-IG-01",
+      "risk_id": "RR-M19-004",
+      "severity": "High",
+      "status": "Open",
+      "title": "Native Purview/Defender policies unverified in tenant"
+    }
+  ],
+  "local_security_assurance_gate_passed": true,
+  "m2_copilot_blockers": 26,
+  "m2_copilot_blockers_expected": 26,
+  "m2_maturity_expected": 1.15,
+  "m2_maturity_score": 1.15,
+  "mandatory_control_failures": [],
+  "manifest_checksum_path": "/Users/privilege/Desktop/GitHub_repository/enterprise-microsoft365-copilot-agentic-ai-platform/enterprise/output/manifest.json",
+  "manifest_integrity_ok": true,
+  "manifest_integrity_reasons": [],
+  "native_platform_security_readiness": "unverified",
+  "production_deployment_authorized": false,
+  "synthetic": true
+}

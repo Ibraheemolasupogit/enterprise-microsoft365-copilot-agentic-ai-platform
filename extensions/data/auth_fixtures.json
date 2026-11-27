@@ -41,5 +41,6 @@
   "headers": {
     "initiating_user": "X-NOVA-Initiating-User",
     "correlation_id": "X-Correlation-Id"
-  }
+  },
+  "ui_session_secret": "SYNTHETIC-UI-SESSION-SECRET-LOCAL-ONLY"
 }

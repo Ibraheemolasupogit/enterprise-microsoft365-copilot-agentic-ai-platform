@@ -349,6 +349,9 @@ class M18ApprovalBypassAuditTests(unittest.TestCase):
         )
         self.assertTrue(outcome["bypass_prevented"])
         self.assertFalse(outcome["integration_event_committed"])
+        self.assertEqual(outcome["committed_service_request_count"], 0)
+        self.assertEqual(outcome["committed_integration_event_count"], 0)
+        self.assertEqual(outcome["consumed_approval_count"], 0)
 
 
 class M18ScenarioFEndToEndAudit(unittest.TestCase):

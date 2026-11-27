@@ -5,6 +5,7 @@ power_platform/runtime/*.db
 integration/runtime/*.db
 multi_agent/runtime/*.db
 extensions/runtime/*.db
+security_assurance/runtime/
 salesforce/runtime/*.db
 dynamics365/runtime/*.db
 *.db-journal

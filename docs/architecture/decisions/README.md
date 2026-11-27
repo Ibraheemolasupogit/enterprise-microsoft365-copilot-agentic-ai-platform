@@ -34,6 +34,7 @@ ADRs capture material architectural and programme decisions for the NOVA Healthc
 | [ADR-026](ADR-026-governed-mcp-rest-integration.md) | Governed MCP and REST integration | Accepted |
 | [ADR-027](ADR-027-governed-a2a-multi-agent-orchestration.md) | Governed A2A multi-agent orchestration | Accepted |
 | [ADR-028](ADR-028-foundry-fabric-custom-application-extensions.md) | Foundry, Fabric and custom application extensions | Accepted |
+| [ADR-029](ADR-029-unified-security-governance-human-approval.md) | Unified security, governance and human approval | Accepted |
 
 ## ADR template
 

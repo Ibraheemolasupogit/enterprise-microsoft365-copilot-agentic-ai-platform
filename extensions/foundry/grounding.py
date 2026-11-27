@@ -33,9 +33,19 @@ def allowed_evidence_identifiers(evidence_items: list[dict[str, Any]]) -> set[st
     return allowed
 
 
-def validate_evidence_items(evidence_items: list[dict[str, Any]]) -> tuple[bool, list[str]]:
+def validate_evidence_items(
+    evidence_items: list[dict[str, Any]],
+    *,
+    initiating_employee_id: str | None = None,
+    persona_key: str | None = None,
+) -> tuple[bool, list[str]]:
     reasons: list[str] = []
     known_docs = _knowledge_source_ids()
+    retrieval = None
+    if initiating_employee_id:
+        from copilot.knowledge_agent.retrieval import PolicyKnowledgeRetrieval
+
+        retrieval = PolicyKnowledgeRetrieval()
     for item in evidence_items:
         authority = str(item.get("authority", ""))
         source_id = str(item.get("source_id") or item.get("evidence_id") or "")
@@ -46,6 +56,28 @@ def validate_evidence_items(evidence_items: list[dict[str, Any]]) -> tuple[bool,
             reasons.append("FABRICATED_KNOWLEDGE_REFERENCE")
         if source_id.startswith("FAKE-") or source_id.startswith("UNAUTHORIZED-"):
             reasons.append("UNAUTHORIZED_EVIDENCE_REFERENCE")
+        if retrieval is not None and authority == "M11_knowledge_index":
+            pk = persona_key or "clinical_employee"
+            user = retrieval.resolve_persona(pk)
+            if initiating_employee_id and user.employee_id != initiating_employee_id:
+                match = next(
+                    (
+                        retrieval.resolve_persona(p["persona_key"])
+                        for p in retrieval._personas["personas"]
+                        if p.get("employee_id") == initiating_employee_id
+                    ),
+                    None,
+                )
+                if match:
+                    user = match
+            ok, auth_reasons = retrieval.authorise_document(user, source_id)
+            if not ok:
+                reasons.extend(auth_reasons or ["EVIDENCE_NOT_AUTHORIZED_FOR_USER"])
+        field_ref = item.get("field_ref")
+        claim_value = item.get("claim_value")
+        if field_ref and claim_value is not None and item.get("structured_claim"):
+            if str(item.get("observed_value", claim_value)) != str(claim_value):
+                reasons.append("STRUCTURED_CLAIM_CONTRADICTS_EVIDENCE")
     return (len(reasons) == 0, reasons)
 
 

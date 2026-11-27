@@ -6,7 +6,14 @@ import html
 from typing import Any
 
 
-def render_portal(*, message: str = "", result: dict[str, Any] | None = None, error: str = "") -> str:
+def render_portal(
+    *,
+    message: str = "",
+    result: dict[str, Any] | None = None,
+    error: str = "",
+    csrf_token: str = "",
+    authenticated: bool = False,
+) -> str:
     safe_message = html.escape(message)
     safe_error = html.escape(error)
     result_block = ""
@@ -27,8 +34,14 @@ def render_portal(*, message: str = "", result: dict[str, Any] | None = None, er
   <p>{safe_message}</p>
   <p style="color:#8b0000">{safe_error}</p>
   <h2>Authenticate</h2>
+  {"<p>Synthetic session active — fixture token not rendered.</p>" if authenticated else ""}
+  {"<form method=\"post\" action=\"/ui/logout\"><input type=\"hidden\" name=\"csrf_token\" value=\"" + html.escape(csrf_token) + "\" /><button type=\"submit\">End session</button></form>" if authenticated else ""}
+  <form method="post" action="/ui/login">
+    <label>Fixture token (login only) <input name="fixture_token" type="password" autocomplete="off" /></label>
+    <button type="submit">Establish session</button>
+  </form>
   <form method="post" action="/ui/analytical">
-    <label>Fixture token <input name="fixture_token" type="password" required /></label>
+    <input type="hidden" name="csrf_token" value="{html.escape(csrf_token)}" />
     <label>Business question
       <select name="question_key">
         <option value="endpoint_compliance_position">Endpoint compliance</option>
@@ -41,7 +54,7 @@ def render_portal(*, message: str = "", result: dict[str, Any] | None = None, er
   </form>
   <h2>Operational support</h2>
   <form method="post" action="/ui/support">
-    <label>Fixture token <input name="fixture_token" type="password" required /></label>
+    <input type="hidden" name="csrf_token" value="{html.escape(csrf_token)}" />
     <label>Request type <input name="request_type" value="general" /></label>
     <button type="submit">Submit request (approval required)</button>
   </form>

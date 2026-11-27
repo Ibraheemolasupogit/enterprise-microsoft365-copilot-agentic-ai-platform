@@ -1,0 +1,89 @@
+{
+  "matrix_id": "NOVA-PRINCIPAL-CAP-001",
+  "synthetic": true,
+  "default_deny": true,
+  "principals": [
+    {
+      "principal_id": "STAFF-SYN-00007",
+      "kind": "employee",
+      "role_id": "ROLE-EMPLOYEE"
+    },
+    {
+      "principal_id": "STAFF-SYN-00005",
+      "kind": "helpdesk",
+      "role_id": "ROLE-HELPDESK"
+    },
+    {
+      "principal_id": "STAFF-SYN-00002",
+      "kind": "security_analyst",
+      "role_id": "ROLE-SEC-ANALYST"
+    },
+    {
+      "principal_id": "STAFF-SYN-00008",
+      "kind": "procurement",
+      "role_id": "ROLE-EMPLOYEE"
+    },
+    {
+      "principal_id": "STAFF-SYN-00001",
+      "kind": "executive",
+      "role_id": "ROLE-EXEC-OPS"
+    },
+    {
+      "principal_id": "GUEST-SYN-PARTNER-001",
+      "kind": "external_partner",
+      "role_id": "ROLE-GUEST"
+    },
+    {
+      "principal_id": "AGENT-SYN-OPS",
+      "kind": "coordinating_agent",
+      "role_id": "AGENT-COORDINATOR"
+    },
+    {
+      "principal_id": "AGENT-SYN-ENDPOINT",
+      "kind": "specialist_agent",
+      "role_id": "AGENT-SPECIALIST"
+    },
+    {
+      "principal_id": "MI-SYN-AUTOMATION-001",
+      "kind": "workload_identity",
+      "role_id": "ROLE-WORKLOAD"
+    }
+  ],
+  "capabilities": [
+    {
+      "capability_id": "CAP-KNOWLEDGE-READ",
+      "rbac_action": "sharepoint.read.site_member",
+      "approval_required": false
+    },
+    {
+      "capability_id": "CAP-SERVICE-EXECUTE",
+      "rbac_action": "agent.invoke.mutating",
+      "approval_required": true
+    },
+    {
+      "capability_id": "CAP-DEVICE-REMEDIATE",
+      "rbac_action": "device.remediate.compliance",
+      "approval_required": true
+    },
+    {
+      "capability_id": "CAP-DEVICE-RETIRE",
+      "rbac_action": "device.retire.assigned",
+      "approval_required": true
+    },
+    {
+      "capability_id": "CAP-ANALYTICS-QUERY",
+      "rbac_action": "fabric.analytics.read",
+      "approval_required": false
+    },
+    {
+      "capability_id": "CAP-PARTNER-REDRIVE",
+      "rbac_action": "salesforce.reconcile.redrive",
+      "approval_required": false
+    },
+    {
+      "capability_id": "CAP-A2A-DELEGATE",
+      "rbac_action": "agent.delegate.skill",
+      "approval_required": false
+    }
+  ]
+}

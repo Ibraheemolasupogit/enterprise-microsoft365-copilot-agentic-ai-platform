@@ -12,19 +12,22 @@ REMEDIATION_ACTIONS = frozenset(
     {
         "device.remediate.compliance",
         "device.retire",
+        "device.retire.destructive",
         "device.reassign",
         "device.manage.app",
     }
 )
+HIGH_IMPACT_LIFECYCLE = frozenset({"device.retire", "device.retire.destructive"})
 INTUNE_ACTIONS = READ_ACTIONS | REMEDIATION_ACTIONS
 
-# State-changing Intune operations must not map to read-only Graph/RBAC permissions.
+# State-changing Intune operations map to finer-grained RBAC than a single lifecycle grant.
 RBAC_ACTION_MAP: dict[str, str] = {
     "device.read.compliance": "device.read.all",
     "device.remediate.compliance": "device.remediate.compliance",
-    "device.retire": "device.manage.lifecycle",
-    "device.reassign": "device.manage.lifecycle",
-    "device.manage.app": "device.manage.lifecycle",
+    "device.retire": "device.retire.assigned",
+    "device.retire.destructive": "device.retire.destructive",
+    "device.reassign": "device.reassign.assigned",
+    "device.manage.app": "device.deploy.application",
 }
 
 
@@ -59,6 +62,8 @@ class IntuneAuthorizationService:
         if action in REMEDIATION_ACTIONS and action == "device.remediate.compliance":
             if not approved_troubleshooting:
                 return IntuneAuthzResult("deny", ["REMEDIATION_REQUIRES_APPROVED_TROUBLESHOOTING"])
+        if action in HIGH_IMPACT_LIFECYCLE and not approved_troubleshooting:
+            return IntuneAuthzResult("deny", ["HIGH_IMPACT_LIFECYCLE_REQUIRES_APPROVAL"])
         return IntuneAuthzResult("allow", ["INTUNE_ACTION_AUTHORIZED"])
 
     def authorize_read_compliance(self, *, role_id: str, device_id: str) -> IntuneAuthzResult:

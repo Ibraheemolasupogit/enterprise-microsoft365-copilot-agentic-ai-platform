@@ -1,0 +1,13 @@
+{
+  "copilot_rollout_readiness_changed": false,
+  "local_security_assurance_gate_passed": true,
+  "m16_m17_reliability_debt_retained": true,
+  "m18_native_verified": false,
+  "m2_copilot_blockers": 26,
+  "m2_maturity_score": 1.15,
+  "milestone": "M19",
+  "native_platform_security_verified": false,
+  "nhs_accreditation_claimed": false,
+  "production_deployment_authorized": false,
+  "synthetic": true
+}

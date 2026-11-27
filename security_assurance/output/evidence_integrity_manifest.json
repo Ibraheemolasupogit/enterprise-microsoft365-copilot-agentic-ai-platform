@@ -1,0 +1,15 @@
+{
+  "artefacts": [
+    "security_assurance/data/control_catalogue.json",
+    "security_assurance/data/principal_capability_matrix.json",
+    "security_assurance/data/human_approval_policy.json",
+    "security_assurance/data/residual_risks.json",
+    "docs/security/enterprise-threat-model.md",
+    "docs/architecture/decisions/ADR-029-unified-security-governance-human-approval.md"
+  ],
+  "immutable_production_audit_claimed": false,
+  "integrity_sha256": "489b19f75ac749d7300be1e9d97794e57af637d5574ee2ffa88a42081ccdc194",
+  "local_sqlite_not_immutable": true,
+  "manifest_id": "NOVA-M19-EVIDENCE-INTEGRITY",
+  "synthetic": true
+}

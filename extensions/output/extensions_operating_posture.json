@@ -7,7 +7,7 @@
     "analytical_query_denied": 1,
     "analytical_query_success": 6,
     "grounding_incomplete": 0,
-    "measured_local_latency_ms_avg": 1.7,
+    "measured_local_latency_ms_avg": 1.33,
     "model_policy_denials": 0,
     "provider_failures": 0,
     "specialist_invocations": 2,

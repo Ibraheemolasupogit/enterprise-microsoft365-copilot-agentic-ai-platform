@@ -797,6 +797,46 @@ else
 fi
 
 # ---------------------------------------------------------------------------
+# 25. Milestone 19 security assurance
+# ---------------------------------------------------------------------------
+REQUIRED_M19=(
+  "security_assurance/audit_contract.py"
+  "security_assurance/readiness_gate.py"
+  "security_assurance/gate_checks.py"
+  "security_assurance/isolation.py"
+  "security_assurance/scenarios/runner.py"
+  "security_assurance/data/control_catalogue.json"
+  "security_assurance/data/principal_capability_matrix.json"
+  "security_assurance/data/human_approval_policy.json"
+  "docs/security/enterprise-threat-model.md"
+  "docs/architecture/decisions/ADR-029-unified-security-governance-human-approval.md"
+  "tests/test_m19_security_assurance.py"
+  "tests/test_m19_completion_audit.py"
+  "tests/test_m19_targeted_audit.py"
+  "salesforce/outbox_correction.py"
+)
+
+for f in "${REQUIRED_M19[@]}"; do
+  if [[ -f "$f" ]]; then
+    pass "M19 artefact exists: $f"
+  else
+    fail "Missing M19 artefact: $f"
+  fi
+done
+
+if PYTHONPATH=. python3 -m security_assurance >/dev/null 2>&1; then
+  pass "M19 security assurance scenarios and gate passed"
+else
+  fail "M19 check failed (run PYTHONPATH=. python3 -m security_assurance)"
+fi
+
+if git ls-files --error-unmatch security_assurance/runtime/*.db >/dev/null 2>&1; then
+  fail "Mutable security_assurance runtime database must not be tracked in Git"
+else
+  pass "security_assurance/runtime not tracked"
+fi
+
+# ---------------------------------------------------------------------------
 # 19. AGENTS.md milestone discipline markers
 # ---------------------------------------------------------------------------
 if grep -q "Milestone discipline\|synthetic data\|British English" AGENTS.md; then

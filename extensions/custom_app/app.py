@@ -13,6 +13,7 @@ from urllib.parse import parse_qs, urlparse, unquote_plus
 from extensions.custom_app.approval_guard import attempt_transaction_from_model_claim
 from extensions.custom_app.auth import CustomAppAuthenticator
 from extensions.custom_app.html_ui import render_portal
+from extensions.custom_app.ui_session import UiSessionManager
 from extensions.fabric.data_agent import AnalyticalQuestion, GovernedFabricDataAgent
 from extensions.foundry.specialist import FoundrySpecialistService
 from extensions.paths import REPO_ROOT
@@ -24,8 +25,10 @@ DEFAULT_PORT = 18820
 class NovaCustomExtensionApp:
     def __init__(self) -> None:
         self.auth = CustomAppAuthenticator()
+        self.sessions = UiSessionManager(self.auth)
         self.analytics = GovernedFabricDataAgent()
         self.foundry = FoundrySpecialistService()
+        self._active_ui_sessions: dict[str, Any] = {}
 
     def handle_request(self, method: str, path: str, headers: dict[str, str], body: bytes | None) -> tuple[int, dict[str, Any]]:
         auth = self.auth.authenticate(headers)
@@ -115,11 +118,96 @@ class NovaCustomExtensionApp:
         )
         return outcome["bypass_prevented"] and not outcome["integration_event_committed"]
 
-    def handle_ui_get(self) -> tuple[int, str, str]:
-        return HTTPStatus.OK, "text/html; charset=utf-8", render_portal(message="Enter a synthetic fixture token to continue.")
+    def handle_ui_get(self, cookie_header: str = "") -> tuple[int, str, str]:
+        csrf = ""
+        authenticated = False
+        cookies = self._parse_cookies(cookie_header)
+        session = self.sessions.parse_session_cookie(cookies.get("nova_m18_session"))
+        if session and session.session_id in self._active_ui_sessions:
+            authenticated = True
+            csrf = self._active_ui_sessions[session.session_id]["csrf"]
+        return HTTPStatus.OK, "text/html; charset=utf-8", render_portal(
+            message="Enter a synthetic fixture token to establish a local session.",
+            csrf_token=csrf,
+            authenticated=authenticated,
+        )
 
-    def handle_ui_form(self, route: str, form: dict[str, list[str]]) -> tuple[int, str, str]:
+    def handle_ui_logout(self, form: dict[str, list[str]], cookie_header: str) -> tuple[int, str, str, list[tuple[str, str, dict[str, Any]]]]:
+        cookies = self._parse_cookies(cookie_header)
+        session = self.sessions.parse_session_cookie(cookies.get("nova_m18_session"))
+        csrf_submitted = (form.get("csrf_token") or [""])[0]
+        if session and session.session_id in self._active_ui_sessions:
+            session.csrf_token = self._active_ui_sessions[session.session_id]["csrf"]
+            if not self.sessions.validate_csrf(session, csrf_submitted):
+                return HTTPStatus.FORBIDDEN, "text/html; charset=utf-8", render_portal(error="CSRF_VALIDATION_FAILED"), []
+            del self._active_ui_sessions[session.session_id]
+        clear_attrs = {"HttpOnly": True, "SameSite": "Strict", "Path": "/", "Max-Age": "0"}
+        return (
+            HTTPStatus.OK,
+            "text/html; charset=utf-8",
+            render_portal(message="Session ended. Production would require Secure cookies over HTTPS."),
+            [
+                ("nova_m18_session", "", clear_attrs),
+                ("nova_m18_csrf", "", clear_attrs),
+            ],
+        )
+
+    def handle_ui_login(self, form: dict[str, list[str]]) -> tuple[int, str, str, list[tuple[str, str, dict[str, Any]]]]:
         token = (form.get("fixture_token") or [""])[0]
+        ok, session, reasons = self.sessions.establish_session(token)
+        if not ok or not session:
+            return (
+                HTTPStatus.UNAUTHORIZED,
+                "text/html; charset=utf-8",
+                render_portal(error=", ".join(reasons or ["Authentication failed."])),
+                [],
+            )
+        self._active_ui_sessions[session.session_id] = {
+            "fixture_token": token,
+            "csrf": session.csrf_token,
+        }
+        return (
+            HTTPStatus.OK,
+            "text/html; charset=utf-8",
+            render_portal(
+                message="Session established — token not shown in page.",
+                csrf_token=session.csrf_token,
+                authenticated=True,
+            ),
+            self.sessions.set_cookies_on_response(session),
+        )
+
+    @staticmethod
+    def _parse_cookies(header: str) -> dict[str, str]:
+        out: dict[str, str] = {}
+        for part in header.split(";"):
+            if "=" in part:
+                k, v = part.strip().split("=", 1)
+                out[k] = v
+        return out
+
+    def _token_from_ui_request(self, form: dict[str, list[str]], cookie_header: str) -> tuple[str | None, list[str]]:
+        token = (form.get("fixture_token") or [""])[0].strip()
+        if token:
+            return token, []
+        cookies = self._parse_cookies(cookie_header)
+        session = self.sessions.parse_session_cookie(cookies.get("nova_m18_session"))
+        if session and session.session_id in self._active_ui_sessions:
+            stored = self._active_ui_sessions[session.session_id]
+            csrf_submitted = (form.get("csrf_token") or [""])[0]
+            if session.session_id and stored.get("csrf"):
+                session.csrf_token = stored["csrf"]
+                if not csrf_submitted:
+                    return None, ["CSRF_VALIDATION_REQUIRED"]
+                if not self.sessions.validate_csrf(session, csrf_submitted):
+                    return None, ["CSRF_VALIDATION_FAILED"]
+            return stored["fixture_token"], []
+        return None, ["AUTHENTICATION_REQUIRED"]
+
+    def handle_ui_form(self, route: str, form: dict[str, list[str]], cookie_header: str = "") -> tuple[int, str, str]:
+        token, token_reasons = self._token_from_ui_request(form, cookie_header)
+        if not token:
+            return HTTPStatus.UNAUTHORIZED, "text/html; charset=utf-8", render_portal(error=", ".join(token_reasons))
         headers = {"Authorization": f"Bearer {token}"}
         if route == "/ui/analytical":
             question_key = (form.get("question_key") or [""])[0]
@@ -175,10 +263,19 @@ def serve(app: NovaCustomExtensionApp | None = None, *, host: str = DEFAULT_HOST
             self.end_headers()
             self.wfile.write(body)
 
+        def _set_cookie(self, name: str, value: str, attrs: dict[str, Any]) -> None:
+            parts = [f"{name}={value}"]
+            for key, val in attrs.items():
+                if val is True:
+                    parts.append(key)
+                elif val is not False:
+                    parts.append(f"{key}={val}")
+            self.send_header("Set-Cookie", "; ".join(parts))
+
         def do_GET(self) -> None:
             route = urlparse(self.path).path.rstrip("/") or "/"
             if route == "/ui":
-                status, content_type, html_body = application.handle_ui_get()
+                status, content_type, html_body = application.handle_ui_get(self.headers.get("Cookie", ""))
                 self._respond_html(status, content_type, html_body)
                 return
             status, payload = application.handle_request("GET", self.path, dict(self.headers), None)
@@ -191,7 +288,32 @@ def serve(app: NovaCustomExtensionApp | None = None, *, host: str = DEFAULT_HOST
             if route.startswith("/ui/"):
                 form = parse_qs(raw.decode("utf-8"), keep_blank_values=True)
                 form = {k: [unquote_plus(v) for v in vals] for k, vals in form.items()}
-                status, content_type, html_body = application.handle_ui_form(route, form)
+                cookie_hdr = self.headers.get("Cookie", "")
+                if route == "/ui/logout":
+                    status, content_type, html_body, set_cookies = application.handle_ui_logout(
+                        form, self.headers.get("Cookie", "")
+                    )
+                    body = html_body.encode("utf-8")
+                    self.send_response(status)
+                    self.send_header("Content-Type", content_type)
+                    for name, value, attrs in set_cookies:
+                        self._set_cookie(name, value, attrs)
+                    self.send_header("Content-Length", str(len(body)))
+                    self.end_headers()
+                    self.wfile.write(body)
+                    return
+                if route == "/ui/login":
+                    status, content_type, html_body, set_cookies = application.handle_ui_login(form)
+                    body = html_body.encode("utf-8")
+                    self.send_response(status)
+                    self.send_header("Content-Type", content_type)
+                    for name, value, attrs in set_cookies:
+                        self._set_cookie(name, value, attrs)
+                    self.send_header("Content-Length", str(len(body)))
+                    self.end_headers()
+                    self.wfile.write(body)
+                    return
+                status, content_type, html_body = application.handle_ui_form(route, form, cookie_hdr)
                 self._respond_html(status, content_type, html_body)
                 return
             status, payload = application.handle_request("POST", self.path, dict(self.headers), raw or None)

@@ -1,6 +1,6 @@
 # Initial Risk Register
 
-**Last updated:** 2026-11-26
+**Last updated:** 2026-11-27
 **Status:** implemented (register); risk treatments largely design-only
 **Scoring:** Impact × Likelihood on a 1–5 scale; Score = Impact × Likelihood
 
@@ -44,6 +44,7 @@
 | R-25 | M16 local MCP/REST mistaken for live Copilot Studio, Foundry or Entra-integrated production APIs | 4 | 3 | 12 | Medium | ADR-026; `native_*_mcp_verified: false`; fixture authentication; loopback REST bind | P-ARC-01 | Open |
 | R-26 | M17 local A2A orchestration mistaken for live Copilot Studio, Foundry or Entra agent mesh | 4 | 3 | 12 | Medium | ADR-027; `native_*_a2a_verified: false`; registry allowlist; coordinator deterministic plans; Scenario F disclaimers | P-ARC-01 | Open |
 | R-27 | M18 local Foundry/Fabric/custom app mistaken for live Azure AI, Fabric capacity or Microsoft 365 app publication | 4 | 3 | 12 | Medium | ADR-028; deterministic model fixture; allowlisted analytics; `native_*_verified: false`; custom app loopback only | P-ARC-01 | Open |
+| R-28 | M19 local security gate mistaken for production readiness or NHS/regulatory accreditation | 4 | 3 | 12 | Medium | ADR-029; `production_deployment_authorized: false`; M2 gate unchanged; explicit disclaimers on readiness artefact | P-SEC-01 | Open |
 
 ---
 

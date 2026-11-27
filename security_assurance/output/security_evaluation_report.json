@@ -1,0 +1,81 @@
+{
+  "approval_adversarial": {
+    "check": "approval_adversarial",
+    "passed": true,
+    "synthetic": true
+  },
+  "approval_expiry": {
+    "check": "approval_expiry",
+    "passed": true,
+    "synthetic": true
+  },
+  "audit_sanitization": {
+    "passed": true,
+    "synthetic": true
+  },
+  "control_catalogue_id": "NOVA-SEC-CTRL-001",
+  "disclaimer": "Local security assurance only. Does not modify M2 Copilot readiness gate or authorise production deployment.",
+  "evaluation_id": "NOVA-M19-SEC-EVAL-001",
+  "human_approval_policy_binding": {
+    "check": "human_approval_policy_binding",
+    "passed": true,
+    "synthetic": true
+  },
+  "intune_lifecycle": {
+    "passed": true,
+    "reason_codes": {
+      "endpoint_admin_retire": [
+        "INTUNE_ACTION_AUTHORIZED"
+      ],
+      "helpdesk_retire": [
+        "LEAST_PRIVILEGE",
+        "LEAST_PRIVILEGE_DENY"
+      ]
+    }
+  },
+  "m18_extensions": {
+    "check": "approval_adversarial",
+    "passed": true,
+    "synthetic": true
+  },
+  "passed": true,
+  "principal_matrix": {
+    "passed": true,
+    "synthetic": true
+  },
+  "scenario_b": {
+    "passed": true,
+    "scenario": "B",
+    "synthetic": true
+  },
+  "scenario_c": {
+    "passed": true,
+    "scenario": "C",
+    "synthetic": true
+  },
+  "scenario_e": {
+    "passed": true,
+    "scenario": "E",
+    "synthetic": true
+  },
+  "scenario_f": {
+    "passed": true,
+    "scenario": "F",
+    "synthetic": true
+  },
+  "scenario_g": {
+    "passed": true,
+    "scenario": "G",
+    "synthetic": true
+  },
+  "synthetic": true,
+  "transport_authentication": {
+    "check": "transport_authentication",
+    "passed": true,
+    "reason_codes": [
+      "UNKNOWN_FIXTURE_TOKEN",
+      "IDENTITY_SPOOFING_DENIED"
+    ],
+    "synthetic": true
+  }
+}

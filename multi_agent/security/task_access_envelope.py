@@ -6,12 +6,14 @@ import hashlib
 import hmac
 import json
 import os
+import sqlite3
 import uuid
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 from typing import Any, Literal
 
-from multi_agent.paths import DATA_DIR
+from multi_agent.paths import DATA_DIR, RUNTIME_DIR
 from multi_agent.security.delegation_envelope import DelegationAssertion
 from multi_agent.security.fixture_registry import allowed_task_access_signing_keys
 
@@ -80,12 +82,47 @@ class TaskAccessAssertion:
         )
 
 
+class TaskAccessReplayStore:
+    """Single-use consumption for state-changing task-access operations (e.g. cancel_task)."""
+
+    def __init__(self, path: Path | None = None) -> None:
+        self.path = path or (RUNTIME_DIR / "task_access_replay.db")
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        with sqlite3.connect(self.path) as conn:
+            conn.execute(
+                """
+                CREATE TABLE IF NOT EXISTS consumed_task_access(
+                    assertion_id TEXT PRIMARY KEY,
+                    operation TEXT NOT NULL,
+                    consumed_at TEXT NOT NULL
+                )
+                """
+            )
+            conn.commit()
+
+    def consume_state_changing(self, assertion_id: str, operation: str) -> bool:
+        if operation not in ("cancel_task",):
+            return True
+        now = _utc_now().isoformat()
+        with sqlite3.connect(self.path) as conn:
+            try:
+                conn.execute(
+                    "INSERT INTO consumed_task_access(assertion_id, operation, consumed_at) VALUES (?, ?, ?)",
+                    (assertion_id, operation, now),
+                )
+                conn.commit()
+                return True
+            except sqlite3.IntegrityError:
+                return False
+
+
 class TaskAccessEnvelopeAuthority:
     """Only the coordinator fixture key may sign task-access assertions."""
 
-    def __init__(self) -> None:
+    def __init__(self, replay_store: TaskAccessReplayStore | None = None) -> None:
         policies = json.loads((DATA_DIR / "delegation_policies.json").read_text(encoding="utf-8"))
         self._ttl_seconds = int(policies.get("task_access_assertion_ttl_seconds", 120))
+        self._replay = replay_store or TaskAccessReplayStore()
 
     @staticmethod
     def _signing_key() -> bytes:
@@ -164,5 +201,9 @@ class TaskAccessEnvelopeAuthority:
             reasons.append("TASK_ACCESS_OPERATION_MISMATCH")
         if assertion.fixture_key not in allowed_task_access_signing_keys():
             reasons.append("TASK_ACCESS_SIGNING_NOT_AUTHORISED")
+
+        if not reasons and operation in ("cancel_task",):
+            if not self._replay.consume_state_changing(assertion.assertion_id, operation):
+                reasons.append("TASK_ACCESS_ASSERTION_REPLAY_DETECTED")
 
         return len(reasons) == 0, reasons

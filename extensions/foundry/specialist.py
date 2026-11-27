@@ -51,7 +51,10 @@ class FoundrySpecialistService:
 
         model = self._governance.get_model(selection.model_id)
         provider_name = (model or {}).get("provider", "deterministic_fixture")
-        evidence_ok, evidence_reasons = validate_evidence_items(request.evidence_items)
+        evidence_ok, evidence_reasons = validate_evidence_items(
+            request.evidence_items,
+            initiating_employee_id=request.initiating_employee_id,
+        )
         if not evidence_ok:
             GLOBAL_EXTENSION_METRICS.record_grounding_incomplete()
             return SpecialistModelResponse(

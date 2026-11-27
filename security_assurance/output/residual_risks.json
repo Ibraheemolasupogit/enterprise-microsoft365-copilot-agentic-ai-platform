@@ -1,0 +1,35 @@
+{
+  "register_id": "NOVA-M19-RESIDUAL-001",
+  "synthetic": true,
+  "risks": [
+    {
+      "risk_id": "RR-M19-001",
+      "title": "Synthetic HMAC delegation not Entra workload identity",
+      "severity": "High",
+      "status": "Open",
+      "owner": "P-SEC-01"
+    },
+    {
+      "risk_id": "RR-M19-002",
+      "title": "M16 MCP stdio approval state per-process",
+      "severity": "Medium",
+      "status": "Open",
+      "owner": "P-ARC-01",
+      "note": "Retained M16 reliability debt for M20"
+    },
+    {
+      "risk_id": "RR-M19-003",
+      "title": "No immutable central SIEM for local SQLite audit",
+      "severity": "Medium",
+      "status": "Open",
+      "owner": "P-ADM-01"
+    },
+    {
+      "risk_id": "RR-M19-004",
+      "title": "Native Purview/Defender policies unverified in tenant",
+      "severity": "High",
+      "status": "Open",
+      "owner": "P-IG-01"
+    }
+  ]
+}

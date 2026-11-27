@@ -25,7 +25,8 @@
         "group.read.all",
         "device.read.all",
         "device.remediate.compliance",
-        "device.manage.lifecycle",
+        "device.reassign.assigned",
+        "device.deploy.application",
         "password.reset.limited",
         "sharepoint.read.site_member"
       ]
@@ -35,6 +36,17 @@
       "display_name": "Endpoint Inventory Reader",
       "actions": [
         "device.read.all"
+      ]
+    },
+    {
+      "role_id": "ROLE-ENDPOINT-ADMIN",
+      "display_name": "Endpoint Lifecycle Administrator",
+      "actions": [
+        "device.read.all",
+        "device.reassign.assigned",
+        "device.deploy.application",
+        "device.retire.assigned",
+        "device.retire.destructive"
       ]
     },
     {

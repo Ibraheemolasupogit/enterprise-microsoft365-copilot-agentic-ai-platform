@@ -1,0 +1,98 @@
+{
+  "policy_id": "NOVA-HUMAN-APPROVAL-001",
+  "synthetic": true,
+  "approval_engine": "M13 SqliteApprovalBackend",
+  "categories": [
+    {
+      "category_id": "APR-SVC-REQ",
+      "description": "Service request execution",
+      "requester_roles": [
+        "ROLE-EMPLOYEE",
+        "ROLE-HELPDESK"
+      ],
+      "approver_roles": [
+        "ROLE-HELPDESK",
+        "ROLE-EXEC-OPS"
+      ],
+      "executor_roles": [
+        "ROLE-HELPDESK"
+      ],
+      "mandatory": true,
+      "expiry_minutes": 30,
+      "separation_of_duties": true,
+      "synthetic_financial_threshold_gbp": null
+    },
+    {
+      "category_id": "APR-PROC-REQ",
+      "description": "Procurement requisitions",
+      "requester_roles": [
+        "ROLE-EMPLOYEE"
+      ],
+      "approver_roles": [
+        "ROLE-EXEC-OPS"
+      ],
+      "executor_roles": [
+        "ROLE-HELPDESK"
+      ],
+      "mandatory": true,
+      "expiry_minutes": 120,
+      "separation_of_duties": true,
+      "synthetic_financial_threshold_gbp": 5000,
+      "threshold_note": "Synthetic NOVA governance assumption \u2014 not financial system of record"
+    },
+    {
+      "category_id": "APR-DEVICE-RETIRE",
+      "description": "Device retirement / destructive lifecycle",
+      "requester_roles": [
+        "ROLE-HELPDESK"
+      ],
+      "approver_roles": [
+        "ROLE-ENDPOINT-ADMIN",
+        "ROLE-EXEC-OPS"
+      ],
+      "executor_roles": [
+        "ROLE-ENDPOINT-ADMIN"
+      ],
+      "mandatory": true,
+      "expiry_minutes": 60,
+      "separation_of_duties": true
+    },
+    {
+      "category_id": "APR-SEC-CONTAIN",
+      "description": "Security containment",
+      "requester_roles": [
+        "ROLE-SEC-ANALYST"
+      ],
+      "approver_roles": [
+        "ROLE-SEC-ANALYST",
+        "ROLE-EXEC-OPS"
+      ],
+      "executor_roles": [
+        "ROLE-SEC-ANALYST"
+      ],
+      "mandatory": true,
+      "expiry_minutes": 15,
+      "separation_of_duties": true
+    },
+    {
+      "category_id": "APR-AGENT-HIGH",
+      "description": "High-impact agent actions",
+      "requester_roles": [
+        "AGENT-COORDINATOR"
+      ],
+      "approver_roles": [
+        "ROLE-HELPDESK",
+        "ROLE-EXEC-OPS"
+      ],
+      "executor_roles": [
+        "ROLE-HELPDESK"
+      ],
+      "mandatory": true,
+      "agent_self_approval_forbidden": true
+    }
+  ],
+  "invariants": [
+    "Approval never grants permissions the executor does not already possess",
+    "Agents cannot approve their own high-impact actions"
+  ]
+}

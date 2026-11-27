@@ -6,6 +6,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) prin
 
 ## [Unreleased]
 
+### Added
+
+- Milestone 19 security assurance: enterprise threat model, control catalogue, principal matrix, human-approval policy, audit contract, executable evaluation across Scenarios B/C/E/F/G, Salesforce outbox correction, delegation audience binding, task-access cancel replay, Intune lifecycle RBAC split, Foundry evidence user authorization, custom app UI session/CSRF (`tests/test_m19_security_assurance.py`, `tests/test_m19_completion_audit.py`).
+- ADR-029; CI step `python3 -m security_assurance`.
+
+### Status notes
+
+- Local M19 security gate **tested**; M2 maturity **1.15** and Copilot gate **failed** (26 blockers) unchanged.
+- M16/M17 reliability verification debt **retained** for M20.
+- Production deployment, NHS accreditation and native Purview/Defender enforcement **not** claimed.
+
 ## [0.17.0] — 2026-11-26
 
 ### Added

@@ -78,4 +78,13 @@ jobs:
         run: PYTHONPATH=. python3 -m extensions
         env:
           PYTHONPATH: ${{ github.workspace }}
+
+      - name: Install M17 A2A SDK for M19 security scenarios
+        run: pip install -r multi_agent/requirements-a2a.txt
+
+      - name: M19 Security governance and human approval
+        run: PYTHONPATH=. python3 -m security_assurance
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+          NOVA_A2A_DELEGATION_SIGNING_KEY: SYNTHETIC-CI-M19-SIGNING-KEY
           NOVA_A2A_DELEGATION_SIGNING_KEY: synthetic-ci-m18-key

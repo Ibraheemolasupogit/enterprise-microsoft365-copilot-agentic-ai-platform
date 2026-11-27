@@ -1,6 +1,6 @@
 # Implementation Status Register
 
-**Last updated:** 2026-11-26 (M18)
+**Last updated:** 2026-11-27 (M19)
 **Vocabulary:** implemented · tested · simulated · reference architecture · design-only · planned · blocked
 **Related ADR:** [ADR-002](../architecture/decisions/ADR-002-status-honesty-and-evidence-model.md)
 
@@ -28,7 +28,7 @@
 | M16 | MCP Tools and REST Integration | **implemented** (stdio MCP, loopback REST, shared facade) | No live Entra; native Studio/Foundry MCP unverified |
 | M17 | Multi-Agent Orchestration | **implemented** (local A2A JSON-RPC, Scenario F) | |
 | M18 | Microsoft Foundry, Fabric and Custom App Extensions | **implemented** (Foundry fixture, allowlisted analytics, custom app) | Native Foundry/Fabric/SDK unverified |
-| M19 | Security, Governance and Human Approval | planned | Policies seeded in M1 |
+| M19 | Security, Governance and Human Approval | **implemented** (local assurance layer, adversarial tests) | Does not pass M2 Copilot gate |
 | M20 | Agent Testing, Evaluation and Reliability | planned | |
 | M21 | GitHub CI/CD and Platform ALM | planned | Basic CI present in M1 only |
 | M22 | Observability and Operating Model | planned | |
@@ -412,4 +412,32 @@
 - Deterministic model fixture only — **not** live Azure OpenAI/Foundry execution (`live_foundry_executed: false`).
 - Allowlisted SQLite/canonical analytics — **not** native Fabric data agent (`native_fabric_data_agent_verified: false`).
 - Loopback custom HTTP app — **not** Microsoft 365 app publication (`native_m365_app_published: false`).
-- M16/M17 reliability and verification debt **retained** for M19/M20.
+- M16/M17 reliability and verification debt **retained** for M20.
+
+---
+
+## Milestone 19 — Security, governance and human approval (M19)
+
+| Component | Location | Status |
+| --- | --- | --- |
+| Threat model | `docs/security/enterprise-threat-model.md` | implemented |
+| Control catalogue | `security_assurance/data/control_catalogue.json` | implemented |
+| Principal capability matrix | `security_assurance/data/principal_capability_matrix.json` | implemented |
+| Human approval policy | `security_assurance/data/human_approval_policy.json` | implemented |
+| Audit contract | `security_assurance/audit_contract.py` | implemented |
+| Security evaluation runner | `security_assurance/scenarios/runner.py` | tested |
+| Local readiness gate | `security_assurance/readiness_gate.py` | tested |
+| Purview/Defender mapping | `docs/security/purview-defender-agent-governance.md` | reference architecture |
+| Delegation signing lifecycle | `docs/security/delegation-signing-lifecycle.md` | design-only / tested locally |
+| Outbox correction | `salesforce/outbox_correction.py` | tested |
+| Evidence outputs | `security_assurance/output/*.json` | tested |
+| Unit tests | `tests/test_m19_security_assurance.py`, `tests/test_m19_completion_audit.py` | tested |
+| ADR-029 | `docs/architecture/decisions/ADR-029-unified-security-governance-human-approval.md` | Accepted |
+
+### M19 honesty notes
+
+- Local M19 gate **tested** — does not authorise Copilot rollout or production deployment.
+- M2 maturity **1.15** and **26** Copilot blockers unchanged.
+- M16/M17 reliability verification debt **retained** for M20 unless corrected with tests.
+- Synthetic HMAC delegation — **not** Entra workload identity or production PKI.
+- NHS accreditation and regulatory certification **not** claimed.
