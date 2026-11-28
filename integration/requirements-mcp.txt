@@ -1,3 +1,3 @@
 # Pinned MCP SDK for local stdio server and protocol tests (M16).
 # Install: pip install -r integration/requirements-mcp.txt
-mcp==1.28.1
+mcp==1.30.0

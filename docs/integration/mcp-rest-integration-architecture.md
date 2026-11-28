@@ -54,7 +54,7 @@ Local execution uses synthetic Bearer fixtures (`integration/data/auth_fixtures.
 
 ## Protocol evidence
 
-- **SDK:** `mcp==1.28.1` (pinned in `integration/requirements-mcp.txt`)
+- **SDK:** `mcp==1.30.0` (pinned in `integration/requirements-mcp.txt`; M16 milestone gate executed with `1.28.1`)
 - **Protocol revision (SDK default negotiation):** `2025-11-25` supported family documented in `integration/data/protocol_metadata.json`
 - **Local transport:** stdio (verified in automated tests)
 - **Streamable HTTP:** reference only (`integration/reference/streamable_http.reference.md`)

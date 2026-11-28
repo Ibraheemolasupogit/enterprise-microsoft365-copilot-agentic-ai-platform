@@ -41,7 +41,7 @@ MANIFEST = REPO / "enterprise" / "output" / "manifest.json"
 EXPECTED_CHECKSUM = "e3ba589fe3d6f0aa11c5d73720e4180d113908bb6a078330ab771ec38f662e4c"
 EMPLOYEE_TOKEN = "FIXTURE-TOKEN-EMPLOYEE-00007"
 HELPDESK_TOKEN = "FIXTURE-TOKEN-HELPDESK-00005"
-PINNED_SDK = "1.28.1"
+PINNED_SDK = "1.30.0"
 REQUIREMENTS_PIN = (REPO / "integration" / "requirements-mcp.txt").read_text(encoding="utf-8")
 
 

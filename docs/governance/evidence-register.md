@@ -133,6 +133,8 @@
 | Native Microsoft agent evaluation / LLM-as-judge | M20 local deterministic only; no hosted evaluation |
 | Business value uplift (realised) | M23 models estimate only; `realised_roi` and `realised_roai` null |
 
+| EV-20261128-06 | Post-M24 | MCP SDK dependency remediation | audit report | `integration/requirements-mcp.txt`; pip-audit 2.10.1 | Pin `mcp==1.30.0`; five CVEs cleared on audited manifests | M16 execution evidence (EV-20261126-46) remains **1.28.1** at completion |
+
 ---
 
 ## Evidence hygiene

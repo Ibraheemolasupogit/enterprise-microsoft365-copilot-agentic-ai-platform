@@ -360,7 +360,7 @@
 
 ### M16 honesty notes
 
-- MCP SDK `mcp==1.28.1`; protocol family includes `2025-11-25` — negotiate per official MCP specification at deploy time.
+- MCP SDK **current pin** `mcp==1.30.0` (dependency remediation 2026-11-28; M16 completion recorded `1.28.1`); protocol family includes `2025-11-25` — negotiate per official MCP specification at deploy time.
 - Copilot Studio and Foundry MCP references are **not** live-verified (`native_*_mcp_verified: false`).
 - A2A implemented locally in M17 (`a2a-sdk==1.3.1`); native Studio/Foundry A2A **not** live-verified.
 - M4 canonical checksum and M2 gate unchanged.

@@ -46,7 +46,8 @@ Inspect repository root `LICENSE` if present. **Do not** silently impose a new o
 | Predictable signing literals in active workflow/tests | Removed (historical commits unchanged) |
 | M24 portfolio output tracking policy | Yes — [curated-evidence-snapshots.md](curated-evidence-snapshots.md) |
 | Personal email in Git history | **Exposed** — rewrite not performed |
-| Dependency vulnerability scan | **Limited** — not claimed as green |
+| Dependency vulnerability scan | **Partial** — `pip-audit` 2.10.1 clean on MCP/A2A pins (2026-11-28); no CI lockfile or full SBOM |
+| MCP SDK pin | `mcp==1.30.0` — see [publication-security-audit.md](publication-security-audit.md) |
 
 ---
 

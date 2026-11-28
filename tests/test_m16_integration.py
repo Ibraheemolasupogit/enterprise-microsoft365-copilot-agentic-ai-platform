@@ -233,4 +233,4 @@ class M16ScenarioTests(unittest.TestCase):
 class M16ProtocolMetadataTests(unittest.TestCase):
     def test_metadata_declares_sdk_version(self) -> None:
         meta = json.loads((DATA_DIR / "protocol_metadata.json").read_text(encoding="utf-8"))
-        self.assertEqual(meta["mcp_sdk_version"], "1.28.1")
+        self.assertEqual(meta["mcp_sdk_version"], "1.30.0")

@@ -4,6 +4,8 @@
 
 Accepted — implemented (local stdio MCP and loopback REST)
 
+**Post-implementation note (2026-11-28):** MCP PyPI pin raised to `1.30.0` for CVE remediation. M16 evidence and Decision item 2 above record the **completion-time** SDK `1.28.1`. Transport remains **stdio** only; Streamable HTTP is not deployed.
+
 ## Context
 
 ADR-010 reserved MCP mediation for M16. M12–M15 established approval integrity, Dynamics case ownership and Salesforce partner boundaries. The programme requires standardised agent tool exposure without bypassing existing authorization or duplicating business rules.

@@ -3,7 +3,8 @@
   "milestone": "M16",
   "synthetic": true,
   "mcp_sdk_pypi": "mcp",
-  "mcp_sdk_version": "1.28.1",
+  "mcp_sdk_version": "1.30.0",
+  "mcp_sdk_version_m16_completion": "1.28.1",
   "mcp_protocol_latest_reference": "2025-11-25",
   "mcp_protocol_supported_negotiation": [
     "2024-11-05",

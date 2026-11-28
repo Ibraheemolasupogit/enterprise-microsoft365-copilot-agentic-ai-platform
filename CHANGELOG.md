@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) prin
 
 ## [Unreleased]
 
+### Security
+
+- MCP Python SDK pin raised from `1.28.1` to `1.30.0` in `integration/requirements-mcp.txt` and `multi_agent/requirements-a2a.txt` after pip-audit 2.10.1 reported CVE-2026-59951, CVE-2026-115563, CVE-2026-116684, CVE-2026-116685 and CVE-2026-116686. Local execution remains **stdio MCP** and loopback REST; advisories primarily affect Streamable HTTP and HTTP OAuth client paths not used in this repository. M16 milestone evidence continues to record SDK `1.28.1` at completion time.
+
 ### Added
 
 - Milestone 24 final portfolio evidence: `portfolio_assurance/` gate and evidence catalogue, `docs/portfolio/` case studies and diagrams, flagship README redesign, evaluation policy isolation via `NOVA_EVALUATION_THRESHOLD_POLICY`, financial NPV schedule reconciliation, `scripts/portfolio-demo.sh`, ADR-034, risk R-33 (`tests/test_m24_*.py`, `PYTHONPATH=. python3 -m portfolio_assurance`).

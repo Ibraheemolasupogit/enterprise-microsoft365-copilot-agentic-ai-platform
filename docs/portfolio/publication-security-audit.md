@@ -66,9 +66,14 @@ Default or fixture `scenario_key` strings (`m17-a2a-delegation`, `SCEN-G-partner
 
 | Item | Status |
 | --- | --- |
-| Transitive dependency lock / SBOM | Partial — see [publication-readiness.md](publication-readiness.md) |
-| Automated vulnerability scan in CI | **Not performed** — recorded in `platform_alm/output/delivery_security_assessment.json` and [ci-cd-gap-assessment.md](../delivery/ci-cd-gap-assessment.md) |
-| Local `pip-audit` / paid scanner | **Not used** (no unapproved tooling or spend) |
+| Audit date (UTC) | 2026-11-28 |
+| Scanner | `pip-audit` **2.10.1** (isolated venv `/tmp/nova-security-audit.cAB4eK/`) |
+| Scope | `integration/requirements-mcp.txt`, `multi_agent/requirements-a2a.txt` |
+| Pre-remediation | `mcp==1.28.1` — **5** CVEs; exit code **1** |
+| Post-remediation | `mcp==1.30.0` — **0** reported CVEs on pinned manifests; exit code **0** |
+| Transitive dependency lock / SBOM | Still partial — no full lockfile |
+| Automated vulnerability scan in CI | **Not in GitHub Actions** — ALM artefact `dependency_vulnerability_scan_performed: false` unchanged until CI authorisation |
+| Advisory applicability | Repository uses **stdio MCP** and loopback REST; CVEs for Streamable HTTP sessions, HTTP redirect credential leakage, OAuth client redirection and HTTP bearer audience were **not in active local transport paths**, but pin upgrade closes scanner findings and hardens any future HTTP client use |
 
 ---
 

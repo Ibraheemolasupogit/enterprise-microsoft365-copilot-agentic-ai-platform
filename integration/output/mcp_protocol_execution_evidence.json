@@ -10,7 +10,8 @@
     "2025-11-25"
   ],
   "mcp_sdk_pypi": "mcp",
-  "mcp_sdk_version": "1.28.1",
+  "mcp_sdk_version": "1.30.0",
+  "mcp_sdk_version_m16_completion": "1.28.1",
   "mcp_stdio_executed": true,
   "milestone": "M16",
   "native_copilot_studio_mcp_verified": false,

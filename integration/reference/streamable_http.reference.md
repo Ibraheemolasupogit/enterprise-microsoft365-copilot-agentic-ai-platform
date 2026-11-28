@@ -9,4 +9,4 @@ The local milestone implements **stdio** MCP only. Streamable HTTP is documented
 3. Reuse the same `EnterpriseOperationsService` facade — no duplicated business rules.
 4. Disable anonymous discovery; tool lists require authenticated sessions.
 
-Official MCP transport guidance should be re-validated before any cloud exposure (SDK `mcp==1.28.1` at M16 completion).
+Official MCP transport guidance should be re-validated before any cloud exposure. M16 completion recorded SDK `mcp==1.28.1`; current repository pin is `mcp==1.30.0` (stdio transport unchanged).
