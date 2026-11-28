@@ -1,6 +1,6 @@
 # Enterprise Microsoft 365, Copilot & Agentic AI Transformation Platform
 
-![Repository CI](https://github.com/Ibraheemolasupogit/enterprise-microsoft365-copilot-agentic-ai-platform/actions/workflows/ci.yml/badge.svg?branch=main)
+[Repository CI — workflow results](https://github.com/Ibraheemolasupogit/enterprise-microsoft365-copilot-agentic-ai-platform/actions)
 
 An enterprise transformation case study for NOVA Healthcare Services, a fictional UK healthcare organisation with 48 synthetic employees. The platform models the modernisation of an existing Microsoft 365 estate, integrating governed AI agents, business applications, security, operational assurance and adoption planning.
 
@@ -144,12 +144,12 @@ The appraisal recommends readiness remediation before investment or rollout appr
 
 | Phase | Milestones | Scope |
 | --- | --- | --- |
-| A | M1–M4 | Enterprise foundation, assessment, architecture and synthetic data |
-| B | M5–M8 | Microsoft 365 administration, identity, endpoints and security |
-| C | M9–M11 | Copilot readiness, productivity and declarative knowledge agent |
-| D | M12–M15 | Operations concierge, workflows, Dynamics 365 and Salesforce |
-| E | M16–M18 | MCP, REST, A2A and specialist intelligence |
-| F | M19–M24 | Governance, evaluation, ALM, operations, value and final assurance |
+| A | M1, M2, M3, M4 | Enterprise foundation, assessment, architecture and synthetic data |
+| B | M5, M6, M7, M8 | Microsoft 365 administration, identity, endpoints and security |
+| C | M9, M10, M11 | Copilot readiness, productivity and declarative knowledge agent |
+| D | M12, M13, M14, M15 | Operations concierge, workflows, Dynamics 365 and Salesforce |
+| E | M16, M17, M18 | MCP, REST, A2A and specialist intelligence |
+| F | M19, M20, M21, M22, M23, M24 | Governance, evaluation, ALM, operations, value and final assurance |
 
 All 24 local milestones are complete. The [milestone inventory](docs/portfolio/milestone-inventory.md) contains individual implementation records.
 
