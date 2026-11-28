@@ -12,7 +12,8 @@
 | Type | Description |
 | --- | --- |
 | Actual execution evidence | JSON from latest local module run with `passed: true` where applicable |
-| Historical execution evidence | Committed output snapshots in `*/output/` |
+| Historical execution evidence | Committed output snapshots in `*/output/` (including M24 `portfolio_assurance/output/*.json`) |
+| Curated portfolio catalogue snapshots | Three tracked M24 JSON files only; see [curated-evidence-snapshots.md](curated-evidence-snapshots.md) |
 | Deterministic scenario evidence | Scenario scripts with fixed synthetic inputs |
 | Native platform reference | ADRs and `reference/*.json` without live execution |
 | Proposed future capability | Charter/roadmap items marked planned |

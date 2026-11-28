@@ -36,12 +36,27 @@ Inspect repository root `LICENSE` if present. **Do not** silently impose a new o
 
 ---
 
+## Pre-publication security
+
+| Check | Status |
+| --- | --- |
+| Gitleaks baseline classified (17 findings) | Yes — [publication-security-audit.md](publication-security-audit.md) |
+| Historical fingerprint exceptions only | Yes — root `.gitleaksignore` (17 verified entries) |
+| Active CI signing material ephemeral | Yes — `scripts/provision_ephemeral_delegation_signing_key.py` |
+| Predictable signing literals in active workflow/tests | Removed (historical commits unchanged) |
+| M24 portfolio output tracking policy | Yes — [curated-evidence-snapshots.md](curated-evidence-snapshots.md) |
+| Personal email in Git history | **Exposed** — rewrite not performed |
+| Dependency vulnerability scan | **Limited** — not claimed as green |
+
+---
+
 ## Safe publication practices
 
-1. Run [publication-readiness](publication-readiness.md) checklist before external sharing.
+1. Run this checklist and [publication-security-audit.md](publication-security-audit.md) before external sharing.
 2. Scrub logs for fixture tokens if capturing terminal output.
 3. Use [claims-to-evidence-matrix.md](claims-to-evidence-matrix.md) for any numeric slide.
 4. Prefer linking to this repository over exporting unversioned PDFs alone.
+5. Re-run Gitleaks 8.30.x after any change; do not extend `.gitleaksignore` without classification.
 
 ---
 

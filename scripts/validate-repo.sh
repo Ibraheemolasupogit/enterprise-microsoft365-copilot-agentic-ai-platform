@@ -223,6 +223,9 @@ done
 if [[ "${NOVA_VALIDATE_SKIP_UNITTEST:-0}" == "1" ]]; then
   info "Skipping unittest (NOVA_VALIDATE_SKIP_UNITTEST=1)"
 else
+  if [[ -z "${NOVA_A2A_DELEGATION_SIGNING_KEY:-}" ]]; then
+    export NOVA_A2A_DELEGATION_SIGNING_KEY="SYNTHETIC-EPHEMERAL-$(python3 -c 'import secrets; print(secrets.token_hex(32))')"
+  fi
   if python3 -m unittest discover -s tests -q; then
     export NOVA_DELIVERY_REGRESSION_VERIFIED=1
     pass "Full unit regression passed"
@@ -1040,11 +1043,36 @@ else
   fail "M24 check failed (run PYTHONPATH=. python3 -m portfolio_assurance)"
 fi
 
-if git ls-files --error-unmatch portfolio_assurance/output/*.json >/dev/null 2>&1; then
-  fail "Generated portfolio_assurance output JSON must not be tracked in Git"
-else
-  pass "portfolio_assurance/output JSON not tracked"
-fi
+# Curated M24 portfolio evidence snapshots (aligned with M19/M21 committed */output/ JSON).
+PORTFOLIO_CURATED_OUTPUTS=(
+  "portfolio_assurance/output/claims_to_evidence_matrix.json"
+  "portfolio_assurance/output/evidence_catalogue.json"
+  "portfolio_assurance/output/portfolio_assurance_gate.json"
+)
+
+for f in "${PORTFOLIO_CURATED_OUTPUTS[@]}"; do
+  if [[ ! -f "$f" ]]; then
+    fail "Missing curated portfolio evidence snapshot: $f"
+  elif ! git ls-files --error-unmatch "$f" >/dev/null 2>&1; then
+    fail "Curated portfolio evidence must be tracked in Git: $f"
+  else
+    pass "Curated portfolio evidence tracked: $f"
+  fi
+done
+
+while IFS= read -r tracked_json; do
+  [[ -z "$tracked_json" ]] && continue
+  allowed=0
+  for f in "${PORTFOLIO_CURATED_OUTPUTS[@]}"; do
+    if [[ "$tracked_json" == "$f" ]]; then
+      allowed=1
+      break
+    fi
+  done
+  if [[ "$allowed" -eq 0 ]]; then
+    fail "Unexpected tracked portfolio_assurance output JSON: $tracked_json"
+  fi
+done < <(git ls-files 'portfolio_assurance/output/*.json' 2>/dev/null || true)
 
 # ---------------------------------------------------------------------------
 # 19. AGENTS.md milestone discipline markers

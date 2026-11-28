@@ -4,8 +4,8 @@
 
 ## Runtime material
 
-- **Delegation HMAC key:** environment variable `NOVA_A2A_DELEGATION_SIGNING_KEY` (synthetic; never commit).
-- **Initialization:** tests and Scenario F set ephemeral keys; production would use Entra workload identity / managed HSM (planned).
+- **Delegation HMAC key:** environment variable `NOVA_A2A_DELEGATION_SIGNING_KEY` (synthetic; never commit predictable literals).
+- **Initialization:** tests and Scenario F set ephemeral keys; GitHub Actions jobs use `scripts/provision_ephemeral_delegation_signing_key.py` once per job; production would use Entra workload identity / managed HSM (planned).
 - **Rotation:** restart processes with new key; replay stores are local SQLite under `multi_agent/runtime/` (gitignored).
 
 ## Assertion claims (delegation)

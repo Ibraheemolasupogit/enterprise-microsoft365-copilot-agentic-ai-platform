@@ -1,0 +1,35 @@
+# Verified historical fingerprints only — see docs/portfolio/publication-security-audit.md
+# Do not append unreviewed findings. generic-api-key rule remains enabled.
+
+23fcd77fefc625447c80f47b2c11a6c6d3e385ba:enterprise_operations/output/incident_recovery_evidence.json:generic-api-key:76
+23fcd77fefc625447c80f47b2c11a6c6d3e385ba:enterprise_operations/output/incident_recovery_evidence.json:generic-api-key:149
+23fcd77fefc625447c80f47b2c11a6c6d3e385ba:enterprise_operations/recovery.py:generic-api-key:51
+23fcd77fefc625447c80f47b2c11a6c6d3e385ba:enterprise_operations/recovery.py:generic-api-key:209
+23fcd77fefc625447c80f47b2c11a6c6d3e385ba:enterprise_operations/output/service_health_dashboard.json:generic-api-key:181
+23fcd77fefc625447c80f47b2c11a6c6d3e385ba:enterprise_operations/output/service_health_dashboard.json:generic-api-key:221
+4af2cba3cc4c168c5231f22874c4fce89c2311b3:.github/workflows/ci.yml:generic-api-key:83
+4af2cba3cc4c168c5231f22874c4fce89c2311b3:platform_alm/output/release_manifest.json:generic-api-key:5
+4af2cba3cc4c168c5231f22874c4fce89c2311b3:platform_alm/output/release_manifest.json:generic-api-key:45
+4af2cba3cc4c168c5231f22874c4fce89c2311b3:platform_alm/output/delivery_gate_results.json:generic-api-key:115
+4af2cba3cc4c168c5231f22874c4fce89c2311b3:platform_alm/output/delivery_gate_results.json:generic-api-key:155
+4af2cba3cc4c168c5231f22874c4fce89c2311b3:tests/test_m21_regression_order.py:generic-api-key:16
+47fb535e0950828d8f5779dfa0bb79f48f85266d:.github/workflows/ci.yml:generic-api-key:89
+edde7846d47491b8b911a8f749919edb9a4bc52f:.github/workflows/ci.yml:generic-api-key:81
+1d05c321bbc5805d5a8822d85b7b6753e545b5a2:multi_agent/agents/specialist_executor.py:generic-api-key:153
+027a9892d276d3d03de6611d7f5ddffb339a2351:integration/output/scenario_g_mcp_integration.json:generic-api-key:39
+027a9892d276d3d03de6611d7f5ddffb339a2351:integration/scenario_g.py:generic-api-key:23
+
+# Verified working-tree fingerprints (Gitleaks --no-git; no commit prefix). See publication-security-audit.md.
+enterprise_operations/output/incident_recovery_evidence.json:generic-api-key:76
+enterprise_operations/output/incident_recovery_evidence.json:generic-api-key:149
+enterprise_operations/recovery.py:generic-api-key:51
+enterprise_operations/recovery.py:generic-api-key:209
+enterprise_operations/output/service_health_dashboard.json:generic-api-key:179
+enterprise_operations/output/service_health_dashboard.json:generic-api-key:219
+platform_alm/output/release_manifest.json:generic-api-key:5
+platform_alm/output/release_manifest.json:generic-api-key:45
+platform_alm/output/delivery_gate_results.json:generic-api-key:113
+platform_alm/output/delivery_gate_results.json:generic-api-key:153
+multi_agent/agents/specialist_executor.py:generic-api-key:153
+integration/output/scenario_g_mcp_integration.json:generic-api-key:39
+integration/scenario_g.py:generic-api-key:23

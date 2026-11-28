@@ -52,10 +52,12 @@ jobs:
       - name: Python syntax and compilation
         run: python3 -m compileall -q .
 
+      - name: Provision ephemeral delegation signing material
+        run: python3 scripts/provision_ephemeral_delegation_signing_key.py --write-github-env
+
       - name: Full unittest regression
         env:
           PYTHONPATH: ${{ github.workspace }}
-          NOVA_A2A_DELEGATION_SIGNING_KEY: SYNTHETIC-CI-SIGNING-KEY
         run: python3 -m unittest discover -s tests -q
 
   delivery-gates:
@@ -77,10 +79,12 @@ jobs:
           pip install -r integration/requirements-mcp.txt
           pip install -r multi_agent/requirements-a2a.txt
 
+      - name: Provision ephemeral delegation signing material
+        run: python3 scripts/provision_ephemeral_delegation_signing_key.py --write-github-env
+
       - name: M19 local security assurance gate
         env:
           PYTHONPATH: ${{ github.workspace }}
-          NOVA_A2A_DELEGATION_SIGNING_KEY: SYNTHETIC-CI-M19-SIGNING-KEY
         run: PYTHONPATH=. python3 -m security_assurance
 
       - name: M20 strict agent evaluation gate

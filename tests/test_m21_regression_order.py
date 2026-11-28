@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import secrets
 import subprocess
 import sys
 import unittest
@@ -13,7 +14,12 @@ PYTHON = sys.executable
 
 class M21RegressionOrderTests(unittest.TestCase):
     def test_focused_suite_after_security_assurance(self) -> None:
-        env = {**dict(__import__("os").environ), "PYTHONPATH": str(REPO), "NOVA_A2A_DELEGATION_SIGNING_KEY": "SYNTHETIC-M21-ORDER"}
+        signing_key = f"SYNTHETIC-EPHEMERAL-{secrets.token_hex(16)}"
+        env = {
+            **dict(__import__("os").environ),
+            "PYTHONPATH": str(REPO),
+            "NOVA_A2A_DELEGATION_SIGNING_KEY": signing_key,
+        }
         sec = subprocess.run([PYTHON, "-m", "security_assurance"], cwd=REPO, env=env, capture_output=True, text=True)
         self.assertEqual(sec.returncode, 0, sec.stderr)
         focused = subprocess.run(
