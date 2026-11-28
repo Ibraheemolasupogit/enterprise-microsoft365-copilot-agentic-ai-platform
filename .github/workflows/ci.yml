@@ -43,6 +43,9 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
+          cache-dependency-path: |
+            integration/requirements-mcp.txt
+            multi_agent/requirements-a2a.txt
 
       - name: Install Python dependencies
         run: |
@@ -73,6 +76,9 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
+          cache-dependency-path: |
+            integration/requirements-mcp.txt
+            multi_agent/requirements-a2a.txt
 
       - name: Install Python dependencies
         run: |
