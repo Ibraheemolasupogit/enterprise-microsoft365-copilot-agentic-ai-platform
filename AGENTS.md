@@ -58,8 +58,10 @@ Build a coherent **Enterprise Microsoft 365, Copilot & Agentic AI Transformation
 
 ## Milestone context (current)
 
-**Current milestone:** M24 — Final Enterprise Case Study and Portfolio Evidence (complete)
-**Next milestone:** None — programme implementation complete; commit and publication require explicit authorisation
+**Current milestone:** M25 — Azure Deployment Readiness and Preflight (complete — assessment only)
+**Next milestone:** M26 — Cloud Infrastructure and Secure Delivery
+
+The original **M1–M24** programme completion point (portfolio assurance at M24) is preserved. M25+ extends cloud lifecycle design; it does not authorise spend or native deployment without explicit human approval.
 
 When asked to continue the programme, default to the next incomplete milestone unless the user specifies otherwise. Always STOP when the requested milestone is complete unless further work is authorised.
 

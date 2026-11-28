@@ -20,7 +20,7 @@
     "revalidation_required_before_resolution": true,
     "unauthorized_resolution_denied": true
   },
-  "correlation_id": "CORR-RECOVERY-1564EFA5",
+  "correlation_id": "CORR-RECOVERY-D2F5D6B0",
   "incidents": {
     "INC-1-mcp-retry-exhaustion": {
       "classification": "retry_exhaustion",
@@ -56,7 +56,7 @@
         "count_source": "durable_operation_ledger_reconciliation_payload",
         "duplicate_effects_prevented": true,
         "duplicate_reconciliation_suppressed": true,
-        "operation_id": "EX-57E63E746D52",
+        "operation_id": "EX-D98CDDEBED0D",
         "persisted_counts": {
           "approval_consumptions": 1,
           "business_records": 1,
@@ -86,7 +86,7 @@
       "detected": true,
       "escalated": false,
       "evidence": {
-        "orchestration_id": "ORCH-464D9C7A55ED",
+        "orchestration_id": "ORCH-483B8294DA22",
         "orchestration_status": null
       },
       "incident_key": "INC-3-a2a-specialist-degradation",

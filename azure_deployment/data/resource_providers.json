@@ -1,0 +1,14 @@
+{
+  "providers_to_assess_read_only": [
+    "Microsoft.App",
+    "Microsoft.ContainerRegistry",
+    "Microsoft.ManagedIdentity",
+    "Microsoft.KeyVault",
+    "Microsoft.OperationalInsights",
+    "Microsoft.Insights",
+    "Microsoft.Authorization",
+    "Microsoft.Resources",
+    "Microsoft.Consumption"
+  ],
+  "registration_policy_m25": "observe_only_never_register"
+}

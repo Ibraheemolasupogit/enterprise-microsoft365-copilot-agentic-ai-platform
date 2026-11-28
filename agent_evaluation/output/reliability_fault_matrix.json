@@ -57,7 +57,7 @@
       "business_records_created": 1,
       "count_source": "durable_operation_ledger_reconciliation_payload",
       "duplicate_reconciliation_suppressed": true,
-      "operation_id": "EX-D35DCAD16742",
+      "operation_id": "EX-9945E077DA18",
       "passed": true,
       "persisted_counts": {
         "approval_consumptions": 1,

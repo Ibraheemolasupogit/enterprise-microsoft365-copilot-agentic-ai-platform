@@ -1,0 +1,20 @@
+{
+  "milestone": "M25",
+  "organisation": "NOVA Healthcare Services (fictional)",
+  "synthetic_data_only": true,
+  "preferred_region": "uksouth",
+  "preferred_region_label": "UK South",
+  "budget_target_gbp": 5.0,
+  "budget_is_soft_ceiling_not_enforced": true,
+  "dedicated_resource_group_pattern": "rg-nova-m28-portfolio-{environment}",
+  "naming_prefix": "nova-m28",
+  "container_apps": {
+    "workload_profile": "Consumption",
+    "min_replicas": 0,
+    "max_replicas": 1,
+    "ingress_external_https_required": true
+  },
+  "cloud_provisioning_authorised": false,
+  "native_production_deployment_authorised": false,
+  "m24_programme_complete_local_only": true
+}

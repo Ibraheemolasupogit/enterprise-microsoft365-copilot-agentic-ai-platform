@@ -3,39 +3,39 @@
   "measurements": [
     {
       "environment": "local_deterministic_python",
-      "max_ms": 0.6289579905569553,
-      "median_ms": 0.4908749833703041,
+      "max_ms": 0.7291249930858612,
+      "median_ms": 0.4677500110119581,
       "name": "knowledge_retrieval_latency",
       "observations": 5,
-      "p95_ms": 0.6289579905569553,
+      "p95_ms": 0.7291249930858612,
       "production_sla_claimed": false
     },
     {
       "environment": "local_deterministic_python",
-      "max_ms": 0.7019170152489096,
-      "median_ms": 0.4996670177206397,
+      "max_ms": 0.7276250107679516,
+      "median_ms": 0.639208999928087,
       "name": "in_process_mcp_facade_latency",
       "observations": 5,
-      "p95_ms": 0.7019170152489096,
+      "p95_ms": 0.7276250107679516,
       "production_sla_claimed": false
     },
     {
       "environment": "local_deterministic_python",
-      "max_ms": 3.070582984946668,
-      "median_ms": 2.6664999895729125,
+      "max_ms": 2.9440000071190298,
+      "median_ms": 2.543915994465351,
       "name": "analytical_query_latency",
       "observations": 5,
-      "p95_ms": 3.070582984946668,
+      "p95_ms": 2.9440000071190298,
       "production_sla_claimed": false
     },
     {
       "environment": "local_mcp_stdio_subprocess",
-      "max_ms": 495.31445899629034,
+      "max_ms": 577.3577080108225,
       "measurement_boundary": "Client subprocess via stdio MCP protocol",
-      "median_ms": 318.66266700671986,
+      "median_ms": 342.49412501230836,
       "name": "mcp_stdio_transport_latency",
       "observations": 3,
-      "p95_ms": 495.31445899629034,
+      "p95_ms": 577.3577080108225,
       "production_sla_claimed": false
     }
   ],

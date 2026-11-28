@@ -1,0 +1,72 @@
+{
+  "azure_controls_required_before_m27": [
+    "least_privilege Azure RBAC on dedicated resource group",
+    "GitHub Actions OIDC federated credential for deployment identity",
+    "user-assigned managed identity for runtime secret access",
+    "Azure Key Vault for signing keys and synthetic fixture rotation",
+    "HTTPS ingress on Container Apps with minimum TLS 1.2",
+    "Entra application authentication replacing fixture tokens for external users",
+    "request validation and rate limiting at ingress or application layer",
+    "Container image vulnerability scanning in ACR",
+    "log redaction for correlation identifiers and synthetic employee IDs"
+  ],
+  "controls": {
+    "container_hardening": "planned_m26",
+    "delegation_assertion_integrity": "key_vault_backed_planned",
+    "dependency_vulnerability_management": "pip_audit_in_ci",
+    "entra_application_authentication": "planned_m26",
+    "github_oidc_federation": "planned_m26",
+    "https_ingress": "planned_m27",
+    "human_approval_enforcement": "preserved_from_m19",
+    "internal_service_communication": "in_container_localhost",
+    "key_vault_secret_management": "planned_m26",
+    "least_privilege_rbac": "planned_m26",
+    "managed_identity_resource_access": "planned_m26",
+    "separate_deployment_runtime_identities": "planned_m26",
+    "synthetic_data_isolation": "no_real_patient_data"
+  },
+  "design_only_m25": true,
+  "live_authentication_implemented": false,
+  "live_identities_provisioned": false,
+  "local_simulations_not_native_azure": [
+    "fixture Bearer authentication (M16/M18)",
+    "simulated Entra Conditional Access (M6)",
+    "local human approval service without native Power Automate",
+    "loopback-only A2A without mTLS",
+    "SQLite RBAC without native Purview labels"
+  ],
+  "milestone": "M25",
+  "synthetic": true,
+  "threats": [
+    {
+      "id": "T-CD-01",
+      "impact": "high",
+      "mitigation": "Block M27 ingress until Entra JWT validation; keep fixture auth disabled externally",
+      "threat": "Public exposure of fixture-authenticated REST API"
+    },
+    {
+      "id": "T-CD-02",
+      "impact": "medium",
+      "mitigation": "maxReplicas=1; read-only demo path; optional Azure Files exclusive lease",
+      "threat": "SQLite data corruption under multiple replicas"
+    },
+    {
+      "id": "T-CD-03",
+      "impact": "high",
+      "mitigation": "Scoped RG contributor; separate runtime MI; no subscription-wide delete rights",
+      "threat": "Over-privileged deployment service principal"
+    },
+    {
+      "id": "T-CD-04",
+      "impact": "high",
+      "mitigation": "Key Vault references; Gitleaks in CI; redaction filters",
+      "threat": "Secret leakage via logs or CI artefacts"
+    },
+    {
+      "id": "T-CD-05",
+      "impact": "medium",
+      "mitigation": "M28 verification script; soft-deleted Key Vault purge checklist",
+      "threat": "Residual billable resources after teardown"
+    }
+  ]
+}

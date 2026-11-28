@@ -1,6 +1,6 @@
 # Evidence Register
 
-**Last updated:** 2026-11-28 (M24)
+**Last updated:** 2026-11-28 (M25)
 **Rule:** Only record evidence that actually exists. Do not invent results.
 
 ---
@@ -10,7 +10,7 @@
 | Field | Description |
 | --- | --- |
 | Evidence ID | Unique ID (`EV-YYYYMMDD-##`) |
-| Milestone | M1–M24 |
+| Milestone | M1–M25 |
 | Claim | What assertion the evidence supports |
 | Type | doc review · script output · test report · screenshot · config export · other |
 | Location | Path or link inside repo |
@@ -121,6 +121,10 @@
 | EV-20261128-01 | M24 | Final portfolio assurance gate | script output | `portfolio_assurance/output/portfolio_assurance_gate.json` | Local gate outcome with failure reasons | Does not authorise native deployment or publication |
 | EV-20261128-02 | M24 | Machine-readable evidence catalogue | script output | `portfolio_assurance/output/evidence_catalogue.json` | Capability-to-evidence index | File presence ≠ live integration proof |
 | EV-20261128-03 | M24 | Claims-to-evidence matrix | script output | `portfolio_assurance/output/claims_to_evidence_matrix.json` | Quantitative README/executive claims traced | Estimates remain estimates |
+| EV-20261128-M25-01 | M25 | Deployment preflight gate (fail-closed authorisation) | script output | `azure_deployment/output/deployment_preflight_gate.json` | Local M25 assessment gate; cloud provisioning **false** | Does not prove live Azure preflight when CLI/auth blocked |
+| EV-20261128-M25-02 | M25 | Sanitised subscription preflight evidence | script output | `azure_deployment/output/sanitised_preflight_evidence.json` | Read-only collector; identifiers sanitised | Offline when `az` unavailable |
+| EV-20261128-M25-03 | M25 | M25 unit and authorisation tests | test report | `tests/test_m25_preflight.py`, `tests/test_m25_completion_audit.py` | Preflight read-only and authorisation checks | No cloud resources touched |
+| EV-20261128-M25-04 | M25 | Live Azure CLI read-only preflight | script output | `azure_deployment/output/sanitised_preflight_evidence.json` | CLI **2.93.0**; subscription **Enabled**; UK South Container Apps in provider metadata | Does not authorise provisioning; identifiers sanitised |
 
 ---
 

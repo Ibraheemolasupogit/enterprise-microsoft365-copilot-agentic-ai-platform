@@ -1,0 +1,196 @@
+{
+  "fabricated_screenshots_permitted": false,
+  "m27_live_experience_criteria": [
+    {
+      "criterion": "Actual Azure-hosted HTTPS application (not localhost port-forward only)",
+      "id": "V-LIVE-01",
+      "required": true
+    },
+    {
+      "criterion": "Authenticated interactive agent interface rendered from cloud endpoint",
+      "id": "V-LIVE-02",
+      "required": true
+    },
+    {
+      "criterion": "Genuine user\u2013agent interactions recorded with correlation identifiers",
+      "id": "V-LIVE-03",
+      "required": true
+    },
+    {
+      "criterion": "Actual MCP tool execution against in-container stdio server",
+      "id": "V-LIVE-04",
+      "required": true
+    },
+    {
+      "criterion": "Actual A2A specialist delegation within container boundary",
+      "id": "V-LIVE-05",
+      "required": true
+    },
+    {
+      "criterion": "Human approval and governed business workflow enforced on mutation",
+      "id": "V-LIVE-06",
+      "required": true
+    },
+    {
+      "criterion": "Operational and executive dashboards served from deployed revision",
+      "id": "V-LIVE-07",
+      "required": true
+    }
+  ],
+  "m28_evidence_criteria": [
+    {
+      "criterion": "Azure Monitor telemetry queries return sanitised results from live deployment",
+      "id": "V-EV-01",
+      "required": true
+    },
+    {
+      "criterion": "Failure handling and rollback evidence (revision change or health degradation drill)",
+      "id": "V-EV-02",
+      "required": true
+    },
+    {
+      "criterion": "Genuine screenshots captured from deployed HTTPS URL (no fabricated UI)",
+      "id": "V-EV-03",
+      "required": true
+    },
+    {
+      "criterion": "Sanitised deployment logs and execution results stored in repository evidence paths",
+      "id": "V-EV-04",
+      "required": true
+    },
+    {
+      "criterion": "Verified infrastructure teardown with deletion confirmation",
+      "id": "V-EV-05",
+      "required": true
+    },
+    {
+      "criterion": "Actual cost reconciliation when billing data becomes available",
+      "id": "V-EV-06",
+      "required": true
+    }
+  ],
+  "milestone": "M25",
+  "model_interaction_budget_assessment": {
+    "deterministic_cloud_execution": {
+      "description": "Run existing fixture/synthetic agent orchestration in Azure without calling a paid LLM",
+      "evidence_class": "live_infrastructure_deterministic_agents",
+      "feasible_within_gbp_5_one_hour": true
+    },
+    "genuine_model_backed_interaction": {
+      "authorised_m25": false,
+      "classification": "optional_not_currently_authorised",
+      "description": "At least one inference call to Azure OpenAI, Foundry or equivalent metered model API",
+      "evidence_class": "requires_explicit_authorisation_and_measured_inference",
+      "low_volume_feasibility_assessment": {
+        "conclusion": "Low-token inference may fit within the NOVA incremental envelope alongside minimal Container Apps runtime, but metered cost is unknown until model SKU, region availability and quota are confirmed at authorisation time. Metered inference is not required to pass M27 deterministic demonstrations.",
+        "does_not_automatically_exceed_budget": true,
+        "feasibility_within_gbp_5_one_hour": "indeterminate_until_authorised",
+        "official_references": [
+          "https://azure.microsoft.com/en-gb/pricing/details/cognitive-services/openai-service/",
+          "https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/manage-costs"
+        ],
+        "pricing_basis": "documented_pay_per_token_models_if_authorised"
+      },
+      "optional_m27_enhancement": true
+    },
+    "honesty_rule": "Do not claim model-backed interaction unless measured inference charges or API logs exist"
+  },
+  "optional_enhancements": [
+    {
+      "criterion": "Private ingress with VNET integration",
+      "id": "V-OPT-01",
+      "required": false
+    },
+    {
+      "criterion": "Azure Front Door or WAF",
+      "id": "V-OPT-02",
+      "required": false
+    },
+    {
+      "criterion": "Multi-replica horizontal scale test",
+      "id": "V-OPT-03",
+      "required": false
+    },
+    {
+      "criterion": "Single genuine model-backed agent turn (only if separately authorised)",
+      "id": "V-OPT-04",
+      "required": false
+    }
+  ],
+  "required_criteria": [
+    {
+      "criterion": "Infrastructure provisioned in dedicated resource group",
+      "id": "V-01",
+      "required": true
+    },
+    {
+      "criterion": "Container image built and pushed to ACR with recorded digest",
+      "id": "V-02",
+      "required": true
+    },
+    {
+      "criterion": "Container App revision healthy and reachable via HTTPS",
+      "id": "V-03",
+      "required": true
+    },
+    {
+      "criterion": "Authenticated application access succeeds with Entra test user",
+      "id": "V-04",
+      "required": true
+    },
+    {
+      "criterion": "Unauthenticated or invalid token requests rejected",
+      "id": "V-05",
+      "required": true
+    },
+    {
+      "criterion": "Governed agent workflow with human approval enforced",
+      "id": "V-06",
+      "required": true
+    },
+    {
+      "criterion": "MCP stdio and A2A interaction within single container boundary",
+      "id": "V-07",
+      "required": true
+    },
+    {
+      "criterion": "Idempotent business operation demonstrated",
+      "id": "V-08",
+      "required": true
+    },
+    {
+      "criterion": "Application telemetry emitted to Azure Monitor / Log Analytics",
+      "id": "V-09",
+      "required": true
+    },
+    {
+      "criterion": "Controlled failure handling visible in health/ready endpoints",
+      "id": "V-10",
+      "required": true
+    },
+    {
+      "criterion": "Revision rollback validated where Container Apps supports it",
+      "id": "V-11",
+      "required": true
+    },
+    {
+      "criterion": "Sanitised deployment evidence captured before teardown",
+      "id": "V-12",
+      "required": true
+    }
+  ],
+  "rollback": {
+    "not_claimed_executed": true,
+    "prerequisites": [
+      "prior_revision_healthy",
+      "image_digest_pinned_in_manifest"
+    ],
+    "strategy": "activate_previous_container_app_revision"
+  },
+  "simulated_cloud_evidence_permitted": false,
+  "target_assurance_milestone": "M28",
+  "target_validation_milestone": "M27",
+  "tests_executed_m25": false,
+  "tests_executed_m27": false,
+  "tests_executed_m28": false
+}

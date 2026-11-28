@@ -49,7 +49,7 @@
     "production_deployment_authorized": false,
     "release_ready_local": true
   },
-  "generated_at_utc": "2026-11-28T17:18:27.920135+00:00",
+  "generated_at_utc": "2026-11-28T23:22:22.818008+00:00",
   "milestone": "M22",
   "missing_data_policy": "null and unavailable fields rendered explicitly",
   "reliability_operations": {
@@ -71,21 +71,23 @@
             "label": "Repository and software integrity",
             "passed": true,
             "regression_ok": true,
-            "regression_verification_method": "unittest_exit_0",
+            "regression_verification_method": "env_NOVA_DELIVERY_REGRESSION_VERIFIED",
             "structure_ok": true
           },
           "B_local_security_assurance": {
-            "exit_code": 0,
+            "evidence_missing": false,
+            "evidence_path": "security_assurance/output/local_security_readiness_assessment.json",
             "label": "Local security assurance (M19)",
             "passed": true,
-            "verification_method": "subprocess_security_assurance"
+            "verification_method": "evidence_json"
           },
           "C_local_agent_evaluation": {
-            "exit_code": 0,
+            "evidence_missing": false,
+            "evidence_path": "agent_evaluation/output/evaluation_readiness_gate.json",
             "label": "Local agent evaluation (M20 strict)",
             "passed": true,
             "report_only_used": false,
-            "verification_method": "subprocess_agent_evaluation_strict"
+            "verification_method": "evidence_json"
           },
           "D_release_artefact_integrity": {
             "environment_contracts": {
@@ -219,7 +221,7 @@
             "integration/rest/openapi.yaml": "1b372f7e26dd66a8551bc0badf76ec029e35ee6299af9291fb20d602bcb4a29d",
             "security_assurance/data/control_catalogue.json": "969304deb63e33672048611f366e81916fa96062c2c431e4455a6dbc7c433345"
           },
-          "source_commit": "a8def15555f8baaf7a1d94bd0fd4c45b22e6ff19",
+          "source_commit": "39390e6d5c2cc655948d417efa889069efd6eb93",
           "synthetic": true,
           "working_tree_dirty": true
         }

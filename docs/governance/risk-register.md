@@ -1,6 +1,6 @@
 # Initial Risk Register
 
-**Last updated:** 2026-11-27
+**Last updated:** 2026-11-28
 **Status:** implemented (register); risk treatments largely design-only
 **Scoring:** Impact × Likelihood on a 1–5 scale; Score = Impact × Likelihood
 
@@ -50,6 +50,9 @@
 | R-31 | Local operational observability mistaken for native Microsoft 365 or Azure Monitor production operating capability | 4 | 3 | 12 | Medium | ADR-032; `native_monitoring_deployed: false`; separate M22 operational readiness vs Copilot rollout; reference-only native mapping | P-SEC-01 | Open |
 | R-32 | M23 forecast ROI, TCO or adoption metrics mistaken for realised financial returns or live Copilot rollout approval | 4 | 3 | 12 | Medium | ADR-033; `realised_roi`/`realised_roai` null; pilot and rollout authorization false; pricing unverified unless cited; separate M2 gate | P-ARC-01 | Open |
 | R-33 | Final portfolio consolidation mistaken for native production readiness, accredited NHS operation or authorised public publication | 5 | 3 | 15 | High | ADR-034; M24 gate; claims-to-evidence matrix; publication-readiness assessment; explicit native deployment denial | P-ARC-01 | Open |
+| R-34 | M25 Azure readiness assessment mistaken for live deployment or approved cloud spend | 5 | 3 | 15 | High | ADR-035; M25 gate; `cloud_provisioning_authorised: false`; sanitised preflight evidence; FinOps and teardown plans | P-ADM-01 | Open |
+| R-35 | Fixture-authenticated APIs exposed publicly during M27 | 5 | 2 | 10 | Medium | Entra authentication in M26; ingress hardening; rate limits; no public MCP HTTP | P-SEC-01 | Open |
+| R-36 | Residual Azure charges after incomplete M28 teardown | 4 | 3 | 12 | Medium | M28 verification checklist; ACR and Log Analytics residual checks; budget alerts not treated as caps | P-ADM-01 | Open |
 
 ---
 

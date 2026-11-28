@@ -1,0 +1,982 @@
+{
+  "acceptance_criteria": {
+    "azure_authentication_verified": true,
+    "azure_cli_available": true,
+    "cloud_provisioning_readiness": false,
+    "cost_assessment_complete": true,
+    "deployment_permission_read_list_evidence": true,
+    "deployment_permission_write_evidence": false,
+    "deployment_security_requirements_identified": true,
+    "human_provisioning_authorisation": false,
+    "live_subscription_verification": true,
+    "local_architectural_assessment_complete": true,
+    "m25_assessment_completion": true,
+    "native_production_deployment_authorisation": false,
+    "regional_deployment_feasibility_established": true,
+    "regional_quota_and_capacity_verification": true,
+    "regional_service_availability": true,
+    "required_provider_status_established": true,
+    "subscription_access_verified": true,
+    "teardown_design_complete": true
+  },
+  "artefacts": {
+    "cloud_security_model": {
+      "azure_controls_required_before_m27": [
+        "least_privilege Azure RBAC on dedicated resource group",
+        "GitHub Actions OIDC federated credential for deployment identity",
+        "user-assigned managed identity for runtime secret access",
+        "Azure Key Vault for signing keys and synthetic fixture rotation",
+        "HTTPS ingress on Container Apps with minimum TLS 1.2",
+        "Entra application authentication replacing fixture tokens for external users",
+        "request validation and rate limiting at ingress or application layer",
+        "Container image vulnerability scanning in ACR",
+        "log redaction for correlation identifiers and synthetic employee IDs"
+      ],
+      "controls": {
+        "container_hardening": "planned_m26",
+        "delegation_assertion_integrity": "key_vault_backed_planned",
+        "dependency_vulnerability_management": "pip_audit_in_ci",
+        "entra_application_authentication": "planned_m26",
+        "github_oidc_federation": "planned_m26",
+        "https_ingress": "planned_m27",
+        "human_approval_enforcement": "preserved_from_m19",
+        "internal_service_communication": "in_container_localhost",
+        "key_vault_secret_management": "planned_m26",
+        "least_privilege_rbac": "planned_m26",
+        "managed_identity_resource_access": "planned_m26",
+        "separate_deployment_runtime_identities": "planned_m26",
+        "synthetic_data_isolation": "no_real_patient_data"
+      },
+      "design_only_m25": true,
+      "live_authentication_implemented": false,
+      "live_identities_provisioned": false,
+      "local_simulations_not_native_azure": [
+        "fixture Bearer authentication (M16/M18)",
+        "simulated Entra Conditional Access (M6)",
+        "local human approval service without native Power Automate",
+        "loopback-only A2A without mTLS",
+        "SQLite RBAC without native Purview labels"
+      ],
+      "milestone": "M25",
+      "synthetic": true,
+      "threats": [
+        {
+          "id": "T-CD-01",
+          "impact": "high",
+          "mitigation": "Block M27 ingress until Entra JWT validation; keep fixture auth disabled externally",
+          "threat": "Public exposure of fixture-authenticated REST API"
+        },
+        {
+          "id": "T-CD-02",
+          "impact": "medium",
+          "mitigation": "maxReplicas=1; read-only demo path; optional Azure Files exclusive lease",
+          "threat": "SQLite data corruption under multiple replicas"
+        },
+        {
+          "id": "T-CD-03",
+          "impact": "high",
+          "mitigation": "Scoped RG contributor; separate runtime MI; no subscription-wide delete rights",
+          "threat": "Over-privileged deployment service principal"
+        },
+        {
+          "id": "T-CD-04",
+          "impact": "high",
+          "mitigation": "Key Vault references; Gitleaks in CI; redaction filters",
+          "threat": "Secret leakage via logs or CI artefacts"
+        },
+        {
+          "id": "T-CD-05",
+          "impact": "medium",
+          "mitigation": "M28 verification script; soft-deleted Key Vault purge checklist",
+          "threat": "Residual billable resources after teardown"
+        }
+      ]
+    },
+    "cost_finops_assessment": {
+      "budget_alert_is_not_hard_cap": true,
+      "budget_creation_authorised_m25": false,
+      "budget_target_gbp": 5.0,
+      "currency": "GBP",
+      "fits_budget_guidance": {
+        "deterministic_agents_on_azure_within_target": true,
+        "model_backed_inference_authorised_m25": false,
+        "model_backed_low_volume_within_target": "indeterminate_until_authorised",
+        "one_hour_likely_within_target": true,
+        "smaller_footprint_if_needed": {
+          "recommendation": "Drop dedicated Log Analytics workspace in favour of Container Apps console logs only; use public tier-less demo image pull from GHCR for M27 rehearsal; defer Key Vault until OIDC secrets required",
+          "smallest_reference_footprint": "Single Container App + consumption registry Basic + ephemeral SQLite in container layer"
+        },
+        "thirty_day_likely_exceeds_target": true
+      },
+      "milestone": "M25",
+      "official_pricing_references": [
+        {
+          "claims": [
+            "Consumption plan billed per vCPU-second and GiB-second",
+            "Monthly free grants per subscription (vCPU-seconds, GiB-seconds, HTTP requests)"
+          ],
+          "retrieved_utc": "2026-11-28",
+          "source": "Microsoft Learn \u2014 Azure Container Apps billing",
+          "url": "https://learn.microsoft.com/en-us/azure/container-apps/billing"
+        },
+        {
+          "claims": [
+            "Pay-as-you-go per-second after free grant; scale-to-zero supported"
+          ],
+          "retrieved_utc": "2026-11-28",
+          "source": "Azure pricing \u2014 Container Apps (UK)",
+          "url": "https://azure.microsoft.com/en-gb/pricing/details/container-apps/"
+        },
+        {
+          "claims": [
+            "Region-specific meters for Azure Container Apps (USD list prices)"
+          ],
+          "retrieved_utc": "2026-11-28",
+          "source": "Azure Retail Prices API",
+          "url": "https://prices.azure.com/api/retail/prices"
+        }
+      ],
+      "preferred_region": "uksouth",
+      "pricing_classification": {
+        "estimated_charges": "Repository scenario totals \u2014 convert USD list prices at billing time",
+        "free_allowances": "Container Apps monthly grant (per Microsoft Learn); Log Analytics first 5 GB/month (account-dependent)",
+        "measured_charges": null,
+        "unknowns": [
+          "Actual subscription discount or CSP pricing",
+          "Image storage GB in ACR",
+          "Cross-region egress",
+          "Exact free-grant consumption on this subscription"
+        ]
+      },
+      "scenarios": {
+        "four_hours": {
+          "contributors": [
+            {
+              "charge_type": "estimated",
+              "contributor_id": "container_apps_compute",
+              "estimate_gbp_high": 0.6,
+              "estimate_gbp_low": 0.08
+            },
+            {
+              "charge_type": "estimated",
+              "contributor_id": "container_registry_basic",
+              "estimate_gbp_high": 0.32,
+              "estimate_gbp_low": 0.08
+            },
+            {
+              "charge_type": "estimated",
+              "contributor_id": "log_analytics",
+              "estimate_gbp_high": 0.2,
+              "estimate_gbp_low": 0.0
+            },
+            {
+              "charge_type": "estimated",
+              "contributor_id": "key_vault",
+              "estimate_gbp_high": 0.08,
+              "estimate_gbp_low": 0.0
+            },
+            {
+              "charge_type": "estimated",
+              "contributor_id": "storage_azure_files",
+              "estimate_gbp_high": 0.2,
+              "estimate_gbp_low": 0.04
+            },
+            {
+              "charge_type": "estimated",
+              "contributor_id": "egress",
+              "estimate_gbp_high": 0.12,
+              "estimate_gbp_low": 0.0
+            }
+          ],
+          "duration_hours": 4,
+          "total_estimate_gbp_high": 1.52,
+          "total_estimate_gbp_low": 0.2,
+          "within_budget_target_gbp": true
+        },
+        "one_hour": {
+          "contributors": [
+            {
+              "charge_type": "estimated",
+              "contributor_id": "container_apps_compute",
+              "estimate_gbp_high": 0.15,
+              "estimate_gbp_low": 0.02
+            },
+            {
+              "charge_type": "estimated",
+              "contributor_id": "container_registry_basic",
+              "estimate_gbp_high": 0.08,
+              "estimate_gbp_low": 0.02
+            },
+            {
+              "charge_type": "estimated",
+              "contributor_id": "log_analytics",
+              "estimate_gbp_high": 0.05,
+              "estimate_gbp_low": 0.0
+            },
+            {
+              "charge_type": "estimated",
+              "contributor_id": "key_vault",
+              "estimate_gbp_high": 0.02,
+              "estimate_gbp_low": 0.0
+            },
+            {
+              "charge_type": "estimated",
+              "contributor_id": "storage_azure_files",
+              "estimate_gbp_high": 0.05,
+              "estimate_gbp_low": 0.01
+            },
+            {
+              "charge_type": "estimated",
+              "contributor_id": "egress",
+              "estimate_gbp_high": 0.03,
+              "estimate_gbp_low": 0.0
+            }
+          ],
+          "duration_hours": 1,
+          "total_estimate_gbp_high": 0.38,
+          "total_estimate_gbp_low": 0.05,
+          "within_budget_target_gbp": true
+        },
+        "thirty_days_accidental": {
+          "contributors": [
+            {
+              "charge_type": "estimated",
+              "contributor_id": "container_apps_compute",
+              "estimate_gbp_high": 108.0,
+              "estimate_gbp_low": 14.4
+            },
+            {
+              "charge_type": "estimated",
+              "contributor_id": "container_registry_basic",
+              "estimate_gbp_high": 6.5,
+              "estimate_gbp_low": 4.0
+            },
+            {
+              "charge_type": "estimated",
+              "contributor_id": "log_analytics",
+              "estimate_gbp_high": 36.0,
+              "estimate_gbp_low": 0.0
+            },
+            {
+              "charge_type": "estimated",
+              "contributor_id": "key_vault",
+              "estimate_gbp_high": 14.4,
+              "estimate_gbp_low": 0.0
+            },
+            {
+              "charge_type": "estimated",
+              "contributor_id": "storage_azure_files",
+              "estimate_gbp_high": 36.0,
+              "estimate_gbp_low": 7.2
+            },
+            {
+              "charge_type": "estimated",
+              "contributor_id": "egress",
+              "estimate_gbp_high": 21.6,
+              "estimate_gbp_low": 0.0
+            }
+          ],
+          "duration_hours": 720,
+          "total_estimate_gbp_high": 222.5,
+          "total_estimate_gbp_low": 25.6,
+          "within_budget_target_gbp": false
+        },
+        "twenty_four_hours_accidental": {
+          "contributors": [
+            {
+              "charge_type": "estimated",
+              "contributor_id": "container_apps_compute",
+              "estimate_gbp_high": 3.6,
+              "estimate_gbp_low": 0.48
+            },
+            {
+              "charge_type": "estimated",
+              "contributor_id": "container_registry_basic",
+              "estimate_gbp_high": 1.92,
+              "estimate_gbp_low": 0.48
+            },
+            {
+              "charge_type": "estimated",
+              "contributor_id": "log_analytics",
+              "estimate_gbp_high": 1.2,
+              "estimate_gbp_low": 0.0
+            },
+            {
+              "charge_type": "estimated",
+              "contributor_id": "key_vault",
+              "estimate_gbp_high": 0.48,
+              "estimate_gbp_low": 0.0
+            },
+            {
+              "charge_type": "estimated",
+              "contributor_id": "storage_azure_files",
+              "estimate_gbp_high": 1.2,
+              "estimate_gbp_low": 0.24
+            },
+            {
+              "charge_type": "estimated",
+              "contributor_id": "egress",
+              "estimate_gbp_high": 0.72,
+              "estimate_gbp_low": 0.0
+            }
+          ],
+          "duration_hours": 24,
+          "total_estimate_gbp_high": 9.12,
+          "total_estimate_gbp_low": 1.2,
+          "within_budget_target_gbp": false
+        }
+      },
+      "subscription_constraints": {
+        "budget_alerts_are_hard_caps": false,
+        "budget_summaries": [
+          {
+            "amount": "2.0",
+            "category": "Cost",
+            "contact_details_stored": false,
+            "current_spend_amount": "0.0",
+            "current_spend_currency": "GBP",
+            "name": "infraval-uks-tmp01-budget",
+            "notification_thresholds_configured": true,
+            "scope_class": "subscription_cost_budget",
+            "scope_identifiers_stored": false,
+            "time_grain": "Monthly"
+          }
+        ],
+        "existing_budgets_queried": true,
+        "existing_subscription_expenditure_scope": "subscription_wide_alerts",
+        "live_preflight_available": true,
+        "note": "Existing subscription budgets alert on whole-subscription spend (currency from currentSpend.unit when returned). They are separate from the incremental NOVA portfolio deployment estimate and do not authorise M27 spend.",
+        "nova_incremental_deployment_estimate_gbp": 5.0,
+        "subscription_name": "OctoCAT-Agentic-AI",
+        "subscription_state": "Enabled"
+      },
+      "synthetic": true
+    },
+    "production_gap_register": {
+      "gaps": [
+        {
+          "classification": "adapt_required",
+          "component": "extensions.custom_app.NovaCustomExtensionApp",
+          "gap": "Binds 127.0.0.1 by default; uses fixture Bearer tokens, not Entra JWT validation",
+          "remediation_milestone": "M26"
+        },
+        {
+          "classification": "adapt_required",
+          "component": "integration.rest.NovaRestApplication",
+          "gap": "Loopback REST on 127.0.0.1 with fixture TransportAuthenticator; must not face public internet without Entra and rate limits",
+          "remediation_milestone": "M26"
+        },
+        {
+          "classification": "deploy_unchanged",
+          "component": "integration.mcp stdio transport",
+          "gap": "MCP stdio remains subprocess inside application boundary; no public MCP HTTP endpoint required",
+          "remediation_milestone": "M27"
+        },
+        {
+          "classification": "adapt_required",
+          "component": "multi_agent.a2a.SpecialistServerPool",
+          "gap": "Spawns ephemeral 127.0.0.1 uvicorn servers; needs in-container supervisor and no cross-replica dynamic ports",
+          "remediation_milestone": "M26"
+        },
+        {
+          "classification": "adapt_required",
+          "component": "SQLite stores (power_platform, dynamics365, salesforce)",
+          "gap": "File-backed SQLite is not replica-safe; use single replica, read-only demo mode, or Azure Files with exclusive writer",
+          "remediation_milestone": "M26"
+        },
+        {
+          "classification": "reference_only",
+          "component": "extensions.custom_app.CustomAppAuthenticator",
+          "gap": "Local fixture authentication simulates Entra; native Conditional Access not enforced",
+          "remediation_milestone": "M26"
+        },
+        {
+          "classification": "adapt_required",
+          "component": "security_assurance.delegation signing",
+          "gap": "Ephemeral signing key script exists; cloud requires Key Vault-backed rotation and audit",
+          "remediation_milestone": "M26"
+        },
+        {
+          "classification": "adapt_required",
+          "component": "enterprise_operations observability",
+          "gap": "Local JSON dashboards; Application Insights wiring not implemented",
+          "remediation_milestone": "M27"
+        },
+        {
+          "classification": "adapt_required",
+          "component": "Docker / Container image",
+          "gap": "No Dockerfile in repository; image build pipeline planned M26",
+          "remediation_milestone": "M26"
+        },
+        {
+          "classification": "reference_only",
+          "component": "platform_alm Gate G",
+          "gap": "Native production deployment remains blocked by design until authorised evidence",
+          "remediation_milestone": "M28"
+        },
+        {
+          "classification": "reference_only",
+          "component": "copilot / Graph mock providers",
+          "gap": "Must not be deployed as live Microsoft 365 integration in Azure demo",
+          "remediation_milestone": "M25"
+        }
+      ],
+      "inspection_method": "repository_source_review",
+      "invariants_preserved": {
+        "a2a_sdk_pin": "1.3.1",
+        "m2_copilot_gate_must_remain_failed": true,
+        "m4_canonical_dataset_required": true,
+        "mcp_sdk_pin": "1.30.0"
+      },
+      "milestone": "M25",
+      "summary": {
+        "adapt_required_count": 7,
+        "deploy_unchanged_count": 1,
+        "dockerfile_present": false,
+        "graceful_shutdown_implemented_globally": false,
+        "health_endpoints_present_locally": false,
+        "public_fixture_servers_exposed": false,
+        "reference_only_count": 3
+      },
+      "synthetic": true
+    },
+    "target_architecture": {
+      "adr_reference": "ADR-035",
+      "comparison_matrix": [
+        {
+          "dimension": "security",
+          "minimal": "acceptable_for_synthetic_demo",
+          "reference": "stronger_secret_and_identity_separation"
+        },
+        {
+          "dimension": "operational_complexity",
+          "minimal": "low",
+          "reference": "moderate"
+        },
+        {
+          "dimension": "cost",
+          "minimal": "fits_\u00a35_one_hour_target",
+          "reference": "may_exceed_without_tight_teardown"
+        },
+        {
+          "dimension": "reproducibility",
+          "minimal": "high_with_bicep_m26",
+          "reference": "high"
+        },
+        {
+          "dimension": "reliability",
+          "minimal": "single_replica",
+          "reference": "revision_rollback_tested"
+        },
+        {
+          "dimension": "portfolio_value",
+          "minimal": "high",
+          "reference": "higher_assurance_story"
+        },
+        {
+          "dimension": "teardown_complexity",
+          "minimal": "low",
+          "reference": "moderate"
+        }
+      ],
+      "decision": "adopt_minimal_viable_for_m27_with_reference_documentation",
+      "mcp_stdio_boundary": "internal_subprocess_only",
+      "milestone": "M25",
+      "minimal_viable": {
+        "ci_cd": "GitHub Actions build/push with OIDC (planned M26)",
+        "components": [
+          "Dedicated resource group",
+          "Azure Container Registry (Basic)",
+          "Container Apps environment (consumption)",
+          "Single Container App (min 0, max 1 replica)",
+          "Monolithic Python image: custom app + internal MCP stdio + in-process A2A",
+          "Optional small Azure Files share for SQLite (single writer)"
+        ],
+        "ingress": "HTTPS external on Container Apps",
+        "monitoring": "Container Apps logs + optional Log Analytics workspace",
+        "name": "minimal_viable_portfolio_deployment",
+        "region": "uksouth",
+        "secrets": "Key Vault references (planned M26)"
+      },
+      "production_reference": {
+        "additional_components": [
+          "User-assigned managed identities (deploy + runtime)",
+          "Log Analytics + Application Insights",
+          "Private endpoints (optional)",
+          "Entra ID app registration with enforced CA",
+          "ACR geo-replication (not required for portfolio)",
+          "Bicep modules with what-if gate"
+        ],
+        "explicitly_deferred": [
+          "Separate microservice per agent",
+          "Public MCP HTTP endpoint",
+          "Multi-region active-active"
+        ],
+        "name": "production_reference_architecture"
+      },
+      "synthetic": true
+    },
+    "teardown_plan": {
+      "asynchronous_deletion": [
+        "Key Vault soft-delete and purge",
+        "Container registry firewall rule propagation",
+        "Role assignment eventual consistency"
+      ],
+      "execution_authorised_m25": false,
+      "execution_target_milestone": "M28",
+      "milestone": "M25",
+      "ordered_cleanup": [
+        "Microsoft.App/containerApps",
+        "Microsoft.App/managedEnvironments",
+        "Microsoft.ContainerRegistry/registries",
+        "Microsoft.OperationalInsights/workspaces",
+        "Microsoft.KeyVault/vaults",
+        "Microsoft.ManagedIdentity/userAssignedIdentities",
+        "Microsoft.Storage/storageAccounts",
+        "Microsoft.Authorization/roleAssignments",
+        "Microsoft.ManagedIdentity/federatedIdentityCredentials",
+        "Microsoft.Consumption/budgets"
+      ],
+      "outside_resource_group_risks": [
+        "Federated credentials on app registration created in Entra (M26 if authorised)",
+        "GitHub environment secrets (not Azure resources)"
+      ],
+      "principles": [
+        "verify subscription and resource ownership before delete",
+        "restrict deletion to explicitly authorised deployment resource group",
+        "never run subscription-wide destructive commands",
+        "capture sanitised evidence before deletion",
+        "verify deletion success with GET polls, not create response alone",
+        "reconcile costs when billing data becomes available"
+      ],
+      "residual_billable_checks": [
+        "ACR registry still exists",
+        "Log Analytics workspace retention",
+        "Public IP on managed environment if misconfigured"
+      ],
+      "soft_deleted_resources": [
+        "Key Vault purge required after delete",
+        "ACR may retain untagged manifests until purge task runs"
+      ]
+    },
+    "validation_and_rollback_plan": {
+      "fabricated_screenshots_permitted": false,
+      "m27_live_experience_criteria": [
+        {
+          "criterion": "Actual Azure-hosted HTTPS application (not localhost port-forward only)",
+          "id": "V-LIVE-01",
+          "required": true
+        },
+        {
+          "criterion": "Authenticated interactive agent interface rendered from cloud endpoint",
+          "id": "V-LIVE-02",
+          "required": true
+        },
+        {
+          "criterion": "Genuine user\u2013agent interactions recorded with correlation identifiers",
+          "id": "V-LIVE-03",
+          "required": true
+        },
+        {
+          "criterion": "Actual MCP tool execution against in-container stdio server",
+          "id": "V-LIVE-04",
+          "required": true
+        },
+        {
+          "criterion": "Actual A2A specialist delegation within container boundary",
+          "id": "V-LIVE-05",
+          "required": true
+        },
+        {
+          "criterion": "Human approval and governed business workflow enforced on mutation",
+          "id": "V-LIVE-06",
+          "required": true
+        },
+        {
+          "criterion": "Operational and executive dashboards served from deployed revision",
+          "id": "V-LIVE-07",
+          "required": true
+        }
+      ],
+      "m28_evidence_criteria": [
+        {
+          "criterion": "Azure Monitor telemetry queries return sanitised results from live deployment",
+          "id": "V-EV-01",
+          "required": true
+        },
+        {
+          "criterion": "Failure handling and rollback evidence (revision change or health degradation drill)",
+          "id": "V-EV-02",
+          "required": true
+        },
+        {
+          "criterion": "Genuine screenshots captured from deployed HTTPS URL (no fabricated UI)",
+          "id": "V-EV-03",
+          "required": true
+        },
+        {
+          "criterion": "Sanitised deployment logs and execution results stored in repository evidence paths",
+          "id": "V-EV-04",
+          "required": true
+        },
+        {
+          "criterion": "Verified infrastructure teardown with deletion confirmation",
+          "id": "V-EV-05",
+          "required": true
+        },
+        {
+          "criterion": "Actual cost reconciliation when billing data becomes available",
+          "id": "V-EV-06",
+          "required": true
+        }
+      ],
+      "milestone": "M25",
+      "model_interaction_budget_assessment": {
+        "deterministic_cloud_execution": {
+          "description": "Run existing fixture/synthetic agent orchestration in Azure without calling a paid LLM",
+          "evidence_class": "live_infrastructure_deterministic_agents",
+          "feasible_within_gbp_5_one_hour": true
+        },
+        "genuine_model_backed_interaction": {
+          "authorised_m25": false,
+          "classification": "optional_not_currently_authorised",
+          "description": "At least one inference call to Azure OpenAI, Foundry or equivalent metered model API",
+          "evidence_class": "requires_explicit_authorisation_and_measured_inference",
+          "low_volume_feasibility_assessment": {
+            "conclusion": "Low-token inference may fit within the NOVA incremental envelope alongside minimal Container Apps runtime, but metered cost is unknown until model SKU, region availability and quota are confirmed at authorisation time. Metered inference is not required to pass M27 deterministic demonstrations.",
+            "does_not_automatically_exceed_budget": true,
+            "feasibility_within_gbp_5_one_hour": "indeterminate_until_authorised",
+            "official_references": [
+              "https://azure.microsoft.com/en-gb/pricing/details/cognitive-services/openai-service/",
+              "https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/manage-costs"
+            ],
+            "pricing_basis": "documented_pay_per_token_models_if_authorised"
+          },
+          "optional_m27_enhancement": true
+        },
+        "honesty_rule": "Do not claim model-backed interaction unless measured inference charges or API logs exist"
+      },
+      "optional_enhancements": [
+        {
+          "criterion": "Private ingress with VNET integration",
+          "id": "V-OPT-01",
+          "required": false
+        },
+        {
+          "criterion": "Azure Front Door or WAF",
+          "id": "V-OPT-02",
+          "required": false
+        },
+        {
+          "criterion": "Multi-replica horizontal scale test",
+          "id": "V-OPT-03",
+          "required": false
+        },
+        {
+          "criterion": "Single genuine model-backed agent turn (only if separately authorised)",
+          "id": "V-OPT-04",
+          "required": false
+        }
+      ],
+      "required_criteria": [
+        {
+          "criterion": "Infrastructure provisioned in dedicated resource group",
+          "id": "V-01",
+          "required": true
+        },
+        {
+          "criterion": "Container image built and pushed to ACR with recorded digest",
+          "id": "V-02",
+          "required": true
+        },
+        {
+          "criterion": "Container App revision healthy and reachable via HTTPS",
+          "id": "V-03",
+          "required": true
+        },
+        {
+          "criterion": "Authenticated application access succeeds with Entra test user",
+          "id": "V-04",
+          "required": true
+        },
+        {
+          "criterion": "Unauthenticated or invalid token requests rejected",
+          "id": "V-05",
+          "required": true
+        },
+        {
+          "criterion": "Governed agent workflow with human approval enforced",
+          "id": "V-06",
+          "required": true
+        },
+        {
+          "criterion": "MCP stdio and A2A interaction within single container boundary",
+          "id": "V-07",
+          "required": true
+        },
+        {
+          "criterion": "Idempotent business operation demonstrated",
+          "id": "V-08",
+          "required": true
+        },
+        {
+          "criterion": "Application telemetry emitted to Azure Monitor / Log Analytics",
+          "id": "V-09",
+          "required": true
+        },
+        {
+          "criterion": "Controlled failure handling visible in health/ready endpoints",
+          "id": "V-10",
+          "required": true
+        },
+        {
+          "criterion": "Revision rollback validated where Container Apps supports it",
+          "id": "V-11",
+          "required": true
+        },
+        {
+          "criterion": "Sanitised deployment evidence captured before teardown",
+          "id": "V-12",
+          "required": true
+        }
+      ],
+      "rollback": {
+        "not_claimed_executed": true,
+        "prerequisites": [
+          "prior_revision_healthy",
+          "image_digest_pinned_in_manifest"
+        ],
+        "strategy": "activate_previous_container_app_revision"
+      },
+      "simulated_cloud_evidence_permitted": false,
+      "target_assurance_milestone": "M28",
+      "target_validation_milestone": "M27",
+      "tests_executed_m25": false,
+      "tests_executed_m27": false,
+      "tests_executed_m28": false
+    }
+  },
+  "cloud_provisioning_authorised": false,
+  "cloud_provisioning_readiness": false,
+  "disclaimer": "Passing the M25 assessment gate confirms local architectural assessment and read-only preflight only. It does not establish cloud provisioning readiness, authorise spend, or authorise native production deployment.",
+  "failures": [],
+  "m24_historical_completion_preserved": true,
+  "m25_assessment_blockers": [
+    "DEPLOYMENT_WRITE_NOT_EVIDENCED"
+  ],
+  "m25_assessment_complete": true,
+  "m25_deployment_preflight_gate_passed": true,
+  "milestone": "M25",
+  "native_production_deployment_authorised": false,
+  "preflight_summary": {
+    "active_subscription_name": "OctoCAT-Agentic-AI",
+    "authentication_verified": true,
+    "offline_only": false,
+    "regional_quota_verified": true,
+    "regional_service_availability_live": true,
+    "subscription_access_verified": true
+  },
+  "programme_milestones_local_complete": 24,
+  "provisioning_readiness": {
+    "cloud_provisioning_readiness": false,
+    "human_provisioning_authorisation": false,
+    "pending_verification_register": [
+      {
+        "id": "PEND-DEPLOY-WRITE",
+        "reason": "M26 Bicep what-if or controlled create required; list APIs are insufficient",
+        "status": "unresolved",
+        "topic": "deployment_write_validation"
+      },
+      {
+        "id": "NOTE-LIST-APIS",
+        "reason": "Read/list success is not proof of available deployment capacity",
+        "status": "informational",
+        "topic": "permission_evidence_class"
+      },
+      {
+        "id": "NOTE-PROVIDER-META",
+        "reason": "Provider metadata confirms service presence, not quota headroom or deploy success",
+        "status": "informational",
+        "topic": "regional_service_availability"
+      }
+    ],
+    "provisioning_readiness_blockers": [
+      "DEPLOYMENT_WRITE_NOT_EVIDENCED",
+      "HUMAN_CLOUD_PROVISIONING_NOT_AUTHORISED",
+      "CLOUD_PROVISIONING_NOT_AUTHORISED"
+    ],
+    "provisioning_readiness_established": false
+  },
+  "sanitised_preflight": {
+    "account": {
+      "authenticated": true,
+      "environment_name": "AzureCloud",
+      "is_default_subscription": true,
+      "subscription_id_sanitised": "SANITISED-173e0077f982",
+      "subscription_name": "OctoCAT-Agentic-AI",
+      "subscription_state": "Enabled",
+      "tenant_display_name": "Default Directory",
+      "tenant_id_sanitised": "SANITISED-1634a6bf23f1",
+      "user_name_sanitised": "SANITISED-5a69ccf654bf",
+      "user_type": "user"
+    },
+    "authentication_verified": true,
+    "azure_cli": {
+      "available": true,
+      "extensions": [],
+      "version": "2.93.0"
+    },
+    "blockers": [
+      "DEPLOYMENT_WRITE_NOT_EVIDENCED"
+    ],
+    "captured_at_utc": "2026-11-28T23:22:23Z",
+    "container_apps_regional": {
+      "container_apps_region_count": 46,
+      "evidence_source": "az_provider_show_microsoft_app",
+      "proof_class": "provider_metadata_not_capacity_proof",
+      "queried": true,
+      "registration_state": "Registered",
+      "uksouth_container_apps_available": true
+    },
+    "cost_management": {
+      "budget_creation_or_mutation_authorised_m25": false,
+      "budget_query_performed": true,
+      "budgets_sanitised_summary": [
+        {
+          "amount": "2.0",
+          "category": "Cost",
+          "contact_details_stored": false,
+          "current_spend_amount": "0.0",
+          "current_spend_currency": "GBP",
+          "name": "infraval-uks-tmp01-budget",
+          "notification_thresholds_configured": true,
+          "scope_class": "subscription_cost_budget",
+          "scope_identifiers_stored": false,
+          "time_grain": "Monthly"
+        }
+      ],
+      "existing_budget_count": 1,
+      "existing_budget_vs_nova_deployment": "Existing subscription budgets govern whole-subscription spend alerts; they are separate from the incremental NOVA portfolio deployment estimate",
+      "note": "Budget alerts are not hard spending caps",
+      "nova_incremental_deployment_budget_gbp_engineering_target": 5.0
+    },
+    "milestone": "M25",
+    "mutations_performed": [],
+    "offline_architectural_assessment_only": false,
+    "permissions": {
+      "accessible_resource_group_count": 2,
+      "container_apps_list_succeeded": true,
+      "deployment_permissions_established": true,
+      "deployment_read_list_permissions_verified": true,
+      "deployment_write_permissions_evidenced": false,
+      "elevated_roles_detected": [
+        "Owner"
+      ],
+      "errors_sanitised": null,
+      "existing_container_app_count": 0,
+      "note": "Read-only list APIs do not prove deploy/write capacity or RBAC at scoped resource group",
+      "proof_class": "read_list_only_not_write_proof",
+      "resource_group_list_succeeded": true,
+      "role_assignments_visible_to_principal": [
+        "Owner"
+      ]
+    },
+    "preferred_region": "uksouth",
+    "quotas": {
+      "api_attempted": true,
+      "api_path_pattern": "subscriptions/{subscriptionId}/providers/Microsoft.App/locations/uksouth/usages",
+      "api_version": "2024-03-01",
+      "capacity_available_for_nova_managed_environment": true,
+      "managed_environment_count_headroom": 20,
+      "meters_sanitised": [
+        {
+          "current_value": 0,
+          "headroom": 20,
+          "limit": 20,
+          "meter": "ManagedEnvironmentCount"
+        },
+        {
+          "current_value": 0,
+          "headroom": 0,
+          "limit": 0,
+          "meter": "SubscriptionDedicatedNCA100Gpus"
+        },
+        {
+          "current_value": 0,
+          "headroom": 20,
+          "limit": 20,
+          "meter": "SessionPools"
+        },
+        {
+          "current_value": 0,
+          "headroom": 350,
+          "limit": 350,
+          "meter": "ExpressEnvironmentCount"
+        },
+        {
+          "current_value": 0,
+          "headroom": 300,
+          "limit": 300,
+          "meter": "SandboxCores"
+        }
+      ],
+      "note": "Usage meters are not a substitute for what-if deployment validation",
+      "proof_class": "subscription_regional_usage_limits_read_only",
+      "uksouth_quota_api_verified": true
+    },
+    "read_only_preflight": true,
+    "regional_deployment_feasibility_established": true,
+    "regional_feasibility_evidence_live": true,
+    "regional_quota_and_capacity_verified": true,
+    "regional_service_availability_verified": true,
+    "regions": {
+      "evidence_source": "az_account_list_locations",
+      "proof_class": "subscription_location_catalogue_only",
+      "subscription_location_listing_succeeded": true,
+      "uksouth_display_name": "UK South",
+      "uksouth_listed": true
+    },
+    "required_provider_status_established": true,
+    "resource_groups": {
+      "matching_deployment_resource_groups": [],
+      "pre_existing_collision_risk": false,
+      "queried": true
+    },
+    "resource_providers": {
+      "established": true,
+      "evidence_source": "az_provider_show_per_namespace",
+      "policy": "observe_only_never_register",
+      "providers": {
+        "Microsoft.App": "Registered",
+        "Microsoft.Authorization": "Registered",
+        "Microsoft.Consumption": "Registered",
+        "Microsoft.ContainerRegistry": "Registered",
+        "Microsoft.Insights": "Registered",
+        "Microsoft.KeyVault": "Registered",
+        "Microsoft.ManagedIdentity": "Registered",
+        "Microsoft.OperationalInsights": "Registered",
+        "Microsoft.Resources": "Registered"
+      },
+      "query_errors": [],
+      "unregistered_providers": []
+    },
+    "subscription_access_verified": true,
+    "subscription_list": {
+      "accessible_count": 1,
+      "subscriptions": [
+        {
+          "id_sanitised": "SANITISED-173e0077f982",
+          "name": "OctoCAT-Agentic-AI",
+          "state": "Enabled"
+        }
+      ]
+    },
+    "synthetic": true
+  },
+  "synthetic": true,
+  "unresolved_deployment_blockers": [
+    "CLOUD_PROVISIONING_NOT_AUTHORISED",
+    "DEPLOYMENT_WRITE_NOT_EVIDENCED",
+    "HUMAN_CLOUD_PROVISIONING_NOT_AUTHORISED"
+  ]
+}

@@ -1,0 +1,260 @@
+{
+  "budget_alert_is_not_hard_cap": true,
+  "budget_creation_authorised_m25": false,
+  "budget_target_gbp": 5.0,
+  "currency": "GBP",
+  "fits_budget_guidance": {
+    "deterministic_agents_on_azure_within_target": true,
+    "model_backed_inference_authorised_m25": false,
+    "model_backed_low_volume_within_target": "indeterminate_until_authorised",
+    "one_hour_likely_within_target": true,
+    "smaller_footprint_if_needed": {
+      "recommendation": "Drop dedicated Log Analytics workspace in favour of Container Apps console logs only; use public tier-less demo image pull from GHCR for M27 rehearsal; defer Key Vault until OIDC secrets required",
+      "smallest_reference_footprint": "Single Container App + consumption registry Basic + ephemeral SQLite in container layer"
+    },
+    "thirty_day_likely_exceeds_target": true
+  },
+  "milestone": "M25",
+  "official_pricing_references": [
+    {
+      "claims": [
+        "Consumption plan billed per vCPU-second and GiB-second",
+        "Monthly free grants per subscription (vCPU-seconds, GiB-seconds, HTTP requests)"
+      ],
+      "retrieved_utc": "2026-11-28",
+      "source": "Microsoft Learn \u2014 Azure Container Apps billing",
+      "url": "https://learn.microsoft.com/en-us/azure/container-apps/billing"
+    },
+    {
+      "claims": [
+        "Pay-as-you-go per-second after free grant; scale-to-zero supported"
+      ],
+      "retrieved_utc": "2026-11-28",
+      "source": "Azure pricing \u2014 Container Apps (UK)",
+      "url": "https://azure.microsoft.com/en-gb/pricing/details/container-apps/"
+    },
+    {
+      "claims": [
+        "Region-specific meters for Azure Container Apps (USD list prices)"
+      ],
+      "retrieved_utc": "2026-11-28",
+      "source": "Azure Retail Prices API",
+      "url": "https://prices.azure.com/api/retail/prices"
+    }
+  ],
+  "preferred_region": "uksouth",
+  "pricing_classification": {
+    "estimated_charges": "Repository scenario totals \u2014 convert USD list prices at billing time",
+    "free_allowances": "Container Apps monthly grant (per Microsoft Learn); Log Analytics first 5 GB/month (account-dependent)",
+    "measured_charges": null,
+    "unknowns": [
+      "Actual subscription discount or CSP pricing",
+      "Image storage GB in ACR",
+      "Cross-region egress",
+      "Exact free-grant consumption on this subscription"
+    ]
+  },
+  "scenarios": {
+    "four_hours": {
+      "contributors": [
+        {
+          "charge_type": "estimated",
+          "contributor_id": "container_apps_compute",
+          "estimate_gbp_high": 0.6,
+          "estimate_gbp_low": 0.08
+        },
+        {
+          "charge_type": "estimated",
+          "contributor_id": "container_registry_basic",
+          "estimate_gbp_high": 0.32,
+          "estimate_gbp_low": 0.08
+        },
+        {
+          "charge_type": "estimated",
+          "contributor_id": "log_analytics",
+          "estimate_gbp_high": 0.2,
+          "estimate_gbp_low": 0.0
+        },
+        {
+          "charge_type": "estimated",
+          "contributor_id": "key_vault",
+          "estimate_gbp_high": 0.08,
+          "estimate_gbp_low": 0.0
+        },
+        {
+          "charge_type": "estimated",
+          "contributor_id": "storage_azure_files",
+          "estimate_gbp_high": 0.2,
+          "estimate_gbp_low": 0.04
+        },
+        {
+          "charge_type": "estimated",
+          "contributor_id": "egress",
+          "estimate_gbp_high": 0.12,
+          "estimate_gbp_low": 0.0
+        }
+      ],
+      "duration_hours": 4,
+      "total_estimate_gbp_high": 1.52,
+      "total_estimate_gbp_low": 0.2,
+      "within_budget_target_gbp": true
+    },
+    "one_hour": {
+      "contributors": [
+        {
+          "charge_type": "estimated",
+          "contributor_id": "container_apps_compute",
+          "estimate_gbp_high": 0.15,
+          "estimate_gbp_low": 0.02
+        },
+        {
+          "charge_type": "estimated",
+          "contributor_id": "container_registry_basic",
+          "estimate_gbp_high": 0.08,
+          "estimate_gbp_low": 0.02
+        },
+        {
+          "charge_type": "estimated",
+          "contributor_id": "log_analytics",
+          "estimate_gbp_high": 0.05,
+          "estimate_gbp_low": 0.0
+        },
+        {
+          "charge_type": "estimated",
+          "contributor_id": "key_vault",
+          "estimate_gbp_high": 0.02,
+          "estimate_gbp_low": 0.0
+        },
+        {
+          "charge_type": "estimated",
+          "contributor_id": "storage_azure_files",
+          "estimate_gbp_high": 0.05,
+          "estimate_gbp_low": 0.01
+        },
+        {
+          "charge_type": "estimated",
+          "contributor_id": "egress",
+          "estimate_gbp_high": 0.03,
+          "estimate_gbp_low": 0.0
+        }
+      ],
+      "duration_hours": 1,
+      "total_estimate_gbp_high": 0.38,
+      "total_estimate_gbp_low": 0.05,
+      "within_budget_target_gbp": true
+    },
+    "thirty_days_accidental": {
+      "contributors": [
+        {
+          "charge_type": "estimated",
+          "contributor_id": "container_apps_compute",
+          "estimate_gbp_high": 108.0,
+          "estimate_gbp_low": 14.4
+        },
+        {
+          "charge_type": "estimated",
+          "contributor_id": "container_registry_basic",
+          "estimate_gbp_high": 6.5,
+          "estimate_gbp_low": 4.0
+        },
+        {
+          "charge_type": "estimated",
+          "contributor_id": "log_analytics",
+          "estimate_gbp_high": 36.0,
+          "estimate_gbp_low": 0.0
+        },
+        {
+          "charge_type": "estimated",
+          "contributor_id": "key_vault",
+          "estimate_gbp_high": 14.4,
+          "estimate_gbp_low": 0.0
+        },
+        {
+          "charge_type": "estimated",
+          "contributor_id": "storage_azure_files",
+          "estimate_gbp_high": 36.0,
+          "estimate_gbp_low": 7.2
+        },
+        {
+          "charge_type": "estimated",
+          "contributor_id": "egress",
+          "estimate_gbp_high": 21.6,
+          "estimate_gbp_low": 0.0
+        }
+      ],
+      "duration_hours": 720,
+      "total_estimate_gbp_high": 222.5,
+      "total_estimate_gbp_low": 25.6,
+      "within_budget_target_gbp": false
+    },
+    "twenty_four_hours_accidental": {
+      "contributors": [
+        {
+          "charge_type": "estimated",
+          "contributor_id": "container_apps_compute",
+          "estimate_gbp_high": 3.6,
+          "estimate_gbp_low": 0.48
+        },
+        {
+          "charge_type": "estimated",
+          "contributor_id": "container_registry_basic",
+          "estimate_gbp_high": 1.92,
+          "estimate_gbp_low": 0.48
+        },
+        {
+          "charge_type": "estimated",
+          "contributor_id": "log_analytics",
+          "estimate_gbp_high": 1.2,
+          "estimate_gbp_low": 0.0
+        },
+        {
+          "charge_type": "estimated",
+          "contributor_id": "key_vault",
+          "estimate_gbp_high": 0.48,
+          "estimate_gbp_low": 0.0
+        },
+        {
+          "charge_type": "estimated",
+          "contributor_id": "storage_azure_files",
+          "estimate_gbp_high": 1.2,
+          "estimate_gbp_low": 0.24
+        },
+        {
+          "charge_type": "estimated",
+          "contributor_id": "egress",
+          "estimate_gbp_high": 0.72,
+          "estimate_gbp_low": 0.0
+        }
+      ],
+      "duration_hours": 24,
+      "total_estimate_gbp_high": 9.12,
+      "total_estimate_gbp_low": 1.2,
+      "within_budget_target_gbp": false
+    }
+  },
+  "subscription_constraints": {
+    "budget_alerts_are_hard_caps": false,
+    "budget_summaries": [
+      {
+        "amount": "2.0",
+        "category": "Cost",
+        "contact_details_stored": false,
+        "current_spend_amount": "0.0",
+        "current_spend_currency": "GBP",
+        "name": "infraval-uks-tmp01-budget",
+        "notification_thresholds_configured": true,
+        "scope_class": "subscription_cost_budget",
+        "scope_identifiers_stored": false,
+        "time_grain": "Monthly"
+      }
+    ],
+    "existing_budgets_queried": true,
+    "existing_subscription_expenditure_scope": "subscription_wide_alerts",
+    "live_preflight_available": true,
+    "note": "Existing subscription budgets alert on whole-subscription spend (currency from currentSpend.unit when returned). They are separate from the incremental NOVA portfolio deployment estimate and do not authorise M27 spend.",
+    "nova_incremental_deployment_estimate_gbp": 5.0,
+    "subscription_name": "OctoCAT-Agentic-AI",
+    "subscription_state": "Enabled"
+  },
+  "synthetic": true
+}

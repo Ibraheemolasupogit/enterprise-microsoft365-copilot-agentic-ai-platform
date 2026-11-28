@@ -1,0 +1,14 @@
+{
+  "documents": [
+    "docs/azure/deployment-readiness-assessment.md",
+    "docs/azure/sanitised-preflight-evidence.md",
+    "docs/azure/production-gap-register.md",
+    "docs/azure/target-architecture.md",
+    "docs/azure/cost-finops-assessment.md",
+    "docs/azure/cloud-deployment-security-model.md",
+    "docs/azure/deployment-validation-rollback-plan.md",
+    "docs/azure/teardown-verification-plan.md",
+    "docs/azure/m25-m28-deployment-roadmap.md",
+    "docs/architecture/decisions/ADR-035-azure-container-deployment-scope.md"
+  ]
+}

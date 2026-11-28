@@ -1075,6 +1075,59 @@ while IFS= read -r tracked_json; do
 done < <(git ls-files 'portfolio_assurance/output/*.json' 2>/dev/null || true)
 
 # ---------------------------------------------------------------------------
+# 31. Milestone 25 Azure deployment preflight
+# ---------------------------------------------------------------------------
+REQUIRED_M25=(
+  "azure_deployment/__main__.py"
+  "azure_deployment/gate.py"
+  "azure_deployment/preflight.py"
+  "azure_deployment/data/deployment_profile.json"
+  "docs/architecture/decisions/ADR-035-azure-container-deployment-scope.md"
+  "docs/azure/deployment-readiness-assessment.md"
+  "docs/azure/m25-m28-deployment-roadmap.md"
+  "scripts/azure-preflight.sh"
+  "tests/test_m25_preflight.py"
+  "tests/test_m25_completion_audit.py"
+)
+
+for f in "${REQUIRED_M25[@]}"; do
+  if [[ -f "$f" ]]; then
+    pass "M25 artefact exists: $f"
+  else
+    fail "Missing M25 artefact: $f"
+  fi
+done
+
+if [[ "${NOVA_VALIDATE_SKIP_DEPLOYMENT_PREFLIGHT_GATE:-0}" == "1" ]]; then
+  info "M25 deployment preflight gate skipped in this validate-repo invocation"
+elif PYTHONPATH=. python3 -m azure_deployment >/dev/null 2>&1; then
+  pass "M25 Azure deployment preflight assessment passed"
+else
+  fail "M25 check failed (run PYTHONPATH=. python3 -m azure_deployment)"
+fi
+
+DEPLOYMENT_CURATED_OUTPUTS=(
+  "azure_deployment/output/deployment_preflight_gate.json"
+  "azure_deployment/output/sanitised_preflight_evidence.json"
+)
+
+for f in "${DEPLOYMENT_CURATED_OUTPUTS[@]}"; do
+  if [[ ! -f "$f" ]]; then
+    fail "Missing curated M25 evidence snapshot: $f"
+  elif ! git ls-files --error-unmatch "$f" >/dev/null 2>&1; then
+    fail "Curated M25 evidence must be tracked in Git: $f"
+  else
+    pass "Curated M25 evidence tracked: $f"
+  fi
+done
+
+if git ls-files --error-unmatch azure_deployment/runtime/* >/dev/null 2>&1; then
+  fail "Mutable azure_deployment runtime must not be tracked in Git"
+else
+  pass "azure_deployment/runtime not tracked"
+fi
+
+# ---------------------------------------------------------------------------
 # 19. AGENTS.md milestone discipline markers
 # ---------------------------------------------------------------------------
 if grep -q "Milestone discipline\|synthetic data\|British English" AGENTS.md; then

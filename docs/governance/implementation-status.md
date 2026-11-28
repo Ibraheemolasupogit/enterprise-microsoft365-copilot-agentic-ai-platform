@@ -1,6 +1,6 @@
 # Implementation Status Register
 
-**Last updated:** 2026-11-28 (M23)
+**Last updated:** 2026-11-28 (M25)
 **Vocabulary:** implemented · tested · simulated · reference architecture · design-only · planned · blocked
 **Related ADR:** [ADR-002](../architecture/decisions/ADR-002-status-honesty-and-evidence-model.md)
 
@@ -33,7 +33,8 @@
 | M21 | GitHub CI/CD and Platform ALM | **implemented** (split CI, platform_alm, local release gates) | GitHub Actions not remotely evidenced unless authorised |
 | M22 | Observability and Operating Model | **implemented** (local observability, operating model, dashboard extension) | Native Azure Monitor/Sentinel not deployed |
 | M23 | Adoption, Business Value and Rollout | **implemented** (business value models, rollout planning, dashboard extension) | Pilot and Copilot rollout not authorized |
-| M24 | Final Enterprise Case Study and Portfolio Evidence | planned | |
+| M24 | Final Enterprise Case Study and Portfolio Evidence | **implemented** (portfolio assurance; local acceptance only) | Native deployment blocked |
+| M25 | Azure Deployment Readiness and Preflight | **implemented** (assessment · read-only preflight) | Cloud provisioning not authorised |
 
 ---
 
@@ -563,3 +564,31 @@
 - **24/24** local milestones complete ≠ native production readiness.
 - M24 gate authorises **local portfolio acceptance only**; publication and native deployment remain **blocked** without separate authorisation.
 - Remote GitHub Actions execution remains **unverified** unless separately evidenced.
+
+---
+
+## Milestone 25 — Azure deployment readiness and preflight (M25)
+
+| Component | Location | Status |
+| --- | --- | --- |
+| Azure deployment package | `azure_deployment/` | implemented · tested |
+| Read-only preflight collector | `azure_deployment/preflight.py`, `scripts/azure-preflight.sh` | tested (offline when `az` unavailable) |
+| Production gap register | `azure_deployment/gaps.py`, `docs/azure/production-gap-register.md` | implemented |
+| Target architecture summary | `docs/azure/target-architecture.md` | reference architecture |
+| FinOps cost scenarios | `azure_deployment/cost.py`, `docs/azure/cost-finops-assessment.md` | design-only estimates |
+| Cloud security model | `docs/azure/cloud-deployment-security-model.md` | design-only |
+| Validation / rollback plan (M27) | `docs/azure/deployment-validation-rollback-plan.md` | planned (not executed) |
+| Teardown plan (M28) | `docs/azure/teardown-verification-plan.md` | planned (not executed) |
+| M25–M28 roadmap | `docs/azure/m25-m28-deployment-roadmap.md` | implemented |
+| Deployment preflight gate | `azure_deployment/gate.py` | tested |
+| Unit tests | `tests/test_m25_*.py` | tested |
+| ADR-035 | `docs/architecture/decisions/ADR-035-azure-container-deployment-scope.md` | Accepted |
+
+### M25 honesty notes
+
+- **M24 remains the historical completion point** of the original 24-milestone programme; M25 extends the repository without reversing portfolio gates.
+- **Cloud provisioning authorised:** false · **Native production deployment authorised:** false.
+- **M25 assessment completion** is distinct from **cloud provisioning readiness** (`cloud_provisioning_readiness` remains false until write validation and human authorisation).
+- Azure CLI preflight may be **offline** when `az` is missing or the operator is unauthenticated; unresolved blockers must not be represented as successful live preflight.
+- **Live read-only preflight** (when authenticated) establishes UK South Container Apps availability via `Microsoft.App` provider metadata; formal quota headroom remains **unverified** until M26.
+- **No Azure resources** created, registered, assigned or deleted during M25.

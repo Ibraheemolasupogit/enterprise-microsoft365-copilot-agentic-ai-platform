@@ -1,0 +1,88 @@
+{
+  "gaps": [
+    {
+      "classification": "adapt_required",
+      "component": "extensions.custom_app.NovaCustomExtensionApp",
+      "gap": "Binds 127.0.0.1 by default; uses fixture Bearer tokens, not Entra JWT validation",
+      "remediation_milestone": "M26"
+    },
+    {
+      "classification": "adapt_required",
+      "component": "integration.rest.NovaRestApplication",
+      "gap": "Loopback REST on 127.0.0.1 with fixture TransportAuthenticator; must not face public internet without Entra and rate limits",
+      "remediation_milestone": "M26"
+    },
+    {
+      "classification": "deploy_unchanged",
+      "component": "integration.mcp stdio transport",
+      "gap": "MCP stdio remains subprocess inside application boundary; no public MCP HTTP endpoint required",
+      "remediation_milestone": "M27"
+    },
+    {
+      "classification": "adapt_required",
+      "component": "multi_agent.a2a.SpecialistServerPool",
+      "gap": "Spawns ephemeral 127.0.0.1 uvicorn servers; needs in-container supervisor and no cross-replica dynamic ports",
+      "remediation_milestone": "M26"
+    },
+    {
+      "classification": "adapt_required",
+      "component": "SQLite stores (power_platform, dynamics365, salesforce)",
+      "gap": "File-backed SQLite is not replica-safe; use single replica, read-only demo mode, or Azure Files with exclusive writer",
+      "remediation_milestone": "M26"
+    },
+    {
+      "classification": "reference_only",
+      "component": "extensions.custom_app.CustomAppAuthenticator",
+      "gap": "Local fixture authentication simulates Entra; native Conditional Access not enforced",
+      "remediation_milestone": "M26"
+    },
+    {
+      "classification": "adapt_required",
+      "component": "security_assurance.delegation signing",
+      "gap": "Ephemeral signing key script exists; cloud requires Key Vault-backed rotation and audit",
+      "remediation_milestone": "M26"
+    },
+    {
+      "classification": "adapt_required",
+      "component": "enterprise_operations observability",
+      "gap": "Local JSON dashboards; Application Insights wiring not implemented",
+      "remediation_milestone": "M27"
+    },
+    {
+      "classification": "adapt_required",
+      "component": "Docker / Container image",
+      "gap": "No Dockerfile in repository; image build pipeline planned M26",
+      "remediation_milestone": "M26"
+    },
+    {
+      "classification": "reference_only",
+      "component": "platform_alm Gate G",
+      "gap": "Native production deployment remains blocked by design until authorised evidence",
+      "remediation_milestone": "M28"
+    },
+    {
+      "classification": "reference_only",
+      "component": "copilot / Graph mock providers",
+      "gap": "Must not be deployed as live Microsoft 365 integration in Azure demo",
+      "remediation_milestone": "M25"
+    }
+  ],
+  "inspection_method": "repository_source_review",
+  "invariants_preserved": {
+    "a2a_sdk_pin": "1.3.1",
+    "m2_copilot_gate_must_remain_failed": true,
+    "m4_canonical_dataset_required": true,
+    "mcp_sdk_pin": "1.30.0"
+  },
+  "milestone": "M25",
+  "summary": {
+    "adapt_required_count": 7,
+    "deploy_unchanged_count": 1,
+    "dockerfile_present": false,
+    "graceful_shutdown_implemented_globally": false,
+    "health_endpoints_present_locally": false,
+    "public_fixture_servers_exposed": false,
+    "reference_only_count": 3
+  },
+  "synthetic": true
+}

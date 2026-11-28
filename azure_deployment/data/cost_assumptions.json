@@ -1,0 +1,54 @@
+{
+  "currency": "GBP",
+  "budget_target_gbp": 5.0,
+  "pricing_basis": "indicative_official_microsoft_pages_unverified_at_runtime",
+  "pricing_retrieval_note": "Validate list prices immediately before M27 spend authorisation",
+  "scenarios_hours": [1, 4, 24, 720],
+  "contributors": [
+    {
+      "id": "container_apps_compute",
+      "label": "Azure Container Apps consumption (vCPU + memory active time)",
+      "free_tier_note": "Monthly free grant may offset short runs; not a hard cap",
+      "one_hour_estimate_gbp_low": 0.02,
+      "one_hour_estimate_gbp_high": 0.15
+    },
+    {
+      "id": "container_registry_basic",
+      "label": "Azure Container Registry (Basic SKU daily minimum)",
+      "free_tier_note": "No sustained free SKU for private registry beyond trial credits",
+      "one_hour_estimate_gbp_low": 0.02,
+      "one_hour_estimate_gbp_high": 0.08,
+      "thirty_day_estimate_gbp_low": 4.0,
+      "thirty_day_estimate_gbp_high": 6.5
+    },
+    {
+      "id": "log_analytics",
+      "label": "Log Analytics ingestion and retention",
+      "free_tier_note": "First 5 GB/month ingestion often free per billing account",
+      "one_hour_estimate_gbp_low": 0.0,
+      "one_hour_estimate_gbp_high": 0.05
+    },
+    {
+      "id": "key_vault",
+      "label": "Key Vault operations and secrets",
+      "one_hour_estimate_gbp_low": 0.0,
+      "one_hour_estimate_gbp_high": 0.02
+    },
+    {
+      "id": "storage_azure_files",
+      "label": "Azure Files for SQLite (optional small share)",
+      "one_hour_estimate_gbp_low": 0.01,
+      "one_hour_estimate_gbp_high": 0.05
+    },
+    {
+      "id": "egress",
+      "label": "HTTPS egress and image pull",
+      "one_hour_estimate_gbp_low": 0.0,
+      "one_hour_estimate_gbp_high": 0.03
+    }
+  ],
+  "footprint_if_over_budget": {
+    "recommendation": "Drop dedicated Log Analytics workspace in favour of Container Apps console logs only; use public tier-less demo image pull from GHCR for M27 rehearsal; defer Key Vault until OIDC secrets required",
+    "smallest_reference_footprint": "Single Container App + consumption registry Basic + ephemeral SQLite in container layer"
+  }
+}

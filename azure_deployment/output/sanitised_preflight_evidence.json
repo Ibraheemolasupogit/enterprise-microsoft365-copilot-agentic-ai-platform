@@ -1,0 +1,166 @@
+{
+  "account": {
+    "authenticated": true,
+    "environment_name": "AzureCloud",
+    "is_default_subscription": true,
+    "subscription_id_sanitised": "SANITISED-173e0077f982",
+    "subscription_name": "OctoCAT-Agentic-AI",
+    "subscription_state": "Enabled",
+    "tenant_display_name": "Default Directory",
+    "tenant_id_sanitised": "SANITISED-1634a6bf23f1",
+    "user_name_sanitised": "SANITISED-5a69ccf654bf",
+    "user_type": "user"
+  },
+  "authentication_verified": true,
+  "azure_cli": {
+    "available": true,
+    "extensions": [],
+    "version": "2.93.0"
+  },
+  "blockers": [
+    "DEPLOYMENT_WRITE_NOT_EVIDENCED"
+  ],
+  "captured_at_utc": "2026-11-28T23:22:23Z",
+  "container_apps_regional": {
+    "container_apps_region_count": 46,
+    "evidence_source": "az_provider_show_microsoft_app",
+    "proof_class": "provider_metadata_not_capacity_proof",
+    "queried": true,
+    "registration_state": "Registered",
+    "uksouth_container_apps_available": true
+  },
+  "cost_management": {
+    "budget_creation_or_mutation_authorised_m25": false,
+    "budget_query_performed": true,
+    "budgets_sanitised_summary": [
+      {
+        "amount": "2.0",
+        "category": "Cost",
+        "contact_details_stored": false,
+        "current_spend_amount": "0.0",
+        "current_spend_currency": "GBP",
+        "name": "infraval-uks-tmp01-budget",
+        "notification_thresholds_configured": true,
+        "scope_class": "subscription_cost_budget",
+        "scope_identifiers_stored": false,
+        "time_grain": "Monthly"
+      }
+    ],
+    "existing_budget_count": 1,
+    "existing_budget_vs_nova_deployment": "Existing subscription budgets govern whole-subscription spend alerts; they are separate from the incremental NOVA portfolio deployment estimate",
+    "note": "Budget alerts are not hard spending caps",
+    "nova_incremental_deployment_budget_gbp_engineering_target": 5.0
+  },
+  "milestone": "M25",
+  "mutations_performed": [],
+  "offline_architectural_assessment_only": false,
+  "permissions": {
+    "accessible_resource_group_count": 2,
+    "container_apps_list_succeeded": true,
+    "deployment_permissions_established": true,
+    "deployment_read_list_permissions_verified": true,
+    "deployment_write_permissions_evidenced": false,
+    "elevated_roles_detected": [
+      "Owner"
+    ],
+    "errors_sanitised": null,
+    "existing_container_app_count": 0,
+    "note": "Read-only list APIs do not prove deploy/write capacity or RBAC at scoped resource group",
+    "proof_class": "read_list_only_not_write_proof",
+    "resource_group_list_succeeded": true,
+    "role_assignments_visible_to_principal": [
+      "Owner"
+    ]
+  },
+  "preferred_region": "uksouth",
+  "quotas": {
+    "api_attempted": true,
+    "api_path_pattern": "subscriptions/{subscriptionId}/providers/Microsoft.App/locations/uksouth/usages",
+    "api_version": "2024-03-01",
+    "capacity_available_for_nova_managed_environment": true,
+    "managed_environment_count_headroom": 20,
+    "meters_sanitised": [
+      {
+        "current_value": 0,
+        "headroom": 20,
+        "limit": 20,
+        "meter": "ManagedEnvironmentCount"
+      },
+      {
+        "current_value": 0,
+        "headroom": 0,
+        "limit": 0,
+        "meter": "SubscriptionDedicatedNCA100Gpus"
+      },
+      {
+        "current_value": 0,
+        "headroom": 20,
+        "limit": 20,
+        "meter": "SessionPools"
+      },
+      {
+        "current_value": 0,
+        "headroom": 350,
+        "limit": 350,
+        "meter": "ExpressEnvironmentCount"
+      },
+      {
+        "current_value": 0,
+        "headroom": 300,
+        "limit": 300,
+        "meter": "SandboxCores"
+      }
+    ],
+    "note": "Usage meters are not a substitute for what-if deployment validation",
+    "proof_class": "subscription_regional_usage_limits_read_only",
+    "uksouth_quota_api_verified": true
+  },
+  "read_only_preflight": true,
+  "regional_deployment_feasibility_established": true,
+  "regional_feasibility_evidence_live": true,
+  "regional_quota_and_capacity_verified": true,
+  "regional_service_availability_verified": true,
+  "regions": {
+    "evidence_source": "az_account_list_locations",
+    "proof_class": "subscription_location_catalogue_only",
+    "subscription_location_listing_succeeded": true,
+    "uksouth_display_name": "UK South",
+    "uksouth_listed": true
+  },
+  "required_provider_status_established": true,
+  "resource_groups": {
+    "matching_deployment_resource_groups": [],
+    "pre_existing_collision_risk": false,
+    "queried": true
+  },
+  "resource_providers": {
+    "established": true,
+    "evidence_source": "az_provider_show_per_namespace",
+    "policy": "observe_only_never_register",
+    "providers": {
+      "Microsoft.App": "Registered",
+      "Microsoft.Authorization": "Registered",
+      "Microsoft.Consumption": "Registered",
+      "Microsoft.ContainerRegistry": "Registered",
+      "Microsoft.Insights": "Registered",
+      "Microsoft.KeyVault": "Registered",
+      "Microsoft.ManagedIdentity": "Registered",
+      "Microsoft.OperationalInsights": "Registered",
+      "Microsoft.Resources": "Registered"
+    },
+    "query_errors": [],
+    "unregistered_providers": []
+  },
+  "subscription_access_verified": true,
+  "subscription_list": {
+    "accessible_count": 1,
+    "subscriptions": [
+      {
+        "id_sanitised": "SANITISED-173e0077f982",
+        "name": "OctoCAT-Agentic-AI",
+        "state": "Enabled"
+      }
+    ]
+  },
+  "synthetic": true
+}

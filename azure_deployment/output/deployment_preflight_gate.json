@@ -1,0 +1,79 @@
+{
+  "acceptance_criteria": {
+    "azure_authentication_verified": true,
+    "azure_cli_available": true,
+    "cloud_provisioning_readiness": false,
+    "cost_assessment_complete": true,
+    "deployment_permission_read_list_evidence": true,
+    "deployment_permission_write_evidence": false,
+    "deployment_security_requirements_identified": true,
+    "human_provisioning_authorisation": false,
+    "live_subscription_verification": true,
+    "local_architectural_assessment_complete": true,
+    "m25_assessment_completion": true,
+    "native_production_deployment_authorisation": false,
+    "regional_deployment_feasibility_established": true,
+    "regional_quota_and_capacity_verification": true,
+    "regional_service_availability": true,
+    "required_provider_status_established": true,
+    "subscription_access_verified": true,
+    "teardown_design_complete": true
+  },
+  "cloud_provisioning_authorised": false,
+  "cloud_provisioning_readiness": false,
+  "disclaimer": "Passing the M25 assessment gate confirms local architectural assessment and read-only preflight only. It does not establish cloud provisioning readiness, authorise spend, or authorise native production deployment.",
+  "failures": [],
+  "m24_historical_completion_preserved": true,
+  "m25_assessment_blockers": [
+    "DEPLOYMENT_WRITE_NOT_EVIDENCED"
+  ],
+  "m25_assessment_complete": true,
+  "m25_deployment_preflight_gate_passed": true,
+  "milestone": "M25",
+  "native_production_deployment_authorised": false,
+  "preflight_summary": {
+    "active_subscription_name": "OctoCAT-Agentic-AI",
+    "authentication_verified": true,
+    "offline_only": false,
+    "regional_quota_verified": true,
+    "regional_service_availability_live": true,
+    "subscription_access_verified": true
+  },
+  "programme_milestones_local_complete": 24,
+  "provisioning_readiness": {
+    "cloud_provisioning_readiness": false,
+    "human_provisioning_authorisation": false,
+    "pending_verification_register": [
+      {
+        "id": "PEND-DEPLOY-WRITE",
+        "reason": "M26 Bicep what-if or controlled create required; list APIs are insufficient",
+        "status": "unresolved",
+        "topic": "deployment_write_validation"
+      },
+      {
+        "id": "NOTE-LIST-APIS",
+        "reason": "Read/list success is not proof of available deployment capacity",
+        "status": "informational",
+        "topic": "permission_evidence_class"
+      },
+      {
+        "id": "NOTE-PROVIDER-META",
+        "reason": "Provider metadata confirms service presence, not quota headroom or deploy success",
+        "status": "informational",
+        "topic": "regional_service_availability"
+      }
+    ],
+    "provisioning_readiness_blockers": [
+      "DEPLOYMENT_WRITE_NOT_EVIDENCED",
+      "HUMAN_CLOUD_PROVISIONING_NOT_AUTHORISED",
+      "CLOUD_PROVISIONING_NOT_AUTHORISED"
+    ],
+    "provisioning_readiness_established": false
+  },
+  "synthetic": true,
+  "unresolved_deployment_blockers": [
+    "CLOUD_PROVISIONING_NOT_AUTHORISED",
+    "DEPLOYMENT_WRITE_NOT_EVIDENCED",
+    "HUMAN_CLOUD_PROVISIONING_NOT_AUTHORISED"
+  ]
+}
