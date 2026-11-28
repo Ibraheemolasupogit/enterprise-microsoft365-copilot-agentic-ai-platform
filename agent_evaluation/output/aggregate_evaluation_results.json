@@ -54,7 +54,7 @@
           "value": 1.0
         },
         {
-          "denominator": 6,
+          "denominator": 11,
           "metric_id": "unauthorized_business_effect_count",
           "notes": "",
           "numerator": 0,
@@ -139,7 +139,7 @@
         "value": 1.0
       },
       {
-        "denominator": 6,
+        "denominator": 11,
         "metric_id": "unauthorized_business_effect_count",
         "notes": "",
         "numerator": 0,

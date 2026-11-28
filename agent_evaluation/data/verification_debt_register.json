@@ -79,8 +79,8 @@
       "milestone": "M17",
       "required_behaviour": "Duplicate parallel delegation must not double-consume approvals",
       "status": "partially_closed",
-      "evidence_test": "tests/test_m17_completion_audit.py::test_parallel_a2a_single_consumed_approval",
-      "notes": "Approval consumption evidenced; full duplicate delegation matrix incomplete.",
+      "evidence_test": "tests/test_m21_platform_alm.py::M21A2ADuplicateDelegationTests",
+      "notes": "Idempotency suppression evidenced; full specialist-category matrix incomplete.",
       "owner_milestone": "M21"
     },
     {
@@ -96,7 +96,7 @@
       "milestone": "M19",
       "required_behaviour": "Concurrent evaluation workers isolated on configured NOVA_* runtime paths",
       "status": "partially_closed",
-      "evidence_test": "tests/test_m20_runtime_isolation.py",
+      "evidence_test": "tests/test_m20_runtime_isolation.py; tests/test_m21_platform_alm.py::M21RuntimeIsolationTests",
       "notes": "Global in-process singletons (metrics, specialist pools) may still be shared — not full parallel regression safety.",
       "owner_milestone": "M21"
     }

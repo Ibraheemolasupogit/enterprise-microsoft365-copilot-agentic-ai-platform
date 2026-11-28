@@ -1,0 +1,48 @@
+{
+  "all_valid": true,
+  "environments": {
+    "development": {
+      "environment": "development",
+      "errors": [],
+      "synthetic": true,
+      "valid": true
+    },
+    "local": {
+      "environment": "local",
+      "errors": [],
+      "synthetic": true,
+      "valid": true
+    },
+    "preproduction": {
+      "environment": "preproduction",
+      "errors": [],
+      "synthetic": true,
+      "valid": true
+    },
+    "production": {
+      "environment": "production",
+      "errors": [
+        "PRODUCTION_FIXTURE_CREDENTIAL:dataverse",
+        "PRODUCTION_DEPLOYMENT_EVIDENCE_UNAVAILABLE",
+        "NATIVE_PLATFORM_READINESS_MISSING",
+        "MISSING_REQUIRED_SETTING:DEPLOYMENT_AUTHORIZATION_REF",
+        "UNAUTHORIZED_EXTERNAL_ENDPOINT:https://api.nova-healthcare-syn.example.invalid"
+      ],
+      "synthetic": true,
+      "valid": false
+    },
+    "test": {
+      "environment": "test",
+      "errors": [],
+      "synthetic": true,
+      "valid": true
+    },
+    "uat": {
+      "environment": "uat",
+      "errors": [],
+      "synthetic": true,
+      "valid": true
+    }
+  },
+  "production_fail_closed": true
+}

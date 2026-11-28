@@ -1,0 +1,1 @@
+"""M21 — GitHub CI/CD and platform application lifecycle management (local/synthetic)."""

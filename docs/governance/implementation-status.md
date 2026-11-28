@@ -1,6 +1,6 @@
 # Implementation Status Register
 
-**Last updated:** 2026-11-27 (M20)
+**Last updated:** 2026-11-28 (M21)
 **Vocabulary:** implemented · tested · simulated · reference architecture · design-only · planned · blocked
 **Related ADR:** [ADR-002](../architecture/decisions/ADR-002-status-honesty-and-evidence-model.md)
 
@@ -30,7 +30,7 @@
 | M18 | Microsoft Foundry, Fabric and Custom App Extensions | **implemented** (Foundry fixture, allowlisted analytics, custom app) | Native Foundry/Fabric/SDK unverified |
 | M19 | Security, Governance and Human Approval | **implemented** (local assurance layer, adversarial tests) | Does not pass M2 Copilot gate |
 | M20 | Agent Testing, Evaluation and Reliability | **implemented** (golden dataset, gate, reliability probes) | Deterministic local only |
-| M21 | GitHub CI/CD and Platform ALM | planned | Basic CI present in M1 only |
+| M21 | GitHub CI/CD and Platform ALM | **implemented** (split CI, platform_alm, local release gates) | GitHub Actions not remotely evidenced unless authorised |
 | M22 | Observability and Operating Model | planned | |
 | M23 | Adoption, Business Value and Rollout | planned | |
 | M24 | Final Enterprise Case Study and Portfolio Evidence | planned | |
@@ -467,3 +467,26 @@
 - M20 gate **tested** — does not authorise Copilot rollout or replace M2/M19 gates.
 - M4 canonical checksum and M2 gate unchanged.
 - Verification debt: M15/M16 core reliability **closed** with probes; M17 A2A mutation retry exhaustion **retained**; runtime isolation **partially closed**.
+
+---
+
+## Milestone 21 — GitHub CI/CD and platform ALM (M21)
+
+| Component | Location | Status |
+| --- | --- | --- |
+| Platform ALM package | `platform_alm/` | implemented · tested |
+| Split CI workflow | `.github/workflows/ci.yml` | implemented (YAML only; remote run not evidenced) |
+| Environment contracts | `platform_alm/data/environment_contracts.json` | tested |
+| Release manifest | `platform_alm/release_manifest.py` | tested |
+| Delivery gates A–G | `platform_alm/gates.py` | tested |
+| Delivery documentation | `docs/delivery/` | implemented |
+| CODEOWNERS | `.github/CODEOWNERS` | implemented (enforcement needs GitHub admin) |
+| Unit tests | `tests/test_m21_*.py` | tested |
+| ADR-031 | `docs/architecture/decisions/ADR-031-secure-enterprise-cicd-platform-alm.md` | Accepted |
+
+### M21 honesty notes
+
+- Local software release readiness **does not** authorise native production deployment (gate G **blocked**).
+- M2 Copilot gate remains **failed** with **26** blockers (gate F).
+- Power Platform solution descriptors are **reference only** — not PAC-validated imports.
+- GitHub Actions workflow is defined locally; **no fabricated remote workflow run results**.

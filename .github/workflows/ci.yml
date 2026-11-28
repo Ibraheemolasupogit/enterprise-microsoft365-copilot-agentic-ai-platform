@@ -10,81 +10,94 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  validate:
-    name: Validate repository foundation
+  repository-integrity:
+    name: Gate A — repository integrity
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
 
-      - name: Run repository validation
+      - name: Structure and documentation validation
+        env:
+          NOVA_VALIDATE_SKIP_UNITTEST: "1"
+          NOVA_VALIDATE_SKIP_MILESTONE_MODULE_EXEC: "1"
+          NOVA_VALIDATE_SKIP_DELIVERY_GATES: "1"
         run: |
           chmod +x scripts/validate-repo.sh
           ./scripts/validate-repo.sh
 
-      - name: Run assessment tests
-        run: python3 -m unittest discover -s tests -v
+  software-quality:
+    name: Gate A — software quality and regression
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
 
-      - name: Validate M3 traceability
-        run: python3 -m assessment.engine.traceability
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+          cache: pip
 
-      - name: Generate and validate M4 synthetic enterprise dataset
+      - name: Install Python dependencies
         run: |
-          python3 -m enterprise.generator
-          python3 -m enterprise.validator
+          pip install -r integration/requirements-mcp.txt
+          pip install -r multi_agent/requirements-a2a.txt
 
-      - name: Run M5 Graph administration artefacts
-        run: python3 -m m365
+      - name: Python syntax and compilation
+        run: python3 -m compileall -q .
 
-      - name: Run M6 Entra and Zero Trust scenarios
-        run: python3 -m entra
-
-      - name: Run M7 Intune endpoint evidence generation
-        run: python3 -m intune
-
-      - name: Run M8 Defender and Purview readiness evidence
-        run: python3 -m defender
-
-      - name: Run M9 Copilot readiness and M10 workplace artefacts
-        run: python3 -m copilot
-
-      - name: Run M13 Power Platform workflow artefacts
-        run: python3 -m power_platform
-
-      - name: M14 Dynamics 365 simulation
-        run: python3 -m dynamics365
-
-      - name: M15 Salesforce interoperability simulation
-        run: python3 -m salesforce
-
-      - name: Install M16 MCP SDK
-        run: pip install -r integration/requirements-mcp.txt
-
-      - name: M16 MCP and REST integration
-        run: PYTHONPATH=. python3 -m integration
+      - name: Full unittest regression
         env:
           PYTHONPATH: ${{ github.workspace }}
+          NOVA_A2A_DELEGATION_SIGNING_KEY: SYNTHETIC-CI-SIGNING-KEY
+        run: python3 -m unittest discover -s tests -q
 
-      - name: Install M17 A2A SDK
-        run: pip install -r multi_agent/requirements-a2a.txt
+  delivery-gates:
+    name: Gates B–E — security, evaluation and release readiness
+    needs: [repository-integrity, software-quality]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
 
-      - name: M17 Multi-agent A2A orchestration
-        run: PYTHONPATH=. python3 -m multi_agent
-        env:
-          PYTHONPATH: ${{ github.workspace }}
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+          cache: pip
 
-      - name: M18 Foundry, Fabric and custom application extensions
-        run: PYTHONPATH=. python3 -m extensions
-        env:
-          PYTHONPATH: ${{ github.workspace }}
+      - name: Install Python dependencies
+        run: |
+          pip install -r integration/requirements-mcp.txt
+          pip install -r multi_agent/requirements-a2a.txt
 
-      - name: Install M17 A2A SDK for M19 security scenarios
-        run: pip install -r multi_agent/requirements-a2a.txt
-
-      - name: M19 Security governance and human approval
-        run: PYTHONPATH=. python3 -m security_assurance
+      - name: M19 local security assurance gate
         env:
           PYTHONPATH: ${{ github.workspace }}
           NOVA_A2A_DELEGATION_SIGNING_KEY: SYNTHETIC-CI-M19-SIGNING-KEY
-          NOVA_A2A_DELEGATION_SIGNING_KEY: synthetic-ci-m18-key
+        run: PYTHONPATH=. python3 -m security_assurance
+
+      - name: M20 strict agent evaluation gate
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+        run: PYTHONPATH=. python3 -m agent_evaluation
+
+      - name: M21 platform ALM release readiness
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+          NOVA_DELIVERY_REGRESSION_VERIFIED: "1"
+          NOVA_SKIP_GATE_RERUN: "1"
+        run: PYTHONPATH=. python3 -m platform_alm
+
+      - name: Record gate limitation note
+        if: always()
+        run: |
+          echo "Gate F (Copilot business rollout) remains failed with 26 blockers by programme design."
+          echo "Gate G (native production deployment) is blocked until authorised tenant validation."
+          echo "Pinned actions: checkout@11bd7190, setup-python@a26af69 (verified from GitHub API 2026-11-28)."

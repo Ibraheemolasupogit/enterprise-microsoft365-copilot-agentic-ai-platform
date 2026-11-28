@@ -105,7 +105,11 @@
 | EV-20261127-67 | M20 | Golden evaluation dataset and gate | script output | `agent_evaluation/output/evaluation_readiness_gate.json` | 15 synthetic cases; gate `evaluation_gate_passed: true` | Deterministic local only |
 | EV-20261127-68 | M20 | Reliability verification probes | script output | `agent_evaluation/output/reliability_fault_matrix.json` | M16 read retry, mutation reconciliation probes | No live MCP tenant |
 | EV-20261127-69 | M20 | Verification debt closure register | register | `agent_evaluation/output/verification_debt_closure_register.json` | Closed/partial/retained counts honest | Not all debt closed |
-| EV-20261127-70 | M20 | M20 unit and regression tests | test report | `tests/test_m20_*.py` | **427** tests OK (2 skipped) (local) | No external LLM APIs |
+| EV-20261127-70 | M20 | M20 unit and regression tests | test report | `tests/test_m20_*.py` | **427** tests OK (2 skipped) (local) | Superseded count: see M21 regression |
+| EV-20261128-72 | M21 | Split GitHub Actions CI workflow | configuration | `.github/workflows/ci.yml` | Three jobs: integrity, regression, delivery gates | Remote run not evidenced |
+| EV-20261128-73 | M21 | Platform ALM release readiness | script output | `platform_alm/output/release_readiness_assessment.json` | Gates A–E local; F failed; G blocked | Not production authorisation |
+| EV-20261128-74 | M21 | M21 unit and full regression | test report | `tests/test_m21_*.py`, `unittest discover` | **468** tests OK (**2** skipped) (local) | Includes M20/M21 fixes |
+| EV-20261128-75 | M21 | Release manifest integrity | script output | `platform_alm/output/release_manifest.json` | Checksums for canonical artefacts | Working-tree dirty flag when applicable |
 | EV-20261127-71 | M20 | M4 checksum regression (M20) | test report | `tests/test_m20_completion_audit.py` | Body checksum `e3ba589f…662e4c` unchanged | Generator seed 42 |
 
 ---

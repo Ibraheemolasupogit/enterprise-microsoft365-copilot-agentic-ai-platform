@@ -46,6 +46,7 @@
 | R-27 | M18 local Foundry/Fabric/custom app mistaken for live Azure AI, Fabric capacity or Microsoft 365 app publication | 4 | 3 | 12 | Medium | ADR-028; deterministic model fixture; allowlisted analytics; `native_*_verified: false`; custom app loopback only | P-ARC-01 | Open |
 | R-28 | M19 local security gate mistaken for production readiness or NHS/regulatory accreditation | 4 | 3 | 12 | Medium | ADR-029; `production_deployment_authorized: false`; M2 gate unchanged; explicit disclaimers on readiness artefact | P-SEC-01 | Open |
 | R-29 | M20 local evaluation mistaken for live LLM quality or Microsoft-hosted agent certification | 4 | 3 | 12 | Medium | ADR-030; `generative_model_evaluation: false`; golden dataset disclaimers; separate M2 Copilot gate | P-ARC-01 | Open |
+| R-30 | Local software release readiness mistaken for production deployment authorisation or native ALM completion | 4 | 3 | 12 | Medium | ADR-031; independent gates A–G; production environment contract fails closed; `production_deployment_authorized: false` in M21 outputs | P-SEC-01 | Open |
 
 ---
 

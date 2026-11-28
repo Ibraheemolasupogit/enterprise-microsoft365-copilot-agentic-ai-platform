@@ -49,8 +49,8 @@ Current delivery state for all rows below is **planned** unless noted. Milestone
 | C24 | Fabric Data Agent patterns | Data / AI | Differentiator | M18 | implemented (allowlisted local analytics) |
 | C25 | Agent security, governance & human approval | Assurance | Assurance | M19 | implemented (tested locally) |
 | C26 | Agent testing, evaluation & reliability | Assurance | Assurance | M20 | implemented · tested (local deterministic) |
-| C27 | GitHub CI/CD | Delivery | Assurance | M1 (basic), M21 | **partial** — basic CI in M1 |
-| C28 | Power Platform ALM | Delivery | Assurance | M21 | planned |
+| C27 | GitHub CI/CD | Delivery | Assurance | M1 (basic), M21 | **implemented** — split workflow jobs; remote execution not claimed without evidence |
+| C28 | Power Platform ALM | Delivery | Assurance | M21 | **partial** — reference solution inventory and local validation only |
 | C29 | Observability & operating model | Operations | Assurance | M22 | planned |
 | C30 | Adoption, licensing, cost & value measurement | Value | Assurance | M23 | planned |
 | C31 | Enterprise case study & portfolio evidence pack | Assurance | Assurance | M24 | planned |

@@ -1,0 +1,33 @@
+{
+  "built": true,
+  "checksum_sha256": "b86b5fc2242d6b746c6bb03d58c58648045d47c05a141758bea003a4e2b33c11",
+  "content_verification": {
+    "entry_count": 4,
+    "errors": [],
+    "passed": true
+  },
+  "inventory": {
+    "actions_configured": 0,
+    "agent_id": "AGENT-SYN-KNOWLEDGE",
+    "appPackage/color.png": true,
+    "appPackage/declarativeAgent.json": true,
+    "appPackage/manifest.json": true,
+    "appPackage/outline.png": true,
+    "conversation_starters.json": true,
+    "declarative_agent_name": "NOVA Policy Knowledge Assistant",
+    "instructions/agent-instructions-v1.0.md": true,
+    "knowledge/knowledge-capability.json": true,
+    "package-metadata.json": true,
+    "package_root": "/Users/privilege/Desktop/GitHub_repository/enterprise-microsoft365-copilot-agentic-ai-platform/copilot/agent_package/nova-policy-knowledge",
+    "read_only": true,
+    "teams_app_id": "00000000-0000-4000-8000-NOVAPOLICY01"
+  },
+  "official_json_schema_validated": false,
+  "package_path": "/Users/privilege/Desktop/GitHub_repository/enterprise-microsoft365-copilot-agentic-ai-platform/platform_alm/output/nova_policy_knowledge_agent.zip",
+  "reproducibility_notes": [
+    "ZIP entry metadata may vary by builder; content paths are sorted for stable membership.",
+    "checksum_sha256 is authoritative for identical source tree content."
+  ],
+  "structural_validation_passed": true,
+  "tenant_importability_claimed": false
+}

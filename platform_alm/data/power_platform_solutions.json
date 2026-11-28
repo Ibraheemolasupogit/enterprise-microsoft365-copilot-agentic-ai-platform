@@ -1,0 +1,52 @@
+{
+  "publisher": {
+    "name": "NOVA Healthcare Services",
+    "prefix": "nova",
+    "solution_naming": "NOVA_<Domain>_<Component>"
+  },
+  "synthetic_reference_only": true,
+  "native_import_validated": false,
+  "solutions": [
+    {
+      "solution_id": "NOVA_Core_Workflows",
+      "version": "1.0.0.0",
+      "managed": false,
+      "dependencies": [],
+      "components": [
+        "power_platform/data/dataverse_table_contracts.json",
+        "power_platform/reference/automate/it-service-request-submission.reference.json",
+        "power_platform/reference/automate/human-approval-routing.reference.json"
+      ]
+    },
+    {
+      "solution_id": "NOVA_Operations_Concierge",
+      "version": "1.0.0.0",
+      "managed": false,
+      "dependencies": ["NOVA_Core_Workflows"],
+      "components": [
+        "copilot/operations_concierge/orchestration.py",
+        "copilot/operations_concierge/contracts.py"
+      ]
+    },
+    {
+      "solution_id": "NOVA_Dynamics_Healthcare",
+      "version": "1.0.0.0",
+      "managed": false,
+      "dependencies": ["NOVA_Core_Workflows"],
+      "components": [
+        "dynamics365/reference/customer_service.case.reference.json",
+        "dynamics365/output/dynamics_operating_posture.json"
+      ]
+    },
+    {
+      "solution_id": "NOVA_Salesforce_Interop",
+      "version": "1.0.0.0",
+      "managed": false,
+      "dependencies": ["NOVA_Dynamics_Healthcare"],
+      "components": [
+        "salesforce/contracts/validation.py",
+        "salesforce/output/salesforce_operating_posture.json"
+      ]
+    }
+  ]
+}

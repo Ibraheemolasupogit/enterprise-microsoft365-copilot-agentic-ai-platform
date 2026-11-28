@@ -1,0 +1,8 @@
+{
+  "advisory_changes": [],
+  "approved_at_commit": "30dba6d232e6187a1ce0cfe88cc5caaebc0427fb",
+  "baseline_id": "NOVA-INTERFACE-BASELINE-001",
+  "breaking_changes": [],
+  "candidate_source": "working_tree",
+  "passed": true
+}

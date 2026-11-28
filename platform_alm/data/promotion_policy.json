@@ -1,0 +1,27 @@
+{
+  "policy_id": "NOVA-PROMOTION-001",
+  "synthetic": true,
+  "transitions": {
+    "local_to_development": {
+      "target_environment": "development",
+      "required_gates": ["A", "B", "C"],
+      "change_class": "standard_release"
+    },
+    "development_to_test": {
+      "target_environment": "test",
+      "required_gates": ["A", "B", "C", "D"],
+      "change_class": "standard_release"
+    },
+    "test_to_uat": {
+      "target_environment": "uat",
+      "required_gates": ["A", "B", "C", "D", "E"],
+      "change_class": "standard_release"
+    },
+    "uat_to_production": {
+      "target_environment": "production",
+      "required_gates": ["A", "B", "C", "D", "E"],
+      "native_platform_ready": false,
+      "change_class": "standard_release"
+    }
+  }
+}

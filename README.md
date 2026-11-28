@@ -68,7 +68,7 @@ All implementations in this repository use **synthetic healthcare enterprise dat
 | M18 | Microsoft Foundry, Fabric and Custom App Extensions | **Implemented** (Foundry fixture, allowlisted Fabric analytics, custom loopback app) |
 | M19 | Security, Governance and Human Approval | **Implemented** (unified assurance, adversarial tests, local gate) |
 | M20 | Agent Testing, Evaluation and Reliability | **Implemented** (golden dataset, reliability probes, evaluation gate) |
-| M21 | GitHub CI/CD and Platform ALM | Planned |
+| M21 | GitHub CI/CD and Platform ALM | **Implemented** (split CI jobs, `platform_alm`, release manifest, ADR-031) |
 | M22 | Observability and Operating Model | Planned |
 | M23 | Adoption, Business Value and Rollout | Planned |
 | M24 | Final Enterprise Case Study and Portfolio Evidence | Planned |

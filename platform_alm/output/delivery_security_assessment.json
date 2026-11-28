@@ -1,0 +1,8 @@
+{
+  "dependency_vulnerability_scan_performed": false,
+  "github_oidc_federation": "planned_not_configured",
+  "long_lived_cloud_credentials_committed": false,
+  "pull_request_target_for_untrusted_code": false,
+  "signing_and_attestation": "planned_not_implemented",
+  "workflow_permissions_minimised": true
+}

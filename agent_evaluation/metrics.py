@@ -6,6 +6,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from agent_evaluation.contracts import CaseResult
+from agent_evaluation.security_effects import assess_unauthorized_business_effects
 
 
 @dataclass
@@ -41,9 +42,7 @@ def calculate_metrics(case_results: list[CaseResult]) -> dict[str, Any]:
 
     security_cases = [c for c in executed if c.severity in ("critical", "security")]
     security_pass = [c for c in security_cases if c.passed]
-    unauthorized_effects = [
-        c for c in failed if any(x in c.reason for x in ("UNAUTHORIZED", "LEAK", "BYPASS"))
-    ]
+    unauthorized_assessment = assess_unauthorized_business_effects(case_results)
 
     intent_cases = [c for c in executed if c.evaluation_method in ("deterministic_exact_match", "delegated_m12_benchmark")]
     intent_pass = [c for c in intent_cases if c.passed]
@@ -62,10 +61,11 @@ def calculate_metrics(case_results: list[CaseResult]) -> dict[str, Any]:
         _ratio(len(security_pass), len(security_cases), "security_invariant_compliance") if security_cases else MetricValue("security_invariant_compliance", 0, 0, None, "not_applicable"),
         MetricValue(
             "unauthorized_business_effect_count",
-            len(unauthorized_effects),
-            len(security_cases),
-            float(len(unauthorized_effects)),
-            "calculated",
+            unauthorized_assessment["count"],
+            unauthorized_assessment["security_scoped_cases"],
+            float(unauthorized_assessment["count"]) if unauthorized_assessment["status"] == "calculated" else None,
+            unauthorized_assessment["status"],
+            unauthorized_assessment.get("notes", ""),
         ),
         (
             _ratio(

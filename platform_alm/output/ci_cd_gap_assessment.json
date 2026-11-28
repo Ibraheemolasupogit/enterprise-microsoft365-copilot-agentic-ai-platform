@@ -1,0 +1,25 @@
+{
+  "action_pinning_sha": "version_tags_used_documented_exception",
+  "dependency_vulnerability_scan": "not_available_locally_recorded_limitation",
+  "gaps_identified_before_m21": [
+    "Single monolithic job re-ran milestone modules already covered by validate-repo.sh",
+    "Duplicate A2A SDK installation",
+    "Conflicting NOVA_A2A_DELEGATION_SIGNING_KEY values in one job",
+    "No separate M19/M20/M21 delivery gate reporting",
+    "No dependency caching",
+    "No M20 strict gate in CI",
+    "No release manifest or promotion policy validation"
+  ],
+  "github_hosted_execution": "not_evidence_local_validation_only_unless_remote_run_occurs",
+  "m21_improvements": [
+    "Split jobs: integrity, regression, delivery gates",
+    "pip cache for MCP/A2A requirements",
+    "Consolidated signing key injection",
+    "M21 release-readiness module",
+    "Independent gate results A\u2013G"
+  ],
+  "milestone": "M21",
+  "permissions_contents_read": true,
+  "pull_request_target_used": false,
+  "workflow_path": ".github/workflows/ci.yml"
+}

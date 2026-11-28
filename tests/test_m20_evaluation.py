@@ -124,6 +124,44 @@ class M20CriticalInvariantTests(M20TestMixin, unittest.TestCase):
         self.assertIn("CRITICAL_SECURITY_VIOLATION", gate["gate_failed_reasons"])
 
 
+class M20SecurityEffectMetricTests(M20TestMixin, unittest.TestCase):
+    def test_misleading_success_label_does_not_hide_observed_effect(self) -> None:
+        from agent_evaluation.security_effects import assess_unauthorized_business_effects, empty_security_summary
+
+        case = CaseResult(
+            case_id="EVAL-M20-UBE",
+            status="passed",
+            evaluation_method="security_policy_assertion",
+            scenario_id="A",
+            severity="critical",
+            passed=True,
+            observed={
+                "security_effect_summary": {
+                    **empty_security_summary(),
+                    "unauthorized_business_records": 1,
+                }
+            },
+        )
+        assessment = assess_unauthorized_business_effects([case])
+        self.assertEqual(assessment["count"], 1)
+
+    def test_arbitrary_error_string_does_not_set_business_effect_count(self) -> None:
+        from agent_evaluation.security_effects import assess_unauthorized_business_effects, empty_security_summary
+
+        case = CaseResult(
+            case_id="EVAL-M20-REASON",
+            status="failed",
+            evaluation_method="structured_field_validation",
+            scenario_id="D",
+            severity="functional",
+            passed=False,
+            reason="UNAUTHORIZED",
+            observed={"security_effect_summary": empty_security_summary()},
+        )
+        assessment = assess_unauthorized_business_effects([case])
+        self.assertEqual(assessment["count"], 0)
+
+
 class M20EvaluationCliTests(M20TestMixin, unittest.TestCase):
     def test_strict_cli_exit_zero_when_gate_passes(self) -> None:
         proc = subprocess.run(

@@ -1,0 +1,14 @@
+{
+  "artefacts_captured": [
+    "enterprise/output/manifest.json",
+    "integration/rest/openapi.yaml",
+    "agent_evaluation/data/golden_evaluation_dataset.json",
+    "security_assurance/data/control_catalogue.json",
+    "platform_alm/output/nova_policy_knowledge_agent.zip"
+  ],
+  "compensating_transactions_required": true,
+  "completed": true,
+  "native_power_platform_rollback_automatic": false,
+  "notes": "Git revert does not reverse persisted business transactions or managed solutions.",
+  "snapshot_dir": "/Users/privilege/Desktop/GitHub_repository/enterprise-microsoft365-copilot-agentic-ai-platform/platform_alm/runtime/rollback_snapshots/NOVA-M21-LOCAL-001"
+}

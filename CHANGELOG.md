@@ -8,6 +8,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) prin
 
 ### Added
 
+- Milestone 21 platform ALM: `platform_alm/` release manifest, environment contracts, promotion and approval policy, split GitHub Actions CI jobs, M365 declarative agent package build (local), ADR-031, delivery documentation (`tests/test_m21_platform_alm.py`, `PYTHONPATH=. python3 -m platform_alm`).
+- Authoritative `unauthorized_business_effect_count` from structured `security_effect_summary` evidence; portfolio summary generator without trailing whitespace.
+
 - Milestone 20 agent evaluation: `agent_evaluation/` framework, golden dataset (scenarios A–G), executable evaluation gate, verification debt register, durable mutation reconciliation, reliability probes, ADR-030 (`tests/test_m20_*.py`, `PYTHONPATH=. python3 -m agent_evaluation`).
 - M16 read retry exhaustion tagging (`READ_RETRY_EXHAUSTED`); deterministic fault hooks on M12 runtime state.
 

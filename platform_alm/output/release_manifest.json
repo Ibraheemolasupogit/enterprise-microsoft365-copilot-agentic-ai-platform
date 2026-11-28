@@ -1,0 +1,51 @@
+{
+  "artefact_checksums": {
+    "agent_evaluation/data/golden_evaluation_dataset.json": "559e1af51a910b57538d7937abacba795acc57499fa13bec3fd11b127329887b",
+    "enterprise/output/manifest.json": "17107f74ad0cc41936fbe34a3a6899f10b09567e41773c99d471774137b607cf",
+    "integration/rest/openapi.yaml": "1b372f7e26dd66a8551bc0badf76ec029e35ee6299af9291fb20d602bcb4a29d",
+    "platform_alm/output/nova_policy_knowledge_agent.zip": "b86b5fc2242d6b746c6bb03d58c58648045d47c05a141758bea003a4e2b33c11",
+    "security_assurance/data/control_catalogue.json": "969304deb63e33672048611f366e81916fa96062c2c431e4455a6dbc7c433345"
+  },
+  "build_basis": "dirty_working_tree",
+  "commit_exclusive_claim_valid": false,
+  "component_versions": {
+    "a2a_sdk": "multi_agent/requirements-a2a.txt",
+    "evaluation_dataset": "golden_evaluation_dataset.json",
+    "mcp_sdk": "integration/requirements-mcp.txt"
+  },
+  "configuration_schema_version": "1.0.0",
+  "cryptographic_signing_implemented": false,
+  "dependency_manifest_status": "direct_pip_requirements_pinned_transitive_not_fully_locked",
+  "evaluation_dataset_version": "golden_evaluation_dataset.json",
+  "evaluation_policy_version": "agent_evaluation/data/evaluation_threshold_policy.json",
+  "generated_package_checksums": {
+    "platform_alm/output/nova_policy_knowledge_agent.zip": "b86b5fc2242d6b746c6bb03d58c58648045d47c05a141758bea003a4e2b33c11"
+  },
+  "intended_environment": "test",
+  "interface_contract_versions": {
+    "a2a_agent_card": "1.0.0",
+    "delegation_assertion": "1.0.0",
+    "mcp_tool_catalogue": "1.0.0",
+    "rest_openapi": "1.0.0"
+  },
+  "known_limitations": [
+    "Manifest fingerprints working-tree content when dirty.",
+    "Not a cryptographically signed supply-chain attestation.",
+    "SBOM and cryptographic signing are design-only in M21.",
+    "Native Microsoft platform deployment not executed."
+  ],
+  "m4_canonical_checksum_sha256": "e3ba589fe3d6f0aa11c5d73720e4180d113908bb6a078330ab771ec38f662e4c",
+  "provenance_warning": "Artefacts incorporate uncommitted working-tree changes; not exclusively from source commit.",
+  "release_id": "NOVA-M21-LOCAL-001",
+  "sbom_generated": false,
+  "security_control_catalogue_version": "security_assurance/data/control_catalogue.json",
+  "source_artefact_checksums": {
+    "agent_evaluation/data/golden_evaluation_dataset.json": "559e1af51a910b57538d7937abacba795acc57499fa13bec3fd11b127329887b",
+    "enterprise/output/manifest.json": "17107f74ad0cc41936fbe34a3a6899f10b09567e41773c99d471774137b607cf",
+    "integration/rest/openapi.yaml": "1b372f7e26dd66a8551bc0badf76ec029e35ee6299af9291fb20d602bcb4a29d",
+    "security_assurance/data/control_catalogue.json": "969304deb63e33672048611f366e81916fa96062c2c431e4455a6dbc7c433345"
+  },
+  "source_commit": "30dba6d232e6187a1ce0cfe88cc5caaebc0427fb",
+  "synthetic": true,
+  "working_tree_dirty": true
+}

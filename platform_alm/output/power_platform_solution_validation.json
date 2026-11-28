@@ -1,0 +1,11 @@
+{
+  "errors": [],
+  "native_solution_export_validated": false,
+  "passed": true,
+  "publisher": {
+    "name": "NOVA Healthcare Services",
+    "prefix": "nova",
+    "solution_naming": "NOVA_<Domain>_<Component>"
+  },
+  "reference_descriptors_only": true
+}

@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0.0",
+  "synthetic": true,
+  "environments": {
+    "local": {
+      "purpose": "Engineer workstation validation",
+      "data_classification": "synthetic",
+      "identity_boundary": "fixture tokens",
+      "owner": "P-DEV-01",
+      "deployment_authority": "developer",
+      "required_settings": ["PYTHONPATH"],
+      "settings": {"PYTHONPATH": "."},
+      "connection_references": {},
+      "agent_endpoints": {"rest": "http://127.0.0.1:8765"},
+      "allowed_external_endpoints": ["http://127.0.0.1:8765"]
+    },
+    "development": {
+      "purpose": "Integrated feature validation",
+      "data_classification": "synthetic",
+      "identity_boundary": "synthetic Entra fixtures",
+      "owner": "P-ARC-01",
+      "deployment_authority": "platform_administrator",
+      "required_settings": ["NOVA_ENVIRONMENT"],
+      "settings": {"NOVA_ENVIRONMENT": "development"},
+      "connection_references": {"dataverse": "SYN-DV-DEV-001"},
+      "agent_endpoints": {"rest": "http://127.0.0.1:8765"},
+      "allowed_external_endpoints": ["http://127.0.0.1:8765"]
+    },
+    "test": {
+      "purpose": "Automated regression and gate evidence",
+      "data_classification": "synthetic",
+      "identity_boundary": "ci_service_principal_fixture",
+      "owner": "P-ADM-01",
+      "deployment_authority": "release_manager",
+      "required_settings": ["NOVA_ENVIRONMENT"],
+      "settings": {"NOVA_ENVIRONMENT": "test"},
+      "connection_references": {"dataverse": "SYN-DV-TST-001"},
+      "agent_endpoints": {"rest": "http://127.0.0.1:8765"},
+      "allowed_external_endpoints": ["http://127.0.0.1:8765"]
+    },
+    "uat": {
+      "purpose": "Business acceptance with synthetic personas",
+      "data_classification": "synthetic",
+      "identity_boundary": "uat_fixture_tenant",
+      "owner": "P-BUS-01",
+      "deployment_authority": "environment_owner",
+      "required_settings": ["NOVA_ENVIRONMENT"],
+      "settings": {"NOVA_ENVIRONMENT": "uat"},
+      "connection_references": {"dataverse": "SYN-DV-UAT-001"},
+      "agent_endpoints": {"rest": "http://127.0.0.1:8765"},
+      "allowed_external_endpoints": ["http://127.0.0.1:8765"]
+    },
+    "preproduction": {
+      "purpose": "Final dress rehearsal",
+      "data_classification": "synthetic",
+      "identity_boundary": "preprod_fixture_tenant",
+      "owner": "P-SEC-01",
+      "deployment_authority": "platform_administrator",
+      "required_settings": ["NOVA_ENVIRONMENT"],
+      "settings": {"NOVA_ENVIRONMENT": "preproduction"},
+      "connection_references": {"dataverse": "SYN-DV-PRE-001"},
+      "agent_endpoints": {"rest": "http://127.0.0.1:8765"},
+      "allowed_external_endpoints": ["http://127.0.0.1:8765"]
+    },
+    "production": {
+      "purpose": "Authorised live estate (not implemented locally)",
+      "data_classification": "production",
+      "identity_boundary": "entra_production",
+      "owner": "P-SEC-01",
+      "deployment_authority": "release_manager",
+      "required_settings": ["NOVA_ENVIRONMENT", "DEPLOYMENT_AUTHORIZATION_REF"],
+      "settings": {"NOVA_ENVIRONMENT": "production"},
+      "connection_references": {"dataverse": "FIXTURE-PROD-PLACEHOLDER"},
+      "agent_endpoints": {"rest": "https://api.nova-healthcare-syn.example.invalid"},
+      "allowed_external_endpoints": [],
+      "deployment_authorization_evidence": false,
+      "native_platform_readiness": false
+    }
+  }
+}

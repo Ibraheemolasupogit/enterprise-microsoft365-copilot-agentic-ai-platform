@@ -1,0 +1,18 @@
+{
+  "components": {
+    "evaluation_dataset": "golden_evaluation_dataset.json",
+    "mcp_sdk": "integration/requirements-mcp.txt",
+    "a2a_sdk": "multi_agent/requirements-a2a.txt"
+  },
+  "interfaces": {
+    "rest_openapi": "1.0.0",
+    "mcp_tool_catalogue": "1.0.0",
+    "a2a_agent_card": "1.0.0",
+    "delegation_assertion": "1.0.0"
+  },
+  "pinned_dependencies": {
+    "rest_openapi": {"version": "1.0.0"},
+    "mcp_tool_catalogue": {"version": "1.0.0"},
+    "a2a_agent_card": {"version": "1.0.0"}
+  }
+}

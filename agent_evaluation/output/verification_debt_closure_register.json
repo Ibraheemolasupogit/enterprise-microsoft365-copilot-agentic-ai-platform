@@ -76,10 +76,10 @@
       "status": "partially_closed"
     },
     {
-      "evidence_test": "tests/test_m17_completion_audit.py::test_parallel_a2a_single_consumed_approval",
+      "evidence_test": "tests/test_m21_platform_alm.py::M21A2ADuplicateDelegationTests",
       "id": "VD-M17-DUPLICATE-DELEGATION",
       "milestone": "M17",
-      "notes": "Approval consumption evidenced; full duplicate delegation matrix incomplete.",
+      "notes": "Idempotency suppression evidenced; full specialist-category matrix incomplete.",
       "owner_milestone": "M21",
       "required_behaviour": "Duplicate parallel delegation must not double-consume approvals",
       "status": "partially_closed"
@@ -93,7 +93,7 @@
       "status": "closed"
     },
     {
-      "evidence_test": "tests/test_m20_runtime_isolation.py",
+      "evidence_test": "tests/test_m20_runtime_isolation.py; tests/test_m21_platform_alm.py::M21RuntimeIsolationTests",
       "id": "VD-M19-RUNTIME-ISOLATION",
       "milestone": "M19",
       "notes": "Global in-process singletons (metrics, specialist pools) may still be shared \u2014 not full parallel regression safety.",

@@ -23,9 +23,12 @@ def evaluate_thresholds(*, metrics: dict[str, Any], policy: dict[str, Any] | Non
             if entry.get("mandatory") and entry.get("kind") != "advisory":
                 breaches.append({"metric_id": metric_id, "reason": "MISSING_METRIC"})
             continue
-        if observed.get("status") in ("not_applicable", "unavailable"):
+        if observed.get("status") in ("not_applicable", "unavailable", "incomplete_evidence"):
             if entry.get("mandatory") and entry["kind"] != "advisory":
-                breaches.append({"metric_id": metric_id, "reason": "METRIC_UNAVAILABLE"})
+                reason = "METRIC_UNAVAILABLE"
+                if observed.get("status") == "incomplete_evidence":
+                    reason = "SECURITY_EFFECT_EVIDENCE_INCOMPLETE"
+                breaches.append({"metric_id": metric_id, "reason": reason, "notes": observed.get("notes")})
             continue
         value = observed.get("value")
         if value is None and entry.get("kind") == "critical_invariant":

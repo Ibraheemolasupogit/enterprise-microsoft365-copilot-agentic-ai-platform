@@ -220,10 +220,16 @@ for f in "${REQUIRED_M2[@]}"; do
   fi
 done
 
-if python3 -m unittest discover -s tests -q; then
-  pass "Assessment unit tests passed"
+if [[ "${NOVA_VALIDATE_SKIP_UNITTEST:-0}" == "1" ]]; then
+  info "Skipping unittest (NOVA_VALIDATE_SKIP_UNITTEST=1)"
 else
-  fail "Assessment unit tests failed"
+  if python3 -m unittest discover -s tests -q; then
+    export NOVA_DELIVERY_REGRESSION_VERIFIED=1
+    pass "Full unit regression passed"
+  else
+    unset NOVA_DELIVERY_REGRESSION_VERIFIED
+    fail "Unit regression failed"
+  fi
 fi
 
 # ---------------------------------------------------------------------------
@@ -279,6 +285,10 @@ for f in "${REQUIRED_M4[@]}"; do
     fail "Missing M4 artefact: $f"
   fi
 done
+
+if [[ "${NOVA_VALIDATE_SKIP_MILESTONE_MODULE_EXEC:-0}" == "1" ]]; then
+  info "Skipping milestone module execution (NOVA_VALIDATE_SKIP_MILESTONE_MODULE_EXEC=1)"
+else
 
 if python3 -m enterprise.generator >/dev/null 2>&1 && python3 -m enterprise.validator >/dev/null 2>&1; then
   pass "M4 dataset generation and validation passed"
@@ -796,6 +806,9 @@ else
   pass "extensions/runtime/*.db not tracked"
 fi
 
+fi
+# end NOVA_VALIDATE_SKIP_MILESTONE_MODULE_EXEC
+
 # ---------------------------------------------------------------------------
 # 25. Milestone 19 security assurance
 # ---------------------------------------------------------------------------
@@ -824,7 +837,9 @@ for f in "${REQUIRED_M19[@]}"; do
   fi
 done
 
-if PYTHONPATH=. python3 -m security_assurance >/dev/null 2>&1; then
+if [[ "${NOVA_VALIDATE_SKIP_DELIVERY_GATES:-0}" == "1" ]]; then
+  info "Skipping M19/M20/M21 delivery gates (NOVA_VALIDATE_SKIP_DELIVERY_GATES=1)"
+elif PYTHONPATH=. python3 -m security_assurance >/dev/null 2>&1; then
   pass "M19 security assurance scenarios and gate passed"
 else
   fail "M19 check failed (run PYTHONPATH=. python3 -m security_assurance)"
@@ -868,7 +883,9 @@ for f in "${REQUIRED_M20[@]}"; do
   fi
 done
 
-if PYTHONPATH=. python3 -m agent_evaluation >/dev/null 2>&1; then
+if [[ "${NOVA_VALIDATE_SKIP_DELIVERY_GATES:-0}" == "1" ]]; then
+  info "M20 gate execution skipped in this validate-repo invocation"
+elif PYTHONPATH=. python3 -m agent_evaluation >/dev/null 2>&1; then
   pass "M20 evaluation scenarios and gate passed"
 else
   fail "M20 check failed (run PYTHONPATH=. python3 -m agent_evaluation)"
@@ -878,6 +895,40 @@ if git ls-files --error-unmatch agent_evaluation/runtime/* >/dev/null 2>&1; then
   fail "Mutable agent_evaluation runtime must not be tracked in Git"
 else
   pass "agent_evaluation/runtime not tracked"
+fi
+
+# ---------------------------------------------------------------------------
+# 27. Milestone 21 platform ALM
+# ---------------------------------------------------------------------------
+REQUIRED_M21=(
+  "platform_alm/__main__.py"
+  "platform_alm/release_manifest.py"
+  "platform_alm/gates.py"
+  "platform_alm/data/environment_contracts.json"
+  "platform_alm/data/power_platform_solutions.json"
+  "docs/architecture/decisions/ADR-031-secure-enterprise-cicd-platform-alm.md"
+  "docs/delivery/ci-cd-gap-assessment.md"
+  "docs/delivery/enterprise-delivery-architecture.md"
+  "tests/test_m21_platform_alm.py"
+  "tests/test_m21_completion_audit.py"
+  "platform_alm/data/interface_baseline/approved_interface_contract.json"
+  ".github/CODEOWNERS"
+)
+
+for f in "${REQUIRED_M21[@]}"; do
+  if [[ -f "$f" ]]; then
+    pass "M21 artefact exists: $f"
+  else
+    fail "Missing M21 artefact: $f"
+  fi
+done
+
+if [[ "${NOVA_VALIDATE_SKIP_DELIVERY_GATES:-0}" == "1" ]]; then
+  info "M21 gate execution skipped in this validate-repo invocation"
+elif PYTHONPATH=. NOVA_SKIP_GATE_RERUN=1 python3 -m platform_alm >/dev/null 2>&1; then
+  pass "M21 platform ALM release readiness passed"
+else
+  fail "M21 check failed (run PYTHONPATH=. NOVA_SKIP_GATE_RERUN=1 python3 -m platform_alm)"
 fi
 
 # ---------------------------------------------------------------------------

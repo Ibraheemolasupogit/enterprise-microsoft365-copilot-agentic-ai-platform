@@ -14,6 +14,7 @@ from agent_evaluation.paths import DATA_DIR, OUTPUT_DIR
 from agent_evaluation.performance import collect_local_performance_report
 from agent_evaluation.reliability_harness import run_reliability_probes
 from agent_evaluation.verification_debt import build_closure_report
+from agent_evaluation.portfolio_summary import build_portfolio_summary
 from assessment.engine.report import build_report
 from copilot.authorization import M2_EXPECTED_BLOCKERS, M2_EXPECTED_MATURITY
 def _load_cases() -> list[EvaluationCaseContract]:
@@ -89,3 +90,6 @@ def write_outputs(payload: dict[str, Any]) -> None:
     }
     for name, body in mapping.items():
         (OUTPUT_DIR / name).write_text(json.dumps(body, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+    summary_md = build_portfolio_summary(payload)
+    (OUTPUT_DIR / "evaluation_portfolio_summary.md").write_text(summary_md, encoding="utf-8")

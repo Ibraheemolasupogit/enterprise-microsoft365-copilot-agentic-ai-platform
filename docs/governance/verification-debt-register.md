@@ -1,6 +1,6 @@
 # Verification debt register
 
-**Last updated:** 2026-11-27 (M20)
+**Last updated:** 2026-11-28 (M21)
 **Status:** implemented (register); closure evidenced by executable tests only
 **Machine-readable copy:** `agent_evaluation/data/verification_debt_register.json`
 
@@ -32,8 +32,8 @@ This register traces accumulated reliability and verification requirements from 
 | --- | --- | --- | --- | --- |
 | VD-M17-SPECIALIST-TIMEOUT | Specialist timeout handling | M17 | **closed** | `tests/test_m17_completion_audit.py` |
 | VD-M17-CANCEL-NO-ROLLBACK | Cancellation does not imply transaction reversal | M17 | **closed** | `tests/test_m17_completion_audit.py` |
-| VD-M17-RETRY-EXHAUSTION-A2A | Bounded specialist READ retry; uncertain mutations reconciled (not blind non-idempotent retry) | M17 | **partially_closed** | `tests/test_m20_a2a_reliability.py` |
-| VD-M17-DUPLICATE-DELEGATION | Duplicate delegation suppression | M17 | **partially_closed** | Approval consumption tests |
+| VD-M17-RETRY-EXHAUSTION-A2A | Bounded specialist READ retry; uncertain mutations reconciled (not blind non-idempotent retry) | M17 | **partially_closed** | `tests/test_m20_a2a_reliability.py`; residual owner **R-02** |
+| VD-M17-DUPLICATE-DELEGATION | Duplicate delegation suppression | M17 | **partially_closed** | `tests/test_m21_platform_alm.py`; residual owner **R-30** |
 
 ## M18 — Analytical reliability
 
@@ -45,7 +45,7 @@ This register traces accumulated reliability and verification requirements from 
 
 | ID | Requirement | Origin | Status | Evidence |
 | --- | --- | --- | --- | --- |
-| VD-M19-RUNTIME-ISOLATION | Concurrent evaluation worker isolation | M19 | **partially_closed** | `tests/test_m20_runtime_isolation.py` |
+| VD-M19-RUNTIME-ISOLATION | Concurrent evaluation worker isolation | M19 | **partially_closed** | `tests/test_m20_runtime_isolation.py`; `tests/test_m21_platform_alm.py`; residual owner **R-30** |
 
 ## Honesty notes
 

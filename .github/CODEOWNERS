@@ -1,0 +1,12 @@
+# CODEOWNERS — repository approver routing (settings require GitHub admin)
+# Placeholder team handles (@nova-*) require GitHub organisation configuration; not live until authorised.
+# Synthetic NOVA persona identifiers; not real individuals.
+
+* @nova-platform-admins
+
+/.github/ @nova-platform-admins @nova-security-reviewers
+/scripts/validate-repo.sh @nova-platform-admins
+/security_assurance/ @nova-security-reviewers
+/agent_evaluation/ @nova-security-reviewers @nova-arc-reviewers
+/platform_alm/ @nova-platform-admins @nova-release-managers
+/docs/architecture/decisions/ @nova-arc-reviewers

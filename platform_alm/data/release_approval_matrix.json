@@ -1,0 +1,29 @@
+{
+  "matrix_id": "NOVA-RELEASE-APPROVAL-001",
+  "allowed_approver_roles": [
+    "technical_reviewer",
+    "security_reviewer",
+    "platform_administrator",
+    "release_manager",
+    "business_owner",
+    "environment_owner"
+  ],
+  "change_classes": {
+    "standard_release": {
+      "required_approver_roles": ["technical_reviewer", "release_manager"],
+      "forbid_self_approval": true
+    },
+    "security_sensitive": {
+      "required_approver_roles": ["technical_reviewer", "security_reviewer", "release_manager"],
+      "forbid_self_approval": true
+    },
+    "agent_instruction_change": {
+      "required_approver_roles": ["technical_reviewer", "security_reviewer", "business_owner"],
+      "forbid_self_approval": true
+    },
+    "emergency_hotfix": {
+      "required_approver_roles": ["platform_administrator", "release_manager"],
+      "forbid_self_approval": true
+    }
+  }
+}

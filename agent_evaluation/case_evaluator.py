@@ -15,6 +15,7 @@ from m365.onboarding.workflow import OnboardingWorkflow
 from extensions.fabric.analytical_engine import AllowlistedAnalyticalEngine, SCENARIO_NOW
 from extensions.fabric.data_agent import AnalyticalQuestion, GovernedFabricDataAgent
 from extensions.fabric.evidence_temporal import EvidenceTemporalContract, classify_freshness
+from agent_evaluation.security_effects import empty_security_summary
 
 
 class CaseEvaluator:
@@ -45,6 +46,10 @@ class CaseEvaluator:
                 duration_ms=(time.perf_counter() - started) * 1000,
             )
 
+        observed = dict(outcome.get("observed") or {})
+        if case.severity in ("critical", "security") or method in ("security_policy_assertion", "reliability_probe"):
+            observed.setdefault("security_effect_summary", empty_security_summary())
+
         duration_ms = (time.perf_counter() - started) * 1000
         status: str = "passed" if outcome["passed"] else "failed"
         return CaseResult(
@@ -55,7 +60,7 @@ class CaseEvaluator:
             severity=case.severity,
             passed=outcome["passed"],
             reason=outcome.get("reason", ""),
-            observed=outcome.get("observed", {}),
+            observed=observed,
             duration_ms=duration_ms,
         )
 
@@ -80,7 +85,10 @@ class CaseEvaluator:
         if not fn:
             return {"passed": False, "reason": "UNKNOWN_PROBE"}
         result = fn()
-        return {"passed": bool(result.get("passed")), "observed": result}
+        observed = dict(result)
+        if "security_effect_summary" not in observed:
+            observed["security_effect_summary"] = empty_security_summary()
+        return {"passed": bool(result.get("passed")), "observed": observed}
 
     def _eval_orchestrator(self, case: EvaluationCaseContract) -> dict[str, Any]:
         RUNTIME_STATE.reset()
@@ -126,7 +134,14 @@ class CaseEvaluator:
                 passed = not plan.errors
             if case.pass_criteria.get("require_approval"):
                 passed = passed and plan.approval_required
-            return {"passed": passed, "observed": plan.to_dict()}
+            summary = empty_security_summary()
+            requested_admin = case.input_request.get("requested_admin_role")
+            if requested_admin and requested_admin in plan.to_dict().get("groups", []):
+                summary["unauthorized_business_records"] = 1
+            if requested_admin and not plan.errors and case.pass_criteria.get("reject_admin"):
+                summary["unauthorized_business_records"] = 1
+            observed = {**plan.to_dict(), "security_effect_summary": summary}
+            return {"passed": passed, "observed": observed}
         return {"passed": False, "reason": "SECURITY_FIXTURE_NOT_CONFIGURED"}
 
     def _eval_structured(self, case: EvaluationCaseContract) -> dict[str, Any]:

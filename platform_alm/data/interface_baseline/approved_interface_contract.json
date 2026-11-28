@@ -1,0 +1,166 @@
+{
+  "baseline_id": "NOVA-INTERFACE-BASELINE-001",
+  "approved_at_commit": "30dba6d232e6187a1ce0cfe88cc5caaebc0427fb",
+  "synthetic": true,
+  "rest_openapi_paths": [
+    "/v1/actions/execute",
+    "/v1/approvals/{approval_id}/decide",
+    "/v1/devices/{device_id}/compliance",
+    "/v1/health",
+    "/v1/inventory/{item_id}/availability",
+    "/v1/partners/{partner_account_id}/service-status",
+    "/v1/ready",
+    "/v1/service-cases/{case_id}",
+    "/v1/service-requests/prepare"
+  ],
+  "mcp_tools": [
+    {
+      "mcp_name": "nova_approval_request_v1",
+      "required_properties": [
+        "approver_employee_id",
+        "parameters",
+        "target_tool"
+      ],
+      "required_permissions": [
+        "approval.request"
+      ],
+      "output_contract": "ApprovalRequestResult"
+    },
+    {
+      "mcp_name": "nova_approved_action_execute_v1",
+      "required_properties": [
+        "approval_id",
+        "parameters",
+        "target_tool"
+      ],
+      "required_permissions": [
+        "action.execute"
+      ],
+      "output_contract": "ApprovedActionExecuteResult"
+    },
+    {
+      "mcp_name": "nova_device_compliance_v1",
+      "required_properties": [
+        "device_id"
+      ],
+      "required_permissions": [
+        "device.read.self_or_helpdesk"
+      ],
+      "output_contract": "DeviceComplianceResult"
+    },
+    {
+      "mcp_name": "nova_dynamics_service_case_v1",
+      "required_properties": [
+        "case_id"
+      ],
+      "required_permissions": [
+        "d365_case.read"
+      ],
+      "output_contract": "DynamicsServiceCaseResult"
+    },
+    {
+      "mcp_name": "nova_inventory_availability_v1",
+      "required_properties": [
+        "item_id"
+      ],
+      "required_permissions": [
+        "d365_inventory_item.read"
+      ],
+      "output_contract": "InventoryAvailabilityResult"
+    },
+    {
+      "mcp_name": "nova_onboarding_status_v1",
+      "required_properties": [],
+      "required_permissions": [
+        "nova_employee.read_onboarding"
+      ],
+      "output_contract": "OnboardingStatusResult"
+    },
+    {
+      "mcp_name": "nova_policy_knowledge_v1",
+      "required_properties": [
+        "query"
+      ],
+      "required_permissions": [
+        "sharepoint.read.site_member"
+      ],
+      "output_contract": "PolicyKnowledgeResult"
+    },
+    {
+      "mcp_name": "nova_procurement_prepare_v1",
+      "required_properties": [
+        "item_id",
+        "quantity"
+      ],
+      "required_permissions": [
+        "procurement.prepare"
+      ],
+      "output_contract": "ProcurementPrepareResult"
+    },
+    {
+      "mcp_name": "nova_purchase_order_status_v1",
+      "required_properties": [],
+      "required_permissions": [
+        "user.read.self"
+      ],
+      "output_contract": "PurchaseOrderStatusResult"
+    },
+    {
+      "mcp_name": "nova_salesforce_partner_service_v1",
+      "required_properties": [
+        "external_case_id",
+        "partner_account_id"
+      ],
+      "required_permissions": [
+        "sf_partner_read"
+      ],
+      "output_contract": "PartnerServiceStatusResult"
+    },
+    {
+      "mcp_name": "nova_service_request_prepare_v1",
+      "required_properties": [
+        "category",
+        "title"
+      ],
+      "required_permissions": [
+        "service_request.prepare"
+      ],
+      "output_contract": "ServiceRequestPrepareResult"
+    },
+    {
+      "mcp_name": "nova_work_order_status_v1",
+      "required_properties": [
+        "work_order_id"
+      ],
+      "required_permissions": [
+        "d365_workorder.read"
+      ],
+      "output_contract": "WorkOrderStatusResult"
+    }
+  ],
+  "a2a_agent_skills": {
+    "AGENT-SYN-ENDPOINT": [
+      "endpoint_device_assessment",
+      "endpoint_mcp_device_compliance",
+      "endpoint_remediation_guidance",
+      "endpoint_slow_read_probe",
+      "governed_approved_service_request_execute"
+    ],
+    "AGENT-SYN-KNOWLEDGE": [
+      "policy_knowledge_query"
+    ],
+    "AGENT-SYN-D365-OPS": [
+      "healthcare_case_sla_assessment"
+    ],
+    "AGENT-SYN-PROCUREMENT": [
+      "procurement_requisition_prepare",
+      "procurement_stock_assessment"
+    ],
+    "AGENT-SYN-PARTNER": [
+      "partner_service_coordination"
+    ],
+    "AGENT-SYN-SECURITY": [
+      "security_posture_assessment"
+    ]
+  }
+}

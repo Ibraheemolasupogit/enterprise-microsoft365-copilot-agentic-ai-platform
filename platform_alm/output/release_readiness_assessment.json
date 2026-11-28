@@ -1,0 +1,118 @@
+{
+  "build_basis": "dirty_working_tree",
+  "gates": {
+    "A_repository_integrity": {
+      "full_validate_repo_executed": false,
+      "label": "Repository and software integrity",
+      "passed": true,
+      "regression_ok": true,
+      "regression_verification_method": "env_NOVA_DELIVERY_REGRESSION_VERIFIED",
+      "structure_ok": true
+    },
+    "B_local_security_assurance": {
+      "evidence_missing": false,
+      "evidence_path": "security_assurance/output/local_security_readiness_assessment.json",
+      "label": "Local security assurance (M19)",
+      "passed": true,
+      "verification_method": "evidence_json"
+    },
+    "C_local_agent_evaluation": {
+      "evidence_missing": false,
+      "evidence_path": "agent_evaluation/output/evaluation_readiness_gate.json",
+      "label": "Local agent evaluation (M20 strict)",
+      "passed": true,
+      "report_only_used": false,
+      "verification_method": "evidence_json"
+    },
+    "D_release_artefact_integrity": {
+      "environment_contracts": {
+        "all_valid": true,
+        "environments": {
+          "development": {
+            "environment": "development",
+            "errors": [],
+            "synthetic": true,
+            "valid": true
+          },
+          "local": {
+            "environment": "local",
+            "errors": [],
+            "synthetic": true,
+            "valid": true
+          },
+          "preproduction": {
+            "environment": "preproduction",
+            "errors": [],
+            "synthetic": true,
+            "valid": true
+          },
+          "production": {
+            "environment": "production",
+            "errors": [
+              "PRODUCTION_FIXTURE_CREDENTIAL:dataverse",
+              "PRODUCTION_DEPLOYMENT_EVIDENCE_UNAVAILABLE",
+              "NATIVE_PLATFORM_READINESS_MISSING",
+              "MISSING_REQUIRED_SETTING:DEPLOYMENT_AUTHORIZATION_REF",
+              "UNAUTHORIZED_EXTERNAL_ENDPOINT:https://api.nova-healthcare-syn.example.invalid"
+            ],
+            "synthetic": true,
+            "valid": false
+          },
+          "test": {
+            "environment": "test",
+            "errors": [],
+            "synthetic": true,
+            "valid": true
+          },
+          "uat": {
+            "environment": "uat",
+            "errors": [],
+            "synthetic": true,
+            "valid": true
+          }
+        },
+        "production_fail_closed": true
+      },
+      "label": "Release artefact integrity",
+      "manifest": {
+        "errors": [],
+        "valid": true
+      },
+      "passed": true,
+      "prerequisites": {
+        "errors": [],
+        "valid": true
+      }
+    },
+    "E_local_release_readiness": {
+      "label": "Local software release readiness",
+      "notes": "Distinct from production deployment authorisation; does not assume CI sibling jobs without evidence.",
+      "passed": true
+    },
+    "F_copilot_business_rollout": {
+      "blocker_count": 26,
+      "expected_failed": true,
+      "label": "Copilot business rollout readiness (M2)",
+      "maturity": 1.15,
+      "passed": false,
+      "status": "failed_with_26_blockers_as_expected"
+    },
+    "G_native_production_deployment": {
+      "label": "Native production deployment readiness",
+      "passed": false,
+      "reasons": [
+        "NATIVE_VALIDATION_NOT_AUTHORISED",
+        "NO_LIVE_TENANT_DEPLOYMENT"
+      ],
+      "status": "blocked"
+    },
+    "independent_gate_results": true,
+    "unconditional_global_success": false
+  },
+  "github_ci_executed_remotely": false,
+  "local_software_release_ready": true,
+  "production_deployment_authorized": false,
+  "release_id": "NOVA-M21-LOCAL-001",
+  "source_commit": "30dba6d232e6187a1ce0cfe88cc5caaebc0427fb",
+  "working_tree_dirty": true
+}

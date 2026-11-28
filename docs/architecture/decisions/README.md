@@ -35,6 +35,8 @@ ADRs capture material architectural and programme decisions for the NOVA Healthc
 | [ADR-027](ADR-027-governed-a2a-multi-agent-orchestration.md) | Governed A2A multi-agent orchestration | Accepted |
 | [ADR-028](ADR-028-foundry-fabric-custom-application-extensions.md) | Foundry, Fabric and custom application extensions | Accepted |
 | [ADR-029](ADR-029-unified-security-governance-human-approval.md) | Unified security, governance and human approval | Accepted |
+| [ADR-030](ADR-030-enterprise-agent-evaluation-reliability.md) | Enterprise agent evaluation and reliability | Accepted |
+| [ADR-031](ADR-031-secure-enterprise-cicd-platform-alm.md) | Secure enterprise CI/CD and platform ALM | Accepted |
 
 ## ADR template
 

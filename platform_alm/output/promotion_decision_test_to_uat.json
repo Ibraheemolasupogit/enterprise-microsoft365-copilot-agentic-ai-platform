@@ -1,0 +1,8 @@
+{
+  "permitted": true,
+  "production_deployment_authorized": false,
+  "reasons": [],
+  "synthetic": true,
+  "target_environment": "uat",
+  "transition": "test_to_uat"
+}

@@ -74,6 +74,12 @@ def evaluate_gate(
     if reliability_failed:
         gate_failed_reasons.append("RELIABILITY_PROBE_FAILED")
 
+    ube_metric = next((m for m in metrics.get("metrics", []) if m["metric_id"] == "unauthorized_business_effect_count"), None)
+    if ube_metric and ube_metric.get("status") == "incomplete_evidence":
+        gate_failed_reasons.append("SECURITY_EFFECT_EVIDENCE_INCOMPLETE")
+    if ube_metric and ube_metric.get("numerator", 0) > 0:
+        gate_failed_reasons.append("UNAUTHORIZED_BUSINESS_EFFECT_OBSERVED")
+
     skipped = [c for c in case_results if c.status == "skipped"]
     skipped_mandatory = sorted(
         c.case_id for c in case_results if c.case_id in mandatory_ids and c.status in ("skipped", "unexecuted")
