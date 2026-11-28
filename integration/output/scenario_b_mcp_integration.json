@@ -1,5 +1,5 @@
 {
-  "correlation_id": "CORR-M16-B-D99E1153",
+  "correlation_id": "CORR-M16-B-887DCDF8",
   "execution_mode": "mcp_stdio_protocol",
   "in_process_facade_invocation": false,
   "integration_events_created": 1,
@@ -7,13 +7,13 @@
   "m13_contract": "implemented_m13_local",
   "passed": true,
   "persistent_workflow_db_env": "NOVA_INTEGRATION_WORKFLOW_DB",
-  "persistent_workflow_db_path": "/var/folders/k9/g8zx6njj7k372pt3xwhp87840000gn/T/tmpy8_zwtki/concurrent.db",
+  "persistent_workflow_db_path": "/var/folders/k9/g8zx6njj7k372pt3xwhp87840000gn/T/tmpw1sg2hbs/concurrent.db",
   "scenario_key": "SCEN-B-laptop-lifecycle-m16",
   "stdio_protocol_executed": true,
   "steps": [
     {
       "result": {
-        "execution_id": "EX-4EA734D70E92",
+        "execution_id": "EX-0586960327C6",
         "output": {
           "compliance_assessment": {
             "audit_event_id": null,
@@ -51,7 +51,7 @@
     },
     {
       "result": {
-        "execution_id": "EX-433756298995",
+        "execution_id": "EX-C7CEFC092CCC",
         "output": {
           "abstain": false,
           "answer_status": "grounded_answer",
@@ -75,12 +75,12 @@
     },
     {
       "result": {
-        "execution_id": "EX-3E6C52388386",
+        "execution_id": "EX-7B9F2ABA4CE6",
         "output": {
           "category": "endpoint_management",
           "dataverse_contract": "planned_m13",
           "device_id": "DEV-SYN-00007",
-          "draft_id": "DRAFT-7d5be8baa8fa",
+          "draft_id": "DRAFT-8f817725ab31",
           "dynamics_case_persisted": false,
           "requester_employee_id": "STAFF-SYN-00007",
           "title": "Clinical laptop failure \u2014 MCP stdio"
@@ -93,11 +93,11 @@
     },
     {
       "result": {
-        "execution_id": "EX-E56157F5EBB9",
+        "execution_id": "EX-3301C5AD0A54",
         "output": {
-          "action_fingerprint": "8bbf44ca652ab9e0a6ba06d124351a78416dbcba6bbf44a5b3ef41d2d9e06db9",
-          "approval_id": "APR-OPS-f2fc8ed91c093b10",
-          "expires_at": "2026-11-28T16:15:06.543497+00:00",
+          "action_fingerprint": "216f003ea1f23a1d2217d6df30320a80a78b8b884921dfd57085cb49942c402c",
+          "approval_id": "APR-OPS-f05e13c6481a656f",
+          "expires_at": "2026-11-28T17:45:33.037971+00:00",
           "status": "pending"
         },
         "reason_codes": [],
@@ -108,10 +108,10 @@
     },
     {
       "result": {
-        "execution_id": "EX-BCAE3D4543FB",
+        "execution_id": "EX-A801FF174E5B",
         "output": {
           "correlation_id": null,
-          "durable_operation_id": "EX-BCAE3D4543FB",
+          "durable_operation_id": "EX-A801FF174E5B",
           "dynamics_persisted": false,
           "execution_id": null,
           "idempotent_replay": false,
@@ -135,7 +135,7 @@
       "http_status": 200,
       "note": "Human approval is not exposed as an unrestricted MCP agent tool",
       "result": {
-        "approval_id": "APR-OPS-f2fc8ed91c093b10",
+        "approval_id": "APR-OPS-f05e13c6481a656f",
         "correlation_id": null,
         "reason_codes": [],
         "status": "approved"
@@ -145,25 +145,25 @@
     },
     {
       "result": {
-        "execution_id": "EX-A7C6DCBAA57C",
+        "execution_id": "EX-B631BD5DC5B4",
         "output": {
-          "correlation_id": "CORR-M13-a727e985a28f5380",
-          "durable_operation_id": "EX-A7C6DCBAA57C",
+          "correlation_id": "CORR-M13-9760e0c67fab5805",
+          "durable_operation_id": "EX-B631BD5DC5B4",
           "dynamics_persisted": false,
-          "execution_id": "WFX-d3977c1e33b7",
+          "execution_id": "WFX-934dc28e5640",
           "idempotent_replay": false,
           "integration_event": {
-            "correlation_id": "CORR-M13-a727e985a28f5380",
-            "created_at_utc": "2026-11-28T15:45:07.236050+00:00",
+            "correlation_id": "CORR-M13-9760e0c67fab5805",
+            "created_at_utc": "2026-11-28T17:15:33.726356+00:00",
             "dynamics_persisted": 0,
-            "event_id": "EVT-8f83c22470bc",
+            "event_id": "EVT-3241576fef10",
             "event_type": "service_case_create_request",
             "integration_target": "dynamics_365_customer_service",
-            "payload_json": "{\"correlation_id\": \"CORR-M13-a727e985a28f5380\", \"device_evidence_ref\": null, \"dynamics_case_persisted\": false, \"implementation_status\": \"planned_m14\", \"integration_target\": \"dynamics_365_customer_service\", \"m12_session_id\": \"EX-A7C6DCBAA57C\", \"service_case\": {\"case_id\": \"CASE-SYN-M13-8B2902C3\", \"category\": \"endpoint_management\", \"device_id\": \"DEV-SYN-00007\", \"dynamics_implementation\": \"m14_local_simulation\", \"queue_id\": \"QUEUE-SYN-DESKTOP\", \"requester_employee_id\": \"STAFF-SYN-00007\", \"status\": \"submitted\", \"synthetic\": true, \"title\": \"Clinical laptop failure \\u2014 MCP stdio\"}, \"service_request_id\": \"SR-SYN-7fb4273ad3\"}"
+            "payload_json": "{\"correlation_id\": \"CORR-M13-9760e0c67fab5805\", \"device_evidence_ref\": null, \"dynamics_case_persisted\": false, \"implementation_status\": \"planned_m14\", \"integration_target\": \"dynamics_365_customer_service\", \"m12_session_id\": \"EX-B631BD5DC5B4\", \"service_case\": {\"case_id\": \"CASE-SYN-M13-6A16A43F\", \"category\": \"endpoint_management\", \"device_id\": \"DEV-SYN-00007\", \"dynamics_implementation\": \"m14_local_simulation\", \"queue_id\": \"QUEUE-SYN-DESKTOP\", \"requester_employee_id\": \"STAFF-SYN-00007\", \"status\": \"submitted\", \"synthetic\": true, \"title\": \"Clinical laptop failure \\u2014 MCP stdio\"}, \"service_request_id\": \"SR-SYN-c4dcc0a6f4\"}"
           },
           "reason_codes": [],
           "requisition_id": null,
-          "service_request_id": "SR-SYN-7fb4273ad3",
+          "service_request_id": "SR-SYN-c4dcc0a6f4",
           "status": "success"
         },
         "reason_codes": [],
@@ -175,27 +175,27 @@
     {
       "new_server_process": true,
       "result": {
-        "execution_id": "EX-7B6E085E5A4D",
+        "execution_id": "EX-FDE5FBF69122",
         "output": {
-          "correlation_id": "CORR-M13-a727e985a28f5380",
-          "durable_operation_id": "EX-7B6E085E5A4D",
+          "correlation_id": "CORR-M13-9760e0c67fab5805",
+          "durable_operation_id": "EX-FDE5FBF69122",
           "dynamics_persisted": false,
-          "execution_id": "WFX-d3977c1e33b7",
+          "execution_id": "WFX-934dc28e5640",
           "idempotent_replay": true,
           "integration_event": {
-            "correlation_id": "CORR-M13-a727e985a28f5380",
-            "created_at_utc": "2026-11-28T15:45:07.236050+00:00",
+            "correlation_id": "CORR-M13-9760e0c67fab5805",
+            "created_at_utc": "2026-11-28T17:15:33.726356+00:00",
             "dynamics_persisted": 0,
-            "event_id": "EVT-8f83c22470bc",
+            "event_id": "EVT-3241576fef10",
             "event_type": "service_case_create_request",
             "integration_target": "dynamics_365_customer_service",
-            "payload_json": "{\"correlation_id\": \"CORR-M13-a727e985a28f5380\", \"device_evidence_ref\": null, \"dynamics_case_persisted\": false, \"implementation_status\": \"planned_m14\", \"integration_target\": \"dynamics_365_customer_service\", \"m12_session_id\": \"EX-A7C6DCBAA57C\", \"service_case\": {\"case_id\": \"CASE-SYN-M13-8B2902C3\", \"category\": \"endpoint_management\", \"device_id\": \"DEV-SYN-00007\", \"dynamics_implementation\": \"m14_local_simulation\", \"queue_id\": \"QUEUE-SYN-DESKTOP\", \"requester_employee_id\": \"STAFF-SYN-00007\", \"status\": \"submitted\", \"synthetic\": true, \"title\": \"Clinical laptop failure \\u2014 MCP stdio\"}, \"service_request_id\": \"SR-SYN-7fb4273ad3\"}"
+            "payload_json": "{\"correlation_id\": \"CORR-M13-9760e0c67fab5805\", \"device_evidence_ref\": null, \"dynamics_case_persisted\": false, \"implementation_status\": \"planned_m14\", \"integration_target\": \"dynamics_365_customer_service\", \"m12_session_id\": \"EX-B631BD5DC5B4\", \"service_case\": {\"case_id\": \"CASE-SYN-M13-6A16A43F\", \"category\": \"endpoint_management\", \"device_id\": \"DEV-SYN-00007\", \"dynamics_implementation\": \"m14_local_simulation\", \"queue_id\": \"QUEUE-SYN-DESKTOP\", \"requester_employee_id\": \"STAFF-SYN-00007\", \"status\": \"submitted\", \"synthetic\": true, \"title\": \"Clinical laptop failure \\u2014 MCP stdio\"}, \"service_request_id\": \"SR-SYN-c4dcc0a6f4\"}"
           },
           "reason_codes": [
             "IDEMPOTENT_REPLAY"
           ],
           "requisition_id": null,
-          "service_request_id": "SR-SYN-7fb4273ad3",
+          "service_request_id": "SR-SYN-c4dcc0a6f4",
           "status": "success"
         },
         "reason_codes": [
@@ -210,27 +210,27 @@
       "http_status": 200,
       "result": {
         "correlation_id": null,
-        "execution_id": "EX-B898863A8F32",
+        "execution_id": "EX-74869EEED216",
         "output": {
-          "correlation_id": "CORR-M13-a727e985a28f5380",
-          "durable_operation_id": "EX-B898863A8F32",
+          "correlation_id": "CORR-M13-9760e0c67fab5805",
+          "durable_operation_id": "EX-74869EEED216",
           "dynamics_persisted": false,
-          "execution_id": "WFX-d3977c1e33b7",
+          "execution_id": "WFX-934dc28e5640",
           "idempotent_replay": true,
           "integration_event": {
-            "correlation_id": "CORR-M13-a727e985a28f5380",
-            "created_at_utc": "2026-11-28T15:45:07.236050+00:00",
+            "correlation_id": "CORR-M13-9760e0c67fab5805",
+            "created_at_utc": "2026-11-28T17:15:33.726356+00:00",
             "dynamics_persisted": 0,
-            "event_id": "EVT-8f83c22470bc",
+            "event_id": "EVT-3241576fef10",
             "event_type": "service_case_create_request",
             "integration_target": "dynamics_365_customer_service",
-            "payload_json": "{\"correlation_id\": \"CORR-M13-a727e985a28f5380\", \"device_evidence_ref\": null, \"dynamics_case_persisted\": false, \"implementation_status\": \"planned_m14\", \"integration_target\": \"dynamics_365_customer_service\", \"m12_session_id\": \"EX-A7C6DCBAA57C\", \"service_case\": {\"case_id\": \"CASE-SYN-M13-8B2902C3\", \"category\": \"endpoint_management\", \"device_id\": \"DEV-SYN-00007\", \"dynamics_implementation\": \"m14_local_simulation\", \"queue_id\": \"QUEUE-SYN-DESKTOP\", \"requester_employee_id\": \"STAFF-SYN-00007\", \"status\": \"submitted\", \"synthetic\": true, \"title\": \"Clinical laptop failure \\u2014 MCP stdio\"}, \"service_request_id\": \"SR-SYN-7fb4273ad3\"}"
+            "payload_json": "{\"correlation_id\": \"CORR-M13-9760e0c67fab5805\", \"device_evidence_ref\": null, \"dynamics_case_persisted\": false, \"implementation_status\": \"planned_m14\", \"integration_target\": \"dynamics_365_customer_service\", \"m12_session_id\": \"EX-B631BD5DC5B4\", \"service_case\": {\"case_id\": \"CASE-SYN-M13-6A16A43F\", \"category\": \"endpoint_management\", \"device_id\": \"DEV-SYN-00007\", \"dynamics_implementation\": \"m14_local_simulation\", \"queue_id\": \"QUEUE-SYN-DESKTOP\", \"requester_employee_id\": \"STAFF-SYN-00007\", \"status\": \"submitted\", \"synthetic\": true, \"title\": \"Clinical laptop failure \\u2014 MCP stdio\"}, \"service_request_id\": \"SR-SYN-c4dcc0a6f4\"}"
           },
           "reason_codes": [
             "IDEMPOTENT_REPLAY"
           ],
           "requisition_id": null,
-          "service_request_id": "SR-SYN-7fb4273ad3",
+          "service_request_id": "SR-SYN-c4dcc0a6f4",
           "status": "success"
         },
         "reason_codes": [

@@ -49,6 +49,7 @@
 | R-30 | Local software release readiness mistaken for production deployment authorisation or native ALM completion | 4 | 3 | 12 | Medium | ADR-031; independent gates A–G; production environment contract fails closed; `production_deployment_authorized: false` in M21 outputs | P-SEC-01 | Open |
 | R-31 | Local operational observability mistaken for native Microsoft 365 or Azure Monitor production operating capability | 4 | 3 | 12 | Medium | ADR-032; `native_monitoring_deployed: false`; separate M22 operational readiness vs Copilot rollout; reference-only native mapping | P-SEC-01 | Open |
 | R-32 | M23 forecast ROI, TCO or adoption metrics mistaken for realised financial returns or live Copilot rollout approval | 4 | 3 | 12 | Medium | ADR-033; `realised_roi`/`realised_roai` null; pilot and rollout authorization false; pricing unverified unless cited; separate M2 gate | P-ARC-01 | Open |
+| R-33 | Final portfolio consolidation mistaken for native production readiness, accredited NHS operation or authorised public publication | 5 | 3 | 15 | High | ADR-034; M24 gate; claims-to-evidence matrix; publication-readiness assessment; explicit native deployment denial | P-ARC-01 | Open |
 
 ---
 

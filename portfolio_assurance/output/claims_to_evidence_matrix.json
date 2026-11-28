@@ -1,0 +1,47 @@
+{
+  "all_verified": true,
+  "claims": [
+    {
+      "claim_id": "ORG-MATURITY",
+      "evidence_path": "assessment/output/current_state_assessment.json",
+      "evidence_verified": true,
+      "milestone": "M2",
+      "statement": "Organisational maturity 1.15/5 (synthetic M2 baseline)"
+    },
+    {
+      "claim_id": "COPILOT-BLOCKERS",
+      "evidence_path": "copilot/output/copilot_readiness_assessment.json",
+      "evidence_verified": true,
+      "milestone": "M2",
+      "statement": "26 Copilot readiness blockers preserved"
+    },
+    {
+      "claim_id": "TCO-3Y",
+      "evidence_path": "business_transformation/output/tco_model.json",
+      "evidence_verified": true,
+      "milestone": "M23",
+      "statement": "Three-year flagship TCO \u00a31,255,180"
+    },
+    {
+      "claim_id": "NPV",
+      "evidence_path": "business_transformation/output/financial_model.json",
+      "evidence_verified": true,
+      "milestone": "M23",
+      "statement": "NPV -\u00a31,164,983.74 at 6% discount"
+    },
+    {
+      "claim_id": "M4-CHECKSUM",
+      "evidence_path": "enterprise/output/manifest.json",
+      "evidence_verified": true,
+      "milestone": "M4",
+      "statement": "Canonical synthetic dataset checksum unchanged"
+    },
+    {
+      "claim_id": "M20-GATE",
+      "evidence_path": "agent_evaluation/output/evaluation_readiness_gate.json",
+      "evidence_verified": true,
+      "milestone": "M20",
+      "statement": "M20 evaluation gate passed with zero unauthorised business effects"
+    }
+  ]
+}

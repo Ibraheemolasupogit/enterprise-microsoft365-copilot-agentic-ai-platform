@@ -1,0 +1,100 @@
+{
+  "catalogue_version": "1.0.0",
+  "entries": [
+    {
+      "adr": "ADR-015",
+      "capability_id": "CAP-M365-GRAPH",
+      "classification": "simulated",
+      "evidence_path": "m365/output/m365_inventory_report.json",
+      "evidence_path_exists": true,
+      "limitation": "Mock Graph only \u2014 no live tenant",
+      "milestone": "M5",
+      "scenario": "A",
+      "source_code_path": "m365/graph/client.py",
+      "source_code_path_exists": true,
+      "test_path": "tests/test_m365_graph.py",
+      "test_path_exists": true
+    },
+    {
+      "adr": "ADR-016",
+      "capability_id": "CAP-ENTRA-ZT",
+      "classification": "simulated",
+      "evidence_path": "entra/output/security_scenario_results.json",
+      "evidence_path_exists": true,
+      "milestone": "M6",
+      "scenario": null,
+      "source_code_path": "entra/conditional_access/engine.py",
+      "source_code_path_exists": true,
+      "test_path": "tests/test_entra_zero_trust.py",
+      "test_path_exists": true
+    },
+    {
+      "adr": "ADR-021",
+      "capability_id": "CAP-KNOWLEDGE-AGENT",
+      "classification": "implemented",
+      "evidence_path": "copilot/output/scenario_c_policy_knowledge.json",
+      "evidence_path_exists": true,
+      "milestone": "M11",
+      "scenario": "C",
+      "source_code_path": "copilot/knowledge_agent/retrieval.py",
+      "source_code_path_exists": true,
+      "test_path": "tests/test_m11_knowledge_agent.py",
+      "test_path_exists": false
+    },
+    {
+      "adr": "ADR-026",
+      "capability_id": "CAP-MCP-STDIO",
+      "classification": "Native SDK/protocol execution verified locally",
+      "evidence_path": "integration/output/scenario_b_mcp_integration.json",
+      "evidence_path_exists": true,
+      "milestone": "M16",
+      "scenario": "B",
+      "source_code_path": "integration/mcp/server.py",
+      "source_code_path_exists": true,
+      "test_path": "tests/test_m16_integration.py",
+      "test_path_exists": true
+    },
+    {
+      "adr": "ADR-027",
+      "capability_id": "CAP-A2A",
+      "classification": "Native SDK/protocol execution verified locally",
+      "evidence_path": "multi_agent/output/scenario_f_multi_agent_operations.json",
+      "evidence_path_exists": true,
+      "milestone": "M17",
+      "scenario": "F",
+      "source_code_path": "multi_agent/a2a/jsonrpc_client.py",
+      "source_code_path_exists": true,
+      "test_path": "tests/test_m17_a2a_orchestration.py",
+      "test_path_exists": true
+    },
+    {
+      "adr": "ADR-029",
+      "capability_id": "CAP-SECURITY-GATE",
+      "classification": "implemented",
+      "evidence_path": "security_assurance/output/local_security_readiness_assessment.json",
+      "evidence_path_exists": true,
+      "milestone": "M19",
+      "scenario": "E",
+      "source_code_path": "security_assurance/readiness_gate.py",
+      "source_code_path_exists": true,
+      "test_path": "tests/test_m19_targeted_audit.py",
+      "test_path_exists": true
+    },
+    {
+      "adr": "ADR-033",
+      "capability_id": "CAP-FINANCIAL",
+      "classification": "implemented",
+      "evidence_path": "business_transformation/output/financial_model.json",
+      "evidence_path_exists": true,
+      "milestone": "M23",
+      "scenario": null,
+      "source_code_path": "business_transformation/financial.py",
+      "source_code_path_exists": true,
+      "test_path": "tests/test_m23_financial_audit.py",
+      "test_path_exists": true
+    }
+  ],
+  "entry_count": 7,
+  "milestone": "M24",
+  "synthetic": true
+}

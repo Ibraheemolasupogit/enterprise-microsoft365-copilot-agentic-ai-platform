@@ -1,28 +1,28 @@
 {
-  "correlation_id": "CORR-M13-52edd473db2751bd",
+  "correlation_id": "CORR-M13-497c00968c725707",
   "integration_history_count": 2,
   "live_salesforce_executed": false,
   "m14_correlation_links": {
-    "m13_correlation_id": "CORR-M13-52edd473db2751bd",
-    "m14_case_id": "CASE-786C10ACFA84",
-    "m14_m13_event_id": "EVT-77cef99506a5",
+    "m13_correlation_id": "CORR-M13-497c00968c725707",
+    "m14_case_id": "CASE-609675AA8878",
+    "m14_m13_event_id": "EVT-b783d6990631",
     "m7_device_id": "DEV-SYN-00007",
     "m7_employee_id": "STAFF-SYN-00007"
   },
   "m14_path_m15_event_ids": [
-    "OUT-36149B7B9992",
-    "OUT-50A984A65D6D"
+    "OUT-D27D9ADF33AE",
+    "OUT-9965373B5BBF"
   ],
-  "m15_outbound_event_consumed": "OUT-3F3137273D83",
+  "m15_outbound_event_consumed": "OUT-5C586B28A2F3",
   "milestone": "M15",
   "outbound_sync": {
-    "correlation_id": "CORR-M13-52edd473db2751bd",
-    "event_id": "OUT-3F3137273D83",
+    "correlation_id": "CORR-M13-497c00968c725707",
+    "event_id": "OUT-5C586B28A2F3",
     "idempotent_replay": false,
     "reason_codes": [
       "SYNC_COMPLETE"
     ],
-    "sf_case_id": "SF-CASE-E681476AAB",
+    "sf_case_id": "SF-CASE-0B593B2C79",
     "status": "success"
   },
   "partner_inbound": {
@@ -35,7 +35,7 @@
   },
   "passed": true,
   "reconciliation_snapshot": {
-    "case_id": "CASE-786C10ACFA84",
+    "case_id": "CASE-609675AA8878",
     "estimated_completion_at_utc": null,
     "external_feedback_summary": null,
     "last_inbound_message_id": "MSG-SCEN-B-ACK-001",
@@ -46,7 +46,7 @@
     "parts_availability": null,
     "repair_confirmed": 0,
     "row_version": 1,
-    "updated_at_utc": "2026-11-28T15:45:04.812841+00:00"
+    "updated_at_utc": "2026-11-28T17:15:31.346957+00:00"
   },
   "salesforce_record_persisted": true,
   "scenario_key": "SCEN-B-laptop-lifecycle-sf",

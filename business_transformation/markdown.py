@@ -5,6 +5,8 @@ from __future__ import annotations
 import json
 from typing import Any
 
+from agent_evaluation.markdown import render_markdown
+
 
 def render_executive_business_case(doc: dict[str, Any], financial: dict[str, Any], gate: dict[str, Any]) -> str:
     decisions = gate.get("decisions", {})
@@ -47,7 +49,7 @@ def render_executive_business_case(doc: dict[str, Any], financial: dict[str, Any
         "_All financial figures are estimates unless otherwise evidenced._",
         "",
     ]
-    return "\n".join(lines) + "\n"
+    return render_markdown(lines)
 
 
 def render_solution_narrative(doc: dict[str, Any]) -> str:
@@ -62,7 +64,7 @@ def render_solution_narrative(doc: dict[str, Any]) -> str:
         lines.append(f"### {qa.get('question')}")
         lines.append(qa.get("answer", ""))
         lines.append("")
-    return "\n".join(lines) + "\n"
+    return render_markdown(lines)
 
 
 def load_json_data(path) -> dict[str, Any]:

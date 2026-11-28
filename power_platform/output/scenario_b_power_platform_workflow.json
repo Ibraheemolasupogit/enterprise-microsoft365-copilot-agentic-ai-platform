@@ -1,9 +1,9 @@
 {
-  "correlation_id": "CORR-M13-c0f235c083165662",
+  "correlation_id": "CORR-M13-ea52344b469a515e",
   "correlation_links": {
-    "m12_concierge_session": "OPS-SESS-c62dbbfdf772",
-    "m13_service_request_id": "SR-SYN-275b39cb7d",
-    "m13_workflow_execution_id": "WFX-51606fcfc31b",
+    "m12_concierge_session": "OPS-SESS-f360ef468895",
+    "m13_service_request_id": "SR-SYN-95c1cde675",
+    "m13_workflow_execution_id": "WFX-e922f5c0ea86",
     "m7_device_evidence": "intune/output/scenario_b_endpoint_evidence.json",
     "m7_device_id": "DEV-SYN-00007"
   },
@@ -73,7 +73,7 @@
     },
     {
       "detail": {
-        "approval_id": "APR-OPS-d0348141952e3808",
+        "approval_id": "APR-OPS-b06b6774a27b5709",
         "approval_status": "approved"
       },
       "outcome": "prepared",
@@ -82,13 +82,13 @@
     {
       "detail": {
         "dynamics_case_persisted": false,
-        "implementation_status": "planned_m14",
+        "implementation_status": "implemented_m14",
         "integration_target": "dynamics_365_customer_service",
         "service_case": {
           "case_id": "CASE-SYN-OPS-SCEN-B",
           "category": "endpoint_management",
           "device_id": "DEV-SYN-00007",
-          "dynamics_implementation": "planned_m14",
+          "dynamics_implementation": "m14_local_simulation",
           "queue_id": "QUEUE-SYN-DESKTOP",
           "requester_employee_id": "STAFF-SYN-00007",
           "status": "escalated",
@@ -117,33 +117,33 @@
   "m13_audit_sample": [
     {
       "actor_employee_id": "STAFF-SYN-00007",
-      "audit_id": "AUD-79e4cdbcb4f0",
-      "created_at_utc": "2026-11-26T11:09:24.249036+00:00",
-      "detail_json": "{\"correlation_id\": \"CORR-M13-c0f235c083165662\", \"approval_id\": \"APR-OPS-ca86a88109b34496\"}",
+      "audit_id": "AUD-36ed8936b7c9",
+      "created_at_utc": "2026-11-28T17:07:19.332698+00:00",
+      "detail_json": "{\"correlation_id\": \"CORR-M13-ea52344b469a515e\", \"approval_id\": \"APR-OPS-f932d86cb54e2bca\"}",
       "entity_logical_name": "nova_servicerequest",
       "operation": "create",
-      "record_id": "SR-SYN-275b39cb7d"
+      "record_id": "SR-SYN-95c1cde675"
     }
   ],
   "m13_duplicate_path": {
-    "correlation_id": "CORR-M13-c0f235c083165662",
+    "correlation_id": "CORR-M13-ea52344b469a515e",
     "dynamics_persisted": false,
-    "execution_id": "WFX-51606fcfc31b",
+    "execution_id": "WFX-e922f5c0ea86",
     "idempotent_replay": true,
     "integration_event": {
-      "correlation_id": "CORR-M13-c0f235c083165662",
-      "created_at_utc": "2026-11-26T11:09:24.249015+00:00",
+      "correlation_id": "CORR-M13-ea52344b469a515e",
+      "created_at_utc": "2026-11-28T17:07:19.332678+00:00",
       "dynamics_persisted": 0,
-      "event_id": "EVT-66ce61cff617",
+      "event_id": "EVT-9517c70888d2",
       "event_type": "service_case_create_request",
       "integration_target": "dynamics_365_customer_service",
-      "payload_json": "{\"correlation_id\": \"CORR-M13-c0f235c083165662\", \"device_evidence_ref\": \"intune/output/scenario_b_endpoint_evidence.json\", \"dynamics_case_persisted\": false, \"implementation_status\": \"planned_m14\", \"integration_target\": \"dynamics_365_customer_service\", \"m12_session_id\": \"OPS-SESS-c62dbbfdf772\", \"service_case\": {\"case_id\": \"CASE-SYN-M13-DB6D2AFF\", \"category\": \"endpoint_management\", \"device_id\": \"DEV-SYN-00007\", \"dynamics_implementation\": \"planned_m14\", \"queue_id\": \"QUEUE-SYN-DESKTOP\", \"requester_employee_id\": \"STAFF-SYN-00007\", \"status\": \"submitted\", \"synthetic\": true, \"title\": \"Clinical laptop failure \\u2014 ward support\"}, \"service_request_id\": \"SR-SYN-275b39cb7d\"}"
+      "payload_json": "{\"correlation_id\": \"CORR-M13-ea52344b469a515e\", \"device_evidence_ref\": \"intune/output/scenario_b_endpoint_evidence.json\", \"dynamics_case_persisted\": false, \"implementation_status\": \"planned_m14\", \"integration_target\": \"dynamics_365_customer_service\", \"m12_session_id\": \"OPS-SESS-f360ef468895\", \"service_case\": {\"case_id\": \"CASE-SYN-M13-F3F85D6E\", \"category\": \"endpoint_management\", \"device_id\": \"DEV-SYN-00007\", \"dynamics_implementation\": \"m14_local_simulation\", \"queue_id\": \"QUEUE-SYN-DESKTOP\", \"requester_employee_id\": \"STAFF-SYN-00007\", \"status\": \"submitted\", \"synthetic\": true, \"title\": \"Clinical laptop failure \\u2014 ward support\"}, \"service_request_id\": \"SR-SYN-95c1cde675\"}"
     },
     "reason_codes": [
       "IDEMPOTENT_REPLAY"
     ],
     "requisition_id": null,
-    "service_request_id": "SR-SYN-275b39cb7d",
+    "service_request_id": "SR-SYN-95c1cde675",
     "status": "success"
   },
   "m13_unauthorized_path": {
@@ -160,32 +160,32 @@
     "status": "denied"
   },
   "m13_workflow_result": {
-    "correlation_id": "CORR-M13-c0f235c083165662",
+    "correlation_id": "CORR-M13-ea52344b469a515e",
     "dynamics_persisted": false,
-    "execution_id": "WFX-51606fcfc31b",
+    "execution_id": "WFX-e922f5c0ea86",
     "idempotent_replay": false,
     "integration_event": {
-      "correlation_id": "CORR-M13-c0f235c083165662",
-      "created_at_utc": "2026-11-26T11:09:24.249015+00:00",
+      "correlation_id": "CORR-M13-ea52344b469a515e",
+      "created_at_utc": "2026-11-28T17:07:19.332678+00:00",
       "dynamics_persisted": 0,
-      "event_id": "EVT-66ce61cff617",
+      "event_id": "EVT-9517c70888d2",
       "event_type": "service_case_create_request",
       "integration_target": "dynamics_365_customer_service",
-      "payload_json": "{\"correlation_id\": \"CORR-M13-c0f235c083165662\", \"device_evidence_ref\": \"intune/output/scenario_b_endpoint_evidence.json\", \"dynamics_case_persisted\": false, \"implementation_status\": \"planned_m14\", \"integration_target\": \"dynamics_365_customer_service\", \"m12_session_id\": \"OPS-SESS-c62dbbfdf772\", \"service_case\": {\"case_id\": \"CASE-SYN-M13-DB6D2AFF\", \"category\": \"endpoint_management\", \"device_id\": \"DEV-SYN-00007\", \"dynamics_implementation\": \"planned_m14\", \"queue_id\": \"QUEUE-SYN-DESKTOP\", \"requester_employee_id\": \"STAFF-SYN-00007\", \"status\": \"submitted\", \"synthetic\": true, \"title\": \"Clinical laptop failure \\u2014 ward support\"}, \"service_request_id\": \"SR-SYN-275b39cb7d\"}"
+      "payload_json": "{\"correlation_id\": \"CORR-M13-ea52344b469a515e\", \"device_evidence_ref\": \"intune/output/scenario_b_endpoint_evidence.json\", \"dynamics_case_persisted\": false, \"implementation_status\": \"planned_m14\", \"integration_target\": \"dynamics_365_customer_service\", \"m12_session_id\": \"OPS-SESS-f360ef468895\", \"service_case\": {\"case_id\": \"CASE-SYN-M13-F3F85D6E\", \"category\": \"endpoint_management\", \"device_id\": \"DEV-SYN-00007\", \"dynamics_implementation\": \"m14_local_simulation\", \"queue_id\": \"QUEUE-SYN-DESKTOP\", \"requester_employee_id\": \"STAFF-SYN-00007\", \"status\": \"submitted\", \"synthetic\": true, \"title\": \"Clinical laptop failure \\u2014 ward support\"}, \"service_request_id\": \"SR-SYN-95c1cde675\"}"
     },
     "reason_codes": [],
     "requisition_id": null,
-    "service_request_id": "SR-SYN-275b39cb7d",
+    "service_request_id": "SR-SYN-95c1cde675",
     "status": "success"
   },
   "m14_integration_event": {
-    "correlation_id": "CORR-M13-c0f235c083165662",
-    "created_at_utc": "2026-11-26T11:09:24.249015+00:00",
+    "correlation_id": "CORR-M13-ea52344b469a515e",
+    "created_at_utc": "2026-11-28T17:07:19.332678+00:00",
     "dynamics_persisted": 0,
-    "event_id": "EVT-66ce61cff617",
+    "event_id": "EVT-9517c70888d2",
     "event_type": "service_case_create_request",
     "integration_target": "dynamics_365_customer_service",
-    "payload_json": "{\"correlation_id\": \"CORR-M13-c0f235c083165662\", \"device_evidence_ref\": \"intune/output/scenario_b_endpoint_evidence.json\", \"dynamics_case_persisted\": false, \"implementation_status\": \"planned_m14\", \"integration_target\": \"dynamics_365_customer_service\", \"m12_session_id\": \"OPS-SESS-c62dbbfdf772\", \"service_case\": {\"case_id\": \"CASE-SYN-M13-DB6D2AFF\", \"category\": \"endpoint_management\", \"device_id\": \"DEV-SYN-00007\", \"dynamics_implementation\": \"planned_m14\", \"queue_id\": \"QUEUE-SYN-DESKTOP\", \"requester_employee_id\": \"STAFF-SYN-00007\", \"status\": \"submitted\", \"synthetic\": true, \"title\": \"Clinical laptop failure \\u2014 ward support\"}, \"service_request_id\": \"SR-SYN-275b39cb7d\"}"
+    "payload_json": "{\"correlation_id\": \"CORR-M13-ea52344b469a515e\", \"device_evidence_ref\": \"intune/output/scenario_b_endpoint_evidence.json\", \"dynamics_case_persisted\": false, \"implementation_status\": \"planned_m14\", \"integration_target\": \"dynamics_365_customer_service\", \"m12_session_id\": \"OPS-SESS-f360ef468895\", \"service_case\": {\"case_id\": \"CASE-SYN-M13-F3F85D6E\", \"category\": \"endpoint_management\", \"device_id\": \"DEV-SYN-00007\", \"dynamics_implementation\": \"m14_local_simulation\", \"queue_id\": \"QUEUE-SYN-DESKTOP\", \"requester_employee_id\": \"STAFF-SYN-00007\", \"status\": \"submitted\", \"synthetic\": true, \"title\": \"Clinical laptop failure \\u2014 ward support\"}, \"service_request_id\": \"SR-SYN-95c1cde675\"}"
   },
   "milestone": "M13",
   "passed": true,

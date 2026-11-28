@@ -13,7 +13,7 @@
       "criticality": "high",
       "error_budget": {
         "allowed_failures": 0.1250000000000001,
-        "calculated_at_utc": "2026-11-28T15:48:06.968385+00:00",
+        "calculated_at_utc": "2026-11-28T17:18:21.675631+00:00",
         "contractual_commitment": false,
         "error_budget_consumed": 191.99999999999983,
         "error_budget_remaining": -23.875,
@@ -50,7 +50,7 @@
       "criticality": "high",
       "error_budget": {
         "allowed_failures": 0.2500000000000002,
-        "calculated_at_utc": "2026-11-28T15:48:06.968401+00:00",
+        "calculated_at_utc": "2026-11-28T17:18:21.675640+00:00",
         "contractual_commitment": false,
         "error_budget_consumed": 95.99999999999991,
         "error_budget_remaining": -23.75,
@@ -128,7 +128,7 @@
       "criticality": "high",
       "error_budget": {
         "allowed_failures": 0.5000000000000004,
-        "calculated_at_utc": "2026-11-28T15:48:06.968405+00:00",
+        "calculated_at_utc": "2026-11-28T17:18:21.675643+00:00",
         "contractual_commitment": false,
         "error_budget_consumed": 47.99999999999996,
         "error_budget_remaining": -23.5,
@@ -161,7 +161,7 @@
       "criticality": "high",
       "error_budget": {
         "allowed_failures": 0.7500000000000007,
-        "calculated_at_utc": "2026-11-28T15:48:06.968408+00:00",
+        "calculated_at_utc": "2026-11-28T17:18:21.675645+00:00",
         "contractual_commitment": false,
         "error_budget_consumed": 31.99999999999997,
         "error_budget_remaining": -23.25,

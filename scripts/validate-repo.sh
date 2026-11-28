@@ -1009,6 +1009,44 @@ else
 fi
 
 # ---------------------------------------------------------------------------
+# 30. Milestone 24 portfolio assurance
+# ---------------------------------------------------------------------------
+REQUIRED_M24=(
+  "portfolio_assurance/__main__.py"
+  "portfolio_assurance/gate.py"
+  "portfolio_assurance/data/required_portfolio_documents.json"
+  "docs/portfolio/executive-case-study.md"
+  "docs/portfolio/milestone-inventory.md"
+  "docs/portfolio/architecture-diagrams.md"
+  "docs/architecture/decisions/ADR-034-final-portfolio-consolidation.md"
+  "scripts/portfolio-demo.sh"
+  "tests/test_m24_portfolio_assurance.py"
+  "tests/test_m24_markdown_generators.py"
+)
+
+for f in "${REQUIRED_M24[@]}"; do
+  if [[ -f "$f" ]]; then
+    pass "M24 artefact exists: $f"
+  else
+    fail "Missing M24 artefact: $f"
+  fi
+done
+
+if [[ "${NOVA_VALIDATE_SKIP_PORTFOLIO_GATE:-0}" == "1" ]]; then
+  info "M24 portfolio gate skipped in this validate-repo invocation"
+elif PYTHONPATH=. python3 -m portfolio_assurance >/dev/null 2>&1; then
+  pass "M24 portfolio assurance gate passed"
+else
+  fail "M24 check failed (run PYTHONPATH=. python3 -m portfolio_assurance)"
+fi
+
+if git ls-files --error-unmatch portfolio_assurance/output/*.json >/dev/null 2>&1; then
+  fail "Generated portfolio_assurance output JSON must not be tracked in Git"
+else
+  pass "portfolio_assurance/output JSON not tracked"
+fi
+
+# ---------------------------------------------------------------------------
 # 19. AGENTS.md milestone discipline markers
 # ---------------------------------------------------------------------------
 if grep -q "Milestone discipline\|synthetic data\|British English" AGENTS.md; then

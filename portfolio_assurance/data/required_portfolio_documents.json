@@ -1,0 +1,27 @@
+{
+  "documents": [
+    "docs/portfolio/executive-case-study.md",
+    "docs/portfolio/technical-case-study.md",
+    "docs/portfolio/architecture-diagrams.md",
+    "docs/portfolio/milestone-inventory.md",
+    "docs/portfolio/scenario-guide.md",
+    "docs/portfolio/scenario-b-walkthrough.md",
+    "docs/portfolio/scenario-f-walkthrough.md",
+    "docs/portfolio/security-demonstration.md",
+    "docs/portfolio/reliability-demonstration.md",
+    "docs/portfolio/application-guide.md",
+    "docs/portfolio/fresh-environment-quickstart.md",
+    "docs/portfolio/evidence-index.md",
+    "docs/portfolio/claims-to-evidence-matrix.md",
+    "docs/portfolio/implementation-classification.md",
+    "docs/portfolio/architecture-trade-offs.md",
+    "docs/portfolio/career-alignment-matrix.md",
+    "docs/portfolio/interview-guide.md",
+    "docs/portfolio/presentation-outline.md",
+    "docs/portfolio/final-readiness-matrix.md",
+    "docs/portfolio/publication-readiness.md",
+    "docs/portfolio/residual-limitations.md",
+    "docs/portfolio/portfolio-assurance-report.md",
+    "docs/architecture/decisions/ADR-034-final-portfolio-consolidation.md"
+  ]
+}

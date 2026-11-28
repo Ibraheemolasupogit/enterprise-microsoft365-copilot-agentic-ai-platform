@@ -1,183 +1,285 @@
 # Enterprise Microsoft 365, Copilot & Agentic AI Transformation Platform
 
-**Organisation:** NOVA Healthcare Services (fictional UK NHS-style healthcare organisation)
-**Programme status:** Milestone 20 complete — agent evaluation and reliability (deterministic local execution)
+**Organisation:** NOVA Healthcare Services (fictional UK healthcare organisation)
+**Programme status:** Milestone **24 complete** — final portfolio evidence and local assurance
 **Architectural centre:** Microsoft 365
+**Git baseline (M24):** `a8def15`
 
-This repository is a production-style enterprise portfolio demonstrating how an established Microsoft 365 estate can be modernised into a secure, governed, AI-enabled digital workplace with integrated business applications and agentic AI capabilities.
+One coherent enterprise transformation programme for a **synthetic** 48-person estate — not disconnected certification labs, not a live NHS production system.
 
-It is one coherent transformation programme — not a collection of disconnected certification labs.
-
----
-
-## Strategic intent
-
-NOVA Healthcare Services operates a mature Microsoft 365 tenant supporting clinical operations, corporate services and regional care delivery. The organisation must:
-
-- Harden identity, endpoints, data protection and Zero Trust controls.
-- Prepare the workplace for Microsoft 365 Copilot and Copilot Chat.
-- Introduce governed agentic AI across operations, customer service and field workflows.
-- Integrate Dynamics 365, Power Platform and selected Salesforce interoperability.
-- Measure adoption, licensing cost and business value without exposing real patient data.
-
-All implementations in this repository use **synthetic healthcare enterprise data only**.
-
----
-
-## Capability domains
-
-| Domain | Focus |
+| Execution class | Meaning in this repository |
 | --- | --- |
-| Microsoft 365 administration | Tenant configuration, Graph and PowerShell automation |
-| Identity and Zero Trust | Microsoft Entra ID, Conditional Access, least privilege |
-| Endpoint management | Microsoft Intune device and app compliance |
-| Security and compliance | Defender XDR, Security Copilot, Microsoft Purview |
-| Collaboration | Teams, SharePoint, Exchange, OneDrive |
-| Copilot | Microsoft 365 Copilot, Copilot Chat, readiness and pilots |
-| Agents | Declarative agents, Copilot Studio, Agents SDK, multi-agent orchestration |
-| Business applications | Power Platform, Dataverse, Dynamics 365 healthcare operations |
-| Interoperability | Salesforce, MCP, A2A, REST integrations |
-| Platform AI | Microsoft Foundry, Fabric Data Agent |
-| Governance | Agent evaluation, security, observability, human approval |
-| Value realisation | Adoption, licensing, cost management, business-value measurement |
-| Delivery | GitHub CI/CD, Power Platform ALM |
+| **Locally implemented** | Python modules you can run on loopback with fixture credentials |
+| **Protocol verified** | MCP stdio and A2A HTTP exercised with installed SDKs |
+| **Deterministic simulation** | Mock Graph, Intune, Defender, Copilot workplace outputs |
+| **Reference only** | Copilot Studio, Power Platform solution, native monitoring designs |
+| **Unverified native** | No live tenant mutation evidenced |
+| **Blocked** | Copilot rollout, pilot authorisation, production promotion |
 
 ---
 
-## Master roadmap (24 milestones)
+## Executive overview
 
-| ID | Milestone | Status |
-| --- | --- | --- |
-| M1 | Repository Foundation and Transformation Charter | **Implemented** (design artefacts) |
-| M2 | Current-State Microsoft 365 Assessment | **Implemented** (synthetic assessment and tested engine) |
-| M3 | Target Architecture and Adoption Strategy | **Implemented** (reference architecture and tested traceability) |
-| M4 | Synthetic Healthcare Enterprise | **Implemented** (deterministic dataset & validation) |
-| M5 | Microsoft 365 Administration and Graph Automation | **Implemented** (mock Graph, onboarding plan, licence engine) |
-| M6 | Entra ID and Zero Trust | **Implemented** (simulated CA, RBAC, lifecycle; no live Entra) |
-| M7 | Endpoint Management and Intune | **Implemented** (mock Intune; simulated lifecycle) |
-| M8 | Microsoft Defender and Purview Readiness | **Implemented** (simulated Defender, Purview, Scenario E) |
-| M9 | Copilot Readiness and Pilot Design | **Implemented** (readiness engine, pilot design, ROAI illustration) |
-| M10 | Workplace Copilot Productivity Scenarios | **Implemented** (workplace engine, Scenario D, prompt catalogue) |
-| M11 | Declarative Microsoft 365 Knowledge Agent | **Implemented** (declarative package, Scenario C, local retrieval) |
-| M12 | Copilot Studio Operations Concierge | **Implemented** (local orchestration, Scenario B, reference Studio config) |
-| M13 | Power Platform and Dataverse Workflows | **Implemented** (SQLite workflow store, reference Automate, Scenario B integration) |
-| M14 | Dynamics 365 Healthcare Operations | **Implemented** (local Customer Service, Field Service, SCM/finance simulation) |
-| M15 | Salesforce Interoperability | **Implemented** (local sync simulation, Scenario B/G, reference connectors) |
-| M16 | MCP Tools and REST Integration | **Implemented** (stdio MCP server, loopback REST, OpenAPI, Scenario B/G) |
-| M17 | Multi-Agent Orchestration | **Implemented** (local A2A JSON-RPC, Scenario F) |
-| M18 | Microsoft Foundry, Fabric and Custom App Extensions | **Implemented** (Foundry fixture, allowlisted Fabric analytics, custom loopback app) |
-| M19 | Security, Governance and Human Approval | **Implemented** (unified assurance, adversarial tests, local gate) |
-| M20 | Agent Testing, Evaluation and Reliability | **Implemented** (golden dataset, reliability probes, evaluation gate) |
-| M21 | GitHub CI/CD and Platform ALM | **Implemented** (split CI jobs, `platform_alm`, release manifest, ADR-031) |
-| M22 | Observability and Operating Model | **Implemented** (`enterprise_operations`, telemetry contract, dashboard extension, ADR-032) |
-| M23 | Adoption, Business Value and Rollout | **Implemented** (`business_transformation`, financial models, dashboard extension, ADR-033) |
-| M24 | Final Enterprise Case Study and Portfolio Evidence | Planned |
+NOVA must modernise identity, endpoints, security, collaboration and governed agentic AI while integrating Dynamics 365, Power Platform and selective Salesforce interoperability. This repository implements the **engineering and assurance path** for that transformation using **synthetic data only**.
 
-Status vocabulary used throughout this repository: **implemented**, **tested**, **simulated**, **reference architecture**, **design-only**, **planned**, **blocked**.
+**Programme completion (24/24 milestones)** does **not** equal native enterprise deployment readiness. M2 maturity remains **1.15/5** with **26** Copilot blockers and **zero** Copilot licence assignments.
 
 ---
 
-## Repository structure
+## Business challenge
 
-```text
-.
-├── README.md                 # Portfolio entry point
-├── AGENTS.md                 # Persistent engineering instructions for AI and human agents
-├── CONTRIBUTING.md
-├── SECURITY.md
-├── CHANGELOG.md
-├── docs/
-│   ├── organisation/         # NOVA Healthcare profile
-│   ├── charter/              # Transformation charter, problem, scope
-│   ├── architecture/         # Capability map, logical architecture, ADRs
-│   ├── governance/           # Status, evidence, risks, policies, context register
-│   └── standards/            # Documentation and engineering standards
-├── m365/                       # M5 Graph client, inventory, onboarding, licensing
-├── entra/                      # M6 identity, CA simulator, RBAC, lifecycle
-├── intune/                     # M7 endpoint inventory, compliance, Scenario B
-├── defender/                   # M8 Defender XDR, Scenario E, Copilot IG readiness
-├── copilot/                    # M9–M11 readiness, workplace scenarios, knowledge agent package
-├── purview/                    # M8 information governance engine
-├── sharepoint/                 # M8 oversharing assessment
-├── enterprise/               # M4 canonical synthetic healthcare enterprise dataset
-├── assessment/               # M2 synthetic estate fixtures and assessment engine
-├── tests/                    # Automated assessment tests
-├── scripts/                  # Executable repository validation checks
-└── .github/workflows/        # Continuous integration
+- Clinical and corporate staff depend on Microsoft 365, but Copilot readiness is blocked.
+- Service operations span concierge agents, Dataverse-style workflows, Dynamics cases and partner CRM sync.
+- Agentic capabilities must enforce human approval, evaluation gates and security denials before any production claim.
+
+Canonical organisational baselines (synthetic): [business baseline catalogue](business_transformation/output/business_baseline_catalogue.json). Local engineering milestones **do not** improve these baselines automatically.
+
+---
+
+## Why an integrated Microsoft 365 transformation
+
+Microsoft 365 is the identity, collaboration, knowledge, security policy and Copilot control plane. Parallel “AI application” stacks would duplicate Entra, Purview, SharePoint permissions and audit expectations already modelled here (see [ADR-001](docs/architecture/decisions/ADR-001-microsoft-365-architectural-centre.md)).
+
+---
+
+## Enterprise architecture
+
+Logical architecture and ten portfolio diagrams: [architecture-diagrams.md](docs/portfolio/architecture-diagrams.md), [logical architecture](docs/architecture/logical-architecture.md).
+
+```mermaid
+flowchart TB
+  subgraph M365["Microsoft 365 centre"]
+    SP[SharePoint knowledge]
+    TE[Teams / Exchange]
+    CP[Copilot readiness]
+  end
+  ID[Entra ID / Zero Trust]
+  EP[Intune endpoints]
+  SEC[Defender / Purview]
+  AG[Agents: declarative, Studio ref, A2A]
+  BUS[Dynamics / Dataverse / Salesforce]
+  INT[MCP / REST / A2A]
+  OPS[Observability / ALM / Evaluation]
+  M365 --- ID
+  M365 --- SP
+  ID --- SEC
+  AG --- INT
+  BUS --- INT
+  OPS --- AG
 ```
 
-Subsequent milestones will add `src/`, `infra/`, `agents/`, `evidence/` and related workstreams only when those capabilities are actively implemented.
+---
+
+## Principal capabilities
+
+| Domain | Module | Status |
+| --- | --- | --- |
+| Assessment & charter | `assessment/`, `docs/charter/` | tested / design |
+| M365 administration | `m365/` | simulated |
+| Entra Zero Trust | `entra/` | simulated |
+| Intune | `intune/` | simulated |
+| Defender / Purview | `defender/`, `purview/` | simulated |
+| Copilot readiness & workplace | `copilot/` | simulated |
+| Knowledge agent | `copilot/knowledge_agent/` | local retrieval |
+| Business workflows | `power_platform/`, `dynamics365/`, `salesforce/` | local SQLite / simulation |
+| MCP & REST | `integration/` | protocol verified locally |
+| Multi-agent A2A | `multi_agent/` | protocol verified locally |
+| Extensions & custom app | `extensions/` | loopback app |
+| Security & approval | `security_assurance/` | assurance gate |
+| Agent evaluation | `agent_evaluation/` | strict gate |
+| CI/CD & ALM | `platform_alm/`, `.github/workflows/` | local gates (remote CI unverified) |
+| Operations | `enterprise_operations/` | local observability |
+| Business value | `business_transformation/` | financial design gate |
+| Portfolio | `portfolio_assurance/` | final assurance gate |
+
+Capability map: [docs/architecture/capability-map.md](docs/architecture/capability-map.md).
+
+---
+
+## Seven enterprise scenarios
+
+| Scenario | Process | Primary evidence |
+| --- | --- | --- |
+| **A** Onboarding | PROC-ONBOARD | `m365/output/onboarding_plan_example.json` |
+| **B** Laptop lifecycle | PROC-LAPTOP | Linked M7–M16 artefacts — [walkthrough](docs/portfolio/scenario-b-walkthrough.md) |
+| **C** Policy knowledge | PROC-POLICY | `copilot/output/scenario_c_policy_knowledge.json` |
+| **D** Executive productivity | PROC-EXEC | `copilot/output/scenario_d_executive_productivity.json` |
+| **E** Security incident | PROC-SECINC | `defender/output/scenario_e_security_incident.json` |
+| **F** Multi-agent ops | SCEN-F | [walkthrough](docs/portfolio/scenario-f-walkthrough.md) |
+| **G** Partner coordination | PROC-PARTNER | `salesforce/output/scenario_g_partner_coordination.json` |
+
+Guide: [docs/portfolio/scenario-guide.md](docs/portfolio/scenario-guide.md).
+
+---
+
+## Security and governance
+
+Unified assurance (M19), human approval binding, adversarial denials and STRIDE threat model: [security demonstration](docs/portfolio/security-demonstration.md), [enterprise threat model](docs/security/enterprise-threat-model.md).
+
+---
+
+## Protocol demonstrations
+
+- **MCP:** stdio tool server — `integration/` (Scenario B/G).
+- **A2A:** local JSON-RPC HTTP — `multi_agent/` (Scenario F).
+- **REST:** OpenAPI loopback — `integration/rest/`.
+
+Classification: [implementation-classification.md](docs/portfolio/implementation-classification.md).
+
+---
+
+## Engineering assurance
+
+| Gate | Evidence | Authorises production? |
+| --- | --- | --- |
+| M19 Security | `security_assurance/output/local_security_readiness_assessment.json` | No |
+| M20 Evaluation | `agent_evaluation/output/evaluation_readiness_gate.json` | No |
+| M21 ALM | `platform_alm/output/release_readiness_assessment.json` | No |
+| M22 Operations | `enterprise_operations/output/operational_readiness_assessment.json` | No |
+| M23 Business design | `business_transformation/output/business_transformation_gate.json` | No |
+| M24 Portfolio | `portfolio_assurance/output/portfolio_assurance_gate.json` | No |
+
+Reliability: [reliability-demonstration.md](docs/portfolio/reliability-demonstration.md).
+
+---
+
+## Operational dashboard
+
+M18 custom app exposes M22 operations and M23 business-value views on loopback — [application guide](docs/portfolio/application-guide.md).
+
+```bash
+PYTHONPATH=. python3 -m extensions   # generates evidence (ephemeral serve in tests)
+# Interactive UI pattern: extensions.custom_app.app.serve on 127.0.0.1:18820 after outputs exist
+```
+
+---
+
+## Business value (estimated — not realised)
+
+| Metric | Value | Evidence |
+| --- | ---: | --- |
+| Three-year TCO | £1,255,180 | `business_transformation/output/tco_model.json` |
+| One-time investment | £542,080 | same |
+| Annual recurring | £237,700 | same |
+| Annual cashable benefit | £4,665.60 | `benefit_model.json` |
+| Annual capacity released | 1,281.84 hours | same |
+| Three-year ROI (undiscounted) | ≈ −98.88% | `financial_model.json` |
+| NPV (@ 6%) | −£1,164,983.74 | `financial_model.json` |
+| Estimated ROAI | ≈ −97.3% | `roi_roai_model.json` |
+| Bounded 3-year TCO option | £379,820 | `financial_model.json` |
+| Pilot seats (proposed) | 12 | `pilot_evaluation_methodology.json` |
+| Actual Copilot assignments | **0** | M2/M23 gates |
+| Realised ROI / ROAI | **null** | by design |
+
+Executive recommendation (M23/M24): complete readiness remediation first; do **not** approve unconditional flagship investment or enterprise Copilot rollout. See [executive case study](docs/portfolio/executive-case-study.md).
+
+---
+
+## Implementation status and limitations
+
+Honest labels only: `implemented`, `tested`, `simulated`, `reference architecture`, `design-only`, `planned`, `blocked`.
+
+Residual limitations: [docs/portfolio/residual-limitations.md](docs/portfolio/residual-limitations.md). Readiness matrix: [final-readiness-matrix.md](docs/portfolio/final-readiness-matrix.md).
 
 ---
 
 ## Quick start
 
 ```bash
-# Validate repository foundation and assessment tests
-./scripts/validate-repo.sh
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt   # if present; see fresh-environment guide
+export PYTHONPATH=.
 
-# Regenerate M2 current-state and M3 traceability reports
-python3 -m assessment.engine
-python3 -m assessment.engine.traceability
-python3 -m enterprise.generator
-python3 -m enterprise.validator
-python3 -m m365
-python3 -m entra
-python3 -m intune
-python3 -m defender
-python3 -m copilot
+./scripts/validate-repo.sh          # full local validation
+./scripts/portfolio-demo.sh quick # bounded portfolio demonstration
+PYTHONPATH=. python3 -m portfolio_assurance
 ```
 
-No cloud deployment, licence purchase or live tenant mutation is required for local validation through M11.
+Fresh environment: [docs/portfolio/fresh-environment-quickstart.md](docs/portfolio/fresh-environment-quickstart.md).
 
 ---
 
-## Documentation map
+## Demonstration guide
 
-| Artefact | Path |
-| --- | --- |
-| Organisation profile | [docs/organisation/nova-healthcare-profile.md](docs/organisation/nova-healthcare-profile.md) |
-| Transformation charter | [docs/charter/transformation-charter.md](docs/charter/transformation-charter.md) |
-| Business problem and objectives | [docs/charter/business-problem-and-objectives.md](docs/charter/business-problem-and-objectives.md) |
-| Scope and architectural boundaries | [docs/charter/scope-and-boundaries.md](docs/charter/scope-and-boundaries.md) |
-| Enterprise capability map | [docs/architecture/capability-map.md](docs/architecture/capability-map.md) |
-| Logical architecture | [docs/architecture/logical-architecture.md](docs/architecture/logical-architecture.md) |
-| Architecture decision records | [docs/architecture/decisions/](docs/architecture/decisions/) |
-| Context source register | [docs/governance/context-source-register.md](docs/governance/context-source-register.md) |
-| Implementation status register | [docs/governance/implementation-status.md](docs/governance/implementation-status.md) |
-| Evidence register | [docs/governance/evidence-register.md](docs/governance/evidence-register.md) |
-| Risk register | [docs/governance/risk-register.md](docs/governance/risk-register.md) |
-| Security policy | [docs/governance/security-policy.md](docs/governance/security-policy.md) |
-| Synthetic data policy | [docs/governance/synthetic-data-policy.md](docs/governance/synthetic-data-policy.md) |
-| Current-state assessment (M2) | [docs/assessment/current-state-assessment.md](docs/assessment/current-state-assessment.md) |
-| Target enterprise architecture (M3) | [docs/architecture/target-enterprise-architecture.md](docs/architecture/target-enterprise-architecture.md) |
-| Adoption strategy (M3) | [docs/adoption/adoption-strategy.md](docs/adoption/adoption-strategy.md) |
-| Synthetic enterprise dataset (M4) | [docs/enterprise/synthetic-dataset.md](docs/enterprise/synthetic-dataset.md) |
-| Graph administration (M5) | [docs/m365/graph-administration-architecture.md](docs/m365/graph-administration-architecture.md) |
-| Documentation standards | [docs/standards/documentation-standards.md](docs/standards/documentation-standards.md) |
-| Engineering standards | [docs/standards/engineering-standards.md](docs/standards/engineering-standards.md) |
+| Mode | Command | Typical duration |
+| --- | --- | --- |
+| Quick portfolio | `./scripts/portfolio-demo.sh quick` | ~1–3 min (machine dependent) |
+| Evidence modules | `./scripts/portfolio-demo.sh evidence` | ~3–8 min |
+| Scenario B chain | See [scenario B walkthrough](docs/portfolio/scenario-b-walkthrough.md) | varies |
+| Scenario F | `PYTHONPATH=. python3 -m multi_agent` | seconds |
+| Security denials | `PYTHONPATH=. python3 -m security_assurance` | seconds |
 
 ---
 
-## Engineering constraints
+## Evidence and architecture documentation
 
-- Microsoft 365 remains the architectural centre of gravity.
-- Do not deploy cloud resources or incur licence costs from this repository without explicit programme approval.
-- Do not use real patient, clinician or confidential employee data.
-- Do not fabricate deployment evidence, test results or business benefits.
-- Distinguish design artefacts from implemented and tested capabilities.
-- Use British English in documentation.
-- Validate product-specific claims against official Microsoft documentation.
-- Do not reproduce proprietary training materials or examination questions.
+- [Evidence index](docs/portfolio/evidence-index.md) and machine-readable `portfolio_assurance/output/evidence_catalogue.json`
+- [Claims matrix](docs/portfolio/claims-to-evidence-matrix.md)
+- [Milestone inventory](docs/portfolio/milestone-inventory.md)
+- [Technical case study](docs/portfolio/technical-case-study.md)
+- [Implementation status](docs/governance/implementation-status.md) · [Evidence register](docs/governance/evidence-register.md)
+- [34 ADRs](docs/architecture/decisions/README.md)
 
 ---
 
-## Authoritative context (independent design)
+## Repository navigation
 
-Programme concepts are informed by Dynamics 365 Healthcare Operations and Agentic AI architecture patterns, AB-620 / AB-100 agentic solution concepts, and Microsoft MCT course themes (MD-102, MD-4011, MS-102, MS-4002, MS-4004, MS-4014, MS-4017, MS-4018, MS-4019, MS-4021, MS-4022, MS-4023). Implementations are independently designed. See the [context source register](docs/governance/context-source-register.md).
+```text
+portfolio_assurance/   # M24 final gate and catalogue
+security_assurance/    # M19
+agent_evaluation/      # M20
+platform_alm/          # M21
+enterprise_operations/ # M22
+business_transformation/ # M23
+integration/ multi_agent/ extensions/  # M16–M18 agent engineering
+copilot/ m365/ entra/ intune/ …        # Microsoft 365 domains
+docs/portfolio/        # Case studies, diagrams, interview guide
+scripts/validate-repo.sh # Mandatory local validation
+```
+
+---
+
+## Technology and skills coverage
+
+Role-aligned evidence matrix: [career-alignment-matrix.md](docs/portfolio/career-alignment-matrix.md). Interview guide: [interview-guide.md](docs/portfolio/interview-guide.md).
+
+---
+
+## Master roadmap (24 milestones)
+
+Full inventory: [docs/portfolio/milestone-inventory.md](docs/portfolio/milestone-inventory.md).
+
+| ID | Milestone | Status |
+| --- | --- | --- |
+| M1 | Repository Foundation and Transformation Charter | Implemented |
+| M2 | Current-State Microsoft 365 Assessment | Implemented |
+| M3 | Target Architecture and Adoption Strategy | Implemented |
+| M4 | Synthetic Healthcare Enterprise | Implemented |
+| M5 | Microsoft 365 Administration and Graph Automation | Implemented |
+| M6 | Entra ID and Zero Trust | Implemented |
+| M7 | Endpoint Management and Intune | Implemented |
+| M8 | Microsoft Defender and Purview Readiness | Implemented |
+| M9 | Copilot Readiness and Pilot Design | Implemented |
+| M10 | Workplace Copilot Productivity Scenarios | Implemented |
+| M11 | Declarative Microsoft 365 Knowledge Agent | Implemented |
+| M12 | Copilot Studio Operations Concierge | Implemented |
+| M13 | Power Platform and Dataverse Workflows | Implemented |
+| M14 | Dynamics 365 Healthcare Operations | Implemented |
+| M15 | Salesforce Interoperability | Implemented |
+| M16 | MCP Tools and REST Integration | Implemented |
+| M17 | Multi-Agent Orchestration | Implemented |
+| M18 | Microsoft Foundry, Fabric and Custom App Extensions | Implemented |
+| M19 | Security, Governance and Human Approval | Implemented |
+| M20 | Agent Testing, Evaluation and Reliability | Implemented |
+| M21 | GitHub CI/CD and Platform ALM | Implemented |
+| M22 | Observability and Operating Model | Implemented |
+| M23 | Adoption, Business Value and Rollout | Implemented |
+| M24 | Final Enterprise Case Study and Portfolio Evidence | Implemented |
 
 ---
 
 ## Licence and disclaimer
 
-This is a fictional enterprise portfolio for professional demonstration. NOVA Healthcare Services is not a real NHS organisation. References to Microsoft products are trademarks of their respective owners. No warranty is provided for production use without organisation-specific design, security review and operational acceptance.
+Fictional organisation; synthetic data only. No Microsoft endorsement. Remote GitHub Actions execution is **unverified** unless explicitly evidenced. See [SECURITY.md](SECURITY.md) and [publication-readiness](docs/portfolio/publication-readiness.md).
+
+**Persistent engineering rules:** [AGENTS.md](AGENTS.md)

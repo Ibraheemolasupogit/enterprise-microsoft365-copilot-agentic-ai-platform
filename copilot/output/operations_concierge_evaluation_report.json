@@ -2,12 +2,12 @@
   "all_cases_passed": true,
   "approval_evidence_sample": {
     "action_version": "1.0.0",
-    "approval_id": "APR-OPS-78b125946b08d555",
+    "approval_id": "APR-OPS-e19b7946caeb5968",
     "approver_employee_id": "STAFF-SYN-00005",
-    "created_at_iso": "2026-11-28T15:47:40.074431+00:00",
-    "expires_at_iso": "2026-11-28T16:17:40.074431+00:00",
+    "created_at_iso": "2026-11-28T17:18:03.535728+00:00",
+    "expires_at_iso": "2026-11-28T17:48:03.535728+00:00",
     "fingerprint": "d59272905bc72c25f28a275574d9dc18c7115d4593129e100381d248cd27488e",
-    "nonce": "78b125946b08d555",
+    "nonce": "e19b7946caeb5968",
     "parameters": {
       "category": "general",
       "device_id": "DEV-SYN-00007",
@@ -645,13 +645,13 @@
             "approval": null,
             "dynamics_case_created": false,
             "output": {
-              "draft_id": "DRAFT-1f58c56e9682",
+              "draft_id": "DRAFT-565263b3541e",
               "m14_request": {
                 "dynamics_case_persisted": false,
                 "implementation_status": "implemented_m14",
                 "integration_target": "dynamics_365_customer_service",
                 "service_case": {
-                  "case_id": "CASE-SYN-OPS-C56E9682",
+                  "case_id": "CASE-SYN-OPS-63B3541E",
                   "category": "escalation",
                   "device_id": "UNSPECIFIED",
                   "dynamics_implementation": "m14_local_simulation",

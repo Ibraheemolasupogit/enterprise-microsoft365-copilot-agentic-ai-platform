@@ -1,0 +1,40 @@
+{
+  "claims": [
+    {
+      "claim_id": "ORG-MATURITY",
+      "statement": "Organisational maturity 1.15/5 (synthetic M2 baseline)",
+      "evidence_path": "assessment/output/current_state_assessment.json",
+      "milestone": "M2"
+    },
+    {
+      "claim_id": "COPILOT-BLOCKERS",
+      "statement": "26 Copilot readiness blockers preserved",
+      "evidence_path": "copilot/output/copilot_readiness_assessment.json",
+      "milestone": "M2"
+    },
+    {
+      "claim_id": "TCO-3Y",
+      "statement": "Three-year flagship TCO £1,255,180",
+      "evidence_path": "business_transformation/output/tco_model.json",
+      "milestone": "M23"
+    },
+    {
+      "claim_id": "NPV",
+      "statement": "NPV -£1,164,983.74 at 6% discount",
+      "evidence_path": "business_transformation/output/financial_model.json",
+      "milestone": "M23"
+    },
+    {
+      "claim_id": "M4-CHECKSUM",
+      "statement": "Canonical synthetic dataset checksum unchanged",
+      "evidence_path": "enterprise/output/manifest.json",
+      "milestone": "M4"
+    },
+    {
+      "claim_id": "M20-GATE",
+      "statement": "M20 evaluation gate passed with zero unauthorised business effects",
+      "evidence_path": "agent_evaluation/output/evaluation_readiness_gate.json",
+      "milestone": "M20"
+    }
+  ]
+}

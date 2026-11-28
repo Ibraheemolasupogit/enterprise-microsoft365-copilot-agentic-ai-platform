@@ -1,0 +1,76 @@
+{
+  "catalogue_version": "1.0.0",
+  "entries": [
+    {
+      "capability_id": "CAP-M365-GRAPH",
+      "milestone": "M5",
+      "classification": "simulated",
+      "source_code_path": "m365/graph/client.py",
+      "test_path": "tests/test_m365_graph.py",
+      "evidence_path": "m365/output/m365_inventory_report.json",
+      "scenario": "A",
+      "adr": "ADR-015",
+      "limitation": "Mock Graph only — no live tenant"
+    },
+    {
+      "capability_id": "CAP-ENTRA-ZT",
+      "milestone": "M6",
+      "classification": "simulated",
+      "source_code_path": "entra/conditional_access/engine.py",
+      "test_path": "tests/test_entra_zero_trust.py",
+      "evidence_path": "entra/output/security_scenario_results.json",
+      "scenario": null,
+      "adr": "ADR-016"
+    },
+    {
+      "capability_id": "CAP-KNOWLEDGE-AGENT",
+      "milestone": "M11",
+      "classification": "implemented",
+      "source_code_path": "copilot/knowledge_agent/retrieval.py",
+      "test_path": "tests/test_m11_knowledge_agent.py",
+      "evidence_path": "copilot/output/scenario_c_policy_knowledge.json",
+      "scenario": "C",
+      "adr": "ADR-021"
+    },
+    {
+      "capability_id": "CAP-MCP-STDIO",
+      "milestone": "M16",
+      "classification": "Native SDK/protocol execution verified locally",
+      "source_code_path": "integration/mcp/server.py",
+      "test_path": "tests/test_m16_integration.py",
+      "evidence_path": "integration/output/scenario_b_mcp_integration.json",
+      "scenario": "B",
+      "adr": "ADR-026"
+    },
+    {
+      "capability_id": "CAP-A2A",
+      "milestone": "M17",
+      "classification": "Native SDK/protocol execution verified locally",
+      "source_code_path": "multi_agent/a2a/jsonrpc_client.py",
+      "test_path": "tests/test_m17_a2a_orchestration.py",
+      "evidence_path": "multi_agent/output/scenario_f_multi_agent_operations.json",
+      "scenario": "F",
+      "adr": "ADR-027"
+    },
+    {
+      "capability_id": "CAP-SECURITY-GATE",
+      "milestone": "M19",
+      "classification": "implemented",
+      "source_code_path": "security_assurance/readiness_gate.py",
+      "test_path": "tests/test_m19_targeted_audit.py",
+      "evidence_path": "security_assurance/output/local_security_readiness_assessment.json",
+      "scenario": "E",
+      "adr": "ADR-029"
+    },
+    {
+      "capability_id": "CAP-FINANCIAL",
+      "milestone": "M23",
+      "classification": "implemented",
+      "source_code_path": "business_transformation/financial.py",
+      "test_path": "tests/test_m23_financial_audit.py",
+      "evidence_path": "business_transformation/output/financial_model.json",
+      "scenario": null,
+      "adr": "ADR-033"
+    }
+  ]
+}

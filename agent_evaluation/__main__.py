@@ -32,6 +32,14 @@ def _write_manifest() -> None:
 
 def run_strict(*, report_only: bool = False) -> int:
     """Execute evaluation, write artefacts, return process exit code."""
+    from agent_evaluation.policy_paths import resolve_threshold_policy_path
+
+    try:
+        resolve_threshold_policy_path()
+    except FileNotFoundError as exc:
+        print(str(exc), file=sys.stderr)
+        return EXIT_EXECUTION_FAILED
+
     try:
         payload = run_evaluation()
     except Exception as exc:  # noqa: BLE001 — surfaced as non-zero exit for validation hooks

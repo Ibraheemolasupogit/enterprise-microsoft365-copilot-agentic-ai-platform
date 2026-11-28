@@ -8,6 +8,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) prin
 
 ### Added
 
+- Milestone 24 final portfolio evidence: `portfolio_assurance/` gate and evidence catalogue, `docs/portfolio/` case studies and diagrams, flagship README redesign, evaluation policy isolation via `NOVA_EVALUATION_THRESHOLD_POLICY`, financial NPV schedule reconciliation, `scripts/portfolio-demo.sh`, ADR-034, risk R-33 (`tests/test_m24_*.py`, `PYTHONPATH=. python3 -m portfolio_assurance`).
+
 - Milestone 23 adoption, business value and rollout: `business_transformation/` baseline catalogue, prioritisation, TCO/benefit/ROI/ROAI models, licensing and persona matrix, blocker traceability, phased rollout, pilot methodology, M18 business-value dashboard extension, ADR-033 (`tests/test_m23_*.py`, `PYTHONPATH=. python3 -m business_transformation`).
 
 - Milestone 22 observability and operating model: `enterprise_operations/` telemetry contract, Scenario B/F correlation, metrics/SLI/SLO, alerts, incidents, six recovery scenarios, runbooks, agent operating register, M18 dashboard extension, ADR-032 (`tests/test_m22_*.py`, `PYTHONPATH=. python3 -m enterprise_operations`).

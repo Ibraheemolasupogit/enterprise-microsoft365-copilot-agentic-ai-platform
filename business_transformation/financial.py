@@ -355,6 +355,7 @@ def build_cash_flow_schedule(
         benefit = int(round(annual_cashable * inflation_factor))
         net = benefit - recurring
         discount_factor = 1.0 / ((1.0 + discount_rate) ** year)
+        discounted = int(round(net / ((1.0 + discount_rate) ** year)))
         schedule.append(
             {
                 "year": year,
@@ -366,10 +367,22 @@ def build_cash_flow_schedule(
                 "non_cashable_note": annual_capacity_value_note,
                 "net_cash_flow_gbp_pence": net,
                 "discount_factor": round(discount_factor, 6),
-                "discounted_net_cash_flow_gbp_pence": int(round(net * discount_factor)),
+                "discounted_net_cash_flow_gbp_pence": discounted,
             }
         )
     return schedule
+
+
+def npv_reconciliation(*, schedule: list[dict[str, Any]], discount_rate: float) -> dict[str, Any]:
+    flows = [row["net_cash_flow_gbp_pence"] for row in schedule]
+    npv_from_flows = calculate_npv(cash_flows_pence=flows, discount_rate=discount_rate)
+    npv_from_rows = sum(int(row["discounted_net_cash_flow_gbp_pence"]) for row in schedule)
+    return {
+        "npv_from_net_flows_gbp_pence": npv_from_flows["npv_gbp_pence"],
+        "npv_from_discounted_schedule_rows_gbp_pence": npv_from_rows,
+        "schedule_rows_match_npv_calculation": npv_from_flows["npv_gbp_pence"] == npv_from_rows,
+        "discount_rate": discount_rate,
+    }
 
 
 def _ai_annual_cost(costs: dict[str, Any]) -> int:
@@ -500,6 +513,8 @@ def build_financial_bundle() -> dict[str, Any]:
         cost_option="bounded_pilot_preparation",
     )
 
+    npv_check = npv_reconciliation(schedule=schedule, discount_rate=discount)
+
     reconciliation = {
         "roi_annual_amortised_formula": "(annual cashable benefit - recurring - one_time/3) / (recurring + one_time/3)",
         "roi_annual_amortised_value": roi_annual_amortised.get("roi"),
@@ -509,6 +524,7 @@ def build_financial_bundle() -> dict[str, Any]:
             "The headline annual amortised ROI spreads year-0 investment across three years while "
             "the simple three-year ROI uses cumulative undiscounted benefits. NPV applies the 6% discount rate to the schedule."
         ),
+        "npv_reconciliation": npv_check,
         "inflation_in_model": False,
         "adoption_ramp_in_base_case": False,
     }

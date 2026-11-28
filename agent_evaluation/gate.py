@@ -39,9 +39,9 @@ def evaluate_gate(
     reliability_probe_results: dict[str, Any],
     policy_path: Path | None = None,
 ) -> dict[str, Any]:
-    from agent_evaluation.thresholds import load_threshold_policy
+    from agent_evaluation.policy_paths import resolve_threshold_policy_path
 
-    policy = json.loads((policy_path or DATA_DIR / "evaluation_threshold_policy.json").read_text(encoding="utf-8"))
+    policy = json.loads((policy_path or resolve_threshold_policy_path()).read_text(encoding="utf-8"))
     metrics = calculate_metrics(case_results)
 
     mandatory_ids = {c["case_id"] for c in json.loads((DATA_DIR / "golden_evaluation_dataset.json").read_text(encoding="utf-8"))["cases"] if c.get("mandatory")}

@@ -1,0 +1,14 @@
+{
+  "catalogue_entry_count": 7,
+  "claims_verified": true,
+  "disclaimer": "Passing the M24 gate confirms local portfolio integrity only. It does not authorise native Microsoft deployment, Copilot licensing or public publication.",
+  "failures": [],
+  "local_portfolio_acceptance_recommended": true,
+  "mandatory_criteria_met": true,
+  "milestone": "M24",
+  "native_deployment_authorised": false,
+  "portfolio_assurance_gate_passed": true,
+  "programme_milestones_complete": 24,
+  "public_repository_publication_authorised": false,
+  "synthetic": true
+}

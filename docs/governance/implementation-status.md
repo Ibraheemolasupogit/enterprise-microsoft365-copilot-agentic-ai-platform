@@ -541,3 +541,25 @@
 - M2 Copilot gate remains **failed** with **26** blockers; **13** organisational gaps preserved.
 - ROI, ROAI and benefits are **estimates**; realised values are **null**.
 - Microsoft commercial list prices are **unverified** unless explicitly cited with retrieval date.
+
+---
+
+## Milestone 24 — Final enterprise case study and portfolio evidence (M24)
+
+| Component | Location | Status |
+| --- | --- | --- |
+| Portfolio assurance package | `portfolio_assurance/` | implemented · tested |
+| Portfolio case studies and diagrams | `docs/portfolio/` | implemented |
+| Evidence catalogue (machine-readable) | `portfolio_assurance/output/evidence_catalogue.json` | tested (generated) |
+| Portfolio demonstration runner | `scripts/portfolio-demo.sh` | implemented |
+| Flagship README | `README.md` | implemented |
+| Evaluation policy isolation | `agent_evaluation/policy_paths.py`, `NOVA_EVALUATION_THRESHOLD_POLICY` | tested |
+| Financial NPV reconciliation | `business_transformation/financial.py` (`npv_reconciliation`) | tested |
+| Unit tests | `tests/test_m24_*.py` | tested |
+| ADR-034 | `docs/architecture/decisions/ADR-034-final-portfolio-consolidation.md` | Accepted |
+
+### M24 honesty notes
+
+- **24/24** local milestones complete ≠ native production readiness.
+- M24 gate authorises **local portfolio acceptance only**; publication and native deployment remain **blocked** without separate authorisation.
+- Remote GitHub Actions execution remains **unverified** unless separately evidenced.

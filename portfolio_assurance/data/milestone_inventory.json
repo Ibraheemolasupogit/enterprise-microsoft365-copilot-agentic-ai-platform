@@ -1,0 +1,128 @@
+{
+  "programme": "Enterprise Microsoft 365, Copilot & Agentic AI Transformation Platform",
+  "organisation": "NOVA Healthcare Services (fictional)",
+  "git_baseline_m24": "a8def15",
+  "phases": [
+    {
+      "id": "A",
+      "name": "Enterprise foundation",
+      "milestones": ["M1", "M2", "M3", "M4"]
+    },
+    {
+      "id": "B",
+      "name": "Microsoft 365 engineering",
+      "milestones": ["M5", "M6", "M7", "M8"]
+    },
+    {
+      "id": "C",
+      "name": "Copilot adoption",
+      "milestones": ["M9", "M10", "M11"]
+    },
+    {
+      "id": "D",
+      "name": "Connected business applications",
+      "milestones": ["M12", "M13", "M14", "M15"]
+    },
+    {
+      "id": "E",
+      "name": "Advanced agent engineering",
+      "milestones": ["M16", "M17", "M18"]
+    },
+    {
+      "id": "F",
+      "name": "Operational assurance and adoption",
+      "milestones": ["M19", "M20", "M21", "M22", "M23", "M24"]
+    }
+  ],
+  "milestones": [
+    {
+      "id": "M1",
+      "title": "Repository Foundation and Transformation Charter",
+      "phase": "A",
+      "git_commits": ["74f91d3", "2e3e8ff"],
+      "classification": "design-only",
+      "code_paths": [],
+      "docs": ["docs/charter/transformation-charter.md", "README.md"],
+      "validation": "./scripts/validate-repo.sh",
+      "evidence": ["docs/governance/implementation-status.md"]
+    },
+    {
+      "id": "M2",
+      "title": "Current-State Microsoft 365 Assessment",
+      "phase": "A",
+      "git_commits": ["fbce881"],
+      "classification": "tested",
+      "code_paths": ["assessment/"],
+      "docs": ["docs/assessment/current-state-report.md"],
+      "validation": "python3 -m assessment.engine",
+      "evidence": ["assessment/output/current_state_report.json"]
+    },
+    {
+      "id": "M3",
+      "title": "Target Architecture and Adoption Strategy",
+      "phase": "A",
+      "git_commits": ["fbce881"],
+      "classification": "reference architecture",
+      "code_paths": ["assessment/engine/traceability.py"],
+      "docs": ["docs/architecture/logical-architecture.md"],
+      "validation": "python3 -m assessment.engine",
+      "evidence": ["assessment/output/traceability_report.json"]
+    },
+    {
+      "id": "M4",
+      "title": "Synthetic Healthcare Enterprise",
+      "phase": "A",
+      "git_commits": ["66078b9"],
+      "classification": "tested",
+      "code_paths": ["enterprise/"],
+      "docs": ["docs/governance/synthetic-data-policy.md"],
+      "validation": "python3 -m enterprise",
+      "evidence": ["enterprise/output/manifest.json"],
+      "limitations": ["Checksum must remain e3ba589f…"]
+    },
+    {
+      "id": "M5",
+      "title": "Microsoft 365 Administration and Graph Automation",
+      "phase": "B",
+      "git_commits": ["66078b9"],
+      "classification": "simulated",
+      "code_paths": ["m365/"],
+      "scenario": "A",
+      "evidence": ["m365/output/onboarding_plan_example.json"]
+    },
+    {
+      "id": "M16",
+      "title": "MCP Tools and REST Integration",
+      "phase": "E",
+      "git_commits": ["027a989"],
+      "classification": "implemented",
+      "code_paths": ["integration/"],
+      "scenario": "B",
+      "evidence": ["integration/output/scenario_b_mcp_integration.json"],
+      "adr": "ADR-026"
+    },
+    {
+      "id": "M17",
+      "title": "Multi-Agent Orchestration",
+      "phase": "E",
+      "git_commits": ["1d05c32"],
+      "classification": "implemented",
+      "code_paths": ["multi_agent/"],
+      "scenario": "F",
+      "evidence": ["multi_agent/output/scenario_f_multi_agent_operations.json"],
+      "adr": "ADR-027"
+    },
+    {
+      "id": "M24",
+      "title": "Final Enterprise Case Study and Portfolio Evidence",
+      "phase": "F",
+      "git_commits": ["pending"],
+      "classification": "implemented",
+      "code_paths": ["portfolio_assurance/"],
+      "docs": ["docs/portfolio/"],
+      "validation": "PYTHONPATH=. python3 -m portfolio_assurance",
+      "evidence": ["portfolio_assurance/output/portfolio_assurance_gate.json"],
+      "adr": "ADR-034"
+    }
+  ]
+}

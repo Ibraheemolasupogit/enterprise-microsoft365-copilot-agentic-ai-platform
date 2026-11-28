@@ -15,6 +15,7 @@ from business_transformation.financial import (
     build_financial_bundle,
     build_cash_flow_schedule,
     calculate_tco,
+    npv_reconciliation,
     pence_to_gbp,
 )
 from business_transformation.paths import DATA_DIR
@@ -34,6 +35,9 @@ class M23FinancialReconciliation(unittest.TestCase):
         for row in schedule:
             manual += row["net_cash_flow_gbp_pence"] / ((1.0 + discount) ** row["year"])
         self.assertEqual(bundle["npv"]["npv_gbp_pence"], int(round(manual)))
+        recon = bundle["roi"]["reconciliation"]["npv_reconciliation"]
+        self.assertTrue(recon["schedule_rows_match_npv_calculation"])
+        self.assertEqual(recon["npv_from_discounted_schedule_rows_gbp_pence"], bundle["npv"]["npv_gbp_pence"])
 
     def test_three_year_roi_vs_simple_benefit(self) -> None:
         bundle = build_financial_bundle()

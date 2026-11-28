@@ -1,0 +1,35 @@
+{
+  "model_version": "1.0.0",
+  "categories": [
+    "locally_implemented_executable",
+    "native_sdk_protocol_verified_locally",
+    "deterministic_simulation",
+    "reference_package_structural_validation",
+    "native_platform_design_reference",
+    "native_deployment_unverified",
+    "blocked_or_authorisation_required"
+  ],
+  "components": [
+    {"component": "Microsoft Graph mock administration", "classification": "deterministic_simulation"},
+    {"component": "Entra policies", "classification": "deterministic_simulation"},
+    {"component": "Intune device management", "classification": "deterministic_simulation"},
+    {"component": "Defender XDR", "classification": "deterministic_simulation"},
+    {"component": "Purview", "classification": "deterministic_simulation"},
+    {"component": "Microsoft 365 Copilot", "classification": "native_deployment_unverified"},
+    {"component": "Declarative agent package", "classification": "reference_package_structural_validation"},
+    {"component": "Copilot Studio", "classification": "reference_package_structural_validation"},
+    {"component": "Power Platform", "classification": "reference_package_structural_validation"},
+    {"component": "Dataverse-style SQLite persistence", "classification": "locally_implemented_executable"},
+    {"component": "Dynamics 365 local operations", "classification": "locally_implemented_executable"},
+    {"component": "Salesforce local provider", "classification": "deterministic_simulation"},
+    {"component": "MCP SDK execution", "classification": "native_sdk_protocol_verified_locally"},
+    {"component": "REST loopback", "classification": "locally_implemented_executable"},
+    {"component": "A2A SDK execution", "classification": "native_sdk_protocol_verified_locally"},
+    {"component": "Foundry fixture provider", "classification": "deterministic_simulation"},
+    {"component": "Fabric local analytical simulation", "classification": "deterministic_simulation"},
+    {"component": "Custom application", "classification": "locally_implemented_executable"},
+    {"component": "GitHub Actions workflow", "classification": "reference_package_structural_validation"},
+    {"component": "Microsoft ALM references", "classification": "native_platform_design_reference"},
+    {"component": "Native monitoring references", "classification": "native_platform_design_reference"}
+  ]
+}

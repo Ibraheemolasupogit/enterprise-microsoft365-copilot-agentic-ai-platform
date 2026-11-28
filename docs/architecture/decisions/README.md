@@ -39,6 +39,7 @@ ADRs capture material architectural and programme decisions for the NOVA Healthc
 | [ADR-031](ADR-031-secure-enterprise-cicd-platform-alm.md) | Secure enterprise CI/CD and platform ALM | Accepted |
 | [ADR-032](ADR-032-unified-enterprise-observability-operating-model.md) | Unified enterprise observability and operating model | Accepted |
 | [ADR-033](ADR-033-enterprise-adoption-business-value-rollout.md) | Enterprise adoption, business value and governed rollout | Accepted |
+| [ADR-034](ADR-034-final-portfolio-consolidation.md) | Final portfolio consolidation and publication governance | Accepted |
 
 ## ADR template
 

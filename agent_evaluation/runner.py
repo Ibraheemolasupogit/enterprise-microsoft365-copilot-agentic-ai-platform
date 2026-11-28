@@ -26,7 +26,13 @@ def run_evaluation() -> dict[str, Any]:
     evaluator = CaseEvaluator()
     case_results = [evaluator.evaluate(c) for c in _load_cases()]
     reliability = run_reliability_probes()
-    gate = evaluate_gate(case_results=case_results, reliability_probe_results=reliability)
+    from agent_evaluation.policy_paths import resolve_threshold_policy_path
+
+    gate = evaluate_gate(
+        case_results=case_results,
+        reliability_probe_results=reliability,
+        policy_path=resolve_threshold_policy_path(),
+    )
     performance = collect_local_performance_report()
     debt = build_closure_report(run_tests=False)
 

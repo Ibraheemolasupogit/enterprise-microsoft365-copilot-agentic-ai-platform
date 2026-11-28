@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from typing import Any
 
+from agent_evaluation.markdown import render_markdown
+
 
 def render_operating_model() -> str:
     return """# NOVA enterprise operating model (M22)
@@ -49,4 +51,4 @@ def render_gap_assessment_md(gap: dict[str, Any]) -> str:
     lines.append("## Preserved mechanisms")
     for item in gap.get("preserved_mechanisms", []):
         lines.append(f"- `{item}`")
-    return "\n".join(lines) + "\n"
+    return render_markdown(lines)

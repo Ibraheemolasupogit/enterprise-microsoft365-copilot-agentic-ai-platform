@@ -10,7 +10,9 @@ from agent_evaluation.paths import DATA_DIR
 
 
 def load_threshold_policy() -> dict[str, Any]:
-    return json.loads((DATA_DIR / "evaluation_threshold_policy.json").read_text(encoding="utf-8"))
+    from agent_evaluation.policy_paths import resolve_threshold_policy_path
+
+    return json.loads(resolve_threshold_policy_path().read_text(encoding="utf-8"))
 
 
 def evaluate_thresholds(*, metrics: dict[str, Any], policy: dict[str, Any] | None = None) -> dict[str, Any]:

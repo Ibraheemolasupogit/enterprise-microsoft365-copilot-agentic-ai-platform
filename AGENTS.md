@@ -58,8 +58,8 @@ Build a coherent **Enterprise Microsoft 365, Copilot & Agentic AI Transformation
 
 ## Milestone context (current)
 
-**Current milestone:** M23 — Adoption, Business Value and Rollout (complete)
-**Next milestone:** M24 — Final Enterprise Case Study and Portfolio Evidence
+**Current milestone:** M24 — Final Enterprise Case Study and Portfolio Evidence (complete)
+**Next milestone:** None — programme implementation complete; commit and publication require explicit authorisation
 
 When asked to continue the programme, default to the next incomplete milestone unless the user specifies otherwise. Always STOP when the requested milestone is complete unless further work is authorised.
 

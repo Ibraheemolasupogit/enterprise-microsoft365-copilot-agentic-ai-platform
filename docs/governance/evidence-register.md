@@ -1,6 +1,6 @@
 # Evidence Register
 
-**Last updated:** 2026-11-26 (M11)
+**Last updated:** 2026-11-28 (M24)
 **Rule:** Only record evidence that actually exists. Do not invent results.
 
 ---
@@ -118,6 +118,9 @@
 | EV-20261128-81 | M23 | 26-blocker traceability | script output | `business_transformation/output/blocker_traceability.json` | **26** blockers; **13** gaps | Not native closure |
 | EV-20261128-82 | M23 | M23 unit and regression | test report | `tests/test_m23_*.py` | M23 tests; full suite (local) | No live pilot data |
 | EV-20261127-71 | M20 | M4 checksum regression (M20) | test report | `tests/test_m20_completion_audit.py` | Body checksum `e3ba589f…662e4c` unchanged | Generator seed 42 |
+| EV-20261128-01 | M24 | Final portfolio assurance gate | script output | `portfolio_assurance/output/portfolio_assurance_gate.json` | Local gate outcome with failure reasons | Does not authorise native deployment or publication |
+| EV-20261128-02 | M24 | Machine-readable evidence catalogue | script output | `portfolio_assurance/output/evidence_catalogue.json` | Capability-to-evidence index | File presence ≠ live integration proof |
+| EV-20261128-03 | M24 | Claims-to-evidence matrix | script output | `portfolio_assurance/output/claims_to_evidence_matrix.json` | Quantitative README/executive claims traced | Estimates remain estimates |
 
 ---
 

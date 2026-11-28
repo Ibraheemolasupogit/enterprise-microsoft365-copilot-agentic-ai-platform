@@ -278,6 +278,12 @@
       "adoption_ramp_in_base_case": false,
       "difference_vs_simple_three_year_explanation": "The headline annual amortised ROI spreads year-0 investment across three years while the simple three-year ROI uses cumulative undiscounted benefits. NPV applies the 6% discount rate to the schedule.",
       "inflation_in_model": false,
+      "npv_reconciliation": {
+        "discount_rate": 0.06,
+        "npv_from_discounted_schedule_rows_gbp_pence": -116498374,
+        "npv_from_net_flows_gbp_pence": -116498374,
+        "schedule_rows_match_npv_calculation": true
+      },
       "roi_annual_amortised_formula": "(annual cashable benefit - recurring - one_time/3) / (recurring + one_time/3)",
       "roi_annual_amortised_value": -0.988849,
       "roi_three_year_undiscounted_formula": "(3 * annual cashable benefit - three_year_tco) / three_year_tco",
