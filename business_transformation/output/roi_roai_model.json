@@ -1,0 +1,48 @@
+{
+  "npv": {
+    "discount_rate": 0.06,
+    "npv_gbp_pence": -116498374,
+    "periods": 4
+  },
+  "roai": {
+    "annual_ai_attributed_benefit_gbp_pence": 233280,
+    "annual_ai_incremental_cost_gbp_pence": 8640000,
+    "annual_ai_net_benefit_gbp_pence": -8406720,
+    "distinction": "Uses AI-attributed benefit lines and AI cost components only",
+    "methodology": "ROAI = (AI-attributed estimated benefits - AI incremental costs) / AI incremental costs",
+    "realised_roai": null,
+    "roai": -0.973,
+    "status": "estimated"
+  },
+  "roi": {
+    "annual_amortised_incremental": {
+      "annual_net_benefit_gbp_pence": -41372773,
+      "benefit_cost_ratio": 0.011151,
+      "interpretation": "ROI = (annual benefit - annual cost) / annual cost",
+      "realised_roi": null,
+      "roi": -0.988849
+    },
+    "annual_operating": {
+      "annual_net_benefit_gbp_pence": -23303440,
+      "benefit_cost_ratio": 0.019628,
+      "interpretation": "ROI = (annual benefit - annual cost) / annual cost",
+      "realised_roi": null,
+      "roi": -0.980372
+    },
+    "reconciliation": {
+      "adoption_ramp_in_base_case": false,
+      "difference_vs_simple_three_year_explanation": "The headline annual amortised ROI spreads year-0 investment across three years while the simple three-year ROI uses cumulative undiscounted benefits. NPV applies the 6% discount rate to the schedule.",
+      "inflation_in_model": false,
+      "roi_annual_amortised_formula": "(annual cashable benefit - recurring - one_time/3) / (recurring + one_time/3)",
+      "roi_annual_amortised_value": -0.988849,
+      "roi_three_year_undiscounted_formula": "(3 * annual cashable benefit - three_year_tco) / three_year_tco",
+      "roi_three_year_undiscounted_value": -0.988849
+    },
+    "three_year_undiscounted": {
+      "interpretation": "Undiscounted: (cumulative cashable benefits - three_year_tco) / three_year_tco",
+      "realised_roi": null,
+      "roi_three_year_simple": -0.988849,
+      "three_year_net_benefit_gbp_pence": -124118320
+    }
+  }
+}

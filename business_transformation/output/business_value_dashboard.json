@@ -1,0 +1,46 @@
+{
+  "adoption_readiness_summary": {
+    "adoption_maturity_baseline": 1.5,
+    "copilot_gate_failed": true
+  },
+  "blockers": {
+    "blocker_count": 26,
+    "traceability_complete": true
+  },
+  "data_provenance": {
+    "actual_realised_benefits": null,
+    "baseline_assumptions": "synthetic_organisational",
+    "forecast_benefits": "estimated_not_realised",
+    "live_tenant_claimed": false
+  },
+  "executive_summary": {
+    "business_case_complete": true,
+    "copilot_gate_blockers": 26,
+    "enterprise_rollout_authorized": false,
+    "maturity_baseline": 1.15,
+    "pilot_authorized": false
+  },
+  "financial_estimates": {
+    "annual_capacity_hours_released": 1281.84,
+    "annual_estimated_cashable_benefit_gbp_pence": 466560,
+    "label": "forecast_only",
+    "npv_gbp_pence": -116498374,
+    "realised_roi": null,
+    "roai_estimate": -0.973,
+    "roai_status": "estimated",
+    "roi_three_year_undiscounted": -0.988849,
+    "three_year_tco_gbp_pence": 125518000
+  },
+  "generated_at_utc": "2026-11-28T15:48:13.528105+00:00",
+  "milestone": "M23",
+  "rollout_status": {
+    "actual_rollout_authorized": false,
+    "executable_rollout": true,
+    "wave_count": 7
+  },
+  "synthetic": true,
+  "use_case_prioritisation": {
+    "count": 7,
+    "top_use_case": "UC-SCEN-A"
+  }
+}

@@ -2,12 +2,12 @@
   "incident_count": 3,
   "incidents": [
     {
-      "alert_instance_id": "ALR-BCAB011FA8",
+      "alert_instance_id": "ALR-5E726734C4",
       "correlation_id": null,
-      "created_at_utc": "2026-11-28T05:01:25.865097+00:00",
+      "created_at_utc": "2026-11-28T15:48:13.299569+00:00",
       "duplicate_alert_count": 0,
       "incident_class": "integration",
-      "incident_id": "INC-CE21000838",
+      "incident_id": "INC-BFD7B66108",
       "linked_authoritative_records": [],
       "owner": "Integration engineering",
       "resolution_evidence": null,
@@ -16,15 +16,15 @@
       "status": "open",
       "synthetic": true,
       "title": "ALR-RETRY-EXHAUSTION",
-      "updated_at_utc": "2026-11-28T05:01:25.865097+00:00"
+      "updated_at_utc": "2026-11-28T15:48:13.299569+00:00"
     },
     {
-      "alert_instance_id": "ALR-7F6206DC0D",
+      "alert_instance_id": "ALR-2C639E7997",
       "correlation_id": null,
-      "created_at_utc": "2026-11-28T05:01:25.865106+00:00",
+      "created_at_utc": "2026-11-28T15:48:13.299579+00:00",
       "duplicate_alert_count": 0,
       "incident_class": "service",
-      "incident_id": "INC-B059FB759E",
+      "incident_id": "INC-7F13D06C03",
       "linked_authoritative_records": [],
       "owner": "Reliability engineering",
       "resolution_evidence": null,
@@ -33,15 +33,15 @@
       "status": "open",
       "synthetic": true,
       "title": "ALR-ERROR-BUDGET-BREACH",
-      "updated_at_utc": "2026-11-28T05:01:25.865106+00:00"
+      "updated_at_utc": "2026-11-28T15:48:13.299579+00:00"
     },
     {
-      "alert_instance_id": "ALR-B687D4B87A",
+      "alert_instance_id": "ALR-3301404584",
       "correlation_id": null,
-      "created_at_utc": "2026-11-28T05:01:25.865111+00:00",
+      "created_at_utc": "2026-11-28T15:48:13.299584+00:00",
       "duplicate_alert_count": 0,
       "incident_class": "data_quality",
-      "incident_id": "INC-6FA393CE27",
+      "incident_id": "INC-B046E30691",
       "linked_authoritative_records": [],
       "owner": "Data engineering and analytics",
       "resolution_evidence": null,
@@ -50,7 +50,7 @@
       "status": "open",
       "synthetic": true,
       "title": "ALR-STALE-ANALYTICS",
-      "updated_at_utc": "2026-11-28T05:01:25.865111+00:00"
+      "updated_at_utc": "2026-11-28T15:48:13.299584+00:00"
     }
   ],
   "milestone": "M22",

@@ -6,7 +6,7 @@
       "label": "Repository and software integrity",
       "passed": true,
       "regression_ok": true,
-      "regression_verification_method": "unittest_exit_0",
+      "regression_verification_method": "env_NOVA_DELIVERY_REGRESSION_VERIFIED",
       "structure_ok": true
     },
     "B_local_security_assurance": {
@@ -113,6 +113,6 @@
   "local_software_release_ready": true,
   "production_deployment_authorized": false,
   "release_id": "NOVA-M21-LOCAL-001",
-  "source_commit": "4af2cba3cc4c168c5231f22874c4fce89c2311b3",
+  "source_commit": "23fcd77fefc625447c80f47b2c11a6c6d3e385ba",
   "working_tree_dirty": true
 }

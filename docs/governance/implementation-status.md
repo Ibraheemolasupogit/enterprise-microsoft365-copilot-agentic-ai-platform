@@ -1,6 +1,6 @@
 # Implementation Status Register
 
-**Last updated:** 2026-11-28 (M22)
+**Last updated:** 2026-11-28 (M23)
 **Vocabulary:** implemented · tested · simulated · reference architecture · design-only · planned · blocked
 **Related ADR:** [ADR-002](../architecture/decisions/ADR-002-status-honesty-and-evidence-model.md)
 
@@ -32,7 +32,7 @@
 | M20 | Agent Testing, Evaluation and Reliability | **implemented** (golden dataset, gate, reliability probes) | Deterministic local only |
 | M21 | GitHub CI/CD and Platform ALM | **implemented** (split CI, platform_alm, local release gates) | GitHub Actions not remotely evidenced unless authorised |
 | M22 | Observability and Operating Model | **implemented** (local observability, operating model, dashboard extension) | Native Azure Monitor/Sentinel not deployed |
-| M23 | Adoption, Business Value and Rollout | planned | |
+| M23 | Adoption, Business Value and Rollout | **implemented** (business value models, rollout planning, dashboard extension) | Pilot and Copilot rollout not authorized |
 | M24 | Final Enterprise Case Study and Portfolio Evidence | planned | |
 
 ---
@@ -508,6 +508,7 @@
 | Documentation | `docs/operations/` | implemented |
 | Unit tests | `tests/test_m22_*.py` | tested |
 | ADR-032 | `docs/architecture/decisions/ADR-032-unified-enterprise-observability-operating-model.md` | Accepted |
+| ADR-033 | `docs/architecture/decisions/ADR-033-enterprise-adoption-business-value-rollout.md` | Accepted |
 
 ### M22 honesty notes
 
@@ -515,3 +516,28 @@
 - M2 Copilot gate remains **failed** with **26** blockers; independent M19/M20/M21 gates preserved.
 - Native Microsoft monitoring integrations are **reference mapping only** — not configured in tenant or Azure.
 - Incident coordination is a **local contract** — Dynamics 365 and Defender remain authoritative for service/security records.
+
+---
+
+## Milestone 23 — Adoption, business value and rollout (M23)
+
+| Component | Location | Status |
+| --- | --- | --- |
+| Business transformation package | `business_transformation/` | implemented · tested |
+| Business baseline catalogue | `business_transformation/baseline.py` | tested |
+| Financial models (TCO, ROI, ROAI) | `business_transformation/financial.py` | tested |
+| Use-case prioritisation | `business_transformation/prioritisation.py` | tested |
+| Blocker traceability (26) | `business_transformation/blockers.py` | tested |
+| Phased rollout plan | `business_transformation/rollout.py` | tested |
+| Business transformation gate | `business_transformation/gate.py` | tested |
+| Business value dashboard extension | `extensions/custom_app/app.py` (`/v1/business-value/dashboard`) | tested |
+| Adoption documentation | `docs/adoption/` | implemented |
+| Unit tests | `tests/test_m23_*.py` | tested |
+| ADR-033 | `docs/architecture/decisions/ADR-033-enterprise-adoption-business-value-rollout.md` | Accepted |
+
+### M23 honesty notes
+
+- Local M23 business **design** gate may pass while **pilot** and **enterprise rollout** authorization remain **false**.
+- M2 Copilot gate remains **failed** with **26** blockers; **13** organisational gaps preserved.
+- ROI, ROAI and benefits are **estimates**; realised values are **null**.
+- Microsoft commercial list prices are **unverified** unless explicitly cited with retrieval date.

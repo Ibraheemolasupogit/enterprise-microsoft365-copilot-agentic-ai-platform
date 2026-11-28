@@ -1,0 +1,77 @@
+{
+  "actual_rollout_authorized": false,
+  "circular_dependencies": [],
+  "copilot_gate_required_for_pilot_waves": true,
+  "dependency_order": [
+    "M23-WAVE-0",
+    "M23-WAVE-1",
+    "M23-WAVE-2",
+    "M23-WAVE-3",
+    "M23-WAVE-4",
+    "M23-WAVE-5",
+    "M23-WAVE-6"
+  ],
+  "executable_rollout": true,
+  "milestone": "M23",
+  "missing_prerequisites": [],
+  "synthetic": true,
+  "waves": [
+    {
+      "acceptance_criteria": [
+        "Identity and endpoint baselines"
+      ],
+      "depends_on": [],
+      "id": "M23-WAVE-0",
+      "name": "Foundation remediation",
+      "user_cohort": "Platform and IG"
+    },
+    {
+      "acceptance_criteria": [
+        "Training plan",
+        "Measurement plan"
+      ],
+      "depends_on": [
+        "M23-WAVE-0"
+      ],
+      "id": "M23-WAVE-1",
+      "name": "Pilot preparation"
+    },
+    {
+      "depends_on": [
+        "M23-WAVE-1"
+      ],
+      "id": "M23-WAVE-2",
+      "name": "Controlled productivity pilot",
+      "requires_copilot_gate": true
+    },
+    {
+      "depends_on": [
+        "M23-WAVE-2"
+      ],
+      "id": "M23-WAVE-3",
+      "name": "Business process pilot"
+    },
+    {
+      "depends_on": [
+        "M23-WAVE-3",
+        "M23-WAVE-2"
+      ],
+      "id": "M23-WAVE-4",
+      "name": "Agentic AI pilot"
+    },
+    {
+      "depends_on": [
+        "M23-WAVE-4"
+      ],
+      "id": "M23-WAVE-5",
+      "name": "Operational expansion"
+    },
+    {
+      "depends_on": [
+        "M23-WAVE-5"
+      ],
+      "id": "M23-WAVE-6",
+      "name": "Continuous improvement"
+    }
+  ]
+}

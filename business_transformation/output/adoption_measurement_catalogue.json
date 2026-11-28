@@ -1,0 +1,28 @@
+{
+  "metrics": [
+    {
+      "actual_value": null,
+      "denominator": "target_population",
+      "metric_id": "ADOPT-ELIGIBLE",
+      "name": "Eligible users"
+    },
+    {
+      "actual_value": null,
+      "denominator": "eligible_users",
+      "metric_id": "ADOPT-LICENSED",
+      "name": "Licensed users"
+    },
+    {
+      "actual_value": null,
+      "denominator": "licensed_users",
+      "metric_id": "ADOPT-WAU",
+      "name": "Weekly active users"
+    },
+    {
+      "actual_value": null,
+      "denominator": "survey_respondents",
+      "metric_id": "ADOPT-SAT",
+      "name": "User satisfaction"
+    }
+  ]
+}

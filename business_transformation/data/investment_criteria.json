@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "discount_rate": 0.06,
+  "minimum_annual_net_benefit_gbp_pence": -5000000,
+  "required_business_case_fields": [
+    "executive_summary",
+    "customer_background",
+    "challenges",
+    "objectives",
+    "recommended_solution",
+    "decision_requested",
+    "conditions"
+  ],
+  "mandatory_owners": ["executive_sponsor", "financial_owner", "adoption_owner"]
+}

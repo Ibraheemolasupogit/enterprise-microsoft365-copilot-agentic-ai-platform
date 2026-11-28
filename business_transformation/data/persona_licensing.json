@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "personas": [
+    {"persona_id": "general_employee", "existing_licence": "M365-E3-fixture", "copilot_required": false, "pilot_participation": "proposed_not_authorized"},
+    {"persona_id": "clinical_admin", "existing_licence": "M365-E3-fixture", "copilot_required": "conditional", "pilot_participation": "proposed_not_authorized"},
+    {"persona_id": "helpdesk", "existing_licence": "M365-E3-fixture", "additional": ["Copilot Studio operator"], "pilot_participation": "proposed_not_authorized"},
+    {"persona_id": "security_analyst", "existing_licence": "E5-security-fixture", "copilot_required": false, "pilot_participation": "none"},
+    {"persona_id": "executive", "existing_licence": "M365-E5-fixture", "copilot_required": "conditional", "pilot_participation": "proposed_not_authorized"},
+    {"persona_id": "agent_builder", "existing_licence": "M365-E3-fixture", "additional": ["Copilot Studio", "Power Apps"], "pilot_participation": "design_only"},
+    {"persona_id": "platform_admin", "existing_licence": "M365-E5-fixture", "additional": ["Entra", "Intune", "Purview"], "pilot_participation": "operational"}
+  ]
+}

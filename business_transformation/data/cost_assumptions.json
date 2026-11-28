@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.1",
+  "synthetic": true,
+  "currency": "GBP",
+  "minor_unit": "pence",
+  "disclaimer": "Estimated costs only — no fabricated enterprise agreement pricing",
+  "enterprise_population": 48,
+  "contingency_rate": 0.12,
+  "inflation_assumption_annual": 0.03,
+  "existing_annual_baseline_pence": 24000000,
+  "existing_estate_note": "Existing Microsoft 365 estate — sunk relative to incremental transformation decision; excluded from incremental cash-flow ROI",
+  "ai_cost_component_ids": ["COPILOT_LIC", "STUDIO", "FABRIC", "FOUNDRY"],
+  "one_time_costs": [
+    {"id": "DISCOVERY", "label": "Discovery and assessment", "category": "dedicated_implementation", "amount_gbp_pence": 4500000},
+    {"id": "ARCHITECTURE", "label": "Architecture and design", "category": "dedicated_implementation", "amount_gbp_pence": 3200000},
+    {"id": "IMPLEMENTATION", "label": "Implementation", "category": "dedicated_implementation", "amount_gbp_pence": 12000000},
+    {"id": "INTEGRATION", "label": "Integration", "category": "shared_infrastructure", "amount_gbp_pence": 6500000},
+    {"id": "DATA_PREP", "label": "Data preparation", "category": "dedicated_implementation", "amount_gbp_pence": 2800000},
+    {"id": "SECURITY_REM", "label": "Security remediation", "category": "incremental_transformation", "amount_gbp_pence": 8900000},
+    {"id": "TESTING", "label": "Testing", "category": "dedicated_implementation", "amount_gbp_pence": 2100000},
+    {"id": "TRAINING", "label": "Training", "category": "incremental_transformation", "amount_gbp_pence": 1500000},
+    {"id": "CHANGE", "label": "Change management", "category": "incremental_transformation", "amount_gbp_pence": 2700000},
+    {"id": "MIGRATION", "label": "Migration", "category": "optional_advanced", "amount_gbp_pence": 800000},
+    {"id": "INITIAL_ROLLOUT", "label": "Initial rollout", "category": "incremental_transformation", "amount_gbp_pence": 3400000}
+  ],
+  "recurring_costs": [
+    {"id": "M365_LIC", "label": "Microsoft 365 licensing (incremental)", "category": "existing_estate_adjacent", "billing_period": "annual", "amount_gbp_pence_annual": 8500000, "allocated_population": 48},
+    {"id": "COPILOT_LIC", "label": "Microsoft 365 Copilot (pilot seats)", "category": "incremental_transformation", "billing_period": "monthly", "amount_gbp_pence_monthly": 420000, "allocated_population": 12, "notes": "Illustrative for 12 pilot seats — not verified EA"},
+    {"id": "STUDIO", "label": "Copilot Studio capacity", "category": "optional_advanced", "billing_period": "monthly", "amount_gbp_pence_monthly": 85000},
+    {"id": "POWER", "label": "Power Platform", "category": "optional_advanced", "billing_period": "annual", "amount_gbp_pence_annual": 1200000},
+    {"id": "D365", "label": "Dynamics 365", "category": "existing_estate_adjacent", "billing_period": "annual", "amount_gbp_pence_annual": 2400000},
+    {"id": "FABRIC", "label": "Microsoft Fabric capacity", "category": "optional_advanced", "billing_period": "monthly", "amount_gbp_pence_monthly": 120000},
+    {"id": "FOUNDRY", "label": "Foundry model consumption", "category": "optional_advanced", "billing_period": "monthly", "amount_gbp_pence_monthly": 95000},
+    {"id": "AZURE_INT", "label": "Azure integration infrastructure", "category": "shared_infrastructure", "billing_period": "monthly", "amount_gbp_pence_monthly": 65000},
+    {"id": "SUPPORT", "label": "Support", "category": "incremental_transformation", "billing_period": "annual", "amount_gbp_pence_annual": 1800000},
+    {"id": "GOVERNANCE", "label": "Governance reviews", "category": "incremental_transformation", "billing_period": "annual", "amount_gbp_pence_annual": 450000}
+  ],
+  "investment_options": {
+    "flagship_reference_architecture": {
+      "label": "Full M1–M22 technical reference architecture cost envelope",
+      "uses_primary_cost_arrays": true,
+      "commercial_recommendation": false
+    },
+    "bounded_pilot_preparation": {
+      "label": "Remediation and controlled pilot preparation (recommended initial investment)",
+      "commercial_recommendation": true,
+      "copilot_pilot_seats": 12,
+      "one_time_costs": [
+        {"id": "DISCOVERY", "amount_gbp_pence": 4500000},
+        {"id": "SECURITY_REM", "amount_gbp_pence": 8900000},
+        {"id": "TRAINING", "amount_gbp_pence": 1500000},
+        {"id": "CHANGE", "amount_gbp_pence": 2700000}
+      ],
+      "recurring_costs": [
+        {"id": "COPILOT_LIC", "billing_period": "monthly", "amount_gbp_pence_monthly": 420000, "notes": "12 pilot seats illustrative"},
+        {"id": "SUPPORT", "billing_period": "annual", "amount_gbp_pence_annual": 600000},
+        {"id": "GOVERNANCE", "billing_period": "annual", "amount_gbp_pence_annual": 450000}
+      ],
+      "excluded_from_initial_investment": ["D365 full rollout", "Fabric capacity", "Foundry consumption", "Multi-agent production"],
+      "disclaimer": "Bounded option — not full enterprise agent portfolio deployment"
+    }
+  }
+}

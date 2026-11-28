@@ -1,0 +1,93 @@
+{
+  "actual_pilot_executed": false,
+  "note": "No pilot has actually been conducted",
+  "protocols": [
+    {
+      "baseline_observation_period_days": 28,
+      "business_owner": "P-OPS-01",
+      "comparison_methodology": "Matched-role before/after with control tasks",
+      "data_collection_method": "Synthetic telemetry fixtures only",
+      "eligible_participants": "Proposed cohort max 12 \u2014 not authorised",
+      "exclusion_criteria": [
+        "Failed endpoint compliance",
+        "Oversharing findings open"
+      ],
+      "exit_decision": "Steering committee review",
+      "human_review": "Required",
+      "measurement_limitations": "No statistical significance claimed without adequate sample",
+      "name": "Microsoft 365 Copilot productivity",
+      "pilot_id": "PILOT-COPILOT",
+      "pilot_observation_period_days": 56,
+      "primary_outcome_metric": "Weekly active licensed users",
+      "secondary_outcome_metrics": [
+        "Task completion time",
+        "User confidence survey"
+      ],
+      "security_guardrails": [
+        "Purview DLP",
+        "Human verification of outputs"
+      ],
+      "stop_criteria": [
+        "DLP breach"
+      ],
+      "success_criteria": [
+        "Sustained weekly active use in cohort"
+      ]
+    },
+    {
+      "baseline_observation_period_days": 21,
+      "business_owner": "P-IG-01",
+      "comparison_methodology": "Timed retrieval exercises",
+      "eligible_participants": "Clinical administrative staff in proposed cohort",
+      "measurement_limitations": "Target not equivalent to M2 baseline achievement",
+      "name": "Policy knowledge retrieval",
+      "pilot_id": "PILOT-POLICY",
+      "pilot_observation_period_days": 42,
+      "primary_outcome_metric": "METRIC-KNOWLEDGE-TIME",
+      "security_guardrails": [
+        "Permission-aware retrieval",
+        "IG review"
+      ],
+      "stop_criteria": [
+        "Oversharing incident"
+      ],
+      "success_criteria": [
+        "Median knowledge time reduction in pilot window"
+      ]
+    },
+    {
+      "business_owner": "P-SVC-01",
+      "comparison_methodology": "Governed transactional scenarios",
+      "eligible_participants": "Helpdesk operators",
+      "measurement_limitations": "Local simulation only",
+      "name": "Operations Concierge",
+      "pilot_id": "PILOT-CONCIERGE",
+      "primary_outcome_metric": "Human approval compliance rate",
+      "security_guardrails": [
+        "M19 approval gateway"
+      ],
+      "stop_criteria": [
+        "Unauthorized transaction attempt"
+      ],
+      "success_criteria": [
+        "Human approval maintained"
+      ]
+    },
+    {
+      "business_owner": "P-ADM-01",
+      "eligible_participants": "HR and service desk",
+      "measurement_limitations": "Proposed target separate from achieved result",
+      "name": "Employee onboarding",
+      "pilot_id": "PILOT-ONBOARD",
+      "primary_outcome_metric": "METRIC-ONBOARD-LEAD",
+      "stop_criteria": [
+        "Access policy violation"
+      ],
+      "success_criteria": [
+        "Onboarding duration observed"
+      ]
+    }
+  ],
+  "schema_version": "1.1",
+  "synthetic": true
+}

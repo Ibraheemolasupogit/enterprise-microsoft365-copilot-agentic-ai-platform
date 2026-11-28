@@ -1,0 +1,17 @@
+{
+  "introduction": "This narrative aligns NOVA business problems to Microsoft 365-centred capabilities with honest readiness boundaries.",
+  "questions": [
+    {
+      "question": "Why Microsoft 365 Copilot rather than a standalone chatbot?",
+      "answer": "Copilot inherits Microsoft 365 permissions and audit context; standalone bots duplicate governance gaps noted in M2."
+    },
+    {
+      "question": "Why can we not immediately proceed to production?",
+      "answer": "The M2 Copilot readiness gate failed with 26 blockers; local engineering milestones do not close native organisational gaps."
+    },
+    {
+      "question": "How will we know the investment is delivering value?",
+      "answer": "Through the M23 benefit-realisation register and pilot protocols — realised value remains null until authorised pilots run."
+    }
+  ]
+}

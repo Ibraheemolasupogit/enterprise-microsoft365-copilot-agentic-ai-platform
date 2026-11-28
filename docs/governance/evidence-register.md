@@ -113,6 +113,10 @@
 | EV-20261128-76 | M22 | Distributed trace evidence (Scenarios B & F) | script output | `enterprise_operations/output/distributed_trace_evidence.json` | Correlation IDs; transport vs conceptual spans | Local execution only |
 | EV-20261128-77 | M22 | Operational readiness assessment | script output | `enterprise_operations/output/operational_readiness_assessment.json` | Independent M22 gate; M2/M19/M20/M21 preserved | Not Copilot rollout authorisation |
 | EV-20261128-78 | M22 | M22 unit and full regression | test report | `tests/test_m22_*.py`, `unittest discover` | **520** tests OK (**2** skipped) (local) | Includes M22 targeted completion audit |
+| EV-20261128-79 | M23 | Business transformation gate | script output | `business_transformation/output/business_transformation_gate.json` | Design gate; pilot/rollout **not** authorized | Estimates only |
+| EV-20261128-80 | M23 | Financial model bundle | script output | `business_transformation/output/financial_model.json` | TCO/ROI/ROAI; realised null | No fabricated returns |
+| EV-20261128-81 | M23 | 26-blocker traceability | script output | `business_transformation/output/blocker_traceability.json` | **26** blockers; **13** gaps | Not native closure |
+| EV-20261128-82 | M23 | M23 unit and regression | test report | `tests/test_m23_*.py` | M23 tests; full suite (local) | No live pilot data |
 | EV-20261127-71 | M20 | M4 checksum regression (M20) | test report | `tests/test_m20_completion_audit.py` | Body checksum `e3ba589f…662e4c` unchanged | Generator seed 42 |
 
 ---
@@ -124,7 +128,7 @@
 | Live tenant assessment findings | M2 fixtures are assumed_synthetic, not Graph exports |
 | Copilot pilot outcomes (measured) | M10 scenarios simulated; `realised_roai` null; live pilot not started |
 | Native Microsoft agent evaluation / LLM-as-judge | M20 local deterministic only; no hosted evaluation |
-| Business value uplift | Milestone 23 not started; no fabricated percentages |
+| Business value uplift (realised) | M23 models estimate only; `realised_roi` and `realised_roai` null |
 
 ---
 

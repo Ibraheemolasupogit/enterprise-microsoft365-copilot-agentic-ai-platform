@@ -1,0 +1,104 @@
+{
+  "schedule": [
+    {
+      "discount_factor": 1.0,
+      "discounted_net_cash_flow_gbp_pence": -54208000,
+      "gross_productivity_cashable_benefit_gbp_pence": 0,
+      "initial_investment_gbp_pence": 54208000,
+      "net_cash_flow_gbp_pence": -54208000,
+      "non_cashable_capacity_hours_released": 0.0,
+      "realisable_cashable_benefit_gbp_pence": 0,
+      "recurring_costs_gbp_pence": 0,
+      "year": 0
+    },
+    {
+      "discount_factor": 0.943396,
+      "discounted_net_cash_flow_gbp_pence": -21984377,
+      "gross_productivity_cashable_benefit_gbp_pence": 466560,
+      "initial_investment_gbp_pence": 0,
+      "net_cash_flow_gbp_pence": -23303440,
+      "non_cashable_capacity_hours_released": 1281.84,
+      "non_cashable_note": "Non-cashable capacity \u2014 not in net cash flow",
+      "realisable_cashable_benefit_gbp_pence": 466560,
+      "recurring_costs_gbp_pence": 23770000,
+      "year": 1
+    },
+    {
+      "discount_factor": 0.889996,
+      "discounted_net_cash_flow_gbp_pence": -20739979,
+      "gross_productivity_cashable_benefit_gbp_pence": 466560,
+      "initial_investment_gbp_pence": 0,
+      "net_cash_flow_gbp_pence": -23303440,
+      "non_cashable_capacity_hours_released": 1281.84,
+      "non_cashable_note": "Non-cashable capacity \u2014 not in net cash flow",
+      "realisable_cashable_benefit_gbp_pence": 466560,
+      "recurring_costs_gbp_pence": 23770000,
+      "year": 2
+    },
+    {
+      "discount_factor": 0.839619,
+      "discounted_net_cash_flow_gbp_pence": -19566018,
+      "gross_productivity_cashable_benefit_gbp_pence": 466560,
+      "initial_investment_gbp_pence": 0,
+      "net_cash_flow_gbp_pence": -23303440,
+      "non_cashable_capacity_hours_released": 1281.84,
+      "non_cashable_note": "Non-cashable capacity \u2014 not in net cash flow",
+      "realisable_cashable_benefit_gbp_pence": 466560,
+      "recurring_costs_gbp_pence": 23770000,
+      "year": 3
+    }
+  ],
+  "schedule_gbp": [
+    {
+      "discount_factor": 1.0,
+      "discounted_net_cash_flow_gbp_pence": -54208000,
+      "gross_productivity_cashable_benefit_gbp_pence": 0,
+      "initial_investment_gbp_pence": 54208000,
+      "net_cash_flow_gbp": -542080.0,
+      "net_cash_flow_gbp_pence": -54208000,
+      "non_cashable_capacity_hours_released": 0.0,
+      "realisable_cashable_benefit_gbp_pence": 0,
+      "recurring_costs_gbp_pence": 0,
+      "year": 0
+    },
+    {
+      "discount_factor": 0.943396,
+      "discounted_net_cash_flow_gbp_pence": -21984377,
+      "gross_productivity_cashable_benefit_gbp_pence": 466560,
+      "initial_investment_gbp_pence": 0,
+      "net_cash_flow_gbp": -233034.4,
+      "net_cash_flow_gbp_pence": -23303440,
+      "non_cashable_capacity_hours_released": 1281.84,
+      "non_cashable_note": "Non-cashable capacity \u2014 not in net cash flow",
+      "realisable_cashable_benefit_gbp_pence": 466560,
+      "recurring_costs_gbp_pence": 23770000,
+      "year": 1
+    },
+    {
+      "discount_factor": 0.889996,
+      "discounted_net_cash_flow_gbp_pence": -20739979,
+      "gross_productivity_cashable_benefit_gbp_pence": 466560,
+      "initial_investment_gbp_pence": 0,
+      "net_cash_flow_gbp": -233034.4,
+      "net_cash_flow_gbp_pence": -23303440,
+      "non_cashable_capacity_hours_released": 1281.84,
+      "non_cashable_note": "Non-cashable capacity \u2014 not in net cash flow",
+      "realisable_cashable_benefit_gbp_pence": 466560,
+      "recurring_costs_gbp_pence": 23770000,
+      "year": 2
+    },
+    {
+      "discount_factor": 0.839619,
+      "discounted_net_cash_flow_gbp_pence": -19566018,
+      "gross_productivity_cashable_benefit_gbp_pence": 466560,
+      "initial_investment_gbp_pence": 0,
+      "net_cash_flow_gbp": -233034.4,
+      "net_cash_flow_gbp_pence": -23303440,
+      "non_cashable_capacity_hours_released": 1281.84,
+      "non_cashable_note": "Non-cashable capacity \u2014 not in net cash flow",
+      "realisable_cashable_benefit_gbp_pence": 466560,
+      "recurring_costs_gbp_pence": 23770000,
+      "year": 3
+    }
+  ]
+}

@@ -5,7 +5,7 @@
       "label": "Repository and software integrity",
       "passed": true,
       "regression_ok": true,
-      "regression_verification_method": "unittest_exit_0",
+      "regression_verification_method": "env_NOVA_DELIVERY_REGRESSION_VERIFIED",
       "structure_ok": true
     },
     "B_local_security_assurance": {
@@ -155,7 +155,7 @@
       "integration/rest/openapi.yaml": "1b372f7e26dd66a8551bc0badf76ec029e35ee6299af9291fb20d602bcb4a29d",
       "security_assurance/data/control_catalogue.json": "969304deb63e33672048611f366e81916fa96062c2c431e4455a6dbc7c433345"
     },
-    "source_commit": "4af2cba3cc4c168c5231f22874c4fce89c2311b3",
+    "source_commit": "23fcd77fefc625447c80f47b2c11a6c6d3e385ba",
     "synthetic": true,
     "working_tree_dirty": true
   }

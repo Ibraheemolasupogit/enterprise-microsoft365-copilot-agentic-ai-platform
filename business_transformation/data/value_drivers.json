@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "synthetic": true,
+  "drivers": [
+    {"category": "employee_productivity", "driver": "Reduced administrative workload", "capabilities": ["M10", "M11", "COPILOT"]},
+    {"category": "employee_productivity", "driver": "Faster knowledge discovery", "capabilities": ["M11", "M18"]},
+    {"category": "it_service", "driver": "Faster employee onboarding", "capabilities": ["M5", "M6", "SCEN-A"]},
+    {"category": "it_service", "driver": "Improved endpoint compliance", "capabilities": ["M7", "M8"]},
+    {"category": "security", "driver": "Reduced unauthorised access risk", "capabilities": ["M19", "M8"]},
+    {"category": "executive_intelligence", "driver": "Faster evidence-based decisions", "capabilities": ["M18", "M22"]}
+  ],
+  "disclaimer": "Value drivers map to capabilities — not automatic productivity claims"
+}

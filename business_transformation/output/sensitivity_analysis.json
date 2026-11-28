@@ -1,0 +1,19 @@
+{
+  "one_way": [
+    {
+      "delta": -0.05,
+      "top_unchanged": true,
+      "top_use_case": "UC-SCEN-A"
+    },
+    {
+      "delta": 0.0,
+      "top_unchanged": true,
+      "top_use_case": "UC-SCEN-A"
+    },
+    {
+      "delta": 0.05,
+      "top_unchanged": true,
+      "top_use_case": "UC-SCEN-A"
+    }
+  ]
+}

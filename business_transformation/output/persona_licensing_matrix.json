@@ -1,0 +1,63 @@
+{
+  "copilot_licences_assigned": 0,
+  "copilot_users_authorized": 0,
+  "distinction": "proposed_personas vs eligible vs authorized preserved",
+  "enterprise_population": 48,
+  "licensing_strategy_ref": "NOVA-M23-LICENSING",
+  "milestone": "M23",
+  "personas": [
+    {
+      "copilot_required": false,
+      "existing_licence": "M365-E3-fixture",
+      "persona_id": "general_employee",
+      "pilot_participation": "proposed_not_authorized"
+    },
+    {
+      "copilot_required": "conditional",
+      "existing_licence": "M365-E3-fixture",
+      "persona_id": "clinical_admin",
+      "pilot_participation": "proposed_not_authorized"
+    },
+    {
+      "additional": [
+        "Copilot Studio operator"
+      ],
+      "existing_licence": "M365-E3-fixture",
+      "persona_id": "helpdesk",
+      "pilot_participation": "proposed_not_authorized"
+    },
+    {
+      "copilot_required": false,
+      "existing_licence": "E5-security-fixture",
+      "persona_id": "security_analyst",
+      "pilot_participation": "none"
+    },
+    {
+      "copilot_required": "conditional",
+      "existing_licence": "M365-E5-fixture",
+      "persona_id": "executive",
+      "pilot_participation": "proposed_not_authorized"
+    },
+    {
+      "additional": [
+        "Copilot Studio",
+        "Power Apps"
+      ],
+      "existing_licence": "M365-E3-fixture",
+      "persona_id": "agent_builder",
+      "pilot_participation": "design_only"
+    },
+    {
+      "additional": [
+        "Entra",
+        "Intune",
+        "Purview"
+      ],
+      "existing_licence": "M365-E5-fixture",
+      "persona_id": "platform_admin",
+      "pilot_participation": "operational"
+    }
+  ],
+  "population_note": "Hypothetical scaling scenarios labelled separately in sensitivity data",
+  "synthetic": true
+}

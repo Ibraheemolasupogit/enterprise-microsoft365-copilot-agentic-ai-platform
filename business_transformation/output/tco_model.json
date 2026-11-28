@@ -1,0 +1,22 @@
+{
+  "annual_incremental_operating_cost_gbp_pence": 23770000,
+  "annualised_tco_per_employee_gbp_pence": 871652,
+  "contingency_gbp_pence": 5808000,
+  "cost_by_category_three_year_gbp_pence": {
+    "dedicated_implementation": 24600000,
+    "existing_estate_adjacent": 32700000,
+    "incremental_transformation": 38370000,
+    "optional_advanced": 15200000,
+    "shared_infrastructure": 8840000
+  },
+  "currency": "GBP",
+  "enterprise_population": 48,
+  "evidence_class": "estimated",
+  "horizon_years": 3,
+  "incremental_three_year_tco_gbp_pence": 53518000,
+  "minor_unit": "pence",
+  "one_time_gbp_pence": 48400000,
+  "recurring_annual_gbp_pence": 23770000,
+  "three_year_tco_gbp_pence": 125518000,
+  "three_year_tco_per_employee_gbp_pence": 2614958
+}

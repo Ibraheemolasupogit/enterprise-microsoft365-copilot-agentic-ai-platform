@@ -970,6 +970,45 @@ else
 fi
 
 # ---------------------------------------------------------------------------
+# 29. Milestone 23 business transformation
+# ---------------------------------------------------------------------------
+REQUIRED_M23=(
+  "business_transformation/__main__.py"
+  "business_transformation/gate.py"
+  "business_transformation/financial.py"
+  "business_transformation/data/use_case_catalogue.json"
+  "business_transformation/data/cost_assumptions.json"
+  "docs/architecture/decisions/ADR-033-enterprise-adoption-business-value-rollout.md"
+  "docs/adoption/executive-business-case.md"
+  "tests/test_m23_business_transformation.py"
+  "tests/test_m23_completion_audit.py"
+  "tests/test_m23_targeted_completion_audit.py"
+  "tests/test_m23_financial_audit.py"
+)
+
+for f in "${REQUIRED_M23[@]}"; do
+  if [[ -f "$f" ]]; then
+    pass "M23 artefact exists: $f"
+  else
+    fail "Missing M23 artefact: $f"
+  fi
+done
+
+if [[ "${NOVA_VALIDATE_SKIP_DELIVERY_GATES:-0}" == "1" ]]; then
+  info "M23 gate execution skipped in this validate-repo invocation"
+elif PYTHONPATH=. python3 -m business_transformation >/dev/null 2>&1; then
+  pass "M23 business transformation assessment passed"
+else
+  fail "M23 check failed (run PYTHONPATH=. python3 -m business_transformation)"
+fi
+
+if git ls-files --error-unmatch business_transformation/runtime/* >/dev/null 2>&1; then
+  fail "Mutable business_transformation runtime must not be tracked in Git"
+else
+  pass "business_transformation/runtime not tracked"
+fi
+
+# ---------------------------------------------------------------------------
 # 19. AGENTS.md milestone discipline markers
 # ---------------------------------------------------------------------------
 if grep -q "Milestone discipline\|synthetic data\|British English" AGENTS.md; then

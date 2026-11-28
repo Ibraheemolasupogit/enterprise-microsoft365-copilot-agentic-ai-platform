@@ -57,7 +57,7 @@
       "business_records_created": 1,
       "count_source": "durable_operation_ledger_reconciliation_payload",
       "duplicate_reconciliation_suppressed": true,
-      "operation_id": "EX-7A9CC32AA60A",
+      "operation_id": "EX-A562F320805C",
       "passed": true,
       "persisted_counts": {
         "approval_consumptions": 1,

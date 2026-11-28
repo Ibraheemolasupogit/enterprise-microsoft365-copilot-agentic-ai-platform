@@ -8,6 +8,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) prin
 
 ### Added
 
+- Milestone 23 adoption, business value and rollout: `business_transformation/` baseline catalogue, prioritisation, TCO/benefit/ROI/ROAI models, licensing and persona matrix, blocker traceability, phased rollout, pilot methodology, M18 business-value dashboard extension, ADR-033 (`tests/test_m23_*.py`, `PYTHONPATH=. python3 -m business_transformation`).
+
 - Milestone 22 observability and operating model: `enterprise_operations/` telemetry contract, Scenario B/F correlation, metrics/SLI/SLO, alerts, incidents, six recovery scenarios, runbooks, agent operating register, M18 dashboard extension, ADR-032 (`tests/test_m22_*.py`, `PYTHONPATH=. python3 -m enterprise_operations`).
 
 - Milestone 21 platform ALM: `platform_alm/` release manifest, environment contracts, promotion and approval policy, split GitHub Actions CI jobs, M365 declarative agent package build (local), ADR-031, delivery documentation (`tests/test_m21_platform_alm.py`, `PYTHONPATH=. python3 -m platform_alm`).
@@ -18,6 +20,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) prin
 
 ### Status notes
 
+- M23 business design gate **tested** locally; `actual_pilot_authorization: false`; `enterprise_rollout_authorization: false`; realised ROI/ROAI **unavailable**; Microsoft list pricing **unverified** unless cited.
 - M20 evaluation gate **tested** locally; `generative_model_evaluation: false`; native Microsoft evaluation **not** executed.
 - M16/M17 reliability debt **substantially closed** with executable probes; M17 A2A mutation retry exhaustion and partial M18/M19 isolation items **retained** or **partially closed** (see verification debt register).
 - M2 maturity **1.15** and Copilot gate **failed** (26 blockers) unchanged.

@@ -1,0 +1,28 @@
+{
+  "stakeholders": [
+    {
+      "decision_authority": true,
+      "id": "STK-EXEC",
+      "influence": "high",
+      "interest": "high",
+      "persona": "P-ARC-01",
+      "role": "Executive sponsor"
+    },
+    {
+      "decision_authority": false,
+      "id": "STK-IG",
+      "influence": "high",
+      "interest": "medium",
+      "persona": "P-IG-01",
+      "role": "Information governance"
+    },
+    {
+      "decision_authority": false,
+      "id": "STK-IT",
+      "influence": "medium",
+      "interest": "high",
+      "persona": "P-ADM-01",
+      "role": "IT operations"
+    }
+  ]
+}

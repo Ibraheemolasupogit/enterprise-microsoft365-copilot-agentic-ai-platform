@@ -124,6 +124,33 @@ class NovaCustomExtensionApp:
             payload = apply_role_redaction(payload, role_id=role)
             return HTTPStatus.OK, {"ok": True, "milestone": "M22", "role_id": role, "dashboard": payload, "synthetic": True}
 
+        if route == "/v1/business-value/dashboard" and method == "GET":
+            from business_transformation.dashboard import build_business_value_payload
+            from business_transformation.dashboard_policy import FINANCIAL_ROLES, apply_business_value_redaction
+            from business_transformation.paths import OUTPUT_DIR
+
+            role = auth.identity.analytical_role_id or auth.identity.concierge_role_id or "ROLE-EMPLOYEE"
+            if role not in FINANCIAL_ROLES and role not in {"ROLE-IT-OPERATIONS", "ROLE-AI-ENGINEERING", "ROLE-EMPLOYEE"}:
+                return HTTPStatus.FORBIDDEN, {
+                    "ok": False,
+                    "reason_codes": ["BUSINESS_VALUE_DASHBOARD_DENIED"],
+                    "milestone": "M23",
+                    "synthetic": True,
+                }
+            dash_path = OUTPUT_DIR / "business_value_dashboard.json"
+            if dash_path.is_file():
+                payload = json.loads(dash_path.read_text(encoding="utf-8"))
+            else:
+                payload = build_business_value_payload()
+            payload = apply_business_value_redaction(payload, role_id=role)
+            return HTTPStatus.OK, {
+                "ok": True,
+                "milestone": "M23",
+                "role_id": role,
+                "dashboard": payload,
+                "synthetic": True,
+            }
+
         if route == "/v1/tasks/status" and method == "GET":
             task_id = (parse_qs(parsed.query).get("task_id") or [""])[0]
             if not re.fullmatch(r"[A-Z0-9-]{6,64}", task_id):
@@ -264,6 +291,20 @@ class NovaCustomExtensionApp:
                 return status, "text/html; charset=utf-8", render_portal(error=", ".join(payload.get("reason_codes", [])))
             dash = payload.get("dashboard", {})
             html_body = render_operations_html(
+                role_id=payload.get("role_id", "ROLE-EMPLOYEE"),
+                payload=dash,
+                authorised=True,
+            )
+            return status, "text/html; charset=utf-8", html_body
+        if route == "/ui/business-value":
+            headers = {"Authorization": f"Bearer {token}"}
+            status, payload = self.handle_request("GET", "/v1/business-value/dashboard", headers, None)
+            from business_transformation.dashboard import render_business_value_html
+
+            if status != HTTPStatus.OK:
+                return status, "text/html; charset=utf-8", render_portal(error=", ".join(payload.get("reason_codes", [])))
+            dash = payload.get("dashboard", {})
+            html_body = render_business_value_html(
                 role_id=payload.get("role_id", "ROLE-EMPLOYEE"),
                 payload=dash,
                 authorised=True,

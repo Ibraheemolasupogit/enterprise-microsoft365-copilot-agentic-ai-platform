@@ -1,0 +1,35 @@
+{
+  "completion_status": "proposed_not_delivered",
+  "tracks": [
+    {
+      "audience": "Employees",
+      "topics": [
+        "Copilot fundamentals",
+        "Verification of outputs",
+        "Sensitive information handling"
+      ]
+    },
+    {
+      "audience": "Managers",
+      "topics": [
+        "Adoption measurement",
+        "Responsible use"
+      ]
+    },
+    {
+      "audience": "Agent builders",
+      "topics": [
+        "Declarative agents",
+        "Evaluation",
+        "ALM"
+      ]
+    },
+    {
+      "audience": "Executives",
+      "topics": [
+        "Investment appraisal",
+        "Benefits realisation"
+      ]
+    }
+  ]
+}

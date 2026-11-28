@@ -1,0 +1,9 @@
+{
+  "risks": [
+    {"id": "BR-UNVERIFIED-ROI", "description": "Actual realised ROI and ROAI unavailable", "rollout_prerequisite": true},
+    {"id": "BR-COPILOT-GATE", "description": "26 Copilot readiness blockers remain", "rollout_prerequisite": true},
+    {"id": "BR-NO-PILOT-DATA", "description": "Actual adoption measurements unavailable", "rollout_prerequisite": true},
+    {"id": "BR-TECH-DEBT", "description": "Three partially closed reliability debt items", "rollout_prerequisite": false},
+    {"id": "BR-NATIVE-MON", "description": "Unverified native Microsoft monitoring", "rollout_prerequisite": true}
+  ]
+}

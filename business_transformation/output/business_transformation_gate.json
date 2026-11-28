@@ -1,0 +1,39 @@
+{
+  "copilot_rollout_readiness_gate_preserved": true,
+  "decisions": {
+    "actual_pilot_authorization": false,
+    "business_case_completeness": true,
+    "enterprise_rollout_authorization": false,
+    "investment_attractiveness": false,
+    "pilot_preparation_readiness": true
+  },
+  "failures": [
+    "copilot_readiness_gate_failed",
+    "missing_human_pilot_authorization"
+  ],
+  "financial_snapshot": {
+    "annual_estimated_cashable_benefit_gbp_pence": 466560,
+    "investment_attractive_npv": false,
+    "npv_gbp_pence": -116498374,
+    "realised_roai": null,
+    "realised_roi": null,
+    "roai_estimate": -0.973,
+    "roai_status": "estimated",
+    "roi_annual_amortised": -0.988849,
+    "roi_three_year_undiscounted": -0.988849,
+    "three_year_tco_gbp_pence": 125518000
+  },
+  "independent_gate_outcomes": {
+    "m19_security_gate_passed": true,
+    "m20_evaluation_gate_passed": true,
+    "m21_local_release_ready": true,
+    "m22_operational_readiness_passed": true,
+    "m23_design_gate_passed": true
+  },
+  "local_m23_business_design_gate_passed": true,
+  "m2_blocker_count": 26,
+  "milestone": "M23",
+  "production_deployment_authorized": false,
+  "synthetic": true,
+  "warnings": []
+}

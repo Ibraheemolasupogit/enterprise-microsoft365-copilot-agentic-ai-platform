@@ -1,0 +1,44 @@
+{
+  "disclaimer": "Prices are configurable or unavailable unless cited from official Microsoft documentation",
+  "entitlement_classes": {
+    "additional_required": [
+      "Copilot add-on for pilot cohort",
+      "Studio message capacity",
+      "Fabric F SKU class"
+    ],
+    "capacity_based": [
+      "Dataverse",
+      "Fabric"
+    ],
+    "consumption_based": [
+      "Foundry",
+      "Azure integration"
+    ],
+    "existing": [
+      "Microsoft 365 E3-class fixtures"
+    ]
+  },
+  "pricing_references": [
+    {
+      "billing_period": "annual_per_user",
+      "currency": "GBP",
+      "price_gbp_pence": null,
+      "product": "Microsoft 365 Copilot",
+      "retrieval_date": "2026-11-28",
+      "source_url": "https://www.microsoft.com/en-gb/microsoft-365/copilot/pricing",
+      "status": "unverified_enterprise_agreement",
+      "tax_treatment": "excludes VAT unless stated by Microsoft"
+    },
+    {
+      "billing_period": "capacity_messages",
+      "currency": "GBP",
+      "price_gbp_pence": null,
+      "product": "Copilot Studio",
+      "retrieval_date": "2026-11-28",
+      "source_url": "https://www.microsoft.com/en-gb/microsoft-copilot/copilot-studio",
+      "status": "unverified_enterprise_agreement"
+    }
+  ],
+  "strategy_id": "NOVA-M23-LICENSING",
+  "synthetic": true
+}

@@ -1,0 +1,296 @@
+{
+  "catalogue_id": "NOVA-M23-USE-CASES",
+  "criteria_weights": {
+    "adoption_effort": 0.08,
+    "business_value": 0.14,
+    "data_readiness": 0.1,
+    "implementation_effort": 0.08,
+    "licensing_impact": 0.05,
+    "operational_complexity": 0.07,
+    "risk": 0.04,
+    "security_readiness": 0.12,
+    "strategic_alignment": 0.1,
+    "technical_feasibility": 0.1,
+    "time_to_value": 0.04,
+    "user_reach": 0.08
+  },
+  "schema_version": "1.0",
+  "synthetic": true,
+  "use_cases": [
+    {
+      "assessment_scores": {
+        "adoption_effort": 0.5,
+        "business_value": 0.72,
+        "data_readiness": 0.6,
+        "implementation_effort": 0.7,
+        "licensing_impact": 0.85,
+        "operational_complexity": 0.55,
+        "risk": 0.45,
+        "security_readiness": 0.28,
+        "strategic_alignment": 0.8,
+        "technical_feasibility": 0.65,
+        "time_to_value": 0.6,
+        "user_reach": 0.55
+      },
+      "business_owner": "P-ADM-01",
+      "business_problem": "Slow M365 access provisioning",
+      "current_readiness": "design-only",
+      "integration_dependencies": [
+        "ARCH-ENTRA",
+        "ARCH-GRAPH"
+      ],
+      "licensing_requirements": [
+        "M365-E3-class"
+      ],
+      "microsoft_capabilities": [
+        "Microsoft 365",
+        "Entra ID",
+        "Graph automation"
+      ],
+      "name": "Governed employee onboarding acceleration",
+      "remaining_blockers": [
+        "GAP-02"
+      ],
+      "requires_copilot_gate": true,
+      "scenario_key": "SCEN-A-onboarding",
+      "target_users": "HR and service desk",
+      "use_case_id": "UC-SCEN-A"
+    },
+    {
+      "assessment_scores": {
+        "adoption_effort": 0.55,
+        "business_value": 0.78,
+        "data_readiness": 0.55,
+        "implementation_effort": 0.5,
+        "licensing_impact": 0.6,
+        "operational_complexity": 0.65,
+        "risk": 0.4,
+        "security_readiness": 0.25,
+        "strategic_alignment": 0.75,
+        "technical_feasibility": 0.72,
+        "time_to_value": 0.55,
+        "user_reach": 0.7
+      },
+      "business_owner": "P-SVC-01",
+      "business_problem": "Long resolution and procurement coupling",
+      "current_readiness": "tested_local",
+      "integration_dependencies": [
+        "ARCH-INTUNE",
+        "ARCH-STUDIO",
+        "ARCH-PP"
+      ],
+      "licensing_requirements": [
+        "Copilot Studio",
+        "Power Automate"
+      ],
+      "microsoft_capabilities": [
+        "Intune",
+        "Copilot Studio",
+        "Power Platform"
+      ],
+      "name": "IT service laptop lifecycle and concierge",
+      "remaining_blockers": [
+        "CTL-EP-02"
+      ],
+      "requires_copilot_gate": true,
+      "scenario_key": "SCEN-B-laptop-lifecycle",
+      "target_users": "Helpdesk and endpoint administrators",
+      "use_case_id": "UC-SCEN-B"
+    },
+    {
+      "assessment_scores": {
+        "adoption_effort": 0.6,
+        "business_value": 0.82,
+        "data_readiness": 0.4,
+        "implementation_effort": 0.55,
+        "licensing_impact": 0.45,
+        "operational_complexity": 0.5,
+        "risk": 0.35,
+        "security_readiness": 0.22,
+        "strategic_alignment": 0.88,
+        "technical_feasibility": 0.68,
+        "time_to_value": 0.5,
+        "user_reach": 0.85
+      },
+      "business_owner": "P-IG-01",
+      "business_problem": "Slow knowledge discovery for policies",
+      "current_readiness": "tested_local",
+      "integration_dependencies": [
+        "ARCH-DECL-AGENT",
+        "ARCH-PURVIEW"
+      ],
+      "licensing_requirements": [
+        "Microsoft 365 Copilot"
+      ],
+      "microsoft_capabilities": [
+        "Microsoft 365 Copilot",
+        "Declarative agents"
+      ],
+      "name": "Declarative policy knowledge agent",
+      "remaining_blockers": [
+        "GAP-04",
+        "GAP-09"
+      ],
+      "requires_copilot_gate": true,
+      "scenario_key": "SCEN-C-policy-assistance",
+      "target_users": "Clinical administrative staff",
+      "use_case_id": "UC-SCEN-C"
+    },
+    {
+      "assessment_scores": {
+        "adoption_effort": 0.45,
+        "business_value": 0.75,
+        "data_readiness": 0.5,
+        "implementation_effort": 0.65,
+        "licensing_impact": 0.35,
+        "operational_complexity": 0.4,
+        "risk": 0.3,
+        "security_readiness": 0.2,
+        "strategic_alignment": 0.9,
+        "technical_feasibility": 0.7,
+        "time_to_value": 0.65,
+        "user_reach": 0.25
+      },
+      "business_owner": "P-OPS-01",
+      "business_problem": "Administrative load on leadership",
+      "current_readiness": "tested_local",
+      "integration_dependencies": [
+        "ARCH-COPILOT",
+        "ARCH-FABRIC"
+      ],
+      "licensing_requirements": [
+        "Microsoft 365 Copilot",
+        "Fabric capacity"
+      ],
+      "microsoft_capabilities": [
+        "Microsoft 365 Copilot",
+        "Fabric Data Agent"
+      ],
+      "name": "Microsoft 365 Copilot executive productivity",
+      "remaining_blockers": [
+        "GAP-08"
+      ],
+      "requires_copilot_gate": true,
+      "scenario_key": "SCEN-D-executive-productivity",
+      "target_users": "Executives and operations managers",
+      "use_case_id": "UC-SCEN-D"
+    },
+    {
+      "assessment_scores": {
+        "adoption_effort": 0.4,
+        "business_value": 0.7,
+        "data_readiness": 0.55,
+        "implementation_effort": 0.6,
+        "licensing_impact": 0.7,
+        "operational_complexity": 0.55,
+        "risk": 0.55,
+        "security_readiness": 0.3,
+        "strategic_alignment": 0.85,
+        "technical_feasibility": 0.6,
+        "time_to_value": 0.45,
+        "user_reach": 0.2
+      },
+      "business_owner": "P-SEC-01",
+      "business_problem": "High analyst hours per incident",
+      "current_readiness": "simulated",
+      "integration_dependencies": [
+        "ARCH-DEFENDER"
+      ],
+      "licensing_requirements": [
+        "Defender XDR"
+      ],
+      "microsoft_capabilities": [
+        "Microsoft Defender",
+        "Copilot"
+      ],
+      "name": "Security investigation assist",
+      "remaining_blockers": [
+        "GAP-06"
+      ],
+      "requires_copilot_gate": true,
+      "scenario_key": "SCEN-E-security-incident",
+      "target_users": "Security analysts",
+      "use_case_id": "UC-SCEN-E"
+    },
+    {
+      "assessment_scores": {
+        "adoption_effort": 0.3,
+        "business_value": 0.68,
+        "data_readiness": 0.45,
+        "implementation_effort": 0.35,
+        "licensing_impact": 0.4,
+        "operational_complexity": 0.25,
+        "risk": 0.25,
+        "security_readiness": 0.18,
+        "strategic_alignment": 0.8,
+        "technical_feasibility": 0.55,
+        "time_to_value": 0.35,
+        "user_reach": 0.15
+      },
+      "business_owner": "P-ARC-01",
+      "business_problem": "Complex cross-system operational tasks",
+      "current_readiness": "tested_local",
+      "integration_dependencies": [
+        "ARCH-MCP",
+        "ARCH-ORCH"
+      ],
+      "licensing_requirements": [
+        "Foundry consumption",
+        "Azure integration"
+      ],
+      "microsoft_capabilities": [
+        "Agents SDK",
+        "MCP",
+        "A2A"
+      ],
+      "name": "Multi-agent orchestration with MCP/A2A",
+      "remaining_blockers": [
+        "CTL-AG-01",
+        "GAP-10"
+      ],
+      "requires_copilot_gate": true,
+      "scenario_key": "SCEN-F-multi-agent-operations",
+      "target_users": "Platform administrators",
+      "use_case_id": "UC-SCEN-F"
+    },
+    {
+      "assessment_scores": {
+        "adoption_effort": 0.5,
+        "business_value": 0.74,
+        "data_readiness": 0.58,
+        "implementation_effort": 0.48,
+        "licensing_impact": 0.55,
+        "operational_complexity": 0.52,
+        "risk": 0.42,
+        "security_readiness": 0.32,
+        "strategic_alignment": 0.7,
+        "technical_feasibility": 0.62,
+        "time_to_value": 0.48,
+        "user_reach": 0.4
+      },
+      "business_owner": "P-SVC-01",
+      "business_problem": "Partner case SLA risk",
+      "current_readiness": "tested_local",
+      "integration_dependencies": [
+        "ARCH-D365",
+        "ARCH-SF"
+      ],
+      "licensing_requirements": [
+        "Dynamics 365 Customer Service"
+      ],
+      "microsoft_capabilities": [
+        "Dynamics 365",
+        "Power Platform",
+        "Salesforce interoperability"
+      ],
+      "name": "Dynamics 365 and Salesforce partner coordination",
+      "remaining_blockers": [
+        "GAP-11"
+      ],
+      "requires_copilot_gate": false,
+      "scenario_key": "SCEN-G-partner-coordination",
+      "target_users": "Operations and partner managers",
+      "use_case_id": "UC-SCEN-G"
+    }
+  ]
+}

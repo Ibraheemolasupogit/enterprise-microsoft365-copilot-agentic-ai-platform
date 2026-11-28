@@ -1,0 +1,12 @@
+{
+  "baseline_maturity": 1.15,
+  "adoption_maturity_baseline": 1.5,
+  "actual_enterprise_maturity": "unverified",
+  "stages": [
+    {"stage": "Foundation remediation", "entry": "M2 assessment complete", "exit": "Critical gaps remediated with evidence"},
+    {"stage": "Controlled Copilot pilot", "entry": "Copilot gate passed", "exit": "Pilot evaluation complete"},
+    {"stage": "Integrated agent deployment", "entry": "M20 evaluation gate", "exit": "Operational agents with human approval"},
+    {"stage": "Continuous improvement", "entry": "M22 operating model", "exit": "Benefit realisation reviewed"}
+  ],
+  "policy": "Engineering milestone completion does not auto-increase organisational maturity score"
+}

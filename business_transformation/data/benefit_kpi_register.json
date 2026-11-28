@@ -1,0 +1,8 @@
+{
+  "kpis": [
+    {"kpi_id": "KPI-ONBOARD", "baseline": 12, "proposed_target": 8, "direction": "lower_is_better", "realisation_status": "not_started", "current_observed_value": null},
+    {"kpi_id": "KPI-COMPLIANCE", "baseline": 0.68, "proposed_target": 0.9, "direction": "higher_is_better", "realisation_status": "not_started", "current_observed_value": null},
+    {"kpi_id": "KPI-SLA", "baseline": 0.74, "proposed_target": 0.88, "direction": "higher_is_better", "realisation_status": "not_started", "current_observed_value": null},
+    {"kpi_id": "KPI-ADOPTION-MATURITY", "baseline": 1.5, "proposed_target": 2.5, "direction": "higher_is_better", "realisation_status": "not_started", "current_observed_value": null}
+  ]
+}

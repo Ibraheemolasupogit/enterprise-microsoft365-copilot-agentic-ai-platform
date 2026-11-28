@@ -70,7 +70,7 @@ All implementations in this repository use **synthetic healthcare enterprise dat
 | M20 | Agent Testing, Evaluation and Reliability | **Implemented** (golden dataset, reliability probes, evaluation gate) |
 | M21 | GitHub CI/CD and Platform ALM | **Implemented** (split CI jobs, `platform_alm`, release manifest, ADR-031) |
 | M22 | Observability and Operating Model | **Implemented** (`enterprise_operations`, telemetry contract, dashboard extension, ADR-032) |
-| M23 | Adoption, Business Value and Rollout | Planned |
+| M23 | Adoption, Business Value and Rollout | **Implemented** (`business_transformation`, financial models, dashboard extension, ADR-033) |
 | M24 | Final Enterprise Case Study and Portfolio Evidence | Planned |
 
 Status vocabulary used throughout this repository: **implemented**, **tested**, **simulated**, **reference architecture**, **design-only**, **planned**, **blocked**.

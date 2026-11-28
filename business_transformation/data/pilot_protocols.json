@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.1",
+  "synthetic": true,
+  "actual_pilot_executed": false,
+  "protocols": [
+    {
+      "pilot_id": "PILOT-COPILOT",
+      "name": "Microsoft 365 Copilot productivity",
+      "business_owner": "P-OPS-01",
+      "eligible_participants": "Proposed cohort max 12 — not authorised",
+      "exclusion_criteria": ["Failed endpoint compliance", "Oversharing findings open"],
+      "baseline_observation_period_days": 28,
+      "pilot_observation_period_days": 56,
+      "comparison_methodology": "Matched-role before/after with control tasks",
+      "primary_outcome_metric": "Weekly active licensed users",
+      "secondary_outcome_metrics": ["Task completion time", "User confidence survey"],
+      "success_criteria": ["Sustained weekly active use in cohort"],
+      "stop_criteria": ["DLP breach"],
+      "security_guardrails": ["Purview DLP", "Human verification of outputs"],
+      "data_collection_method": "Synthetic telemetry fixtures only",
+      "human_review": "Required",
+      "measurement_limitations": "No statistical significance claimed without adequate sample",
+      "exit_decision": "Steering committee review"
+    },
+    {
+      "pilot_id": "PILOT-POLICY",
+      "name": "Policy knowledge retrieval",
+      "business_owner": "P-IG-01",
+      "eligible_participants": "Clinical administrative staff in proposed cohort",
+      "baseline_observation_period_days": 21,
+      "pilot_observation_period_days": 42,
+      "comparison_methodology": "Timed retrieval exercises",
+      "primary_outcome_metric": "METRIC-KNOWLEDGE-TIME",
+      "success_criteria": ["Median knowledge time reduction in pilot window"],
+      "stop_criteria": ["Oversharing incident"],
+      "security_guardrails": ["Permission-aware retrieval", "IG review"],
+      "measurement_limitations": "Target not equivalent to M2 baseline achievement"
+    },
+    {
+      "pilot_id": "PILOT-CONCIERGE",
+      "name": "Operations Concierge",
+      "business_owner": "P-SVC-01",
+      "eligible_participants": "Helpdesk operators",
+      "comparison_methodology": "Governed transactional scenarios",
+      "primary_outcome_metric": "Human approval compliance rate",
+      "success_criteria": ["Human approval maintained"],
+      "stop_criteria": ["Unauthorized transaction attempt"],
+      "security_guardrails": ["M19 approval gateway"],
+      "measurement_limitations": "Local simulation only"
+    },
+    {
+      "pilot_id": "PILOT-ONBOARD",
+      "name": "Employee onboarding",
+      "business_owner": "P-ADM-01",
+      "eligible_participants": "HR and service desk",
+      "primary_outcome_metric": "METRIC-ONBOARD-LEAD",
+      "success_criteria": ["Onboarding duration observed"],
+      "stop_criteria": ["Access policy violation"],
+      "measurement_limitations": "Proposed target separate from achieved result"
+    }
+  ],
+  "note": "No pilot has actually been conducted"
+}

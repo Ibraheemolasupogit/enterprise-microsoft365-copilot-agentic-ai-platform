@@ -1,0 +1,876 @@
+{
+  "actual_realised_roai": null,
+  "actual_realised_roi": null,
+  "benefits": {
+    "ai_attributed_estimated_cashable_benefit_gbp_pence": 233280,
+    "ai_attributed_realisable_capacity_hours": 690.0,
+    "annual_capacity_hours_released": 1281.84,
+    "annual_estimated_cashable_benefit_gbp_pence": 466560,
+    "annual_gross_cashable_benefit_gbp_pence": 466560,
+    "annual_gross_productivity_opportunity_hours": 8873.3333,
+    "annual_realisable_capacity_hours": 1398.48,
+    "benefits": [
+      {
+        "actual_realised_value_gbp_pence": null,
+        "ai_attributed": false,
+        "annual_capacity_hours_released": 362.88,
+        "annual_estimated_cashable_benefit_gbp_pence": 0,
+        "baseline": 6.5,
+        "benefit_grain": "per_fte_frequency",
+        "benefit_id": "BEN-ADMIN-TIME",
+        "business_owner": "P-OPS-01",
+        "cashability_factor": 0.0,
+        "cashability_rationale": "Released coordination time is capacity \u2014 not evidenced payroll reduction",
+        "effort_unit": "hours",
+        "evidence_class": "estimated",
+        "gross_productivity_opportunity_hours": 2304.0,
+        "measurement_method": "Time-and-motion pilot observation",
+        "potential_cashable_hours": 0.0,
+        "realisable_capacity_hours": 362.88,
+        "target_assumption": 5.0
+      },
+      {
+        "actual_realised_value_gbp_pence": null,
+        "ai_attributed": true,
+        "annual_capacity_hours_released": 42.0,
+        "annual_estimated_cashable_benefit_gbp_pence": 0,
+        "baseline": 22.0,
+        "benefit_grain": "per_fte_frequency",
+        "benefit_id": "BEN-KNOWLEDGE-TIME",
+        "business_owner": "P-IG-01",
+        "cashability_factor": 0.0,
+        "cashability_rationale": "Knowledge task time \u2014 capacity benefit pending pilot evidence",
+        "effort_unit": "minutes",
+        "evidence_class": "estimated",
+        "gross_productivity_opportunity_hours": 233.3333,
+        "measurement_method": "Task completion timing in pilot",
+        "potential_cashable_hours": 0.0,
+        "realisable_capacity_hours": 42.0,
+        "target_assumption": 12.0
+      },
+      {
+        "actual_realised_value_gbp_pence": null,
+        "ai_attributed": false,
+        "annual_capacity_hours_released": 293.76,
+        "annual_estimated_cashable_benefit_gbp_pence": 233280,
+        "baseline": 12.0,
+        "benefit_grain": "per_event",
+        "benefit_id": "BEN-ONBOARD",
+        "business_owner": "P-ADM-01",
+        "cashability_factor": 0.15,
+        "cashability_rationale": "Only a minority of onboarding delay converts to avoidable contractor or agency cost",
+        "effort_unit": "calendar_days",
+        "evidence_class": "estimated",
+        "gross_productivity_opportunity_hours": 1536.0,
+        "measurement_method": "Onboarding duration KPI",
+        "potential_cashable_hours": 51.84,
+        "realisable_capacity_hours": 345.6,
+        "target_assumption": 8.0
+      },
+      {
+        "actual_realised_value_gbp_pence": null,
+        "ai_attributed": true,
+        "annual_capacity_hours_released": 583.2,
+        "annual_estimated_cashable_benefit_gbp_pence": 233280,
+        "baseline": 36.0,
+        "benefit_grain": "per_ticket",
+        "benefit_id": "BEN-SD-RESOLVE",
+        "business_owner": "P-SVC-01",
+        "cashability_factor": 0.1,
+        "cashability_rationale": "Faster resolution mainly redeploys helpdesk capacity \u2014 limited cashable overtime avoidance",
+        "effort_unit": "hours",
+        "evidence_class": "estimated",
+        "gross_productivity_opportunity_hours": 4800.0,
+        "measurement_method": "Service desk ticket metrics",
+        "potential_cashable_hours": 64.8,
+        "realisable_capacity_hours": 648.0,
+        "target_assumption": 28.0
+      }
+    ],
+    "double_counting_prevention": "hours_allocation_key and benefit_grain enforced",
+    "realised_roi_input_available": false
+  },
+  "break_even_adoption": {
+    "break_even_adoption_rate": null,
+    "status": "infeasible_above_100_percent_adoption"
+  },
+  "cash_flow_schedule": [
+    {
+      "discount_factor": 1.0,
+      "discounted_net_cash_flow_gbp_pence": -54208000,
+      "gross_productivity_cashable_benefit_gbp_pence": 0,
+      "initial_investment_gbp_pence": 54208000,
+      "net_cash_flow_gbp_pence": -54208000,
+      "non_cashable_capacity_hours_released": 0.0,
+      "realisable_cashable_benefit_gbp_pence": 0,
+      "recurring_costs_gbp_pence": 0,
+      "year": 0
+    },
+    {
+      "discount_factor": 0.943396,
+      "discounted_net_cash_flow_gbp_pence": -21984377,
+      "gross_productivity_cashable_benefit_gbp_pence": 466560,
+      "initial_investment_gbp_pence": 0,
+      "net_cash_flow_gbp_pence": -23303440,
+      "non_cashable_capacity_hours_released": 1281.84,
+      "non_cashable_note": "Non-cashable capacity \u2014 not in net cash flow",
+      "realisable_cashable_benefit_gbp_pence": 466560,
+      "recurring_costs_gbp_pence": 23770000,
+      "year": 1
+    },
+    {
+      "discount_factor": 0.889996,
+      "discounted_net_cash_flow_gbp_pence": -20739979,
+      "gross_productivity_cashable_benefit_gbp_pence": 466560,
+      "initial_investment_gbp_pence": 0,
+      "net_cash_flow_gbp_pence": -23303440,
+      "non_cashable_capacity_hours_released": 1281.84,
+      "non_cashable_note": "Non-cashable capacity \u2014 not in net cash flow",
+      "realisable_cashable_benefit_gbp_pence": 466560,
+      "recurring_costs_gbp_pence": 23770000,
+      "year": 2
+    },
+    {
+      "discount_factor": 0.839619,
+      "discounted_net_cash_flow_gbp_pence": -19566018,
+      "gross_productivity_cashable_benefit_gbp_pence": 466560,
+      "initial_investment_gbp_pence": 0,
+      "net_cash_flow_gbp_pence": -23303440,
+      "non_cashable_capacity_hours_released": 1281.84,
+      "non_cashable_note": "Non-cashable capacity \u2014 not in net cash flow",
+      "realisable_cashable_benefit_gbp_pence": 466560,
+      "recurring_costs_gbp_pence": 23770000,
+      "year": 3
+    }
+  ],
+  "cash_flow_schedule_gbp": [
+    {
+      "discount_factor": 1.0,
+      "discounted_net_cash_flow_gbp_pence": -54208000,
+      "gross_productivity_cashable_benefit_gbp_pence": 0,
+      "initial_investment_gbp_pence": 54208000,
+      "net_cash_flow_gbp": -542080.0,
+      "net_cash_flow_gbp_pence": -54208000,
+      "non_cashable_capacity_hours_released": 0.0,
+      "realisable_cashable_benefit_gbp_pence": 0,
+      "recurring_costs_gbp_pence": 0,
+      "year": 0
+    },
+    {
+      "discount_factor": 0.943396,
+      "discounted_net_cash_flow_gbp_pence": -21984377,
+      "gross_productivity_cashable_benefit_gbp_pence": 466560,
+      "initial_investment_gbp_pence": 0,
+      "net_cash_flow_gbp": -233034.4,
+      "net_cash_flow_gbp_pence": -23303440,
+      "non_cashable_capacity_hours_released": 1281.84,
+      "non_cashable_note": "Non-cashable capacity \u2014 not in net cash flow",
+      "realisable_cashable_benefit_gbp_pence": 466560,
+      "recurring_costs_gbp_pence": 23770000,
+      "year": 1
+    },
+    {
+      "discount_factor": 0.889996,
+      "discounted_net_cash_flow_gbp_pence": -20739979,
+      "gross_productivity_cashable_benefit_gbp_pence": 466560,
+      "initial_investment_gbp_pence": 0,
+      "net_cash_flow_gbp": -233034.4,
+      "net_cash_flow_gbp_pence": -23303440,
+      "non_cashable_capacity_hours_released": 1281.84,
+      "non_cashable_note": "Non-cashable capacity \u2014 not in net cash flow",
+      "realisable_cashable_benefit_gbp_pence": 466560,
+      "recurring_costs_gbp_pence": 23770000,
+      "year": 2
+    },
+    {
+      "discount_factor": 0.839619,
+      "discounted_net_cash_flow_gbp_pence": -19566018,
+      "gross_productivity_cashable_benefit_gbp_pence": 466560,
+      "initial_investment_gbp_pence": 0,
+      "net_cash_flow_gbp": -233034.4,
+      "net_cash_flow_gbp_pence": -23303440,
+      "non_cashable_capacity_hours_released": 1281.84,
+      "non_cashable_note": "Non-cashable capacity \u2014 not in net cash flow",
+      "realisable_cashable_benefit_gbp_pence": 466560,
+      "recurring_costs_gbp_pence": 23770000,
+      "year": 3
+    }
+  ],
+  "cost_boundary": "flagship_reference_architecture",
+  "investment_attractive": false,
+  "investment_options": {
+    "bounded_pilot_preparation": {
+      "commercial_recommendation": true,
+      "copilot_pilot_seats": 12,
+      "investment_attractive": false,
+      "npv_gbp_pence": -35297798,
+      "three_year_tco_gbp_pence": 37982000
+    },
+    "flagship_reference_architecture": {
+      "commercial_recommendation": false,
+      "three_year_tco_gbp_pence": 125518000
+    }
+  },
+  "milestone": "M23",
+  "npv": {
+    "discount_rate": 0.06,
+    "npv_gbp_pence": -116498374,
+    "periods": 4
+  },
+  "payback": {
+    "payback_period_years": null,
+    "status": "not_reached_within_horizon"
+  },
+  "proportionality": {
+    "annualised_tco_per_employee_gbp": 8716.52,
+    "disproportionate_for_48_fte": true,
+    "enterprise_population": 48,
+    "largest_cost_categories_gbp_pence": [
+      [
+        "incremental_transformation",
+        38370000
+      ],
+      [
+        "existing_estate_adjacent",
+        32700000
+      ],
+      [
+        "dedicated_implementation",
+        24600000
+      ],
+      [
+        "optional_advanced",
+        15200000
+      ],
+      [
+        "shared_infrastructure",
+        8840000
+      ]
+    ],
+    "three_year_tco_per_employee_gbp": 26149.58
+  },
+  "roai": {
+    "annual_ai_attributed_benefit_gbp_pence": 233280,
+    "annual_ai_incremental_cost_gbp_pence": 8640000,
+    "annual_ai_net_benefit_gbp_pence": -8406720,
+    "distinction": "Uses AI-attributed benefit lines and AI cost components only",
+    "methodology": "ROAI = (AI-attributed estimated benefits - AI incremental costs) / AI incremental costs",
+    "realised_roai": null,
+    "roai": -0.973,
+    "status": "estimated"
+  },
+  "roi": {
+    "annual_amortised_incremental": {
+      "annual_net_benefit_gbp_pence": -41372773,
+      "benefit_cost_ratio": 0.011151,
+      "interpretation": "ROI = (annual benefit - annual cost) / annual cost",
+      "realised_roi": null,
+      "roi": -0.988849
+    },
+    "annual_operating": {
+      "annual_net_benefit_gbp_pence": -23303440,
+      "benefit_cost_ratio": 0.019628,
+      "interpretation": "ROI = (annual benefit - annual cost) / annual cost",
+      "realised_roi": null,
+      "roi": -0.980372
+    },
+    "reconciliation": {
+      "adoption_ramp_in_base_case": false,
+      "difference_vs_simple_three_year_explanation": "The headline annual amortised ROI spreads year-0 investment across three years while the simple three-year ROI uses cumulative undiscounted benefits. NPV applies the 6% discount rate to the schedule.",
+      "inflation_in_model": false,
+      "roi_annual_amortised_formula": "(annual cashable benefit - recurring - one_time/3) / (recurring + one_time/3)",
+      "roi_annual_amortised_value": -0.988849,
+      "roi_three_year_undiscounted_formula": "(3 * annual cashable benefit - three_year_tco) / three_year_tco",
+      "roi_three_year_undiscounted_value": -0.988849
+    },
+    "three_year_undiscounted": {
+      "interpretation": "Undiscounted: (cumulative cashable benefits - three_year_tco) / three_year_tco",
+      "realised_roi": null,
+      "roi_three_year_simple": -0.988849,
+      "three_year_net_benefit_gbp_pence": -124118320
+    }
+  },
+  "scenarios": {
+    "conservative": {
+      "adoption_rate": 0.25,
+      "benefits": {
+        "ai_attributed_estimated_cashable_benefit_gbp_pence": 129600,
+        "ai_attributed_realisable_capacity_hours": 383.3333,
+        "annual_capacity_hours_released": 712.1333,
+        "annual_estimated_cashable_benefit_gbp_pence": 259200,
+        "annual_gross_cashable_benefit_gbp_pence": 259200,
+        "annual_gross_productivity_opportunity_hours": 8873.3333,
+        "annual_realisable_capacity_hours": 776.9333,
+        "benefits": [
+          {
+            "actual_realised_value_gbp_pence": null,
+            "ai_attributed": false,
+            "annual_capacity_hours_released": 201.6,
+            "annual_estimated_cashable_benefit_gbp_pence": 0,
+            "baseline": 6.5,
+            "benefit_grain": "per_fte_frequency",
+            "benefit_id": "BEN-ADMIN-TIME",
+            "business_owner": "P-OPS-01",
+            "cashability_factor": 0.0,
+            "cashability_rationale": "Released coordination time is capacity \u2014 not evidenced payroll reduction",
+            "effort_unit": "hours",
+            "evidence_class": "estimated",
+            "gross_productivity_opportunity_hours": 2304.0,
+            "measurement_method": "Time-and-motion pilot observation",
+            "potential_cashable_hours": 0.0,
+            "realisable_capacity_hours": 201.6,
+            "target_assumption": 5.0
+          },
+          {
+            "actual_realised_value_gbp_pence": null,
+            "ai_attributed": true,
+            "annual_capacity_hours_released": 23.3333,
+            "annual_estimated_cashable_benefit_gbp_pence": 0,
+            "baseline": 22.0,
+            "benefit_grain": "per_fte_frequency",
+            "benefit_id": "BEN-KNOWLEDGE-TIME",
+            "business_owner": "P-IG-01",
+            "cashability_factor": 0.0,
+            "cashability_rationale": "Knowledge task time \u2014 capacity benefit pending pilot evidence",
+            "effort_unit": "minutes",
+            "evidence_class": "estimated",
+            "gross_productivity_opportunity_hours": 233.3333,
+            "measurement_method": "Task completion timing in pilot",
+            "potential_cashable_hours": 0.0,
+            "realisable_capacity_hours": 23.3333,
+            "target_assumption": 12.0
+          },
+          {
+            "actual_realised_value_gbp_pence": null,
+            "ai_attributed": false,
+            "annual_capacity_hours_released": 163.2,
+            "annual_estimated_cashable_benefit_gbp_pence": 129600,
+            "baseline": 12.0,
+            "benefit_grain": "per_event",
+            "benefit_id": "BEN-ONBOARD",
+            "business_owner": "P-ADM-01",
+            "cashability_factor": 0.15,
+            "cashability_rationale": "Only a minority of onboarding delay converts to avoidable contractor or agency cost",
+            "effort_unit": "calendar_days",
+            "evidence_class": "estimated",
+            "gross_productivity_opportunity_hours": 1536.0,
+            "measurement_method": "Onboarding duration KPI",
+            "potential_cashable_hours": 28.8,
+            "realisable_capacity_hours": 192.0,
+            "target_assumption": 8.0
+          },
+          {
+            "actual_realised_value_gbp_pence": null,
+            "ai_attributed": true,
+            "annual_capacity_hours_released": 324.0,
+            "annual_estimated_cashable_benefit_gbp_pence": 129600,
+            "baseline": 36.0,
+            "benefit_grain": "per_ticket",
+            "benefit_id": "BEN-SD-RESOLVE",
+            "business_owner": "P-SVC-01",
+            "cashability_factor": 0.1,
+            "cashability_rationale": "Faster resolution mainly redeploys helpdesk capacity \u2014 limited cashable overtime avoidance",
+            "effort_unit": "hours",
+            "evidence_class": "estimated",
+            "gross_productivity_opportunity_hours": 4800.0,
+            "measurement_method": "Service desk ticket metrics",
+            "potential_cashable_hours": 36.0,
+            "realisable_capacity_hours": 360.0,
+            "target_assumption": 28.0
+          }
+        ],
+        "double_counting_prevention": "hours_allocation_key and benefit_grain enforced",
+        "realised_roi_input_available": false
+      },
+      "cash_flow_schedule": [
+        {
+          "discount_factor": 1.0,
+          "discounted_net_cash_flow_gbp_pence": -54208000,
+          "gross_productivity_cashable_benefit_gbp_pence": 0,
+          "initial_investment_gbp_pence": 54208000,
+          "net_cash_flow_gbp_pence": -54208000,
+          "non_cashable_capacity_hours_released": 0.0,
+          "realisable_cashable_benefit_gbp_pence": 0,
+          "recurring_costs_gbp_pence": 0,
+          "year": 0
+        },
+        {
+          "discount_factor": 0.943396,
+          "discounted_net_cash_flow_gbp_pence": -22180000,
+          "gross_productivity_cashable_benefit_gbp_pence": 259200,
+          "initial_investment_gbp_pence": 0,
+          "net_cash_flow_gbp_pence": -23510800,
+          "non_cashable_capacity_hours_released": 712.1333,
+          "non_cashable_note": "Non-cashable capacity \u2014 not in net cash flow",
+          "realisable_cashable_benefit_gbp_pence": 259200,
+          "recurring_costs_gbp_pence": 23770000,
+          "year": 1
+        },
+        {
+          "discount_factor": 0.889996,
+          "discounted_net_cash_flow_gbp_pence": -20924528,
+          "gross_productivity_cashable_benefit_gbp_pence": 259200,
+          "initial_investment_gbp_pence": 0,
+          "net_cash_flow_gbp_pence": -23510800,
+          "non_cashable_capacity_hours_released": 712.1333,
+          "non_cashable_note": "Non-cashable capacity \u2014 not in net cash flow",
+          "realisable_cashable_benefit_gbp_pence": 259200,
+          "recurring_costs_gbp_pence": 23770000,
+          "year": 2
+        },
+        {
+          "discount_factor": 0.839619,
+          "discounted_net_cash_flow_gbp_pence": -19740121,
+          "gross_productivity_cashable_benefit_gbp_pence": 259200,
+          "initial_investment_gbp_pence": 0,
+          "net_cash_flow_gbp_pence": -23510800,
+          "non_cashable_capacity_hours_released": 712.1333,
+          "non_cashable_note": "Non-cashable capacity \u2014 not in net cash flow",
+          "realisable_cashable_benefit_gbp_pence": 259200,
+          "recurring_costs_gbp_pence": 23770000,
+          "year": 3
+        }
+      ],
+      "investment_attractive": false,
+      "npv": {
+        "discount_rate": 0.06,
+        "npv_gbp_pence": -117052649,
+        "periods": 4
+      },
+      "payback": {
+        "payback_period_years": null,
+        "status": "not_reached_within_horizon"
+      },
+      "roi_annual_operating": {
+        "annual_net_benefit_gbp_pence": -23510800,
+        "benefit_cost_ratio": 0.010905,
+        "interpretation": "ROI = (annual benefit - annual cost) / annual cost",
+        "realised_roi": null,
+        "roi": -0.989095
+      },
+      "roi_three_year_simple": {
+        "interpretation": "Undiscounted: (cumulative cashable benefits - three_year_tco) / three_year_tco",
+        "realised_roi": null,
+        "roi_three_year_simple": -0.993805,
+        "three_year_net_benefit_gbp_pence": -124740400
+      },
+      "tco": {
+        "annual_incremental_operating_cost_gbp_pence": 23770000,
+        "annualised_tco_per_employee_gbp_pence": 871652,
+        "contingency_gbp_pence": 5808000,
+        "cost_by_category_three_year_gbp_pence": {
+          "dedicated_implementation": 24600000,
+          "existing_estate_adjacent": 32700000,
+          "incremental_transformation": 38370000,
+          "optional_advanced": 15200000,
+          "shared_infrastructure": 8840000
+        },
+        "currency": "GBP",
+        "enterprise_population": 48,
+        "evidence_class": "estimated",
+        "horizon_years": 3,
+        "incremental_three_year_tco_gbp_pence": 53518000,
+        "minor_unit": "pence",
+        "one_time_gbp_pence": 48400000,
+        "recurring_annual_gbp_pence": 23770000,
+        "three_year_tco_gbp_pence": 125518000,
+        "three_year_tco_per_employee_gbp_pence": 2614958
+      }
+    },
+    "expected": {
+      "adoption_rate": 0.45,
+      "benefits": {
+        "ai_attributed_estimated_cashable_benefit_gbp_pence": 233280,
+        "ai_attributed_realisable_capacity_hours": 690.0,
+        "annual_capacity_hours_released": 1281.84,
+        "annual_estimated_cashable_benefit_gbp_pence": 466560,
+        "annual_gross_cashable_benefit_gbp_pence": 466560,
+        "annual_gross_productivity_opportunity_hours": 8873.3333,
+        "annual_realisable_capacity_hours": 1398.48,
+        "benefits": [
+          {
+            "actual_realised_value_gbp_pence": null,
+            "ai_attributed": false,
+            "annual_capacity_hours_released": 362.88,
+            "annual_estimated_cashable_benefit_gbp_pence": 0,
+            "baseline": 6.5,
+            "benefit_grain": "per_fte_frequency",
+            "benefit_id": "BEN-ADMIN-TIME",
+            "business_owner": "P-OPS-01",
+            "cashability_factor": 0.0,
+            "cashability_rationale": "Released coordination time is capacity \u2014 not evidenced payroll reduction",
+            "effort_unit": "hours",
+            "evidence_class": "estimated",
+            "gross_productivity_opportunity_hours": 2304.0,
+            "measurement_method": "Time-and-motion pilot observation",
+            "potential_cashable_hours": 0.0,
+            "realisable_capacity_hours": 362.88,
+            "target_assumption": 5.0
+          },
+          {
+            "actual_realised_value_gbp_pence": null,
+            "ai_attributed": true,
+            "annual_capacity_hours_released": 42.0,
+            "annual_estimated_cashable_benefit_gbp_pence": 0,
+            "baseline": 22.0,
+            "benefit_grain": "per_fte_frequency",
+            "benefit_id": "BEN-KNOWLEDGE-TIME",
+            "business_owner": "P-IG-01",
+            "cashability_factor": 0.0,
+            "cashability_rationale": "Knowledge task time \u2014 capacity benefit pending pilot evidence",
+            "effort_unit": "minutes",
+            "evidence_class": "estimated",
+            "gross_productivity_opportunity_hours": 233.3333,
+            "measurement_method": "Task completion timing in pilot",
+            "potential_cashable_hours": 0.0,
+            "realisable_capacity_hours": 42.0,
+            "target_assumption": 12.0
+          },
+          {
+            "actual_realised_value_gbp_pence": null,
+            "ai_attributed": false,
+            "annual_capacity_hours_released": 293.76,
+            "annual_estimated_cashable_benefit_gbp_pence": 233280,
+            "baseline": 12.0,
+            "benefit_grain": "per_event",
+            "benefit_id": "BEN-ONBOARD",
+            "business_owner": "P-ADM-01",
+            "cashability_factor": 0.15,
+            "cashability_rationale": "Only a minority of onboarding delay converts to avoidable contractor or agency cost",
+            "effort_unit": "calendar_days",
+            "evidence_class": "estimated",
+            "gross_productivity_opportunity_hours": 1536.0,
+            "measurement_method": "Onboarding duration KPI",
+            "potential_cashable_hours": 51.84,
+            "realisable_capacity_hours": 345.6,
+            "target_assumption": 8.0
+          },
+          {
+            "actual_realised_value_gbp_pence": null,
+            "ai_attributed": true,
+            "annual_capacity_hours_released": 583.2,
+            "annual_estimated_cashable_benefit_gbp_pence": 233280,
+            "baseline": 36.0,
+            "benefit_grain": "per_ticket",
+            "benefit_id": "BEN-SD-RESOLVE",
+            "business_owner": "P-SVC-01",
+            "cashability_factor": 0.1,
+            "cashability_rationale": "Faster resolution mainly redeploys helpdesk capacity \u2014 limited cashable overtime avoidance",
+            "effort_unit": "hours",
+            "evidence_class": "estimated",
+            "gross_productivity_opportunity_hours": 4800.0,
+            "measurement_method": "Service desk ticket metrics",
+            "potential_cashable_hours": 64.8,
+            "realisable_capacity_hours": 648.0,
+            "target_assumption": 28.0
+          }
+        ],
+        "double_counting_prevention": "hours_allocation_key and benefit_grain enforced",
+        "realised_roi_input_available": false
+      },
+      "cash_flow_schedule": [
+        {
+          "discount_factor": 1.0,
+          "discounted_net_cash_flow_gbp_pence": -54208000,
+          "gross_productivity_cashable_benefit_gbp_pence": 0,
+          "initial_investment_gbp_pence": 54208000,
+          "net_cash_flow_gbp_pence": -54208000,
+          "non_cashable_capacity_hours_released": 0.0,
+          "realisable_cashable_benefit_gbp_pence": 0,
+          "recurring_costs_gbp_pence": 0,
+          "year": 0
+        },
+        {
+          "discount_factor": 0.943396,
+          "discounted_net_cash_flow_gbp_pence": -21984377,
+          "gross_productivity_cashable_benefit_gbp_pence": 466560,
+          "initial_investment_gbp_pence": 0,
+          "net_cash_flow_gbp_pence": -23303440,
+          "non_cashable_capacity_hours_released": 1281.84,
+          "non_cashable_note": "Non-cashable capacity \u2014 not in net cash flow",
+          "realisable_cashable_benefit_gbp_pence": 466560,
+          "recurring_costs_gbp_pence": 23770000,
+          "year": 1
+        },
+        {
+          "discount_factor": 0.889996,
+          "discounted_net_cash_flow_gbp_pence": -20739979,
+          "gross_productivity_cashable_benefit_gbp_pence": 466560,
+          "initial_investment_gbp_pence": 0,
+          "net_cash_flow_gbp_pence": -23303440,
+          "non_cashable_capacity_hours_released": 1281.84,
+          "non_cashable_note": "Non-cashable capacity \u2014 not in net cash flow",
+          "realisable_cashable_benefit_gbp_pence": 466560,
+          "recurring_costs_gbp_pence": 23770000,
+          "year": 2
+        },
+        {
+          "discount_factor": 0.839619,
+          "discounted_net_cash_flow_gbp_pence": -19566018,
+          "gross_productivity_cashable_benefit_gbp_pence": 466560,
+          "initial_investment_gbp_pence": 0,
+          "net_cash_flow_gbp_pence": -23303440,
+          "non_cashable_capacity_hours_released": 1281.84,
+          "non_cashable_note": "Non-cashable capacity \u2014 not in net cash flow",
+          "realisable_cashable_benefit_gbp_pence": 466560,
+          "recurring_costs_gbp_pence": 23770000,
+          "year": 3
+        }
+      ],
+      "investment_attractive": false,
+      "npv": {
+        "discount_rate": 0.06,
+        "npv_gbp_pence": -116498374,
+        "periods": 4
+      },
+      "payback": {
+        "payback_period_years": null,
+        "status": "not_reached_within_horizon"
+      },
+      "roi_annual_operating": {
+        "annual_net_benefit_gbp_pence": -23303440,
+        "benefit_cost_ratio": 0.019628,
+        "interpretation": "ROI = (annual benefit - annual cost) / annual cost",
+        "realised_roi": null,
+        "roi": -0.980372
+      },
+      "roi_three_year_simple": {
+        "interpretation": "Undiscounted: (cumulative cashable benefits - three_year_tco) / three_year_tco",
+        "realised_roi": null,
+        "roi_three_year_simple": -0.988849,
+        "three_year_net_benefit_gbp_pence": -124118320
+      },
+      "tco": {
+        "annual_incremental_operating_cost_gbp_pence": 23770000,
+        "annualised_tco_per_employee_gbp_pence": 871652,
+        "contingency_gbp_pence": 5808000,
+        "cost_by_category_three_year_gbp_pence": {
+          "dedicated_implementation": 24600000,
+          "existing_estate_adjacent": 32700000,
+          "incremental_transformation": 38370000,
+          "optional_advanced": 15200000,
+          "shared_infrastructure": 8840000
+        },
+        "currency": "GBP",
+        "enterprise_population": 48,
+        "evidence_class": "estimated",
+        "horizon_years": 3,
+        "incremental_three_year_tco_gbp_pence": 53518000,
+        "minor_unit": "pence",
+        "one_time_gbp_pence": 48400000,
+        "recurring_annual_gbp_pence": 23770000,
+        "three_year_tco_gbp_pence": 125518000,
+        "three_year_tco_per_employee_gbp_pence": 2614958
+      }
+    },
+    "optimistic": {
+      "adoption_rate": 0.65,
+      "benefits": {
+        "ai_attributed_estimated_cashable_benefit_gbp_pence": 336960,
+        "ai_attributed_realisable_capacity_hours": 996.6667,
+        "annual_capacity_hours_released": 1851.5467,
+        "annual_estimated_cashable_benefit_gbp_pence": 673920,
+        "annual_gross_cashable_benefit_gbp_pence": 673920,
+        "annual_gross_productivity_opportunity_hours": 8873.3333,
+        "annual_realisable_capacity_hours": 2020.0267,
+        "benefits": [
+          {
+            "actual_realised_value_gbp_pence": null,
+            "ai_attributed": false,
+            "annual_capacity_hours_released": 524.16,
+            "annual_estimated_cashable_benefit_gbp_pence": 0,
+            "baseline": 6.5,
+            "benefit_grain": "per_fte_frequency",
+            "benefit_id": "BEN-ADMIN-TIME",
+            "business_owner": "P-OPS-01",
+            "cashability_factor": 0.0,
+            "cashability_rationale": "Released coordination time is capacity \u2014 not evidenced payroll reduction",
+            "effort_unit": "hours",
+            "evidence_class": "estimated",
+            "gross_productivity_opportunity_hours": 2304.0,
+            "measurement_method": "Time-and-motion pilot observation",
+            "potential_cashable_hours": 0.0,
+            "realisable_capacity_hours": 524.16,
+            "target_assumption": 5.0
+          },
+          {
+            "actual_realised_value_gbp_pence": null,
+            "ai_attributed": true,
+            "annual_capacity_hours_released": 60.6667,
+            "annual_estimated_cashable_benefit_gbp_pence": 0,
+            "baseline": 22.0,
+            "benefit_grain": "per_fte_frequency",
+            "benefit_id": "BEN-KNOWLEDGE-TIME",
+            "business_owner": "P-IG-01",
+            "cashability_factor": 0.0,
+            "cashability_rationale": "Knowledge task time \u2014 capacity benefit pending pilot evidence",
+            "effort_unit": "minutes",
+            "evidence_class": "estimated",
+            "gross_productivity_opportunity_hours": 233.3333,
+            "measurement_method": "Task completion timing in pilot",
+            "potential_cashable_hours": 0.0,
+            "realisable_capacity_hours": 60.6667,
+            "target_assumption": 12.0
+          },
+          {
+            "actual_realised_value_gbp_pence": null,
+            "ai_attributed": false,
+            "annual_capacity_hours_released": 424.32,
+            "annual_estimated_cashable_benefit_gbp_pence": 336960,
+            "baseline": 12.0,
+            "benefit_grain": "per_event",
+            "benefit_id": "BEN-ONBOARD",
+            "business_owner": "P-ADM-01",
+            "cashability_factor": 0.15,
+            "cashability_rationale": "Only a minority of onboarding delay converts to avoidable contractor or agency cost",
+            "effort_unit": "calendar_days",
+            "evidence_class": "estimated",
+            "gross_productivity_opportunity_hours": 1536.0,
+            "measurement_method": "Onboarding duration KPI",
+            "potential_cashable_hours": 74.88,
+            "realisable_capacity_hours": 499.2,
+            "target_assumption": 8.0
+          },
+          {
+            "actual_realised_value_gbp_pence": null,
+            "ai_attributed": true,
+            "annual_capacity_hours_released": 842.4,
+            "annual_estimated_cashable_benefit_gbp_pence": 336960,
+            "baseline": 36.0,
+            "benefit_grain": "per_ticket",
+            "benefit_id": "BEN-SD-RESOLVE",
+            "business_owner": "P-SVC-01",
+            "cashability_factor": 0.1,
+            "cashability_rationale": "Faster resolution mainly redeploys helpdesk capacity \u2014 limited cashable overtime avoidance",
+            "effort_unit": "hours",
+            "evidence_class": "estimated",
+            "gross_productivity_opportunity_hours": 4800.0,
+            "measurement_method": "Service desk ticket metrics",
+            "potential_cashable_hours": 93.6,
+            "realisable_capacity_hours": 936.0,
+            "target_assumption": 28.0
+          }
+        ],
+        "double_counting_prevention": "hours_allocation_key and benefit_grain enforced",
+        "realised_roi_input_available": false
+      },
+      "cash_flow_schedule": [
+        {
+          "discount_factor": 1.0,
+          "discounted_net_cash_flow_gbp_pence": -54208000,
+          "gross_productivity_cashable_benefit_gbp_pence": 0,
+          "initial_investment_gbp_pence": 54208000,
+          "net_cash_flow_gbp_pence": -54208000,
+          "non_cashable_capacity_hours_released": 0.0,
+          "realisable_cashable_benefit_gbp_pence": 0,
+          "recurring_costs_gbp_pence": 0,
+          "year": 0
+        },
+        {
+          "discount_factor": 0.943396,
+          "discounted_net_cash_flow_gbp_pence": -21788755,
+          "gross_productivity_cashable_benefit_gbp_pence": 673920,
+          "initial_investment_gbp_pence": 0,
+          "net_cash_flow_gbp_pence": -23096080,
+          "non_cashable_capacity_hours_released": 1851.5467,
+          "non_cashable_note": "Non-cashable capacity \u2014 not in net cash flow",
+          "realisable_cashable_benefit_gbp_pence": 673920,
+          "recurring_costs_gbp_pence": 23770000,
+          "year": 1
+        },
+        {
+          "discount_factor": 0.889996,
+          "discounted_net_cash_flow_gbp_pence": -20555429,
+          "gross_productivity_cashable_benefit_gbp_pence": 673920,
+          "initial_investment_gbp_pence": 0,
+          "net_cash_flow_gbp_pence": -23096080,
+          "non_cashable_capacity_hours_released": 1851.5467,
+          "non_cashable_note": "Non-cashable capacity \u2014 not in net cash flow",
+          "realisable_cashable_benefit_gbp_pence": 673920,
+          "recurring_costs_gbp_pence": 23770000,
+          "year": 2
+        },
+        {
+          "discount_factor": 0.839619,
+          "discounted_net_cash_flow_gbp_pence": -19391914,
+          "gross_productivity_cashable_benefit_gbp_pence": 673920,
+          "initial_investment_gbp_pence": 0,
+          "net_cash_flow_gbp_pence": -23096080,
+          "non_cashable_capacity_hours_released": 1851.5467,
+          "non_cashable_note": "Non-cashable capacity \u2014 not in net cash flow",
+          "realisable_cashable_benefit_gbp_pence": 673920,
+          "recurring_costs_gbp_pence": 23770000,
+          "year": 3
+        }
+      ],
+      "investment_attractive": false,
+      "npv": {
+        "discount_rate": 0.06,
+        "npv_gbp_pence": -115944098,
+        "periods": 4
+      },
+      "payback": {
+        "payback_period_years": null,
+        "status": "not_reached_within_horizon"
+      },
+      "roi_annual_operating": {
+        "annual_net_benefit_gbp_pence": -23096080,
+        "benefit_cost_ratio": 0.028352,
+        "interpretation": "ROI = (annual benefit - annual cost) / annual cost",
+        "realised_roi": null,
+        "roi": -0.971648
+      },
+      "roi_three_year_simple": {
+        "interpretation": "Undiscounted: (cumulative cashable benefits - three_year_tco) / three_year_tco",
+        "realised_roi": null,
+        "roi_three_year_simple": -0.983893,
+        "three_year_net_benefit_gbp_pence": -123496240
+      },
+      "tco": {
+        "annual_incremental_operating_cost_gbp_pence": 23770000,
+        "annualised_tco_per_employee_gbp_pence": 871652,
+        "contingency_gbp_pence": 5808000,
+        "cost_by_category_three_year_gbp_pence": {
+          "dedicated_implementation": 24600000,
+          "existing_estate_adjacent": 32700000,
+          "incremental_transformation": 38370000,
+          "optional_advanced": 15200000,
+          "shared_infrastructure": 8840000
+        },
+        "currency": "GBP",
+        "enterprise_population": 48,
+        "evidence_class": "estimated",
+        "horizon_years": 3,
+        "incremental_three_year_tco_gbp_pence": 53518000,
+        "minor_unit": "pence",
+        "one_time_gbp_pence": 48400000,
+        "recurring_annual_gbp_pence": 23770000,
+        "three_year_tco_gbp_pence": 125518000,
+        "three_year_tco_per_employee_gbp_pence": 2614958
+      }
+    }
+  },
+  "synthetic": true,
+  "tco": {
+    "annual_incremental_operating_cost_gbp_pence": 23770000,
+    "annualised_tco_per_employee_gbp_pence": 871652,
+    "contingency_gbp_pence": 5808000,
+    "cost_by_category_three_year_gbp_pence": {
+      "dedicated_implementation": 24600000,
+      "existing_estate_adjacent": 32700000,
+      "incremental_transformation": 38370000,
+      "optional_advanced": 15200000,
+      "shared_infrastructure": 8840000
+    },
+    "currency": "GBP",
+    "enterprise_population": 48,
+    "evidence_class": "estimated",
+    "horizon_years": 3,
+    "incremental_three_year_tco_gbp_pence": 53518000,
+    "minor_unit": "pence",
+    "one_time_gbp_pence": 48400000,
+    "recurring_annual_gbp_pence": 23770000,
+    "three_year_tco_gbp_pence": 125518000,
+    "three_year_tco_per_employee_gbp_pence": 2614958
+  }
+}

@@ -1,0 +1,465 @@
+{
+  "blocker_count": 26,
+  "blocker_traceability": [
+    {
+      "actual_closed": false,
+      "assessment_identifier": "CTL-AG-01",
+      "associated_organisational_gap": null,
+      "blocker_status": "open",
+      "local_design_only": true,
+      "local_implementation_evidence": "design_only",
+      "native_platform_verification_required": true,
+      "required_remediation_ids": [
+        "REM-GAP-10"
+      ],
+      "responsible_owner": "P-SEC-01",
+      "rollout_dependency": true
+    },
+    {
+      "actual_closed": false,
+      "assessment_identifier": "CTL-AG-02",
+      "associated_organisational_gap": null,
+      "blocker_status": "open",
+      "local_design_only": true,
+      "local_implementation_evidence": "design_only",
+      "native_platform_verification_required": true,
+      "required_remediation_ids": [
+        "REM-GAP-11"
+      ],
+      "responsible_owner": "P-SEC-01",
+      "rollout_dependency": true
+    },
+    {
+      "actual_closed": false,
+      "assessment_identifier": "CTL-CG-01",
+      "associated_organisational_gap": null,
+      "blocker_status": "open",
+      "local_design_only": true,
+      "local_implementation_evidence": "design_only",
+      "native_platform_verification_required": true,
+      "required_remediation_ids": [
+        "REM-GAP-01"
+      ],
+      "responsible_owner": "P-SEC-01",
+      "rollout_dependency": true
+    },
+    {
+      "actual_closed": false,
+      "assessment_identifier": "CTL-CG-03",
+      "associated_organisational_gap": null,
+      "blocker_status": "open",
+      "local_design_only": true,
+      "local_implementation_evidence": "design_only",
+      "native_platform_verification_required": true,
+      "required_remediation_ids": [
+        "REM-GAP-03"
+      ],
+      "responsible_owner": "P-SEC-01",
+      "rollout_dependency": true
+    },
+    {
+      "actual_closed": false,
+      "assessment_identifier": "CTL-CR-01",
+      "associated_organisational_gap": null,
+      "blocker_status": "open",
+      "local_design_only": true,
+      "local_implementation_evidence": "design_only",
+      "native_platform_verification_required": true,
+      "required_remediation_ids": [
+        "REM-GAP-08"
+      ],
+      "responsible_owner": "P-SEC-01",
+      "rollout_dependency": true
+    },
+    {
+      "actual_closed": false,
+      "assessment_identifier": "CTL-CR-02",
+      "associated_organisational_gap": null,
+      "blocker_status": "open",
+      "local_design_only": true,
+      "local_implementation_evidence": "design_only",
+      "native_platform_verification_required": true,
+      "required_remediation_ids": [
+        "REM-GAP-09"
+      ],
+      "responsible_owner": "P-SEC-01",
+      "rollout_dependency": true
+    },
+    {
+      "actual_closed": false,
+      "assessment_identifier": "CTL-CR-03",
+      "associated_organisational_gap": null,
+      "blocker_status": "open",
+      "local_design_only": true,
+      "local_implementation_evidence": "design_only",
+      "native_platform_verification_required": true,
+      "required_remediation_ids": [
+        "REM-GAP-01"
+      ],
+      "responsible_owner": "P-SEC-01",
+      "rollout_dependency": true
+    },
+    {
+      "actual_closed": false,
+      "assessment_identifier": "CTL-EP-02",
+      "associated_organisational_gap": null,
+      "blocker_status": "open",
+      "local_design_only": true,
+      "local_implementation_evidence": "design_only",
+      "native_platform_verification_required": true,
+      "required_remediation_ids": [
+        "REM-GAP-07"
+      ],
+      "responsible_owner": "P-SEC-01",
+      "rollout_dependency": true
+    },
+    {
+      "actual_closed": false,
+      "assessment_identifier": "CTL-EP-03",
+      "associated_organisational_gap": null,
+      "blocker_status": "open",
+      "local_design_only": true,
+      "local_implementation_evidence": "design_only",
+      "native_platform_verification_required": true,
+      "required_remediation_ids": [
+        "REM-GAP-07"
+      ],
+      "responsible_owner": "P-SEC-01",
+      "rollout_dependency": true
+    },
+    {
+      "actual_closed": false,
+      "assessment_identifier": "CTL-IP-01",
+      "associated_organisational_gap": null,
+      "blocker_status": "open",
+      "local_design_only": true,
+      "local_implementation_evidence": "design_only",
+      "native_platform_verification_required": true,
+      "required_remediation_ids": [
+        "REM-GAP-04"
+      ],
+      "responsible_owner": "P-SEC-01",
+      "rollout_dependency": true
+    },
+    {
+      "actual_closed": false,
+      "assessment_identifier": "CTL-IP-02",
+      "associated_organisational_gap": null,
+      "blocker_status": "open",
+      "local_design_only": true,
+      "local_implementation_evidence": "design_only",
+      "native_platform_verification_required": true,
+      "required_remediation_ids": [
+        "REM-GAP-05"
+      ],
+      "responsible_owner": "P-SEC-01",
+      "rollout_dependency": true
+    },
+    {
+      "actual_closed": false,
+      "assessment_identifier": "CTL-IP-03",
+      "associated_organisational_gap": null,
+      "blocker_status": "open",
+      "local_design_only": true,
+      "local_implementation_evidence": "design_only",
+      "native_platform_verification_required": true,
+      "required_remediation_ids": [
+        "REM-GAP-05"
+      ],
+      "responsible_owner": "P-SEC-01",
+      "rollout_dependency": true
+    },
+    {
+      "actual_closed": false,
+      "assessment_identifier": "CTL-IP-04",
+      "associated_organisational_gap": null,
+      "blocker_status": "open",
+      "local_design_only": true,
+      "local_implementation_evidence": "design_only",
+      "native_platform_verification_required": true,
+      "required_remediation_ids": [
+        "REM-GAP-12"
+      ],
+      "responsible_owner": "P-SEC-01",
+      "rollout_dependency": true
+    },
+    {
+      "actual_closed": false,
+      "assessment_identifier": "CTL-SO-04",
+      "associated_organisational_gap": null,
+      "blocker_status": "open",
+      "local_design_only": true,
+      "local_implementation_evidence": "design_only",
+      "native_platform_verification_required": true,
+      "required_remediation_ids": [
+        "REM-GAP-13"
+      ],
+      "responsible_owner": "P-SEC-01",
+      "rollout_dependency": true
+    },
+    {
+      "actual_closed": false,
+      "assessment_identifier": "CTL-ZT-02",
+      "associated_organisational_gap": null,
+      "blocker_status": "open",
+      "local_design_only": true,
+      "local_implementation_evidence": "design_only",
+      "native_platform_verification_required": true,
+      "required_remediation_ids": [
+        "REM-GAP-06"
+      ],
+      "responsible_owner": "P-SEC-01",
+      "rollout_dependency": true
+    },
+    {
+      "actual_closed": false,
+      "assessment_identifier": "GAP-01",
+      "associated_organisational_gap": "GAP-01",
+      "blocker_status": "open",
+      "local_design_only": true,
+      "local_implementation_evidence": "design_only",
+      "native_platform_verification_required": true,
+      "required_remediation_ids": [
+        "REM-GAP-01",
+        "REM-GATE-COPILOT"
+      ],
+      "responsible_owner": "P-IG-01",
+      "rollout_dependency": true
+    },
+    {
+      "actual_closed": false,
+      "assessment_identifier": "GAP-02",
+      "associated_organisational_gap": "GAP-02",
+      "blocker_status": "open",
+      "local_design_only": true,
+      "local_implementation_evidence": "design_only",
+      "native_platform_verification_required": true,
+      "required_remediation_ids": [
+        "REM-GAP-02",
+        "REM-GATE-COPILOT"
+      ],
+      "responsible_owner": "P-ADM-01",
+      "rollout_dependency": true
+    },
+    {
+      "actual_closed": false,
+      "assessment_identifier": "GAP-03",
+      "associated_organisational_gap": "GAP-03",
+      "blocker_status": "open",
+      "local_design_only": true,
+      "local_implementation_evidence": "design_only",
+      "native_platform_verification_required": true,
+      "required_remediation_ids": [
+        "REM-GAP-03",
+        "REM-GATE-COPILOT"
+      ],
+      "responsible_owner": "P-IG-01",
+      "rollout_dependency": true
+    },
+    {
+      "actual_closed": false,
+      "assessment_identifier": "GAP-04",
+      "associated_organisational_gap": "GAP-04",
+      "blocker_status": "open",
+      "local_design_only": true,
+      "local_implementation_evidence": "design_only",
+      "native_platform_verification_required": true,
+      "required_remediation_ids": [
+        "REM-GAP-04",
+        "REM-GATE-COPILOT"
+      ],
+      "responsible_owner": "P-IG-01",
+      "rollout_dependency": true
+    },
+    {
+      "actual_closed": false,
+      "assessment_identifier": "GAP-05",
+      "associated_organisational_gap": "GAP-05",
+      "blocker_status": "open",
+      "local_design_only": true,
+      "local_implementation_evidence": "design_only",
+      "native_platform_verification_required": true,
+      "required_remediation_ids": [
+        "REM-GAP-05",
+        "REM-GATE-COPILOT"
+      ],
+      "responsible_owner": "P-IG-01",
+      "rollout_dependency": true
+    },
+    {
+      "actual_closed": false,
+      "assessment_identifier": "GAP-06",
+      "associated_organisational_gap": "GAP-06",
+      "blocker_status": "open",
+      "local_design_only": true,
+      "local_implementation_evidence": "design_only",
+      "native_platform_verification_required": true,
+      "required_remediation_ids": [
+        "REM-GAP-06",
+        "REM-GATE-COPILOT"
+      ],
+      "responsible_owner": "P-SEC-01",
+      "rollout_dependency": true
+    },
+    {
+      "actual_closed": false,
+      "assessment_identifier": "GAP-07",
+      "associated_organisational_gap": "GAP-07",
+      "blocker_status": "open",
+      "local_design_only": true,
+      "local_implementation_evidence": "design_only",
+      "native_platform_verification_required": true,
+      "required_remediation_ids": [
+        "REM-GAP-07",
+        "REM-GATE-COPILOT"
+      ],
+      "responsible_owner": "P-ADM-01",
+      "rollout_dependency": true
+    },
+    {
+      "actual_closed": false,
+      "assessment_identifier": "GAP-08",
+      "associated_organisational_gap": "GAP-08",
+      "blocker_status": "open",
+      "local_design_only": true,
+      "local_implementation_evidence": "design_only",
+      "native_platform_verification_required": true,
+      "required_remediation_ids": [
+        "REM-GAP-08",
+        "REM-GATE-COPILOT"
+      ],
+      "responsible_owner": "P-ARC-01",
+      "rollout_dependency": true
+    },
+    {
+      "actual_closed": false,
+      "assessment_identifier": "GAP-10",
+      "associated_organisational_gap": "GAP-10",
+      "blocker_status": "open",
+      "local_design_only": true,
+      "local_implementation_evidence": "design_only",
+      "native_platform_verification_required": true,
+      "required_remediation_ids": [
+        "REM-GAP-10",
+        "REM-GATE-COPILOT"
+      ],
+      "responsible_owner": "P-ARC-01",
+      "rollout_dependency": true
+    },
+    {
+      "actual_closed": false,
+      "assessment_identifier": "GAP-11",
+      "associated_organisational_gap": "GAP-11",
+      "blocker_status": "open",
+      "local_design_only": true,
+      "local_implementation_evidence": "design_only",
+      "native_platform_verification_required": true,
+      "required_remediation_ids": [
+        "REM-GAP-11",
+        "REM-GATE-COPILOT"
+      ],
+      "responsible_owner": "P-IG-01",
+      "rollout_dependency": true
+    },
+    {
+      "actual_closed": false,
+      "assessment_identifier": "GAP-12",
+      "associated_organisational_gap": "GAP-12",
+      "blocker_status": "open",
+      "local_design_only": true,
+      "local_implementation_evidence": "design_only",
+      "native_platform_verification_required": true,
+      "required_remediation_ids": [
+        "REM-GAP-12",
+        "REM-GATE-COPILOT"
+      ],
+      "responsible_owner": "P-IG-01",
+      "rollout_dependency": true
+    }
+  ],
+  "copilot_readiness_gate_passed": false,
+  "milestone": "M23",
+  "organisational_gap_count": 13,
+  "organisational_gaps": [
+    {
+      "copilot_blocker": true,
+      "gap_id": "GAP-01",
+      "local_implementation": "partial_design_in_milestones",
+      "remediation_status": "not_native_closed"
+    },
+    {
+      "copilot_blocker": true,
+      "gap_id": "GAP-02",
+      "local_implementation": "partial_design_in_milestones",
+      "remediation_status": "not_native_closed"
+    },
+    {
+      "copilot_blocker": true,
+      "gap_id": "GAP-03",
+      "local_implementation": "partial_design_in_milestones",
+      "remediation_status": "not_native_closed"
+    },
+    {
+      "copilot_blocker": true,
+      "gap_id": "GAP-04",
+      "local_implementation": "partial_design_in_milestones",
+      "remediation_status": "not_native_closed"
+    },
+    {
+      "copilot_blocker": true,
+      "gap_id": "GAP-05",
+      "local_implementation": "partial_design_in_milestones",
+      "remediation_status": "not_native_closed"
+    },
+    {
+      "copilot_blocker": true,
+      "gap_id": "GAP-06",
+      "local_implementation": "partial_design_in_milestones",
+      "remediation_status": "not_native_closed"
+    },
+    {
+      "copilot_blocker": true,
+      "gap_id": "GAP-07",
+      "local_implementation": "partial_design_in_milestones",
+      "remediation_status": "not_native_closed"
+    },
+    {
+      "copilot_blocker": true,
+      "gap_id": "GAP-08",
+      "local_implementation": "partial_design_in_milestones",
+      "remediation_status": "not_native_closed"
+    },
+    {
+      "copilot_blocker": false,
+      "gap_id": "GAP-09",
+      "local_implementation": "partial_design_in_milestones",
+      "remediation_status": "not_native_closed"
+    },
+    {
+      "copilot_blocker": true,
+      "gap_id": "GAP-10",
+      "local_implementation": "partial_design_in_milestones",
+      "remediation_status": "not_native_closed"
+    },
+    {
+      "copilot_blocker": true,
+      "gap_id": "GAP-11",
+      "local_implementation": "partial_design_in_milestones",
+      "remediation_status": "not_native_closed"
+    },
+    {
+      "copilot_blocker": true,
+      "gap_id": "GAP-12",
+      "local_implementation": "partial_design_in_milestones",
+      "remediation_status": "not_native_closed"
+    },
+    {
+      "copilot_blocker": false,
+      "gap_id": "GAP-13",
+      "local_implementation": "partial_design_in_milestones",
+      "remediation_status": "not_native_closed"
+    }
+  ],
+  "policy": "Local implementation does not constitute closure of organisational blockers",
+  "synthetic": true
+}

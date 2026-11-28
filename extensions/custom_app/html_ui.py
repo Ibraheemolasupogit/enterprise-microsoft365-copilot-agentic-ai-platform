@@ -57,6 +57,11 @@ def render_portal(
     <input type="hidden" name="csrf_token" value="{html.escape(csrf_token)}" />
     <button type="submit">Open role-aware operations view</button>
   </form>
+  <h2>Business value dashboard (M23)</h2>
+  <form method="post" action="/ui/business-value">
+    <input type="hidden" name="csrf_token" value="{html.escape(csrf_token)}" />
+    <button type="submit">Open business value view (forecast only)</button>
+  </form>
   <h2>Operational support</h2>
   <form method="post" action="/ui/support">
     <input type="hidden" name="csrf_token" value="{html.escape(csrf_token)}" />
