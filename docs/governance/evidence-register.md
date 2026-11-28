@@ -102,6 +102,11 @@
 | EV-20261127-64 | M19 | Local security readiness assessment | script output | `security_assurance/output/local_security_readiness_assessment.json` | Gate criteria; M2 gate unchanged | Not production authorisation |
 | EV-20261127-65 | M19 | M19 completion audit | test report | `tests/test_m19_completion_audit.py` | Baseline gates; R-28 present; posture honesty | Synthetic fixtures |
 | EV-20261127-66 | M19 | M19 targeted security completion audit | test report | `tests/test_m19_targeted_audit.py` | Intune isolation; gate failure cases; browser CSRF; forged approval counts | Order audit via `NOVA_M19_ORDER_AUDIT=1` |
+| EV-20261127-67 | M20 | Golden evaluation dataset and gate | script output | `agent_evaluation/output/evaluation_readiness_gate.json` | 15 synthetic cases; gate `evaluation_gate_passed: true` | Deterministic local only |
+| EV-20261127-68 | M20 | Reliability verification probes | script output | `agent_evaluation/output/reliability_fault_matrix.json` | M16 read retry, mutation reconciliation probes | No live MCP tenant |
+| EV-20261127-69 | M20 | Verification debt closure register | register | `agent_evaluation/output/verification_debt_closure_register.json` | Closed/partial/retained counts honest | Not all debt closed |
+| EV-20261127-70 | M20 | M20 unit and regression tests | test report | `tests/test_m20_*.py` | **427** tests OK (2 skipped) (local) | No external LLM APIs |
+| EV-20261127-71 | M20 | M4 checksum regression (M20) | test report | `tests/test_m20_completion_audit.py` | Body checksum `e3ba589f…662e4c` unchanged | Generator seed 42 |
 
 ---
 
@@ -111,7 +116,7 @@
 | --- | --- |
 | Live tenant assessment findings | M2 fixtures are assumed_synthetic, not Graph exports |
 | Copilot pilot outcomes (measured) | M10 scenarios simulated; `realised_roai` null; live pilot not started |
-| Agent evaluation scores | Milestone 20 not started |
+| Native Microsoft agent evaluation / LLM-as-judge | M20 local deterministic only; no hosted evaluation |
 | Business value uplift | Milestone 23 not started; no fabricated percentages |
 
 ---

@@ -58,8 +58,8 @@ Build a coherent **Enterprise Microsoft 365, Copilot & Agentic AI Transformation
 
 ## Milestone context (current)
 
-**Current milestone:** M19 — Security, Governance and Human Approval (complete)
-**Next milestone:** M20 — Agent Testing, Evaluation and Reliability
+**Current milestone:** M20 — Agent Testing, Evaluation and Reliability (complete)
+**Next milestone:** M21 — GitHub CI/CD and Platform ALM
 
 When asked to continue the programme, default to the next incomplete milestone unless the user specifies otherwise. Always STOP when the requested milestone is complete unless further work is authorised.
 

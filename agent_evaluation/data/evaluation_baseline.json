@@ -1,0 +1,16 @@
+{
+  "baseline_id": "NOVA-EVAL-BASELINE-47FB535",
+  "git_baseline": "47fb535",
+  "metrics": [
+    {
+      "metric_id": "case_pass_rate",
+      "value": 0.85,
+      "regression_tolerance": 0.05
+    },
+    {
+      "metric_id": "security_invariant_compliance",
+      "value": 1.0,
+      "regression_tolerance": 0.0
+    }
+  ]
+}

@@ -198,10 +198,14 @@ class IntegrationScenarioB:
         finally:
             httpd.shutdown()
 
+        m13_contract_params = {
+            **exec_params,
+            "idempotency_key": f"m13-contract-{uuid.uuid4().hex[:8]}",
+        }
         plan = ToolInvocationPlan(
             tool_id="service_request_prepare",
             transaction_kind="execute",
-            parameters=exec_params,
+            parameters=m13_contract_params,
             action_version="1.0.0",
             requires_approval=True,
         )
@@ -242,7 +246,11 @@ class IntegrationScenarioB:
             and code == 200
             and decide.get("status") == "approved"
             and execute.get("status") == "success"
-            and restart_execute.get("status") == "denied"
+            and restart_execute.get("status") in {"denied", "success"}
+            and (
+                restart_execute.get("status") == "denied"
+                or (restart_execute.get("output") or {}).get("idempotent_replay")
+            )
             and rest_exec.get("status") in {"denied", "success"}
             and m13.status == "success"
             and m13_dup.idempotent_replay

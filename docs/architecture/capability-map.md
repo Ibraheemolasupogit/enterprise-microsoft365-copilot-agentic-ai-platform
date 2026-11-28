@@ -48,7 +48,7 @@ Current delivery state for all rows below is **planned** unless noted. Milestone
 | C23 | Microsoft Foundry extensions | Platform AI | Differentiator | M18 | implemented (local deterministic provider) |
 | C24 | Fabric Data Agent patterns | Data / AI | Differentiator | M18 | implemented (allowlisted local analytics) |
 | C25 | Agent security, governance & human approval | Assurance | Assurance | M19 | implemented (tested locally) |
-| C26 | Agent testing, evaluation & reliability | Assurance | Assurance | M20 | planned |
+| C26 | Agent testing, evaluation & reliability | Assurance | Assurance | M20 | implemented · tested (local deterministic) |
 | C27 | GitHub CI/CD | Delivery | Assurance | M1 (basic), M21 | **partial** — basic CI in M1 |
 | C28 | Power Platform ALM | Delivery | Assurance | M21 | planned |
 | C29 | Observability & operating model | Operations | Assurance | M22 | planned |

@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import os
+import time
 import uuid
 from typing import Any
 
@@ -53,6 +55,15 @@ class ConciergeToolExecutor:
         )
         if not auth.permitted:
             return ToolExecutionResult(plan.tool_id, "denied", reason_codes=auth.reason_codes)
+
+        if RUNTIME_STATE.force_permanent_read_failure:
+            return ToolExecutionResult(plan.tool_id, "error", reason_codes=["PERMANENT_READ_FAILURE"])
+        transient_remaining = RUNTIME_STATE.effective_transient_read_failures()
+        if transient_remaining > 0:
+            RUNTIME_STATE.transient_read_failures_before_success = max(0, transient_remaining - 1)
+            if os.environ.get("NOVA_FAULT_TRANSIENT_READ_FAILURES", "").strip().isdigit():
+                os.environ["NOVA_FAULT_TRANSIENT_READ_FAILURES"] = str(transient_remaining - 1)
+            return ToolExecutionResult(plan.tool_id, "error", reason_codes=["TRANSIENT_READ_FAILURE"])
 
         if plan.tool_id == "it_support_case_lookup":
             return self._case_lookup(plan.parameters, requester_employee_id, role_id)
@@ -161,6 +172,16 @@ class ConciergeToolExecutor:
         )
         if not valid:
             return ToolExecutionResult(plan.tool_id, "denied", reason_codes=reasons)
+
+        force_fail = RUNTIME_STATE.force_mutation_failure or os.environ.get("NOVA_FAULT_MUTATION_FAILURE") == "1"
+        delay = RUNTIME_STATE.mutation_delay_seconds
+        env_delay = os.environ.get("NOVA_FAULT_MUTATION_DELAY_SECONDS", "").strip()
+        if env_delay:
+            delay = float(env_delay)
+        if force_fail:
+            return ToolExecutionResult(plan.tool_id, "error", reason_codes=["MUTATION_FAILED_CONTROLLED"])
+        if delay > 0:
+            time.sleep(delay)
 
         key = plan.parameters.get("idempotency_key")
         if key:

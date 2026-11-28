@@ -837,6 +837,50 @@ else
 fi
 
 # ---------------------------------------------------------------------------
+# 26. Milestone 20 agent evaluation
+# ---------------------------------------------------------------------------
+REQUIRED_M20=(
+  "agent_evaluation/runner.py"
+  "agent_evaluation/gate.py"
+  "agent_evaluation/data/golden_evaluation_dataset.json"
+  "agent_evaluation/data/verification_debt_register.json"
+  "docs/governance/verification-debt-register.md"
+  "docs/agent-evaluation/microsoft-platform-evaluation-reference.md"
+  "docs/architecture/decisions/ADR-030-enterprise-agent-evaluation-reliability.md"
+  "integration/reliability/durable_operations.py"
+  "integration/reliability/mutation_reconciliation.py"
+  "tests/test_m20_evaluation.py"
+  "tests/test_m20_reliability_verification.py"
+  "tests/test_m20_runtime_isolation.py"
+  "tests/test_m20_completion_audit.py"
+  "tests/test_m20_targeted_completion_audit.py"
+  "tests/test_m20_analytical_freshness.py"
+  "tests/test_m20_a2a_reliability.py"
+  "integration/reliability/persisted_effects.py"
+  "extensions/fabric/temporal_enforcement.py"
+)
+
+for f in "${REQUIRED_M20[@]}"; do
+  if [[ -f "$f" ]]; then
+    pass "M20 artefact exists: $f"
+  else
+    fail "Missing M20 artefact: $f"
+  fi
+done
+
+if PYTHONPATH=. python3 -m agent_evaluation >/dev/null 2>&1; then
+  pass "M20 evaluation scenarios and gate passed"
+else
+  fail "M20 check failed (run PYTHONPATH=. python3 -m agent_evaluation)"
+fi
+
+if git ls-files --error-unmatch agent_evaluation/runtime/* >/dev/null 2>&1; then
+  fail "Mutable agent_evaluation runtime must not be tracked in Git"
+else
+  pass "agent_evaluation/runtime not tracked"
+fi
+
+# ---------------------------------------------------------------------------
 # 19. AGENTS.md milestone discipline markers
 # ---------------------------------------------------------------------------
 if grep -q "Milestone discipline\|synthetic data\|British English" AGENTS.md; then

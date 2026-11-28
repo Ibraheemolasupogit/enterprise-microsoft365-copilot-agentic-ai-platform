@@ -8,6 +8,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) prin
 
 ### Added
 
+- Milestone 20 agent evaluation: `agent_evaluation/` framework, golden dataset (scenarios A–G), executable evaluation gate, verification debt register, durable mutation reconciliation, reliability probes, ADR-030 (`tests/test_m20_*.py`, `PYTHONPATH=. python3 -m agent_evaluation`).
+- M16 read retry exhaustion tagging (`READ_RETRY_EXHAUSTED`); deterministic fault hooks on M12 runtime state.
+
+### Status notes
+
+- M20 evaluation gate **tested** locally; `generative_model_evaluation: false`; native Microsoft evaluation **not** executed.
+- M16/M17 reliability debt **substantially closed** with executable probes; M17 A2A mutation retry exhaustion and partial M18/M19 isolation items **retained** or **partially closed** (see verification debt register).
+- M2 maturity **1.15** and Copilot gate **failed** (26 blockers) unchanged.
+
+## [0.18.0] — 2026-11-27
+
+### Added
+
 - Milestone 19 security assurance: enterprise threat model, control catalogue, principal matrix, human-approval policy, audit contract, executable evaluation across Scenarios B/C/E/F/G, Salesforce outbox correction, delegation audience binding, task-access cancel replay, Intune lifecycle RBAC split, Foundry evidence user authorization, custom app UI session/CSRF (`tests/test_m19_security_assurance.py`, `tests/test_m19_completion_audit.py`).
 - ADR-029; CI step `python3 -m security_assurance`.
 

@@ -49,7 +49,7 @@
           "category": "endpoint_management",
           "dataverse_contract": "planned_m13",
           "device_id": "DEV-SYN-00007",
-          "draft_id": "DRAFT-36fd538319b0",
+          "draft_id": "DRAFT-b5a71044196b",
           "dynamics_case_persisted": false,
           "requester_employee_id": "STAFF-SYN-00007",
           "title": "Clinical laptop failure \u2014 ward support"
@@ -158,7 +158,7 @@
     },
     {
       "detail": {
-        "approval_id": "APR-OPS-27691979aeb51af8",
+        "approval_id": "APR-OPS-c45a60188becbbb3",
         "approval_status": "approved"
       },
       "outcome": "prepared",

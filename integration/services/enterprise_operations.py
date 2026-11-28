@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import time
 from pathlib import Path
 from typing import Any, Literal
@@ -18,8 +19,12 @@ from dynamics365.store.database import DynamicsDatabase
 from integration.authorization.transport import TransportIdentity
 from integration.observability.audit import GLOBAL_AUDIT_LOG, ToolAuditRecord
 from integration.observability.metrics import GLOBAL_METRICS
+from integration.reliability.durable_operations import DurableOperationLedger
 from integration.reliability.execution import run_with_timeout
+from integration.reliability.mutation_reconciliation import reconcile_operation as reconcile_durable_operation
+from integration.reliability.persisted_effects import approval_consumed, delta_effects, snapshot_effects
 from integration.reliability.read_retry import retry_read_operation
+from power_platform.workflows.executor import WorkflowExecutionService
 from integration.security.identity_binding import reject_identity_spoofing_in_arguments
 from integration.security.limits import (
     sanitise_error_detail,
@@ -59,6 +64,16 @@ class EnterpriseOperationsService:
         self._sf_authz = SalesforceAuthorizationEngine()
         self._dynamics = dynamics_db or open_dynamics_database(dynamics_path or DYNAMICS_DB)
         self._salesforce = salesforce_db or open_salesforce_database(salesforce_path)
+        self._durable_ledger = DurableOperationLedger()
+
+    def reconcile_operation(self, *, operation_id: str, identity: TransportIdentity) -> OperationResult:
+        """Authorised reconciliation for uncertain mutation transport outcomes."""
+        return reconcile_durable_operation(
+            operation_id=operation_id,
+            identity=identity,
+            ledger=self._durable_ledger,
+            authorization_engine=self._authz,
+        )
 
     def invoke_tool(
         self,
@@ -377,20 +392,92 @@ class EnterpriseOperationsService:
                         started,
                         OperationResult("denied", reason_codes=phase.reason_codes, execution_id=execution_id),
                     )
-                result = self._executor.execute_mutation(
-                    plan=plan,
-                    role_id=role_id,
+                idem_key = plan.parameters.get("idempotency_key")
+                self._durable_ledger.begin(
+                    operation_id=execution_id,
+                    mcp_tool_name=target_mcp,
                     requester_employee_id=employee_id or "",
+                    idempotency_key=str(idem_key) if idem_key else None,
                     approval_id=approval_id,
-                    user_message=user_message,
                 )
+                fault_active = (
+                    RUNTIME_STATE.force_mutation_failure
+                    or RUNTIME_STATE.mutation_delay_seconds > 0
+                    or os.environ.get("NOVA_FAULT_MUTATION_FAILURE") == "1"
+                    or bool(os.environ.get("NOVA_FAULT_MUTATION_DELAY_SECONDS", "").strip())
+                )
+                use_m13 = (
+                    self._workflow_db is not None
+                    and target_internal == "service_request_prepare"
+                    and not fault_active
+                )
+                wf_before = snapshot_effects(self._workflow_db) if use_m13 else None
+                if use_m13:
+                    approval_row = self._authz._approval_backend.get_approval(approval_id)  # noqa: SLF001
+                    approver = approval_row.approver_employee_id if approval_row else "STAFF-SYN-00005"
+                    wf = WorkflowExecutionService(self._workflow_db)
+                    wf_result = wf.submit_service_request(
+                        plan=plan,
+                        role_id=role_id,
+                        requester_employee_id=employee_id or "",
+                        approver_employee_id=approver,
+                        approval_id=approval_id,
+                        business_unit_id="BU-SYN-CLINICAL",
+                        session_id=execution_id[:20],
+                        scenario_key="mcp_approved_execute",
+                        device_evidence_ref=None,
+                    )
+                    from copilot.operations_concierge.contracts import ToolExecutionResult
+
+                    result = ToolExecutionResult(
+                        plan.tool_id,
+                        wf_result.status,
+                        output=wf_result.to_dict(),
+                        reason_codes=wf_result.reason_codes,
+                    )
+                else:
+                    simulated_sr_before = len(RUNTIME_STATE.simulated_service_requests)
+                    result = self._executor.execute_mutation(
+                        plan=plan,
+                        role_id=role_id,
+                        requester_employee_id=employee_id or "",
+                        approval_id=approval_id,
+                        user_message=user_message,
+                    )
+                if result.status == "success":
+                    if use_m13 and wf_before is not None:
+                        assert self._workflow_db is not None
+                        effects = delta_effects(wf_before, snapshot_effects(self._workflow_db))
+                        consumed = approval_consumed(self._workflow_db, approval_id)
+                        self._durable_ledger.mark_committed(
+                            execution_id,
+                            business_record_count=effects.business_records,
+                            integration_event_count=effects.integration_events,
+                            approval_consumed=consumed,
+                        )
+                    else:
+                        created = len(RUNTIME_STATE.simulated_service_requests) - simulated_sr_before
+                        consumed = 1 if approval_id else 0
+                        self._durable_ledger.mark_committed(
+                            execution_id,
+                            business_record_count=max(0, created),
+                            integration_event_count=0,
+                            approval_consumed=consumed,
+                        )
+                elif result.status == "error":
+                    self._durable_ledger.mark_failed(
+                        execution_id,
+                        reason_codes=list(result.reason_codes or ["MUTATION_FAILED"]),
+                    )
+                output = dict(result.output or {})
+                output["durable_operation_id"] = execution_id
                 return self._finish(
                     mcp_tool_name,
                     transport,
                     correlation_id,
                     identity,
                     started,
-                    OperationResult(result.status, output=result.output, reason_codes=result.reason_codes, execution_id=execution_id),
+                    OperationResult(result.status, output=output, reason_codes=result.reason_codes, execution_id=execution_id),
                 )
 
         except Exception as exc:  # noqa: BLE001 — surface sanitised adapter error

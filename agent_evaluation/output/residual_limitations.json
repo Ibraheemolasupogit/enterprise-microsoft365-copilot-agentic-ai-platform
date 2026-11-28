@@ -1,0 +1,8 @@
+{
+  "items": [
+    "No live LLM-as-judge or Microsoft-hosted evaluation executed.",
+    "M17 A2A retry exhaustion on bounded mutations partially retained.",
+    "Concurrent runtime isolation covers configured NOVA_* worker paths only.",
+    "Local laptop timings are not production capacity evidence."
+  ]
+}

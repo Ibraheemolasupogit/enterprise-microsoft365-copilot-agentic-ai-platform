@@ -1,0 +1,33 @@
+{
+  "matrix_id": "NOVA-SCENARIO-COVERAGE-M20",
+  "scenarios": {
+    "A": {
+      "covered": true,
+      "case_count": 3
+    },
+    "B": {
+      "covered": true,
+      "case_count": 3
+    },
+    "C": {
+      "covered": true,
+      "case_count": 2
+    },
+    "D": {
+      "covered": true,
+      "case_count": 2
+    },
+    "E": {
+      "covered": true,
+      "case_count": 1
+    },
+    "F": {
+      "covered": true,
+      "case_count": 2
+    },
+    "G": {
+      "covered": true,
+      "case_count": 2
+    }
+  }
+}

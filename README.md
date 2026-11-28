@@ -1,7 +1,7 @@
 # Enterprise Microsoft 365, Copilot & Agentic AI Transformation Platform
 
 **Organisation:** NOVA Healthcare Services (fictional UK NHS-style healthcare organisation)
-**Programme status:** Milestone 15 complete — Salesforce interoperability (simulated, tested locally)
+**Programme status:** Milestone 20 complete — agent evaluation and reliability (deterministic local execution)
 **Architectural centre:** Microsoft 365
 
 This repository is a production-style enterprise portfolio demonstrating how an established Microsoft 365 estate can be modernised into a secure, governed, AI-enabled digital workplace with integrated business applications and agentic AI capabilities.
@@ -67,7 +67,7 @@ All implementations in this repository use **synthetic healthcare enterprise dat
 | M17 | Multi-Agent Orchestration | **Implemented** (local A2A JSON-RPC, Scenario F) |
 | M18 | Microsoft Foundry, Fabric and Custom App Extensions | **Implemented** (Foundry fixture, allowlisted Fabric analytics, custom loopback app) |
 | M19 | Security, Governance and Human Approval | **Implemented** (unified assurance, adversarial tests, local gate) |
-| M20 | Agent Testing, Evaluation and Reliability | Planned |
+| M20 | Agent Testing, Evaluation and Reliability | **Implemented** (golden dataset, reliability probes, evaluation gate) |
 | M21 | GitHub CI/CD and Platform ALM | Planned |
 | M22 | Observability and Operating Model | Planned |
 | M23 | Adoption, Business Value and Rollout | Planned |

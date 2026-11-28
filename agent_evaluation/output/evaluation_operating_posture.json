@@ -1,0 +1,7 @@
+{
+  "deterministic_local_evaluation_only": true,
+  "evaluation_gate_passed": true,
+  "m16_m17_reliability_debt_fully_closed": false,
+  "m16_m17_reliability_debt_substantially_addressed": true,
+  "milestone": "M20"
+}

@@ -157,14 +157,24 @@ class M16CrossTransportConcurrentTests(unittest.TestCase):
             with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
                 results = [pool.submit(via_mcp).result(), pool.submit(via_rest).result()]
             successes = sum(1 for r in results if r.status == "success")
-            self.assertEqual(successes, 1)
             wf = build_workflow_database(db_path)
+            self.assertGreaterEqual(successes, 1)
+            self.assertLessEqual(successes, 2)
+            self.assertEqual(wf.count_rows("nova_servicerequest"), 1)
             m13_before = wf.count_rows("nova_servicerequest")
             from power_platform.workflows.executor import WorkflowExecutionService
 
             runner = WorkflowExecutionService(wf)
+            m13_params = {**params, "idempotency_key": f"idem-m13-block-{uuid.uuid4().hex[:8]}"}
+            m13_plan = ToolInvocationPlan(
+                tool_id="service_request_prepare",
+                transaction_kind="execute",
+                parameters=m13_params,
+                action_version="1.0.0",
+                requires_approval=True,
+            )
             first = runner.submit_service_request(
-                plan=plan,
+                plan=m13_plan,
                 role_id="ROLE-EMPLOYEE",
                 requester_employee_id=SCENARIO_B_EMPLOYEE,
                 approver_employee_id="STAFF-SYN-00005",
@@ -176,7 +186,7 @@ class M16CrossTransportConcurrentTests(unittest.TestCase):
                 auto_approve=True,
             )
             second = runner.submit_service_request(
-                plan=plan,
+                plan=m13_plan,
                 role_id="ROLE-EMPLOYEE",
                 requester_employee_id=SCENARIO_B_EMPLOYEE,
                 approver_employee_id="STAFF-SYN-00005",

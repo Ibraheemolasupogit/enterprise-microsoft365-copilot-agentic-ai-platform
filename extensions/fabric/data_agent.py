@@ -110,8 +110,18 @@ class GovernedFabricDataAgent:
 
         result = self._engine.execute(query_id)
         filtered_metrics = self._filter_metrics(result.metrics, denied_tags)
-        payload = result.to_dict()
+        payload = getattr(result, "_temporal_payload", None) or result.to_dict()
         payload["metrics"] = filtered_metrics
+        if payload.get("temporal", {}).get("staleness_state") == "stale" and payload.get("presented_as_current") is False:
+            return AnalyticalAnswer(
+                ok=False,
+                question_key=question.question_key,
+                query_id=query_id,
+                terminology_resolved=self._resolve_terms(question.business_terms),
+                reason_codes=list(payload.get("reason_codes") or ["STALE_EVIDENCE_NOT_CURRENT"]),
+                result=payload,
+                abstained=True,
+            )
         return AnalyticalAnswer(
             ok=result.ok,
             question_key=question.question_key,

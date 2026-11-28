@@ -36,4 +36,9 @@ def retry_read_operation(
             return last
         if attempt < max_attempts:
             time.sleep(base_backoff_seconds * attempt)
+    if last is not None and is_transient_read_failure(last.reason_codes):
+        return OperationResult(
+            "error",
+            reason_codes=[*(last.reason_codes or []), "READ_RETRY_EXHAUSTED"],
+        )
     return last if last is not None else OperationResult("error", reason_codes=["READ_RETRY_EXHAUSTED"])

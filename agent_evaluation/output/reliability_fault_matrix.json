@@ -1,0 +1,84 @@
+{
+  "fault_sequences": [
+    {
+      "force_mutation_failure": false,
+      "force_permanent_read_failure": false,
+      "mutation_delay_seconds": 0.0,
+      "name": "transient_read_then_success",
+      "notes": "",
+      "transient_read_failures_before_success": 1
+    },
+    {
+      "force_mutation_failure": false,
+      "force_permanent_read_failure": false,
+      "mutation_delay_seconds": 0.0,
+      "name": "read_retry_exhaustion",
+      "notes": "",
+      "transient_read_failures_before_success": 10
+    },
+    {
+      "force_mutation_failure": false,
+      "force_permanent_read_failure": true,
+      "mutation_delay_seconds": 0.0,
+      "name": "permanent_read_failure",
+      "notes": "",
+      "transient_read_failures_before_success": 0
+    },
+    {
+      "force_mutation_failure": false,
+      "force_permanent_read_failure": false,
+      "mutation_delay_seconds": 2.0,
+      "name": "mutation_timeout_surface",
+      "notes": "",
+      "transient_read_failures_before_success": 0
+    },
+    {
+      "force_mutation_failure": true,
+      "force_permanent_read_failure": false,
+      "mutation_delay_seconds": 0.0,
+      "name": "mutation_controlled_failure",
+      "notes": "",
+      "transient_read_failures_before_success": 0
+    }
+  ],
+  "probes": {
+    "all_passed": true,
+    "m16_mutation_reconcile_failed": {
+      "passed": true,
+      "reconciliation_state": "failed"
+    },
+    "m16_mutation_timeout_reconcile_committed": {
+      "business_records_created": 1,
+      "passed": true,
+      "persisted_counts": {
+        "approval_consumptions": 1,
+        "business_records": 1,
+        "idempotency_records": 1,
+        "integration_events": 0
+      },
+      "reconciliation_state": "committed",
+      "timeout_reasons": [
+        "TIMEOUT_BOUNDARY",
+        "UNDERLYING_MUTATION_STATE_UNKNOWN"
+      ]
+    },
+    "m16_permanent_read_no_retry": {
+      "passed": true,
+      "reason_codes": [
+        "PERMANENT_READ_FAILURE"
+      ]
+    },
+    "m16_read_retry_exhaustion": {
+      "passed": true,
+      "reason_codes": [
+        "TRANSIENT_READ_FAILURE",
+        "READ_RETRY_EXHAUSTED"
+      ]
+    },
+    "m16_transient_read_retry": {
+      "attempts": 2,
+      "final_status": "success",
+      "passed": true
+    }
+  }
+}

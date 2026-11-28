@@ -1,0 +1,47 @@
+{
+  "local_measured_only": true,
+  "measurements": [
+    {
+      "environment": "local_deterministic_python",
+      "max_ms": 0.8624579932074994,
+      "median_ms": 0.6005839968565851,
+      "name": "knowledge_retrieval_latency",
+      "observations": 5,
+      "p95_ms": 0.8624579932074994,
+      "production_sla_claimed": false
+    },
+    {
+      "environment": "local_deterministic_python",
+      "max_ms": 0.8850839803926647,
+      "median_ms": 0.6608330004382879,
+      "name": "in_process_mcp_facade_latency",
+      "observations": 5,
+      "p95_ms": 0.8850839803926647,
+      "production_sla_claimed": false
+    },
+    {
+      "environment": "local_deterministic_python",
+      "max_ms": 3.7501659826375544,
+      "median_ms": 3.0273750016931444,
+      "name": "analytical_query_latency",
+      "observations": 5,
+      "p95_ms": 3.7501659826375544,
+      "production_sla_claimed": false
+    },
+    {
+      "environment": "local_mcp_stdio_subprocess",
+      "max_ms": 497.0860829926096,
+      "measurement_boundary": "Client subprocess via stdio MCP protocol",
+      "median_ms": 303.6964169878047,
+      "name": "mcp_stdio_transport_latency",
+      "observations": 3,
+      "p95_ms": 497.0860829926096,
+      "production_sla_claimed": false
+    }
+  ],
+  "proposed_production_slos": {
+    "knowledge_retrieval_p95_ms_target": 3000,
+    "note": "Illustrative M22 concept \u2014 unverified in production."
+  },
+  "synthetic": true
+}

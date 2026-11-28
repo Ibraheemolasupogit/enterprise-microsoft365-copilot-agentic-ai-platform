@@ -1,6 +1,6 @@
 # Implementation Status Register
 
-**Last updated:** 2026-11-27 (M19)
+**Last updated:** 2026-11-27 (M20)
 **Vocabulary:** implemented · tested · simulated · reference architecture · design-only · planned · blocked
 **Related ADR:** [ADR-002](../architecture/decisions/ADR-002-status-honesty-and-evidence-model.md)
 
@@ -29,7 +29,7 @@
 | M17 | Multi-Agent Orchestration | **implemented** (local A2A JSON-RPC, Scenario F) | |
 | M18 | Microsoft Foundry, Fabric and Custom App Extensions | **implemented** (Foundry fixture, allowlisted analytics, custom app) | Native Foundry/Fabric/SDK unverified |
 | M19 | Security, Governance and Human Approval | **implemented** (local assurance layer, adversarial tests) | Does not pass M2 Copilot gate |
-| M20 | Agent Testing, Evaluation and Reliability | planned | |
+| M20 | Agent Testing, Evaluation and Reliability | **implemented** (golden dataset, gate, reliability probes) | Deterministic local only |
 | M21 | GitHub CI/CD and Platform ALM | planned | Basic CI present in M1 only |
 | M22 | Observability and Operating Model | planned | |
 | M23 | Adoption, Business Value and Rollout | planned | |
@@ -441,3 +441,29 @@
 - M16/M17 reliability verification debt **retained** for M20 unless corrected with tests.
 - Synthetic HMAC delegation — **not** Entra workload identity or production PKI.
 - NHS accreditation and regulatory certification **not** claimed.
+
+---
+
+## Milestone 20 — Agent testing, evaluation and reliability (M20)
+
+| Component | Location | Status |
+| --- | --- | --- |
+| Evaluation framework | `agent_evaluation/` | implemented · tested |
+| Golden dataset | `agent_evaluation/data/golden_evaluation_dataset.json` | tested (15 cases, scenarios A–G) |
+| Threshold policy | `agent_evaluation/data/evaluation_threshold_policy.json` | implemented |
+| Verification debt register | `docs/governance/verification-debt-register.md` | implemented |
+| Durable operation ledger | `integration/reliability/durable_operations.py` | tested |
+| Mutation reconciliation | `integration/reliability/mutation_reconciliation.py` | tested |
+| Analytical temporal contract | `extensions/fabric/evidence_temporal.py` | implemented |
+| Microsoft platform reference | `docs/agent-evaluation/microsoft-platform-evaluation-reference.md` | reference architecture |
+| Regression strategy | `docs/agent-evaluation/regression-execution-strategy.md` | implemented |
+| Evidence outputs | `agent_evaluation/output/*.json` | tested |
+| Unit tests | `tests/test_m20_*.py` | tested |
+| ADR-030 | `docs/architecture/decisions/ADR-030-enterprise-agent-evaluation-reliability.md` | Accepted |
+
+### M20 honesty notes
+
+- Deterministic local evaluation only — **not** live LLM or Microsoft-hosted evaluation (`generative_model_evaluation: false`).
+- M20 gate **tested** — does not authorise Copilot rollout or replace M2/M19 gates.
+- M4 canonical checksum and M2 gate unchanged.
+- Verification debt: M15/M16 core reliability **closed** with probes; M17 A2A mutation retry exhaustion **retained**; runtime isolation **partially closed**.

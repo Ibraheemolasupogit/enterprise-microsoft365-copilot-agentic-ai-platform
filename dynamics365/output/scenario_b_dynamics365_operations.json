@@ -1,9 +1,9 @@
 {
-  "correlation_id": "CORR-M13-892f264f5594579d",
+  "correlation_id": "CORR-M13-6de1590466c55fa7",
   "correlation_links": {
-    "m13_correlation_id": "CORR-M13-892f264f5594579d",
-    "m14_case_id": "CASE-EB334831A6D1",
-    "m14_m13_event_id": "EVT-0212efd73013",
+    "m13_correlation_id": "CORR-M13-6de1590466c55fa7",
+    "m14_case_id": "CASE-85715250B0A3",
+    "m14_m13_event_id": "EVT-379bf09ff9e9",
     "m7_device_id": "DEV-SYN-00007",
     "m7_employee_id": "STAFF-SYN-00007"
   },
@@ -19,9 +19,9 @@
   },
   "live_dynamics_executed": false,
   "m13_integration_consumption": {
-    "case_id": "CASE-EB334831A6D1",
-    "correlation_id": "CORR-M13-892f264f5594579d",
-    "event_id": "EVT-0212efd73013",
+    "case_id": "CASE-85715250B0A3",
+    "correlation_id": "CORR-M13-6de1590466c55fa7",
+    "event_id": "EVT-379bf09ff9e9",
     "idempotent_replay": false,
     "reason_codes": [
       "CASE_CREATED"
@@ -95,7 +95,7 @@
       },
       {
         "detail": {
-          "audit_event_id": "2ab2278a-64d0-4ccb-a948-c3c8da538a81",
+          "audit_event_id": "af58a80b-e019-4ba0-9e85-6808684621dc",
           "canonical_dataset_mutated": false,
           "device_id": "DEV-SYN-00007",
           "idempotent_replay": false,
@@ -131,32 +131,32 @@
   "path_a_stock_available": {
     "case_status": "closed",
     "compliance_state": "compliant",
-    "feedback_id": "FB-7E1F43594FF4",
-    "m15_event_id": "OUT-E41866443007",
+    "feedback_id": "FB-BDB0F34FBC5D",
+    "m15_event_id": "OUT-841CAED6912F",
     "part_item_id": "INV-SYN-BATTERY-07",
     "path_key": "path_a_stock_available",
     "po_id": null,
     "reason_codes": [
       "CASE_CLOSED"
     ],
-    "reservation_id": "RSV-0AF444A357A2",
+    "reservation_id": "RSV-96252A7869C7",
     "status": "success",
-    "work_order_id": "WO-6C63D57AA449"
+    "work_order_id": "WO-555324A198B3"
   },
   "path_b_procurement": {
     "case_status": "closed",
     "compliance_state": "compliant",
-    "feedback_id": "FB-A2D8C1098F72",
-    "m15_event_id": "OUT-CA88CFC5C432",
+    "feedback_id": "FB-B279FBB3BB5D",
+    "m15_event_id": "OUT-8B69A5BC773B",
     "part_item_id": "INV-SYN-MOTHERBOARD-07",
     "path_key": "path_b_procurement",
-    "po_id": "PO-03C8E24C2C34",
+    "po_id": "PO-68A721D97744",
     "reason_codes": [
       "CASE_CLOSED"
     ],
-    "reservation_id": "RSV-3B39E03D52D8",
+    "reservation_id": "RSV-112B9E3B067B",
     "status": "success",
-    "work_order_id": "WO-72C02A54A598"
+    "work_order_id": "WO-EF900E1CD240"
   },
   "rollout_authorization": {
     "decision": "deny",

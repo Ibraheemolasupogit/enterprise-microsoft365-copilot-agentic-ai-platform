@@ -1,0 +1,11 @@
+{
+  "manifest_id": "NOVA-M20-EVAL-MANIFEST",
+  "synthetic": true,
+  "artefacts": [
+    "agent_evaluation/data/golden_evaluation_dataset.json",
+    "agent_evaluation/data/evaluation_threshold_policy.json",
+    "agent_evaluation/data/verification_debt_register.json",
+    "docs/agent-evaluation/microsoft-platform-evaluation-reference.md",
+    "docs/architecture/decisions/ADR-030-enterprise-agent-evaluation-reliability.md"
+  ]
+}

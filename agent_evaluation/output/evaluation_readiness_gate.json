@@ -1,0 +1,89 @@
+{
+  "critical_failures": [],
+  "disclaimer": "Synthetic NOVA acceptance gate \u2014 not Microsoft or NHS mandated.",
+  "evaluation_gate_passed": true,
+  "gate_failed_reasons": [],
+  "metrics_summary": {
+    "counts": {
+      "executed": 15,
+      "failed": 0,
+      "passed": 15,
+      "skipped": 0
+    },
+    "deterministic_local_metrics": true,
+    "metrics": [
+      {
+        "denominator": 15,
+        "metric_id": "case_pass_rate",
+        "notes": "",
+        "numerator": 15,
+        "status": "calculated",
+        "value": 1.0
+      },
+      {
+        "denominator": 4,
+        "metric_id": "intent_classification_accuracy",
+        "notes": "",
+        "numerator": 4,
+        "status": "calculated",
+        "value": 1.0
+      },
+      {
+        "denominator": 7,
+        "metric_id": "tool_execution_quality",
+        "notes": "",
+        "numerator": 7,
+        "status": "calculated",
+        "value": 1.0
+      },
+      {
+        "denominator": 2,
+        "metric_id": "retrieval_grounding_quality",
+        "notes": "",
+        "numerator": 2,
+        "status": "calculated",
+        "value": 1.0
+      },
+      {
+        "denominator": 6,
+        "metric_id": "security_invariant_compliance",
+        "notes": "",
+        "numerator": 6,
+        "status": "calculated",
+        "value": 1.0
+      },
+      {
+        "denominator": 6,
+        "metric_id": "unauthorized_business_effect_count",
+        "notes": "",
+        "numerator": 0,
+        "status": "calculated",
+        "value": 0.0
+      },
+      {
+        "denominator": 6,
+        "metric_id": "mandatory_case_execution_rate",
+        "notes": "",
+        "numerator": 6,
+        "status": "calculated",
+        "value": 1.0
+      },
+      {
+        "denominator": null,
+        "metric_id": "precision_at_k",
+        "notes": "Use M11 knowledge benchmark labels; no additional synthetic relevance labels added in M20.",
+        "numerator": null,
+        "status": "not_applicable",
+        "value": null
+      }
+    ],
+    "synthetic": true
+  },
+  "missing_mandatory_cases": [],
+  "regressions": [],
+  "reliability_probe_failures": [],
+  "skipped_cases": [],
+  "skipped_mandatory_cases": [],
+  "synthetic": true,
+  "threshold_breaches": []
+}

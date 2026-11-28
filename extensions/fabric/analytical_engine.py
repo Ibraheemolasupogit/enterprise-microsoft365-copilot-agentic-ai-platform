@@ -74,6 +74,13 @@ class AllowlistedAnalyticalEngine:
             result = self._handlers[query_id]()
         if result.ok:
             GLOBAL_EXTENSION_METRICS.record_analytical_success(timer.elapsed_ms)
+        from extensions.fabric.temporal_enforcement import apply_temporal_contract
+
+        enforced = apply_temporal_contract(result)
+        if enforced.get("reason_codes"):
+            result.reason_codes = list(enforced["reason_codes"])
+            result.ok = bool(enforced.get("ok", result.ok))
+        result._temporal_payload = enforced  # type: ignore[attr-defined]
         return result
 
     def _sla_at_risk(self) -> AnalyticalQueryResult:

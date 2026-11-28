@@ -1,0 +1,104 @@
+{
+  "register_id": "NOVA-VERIFICATION-DEBT-001",
+  "items": [
+    {
+      "id": "VD-M15-TRANSIENT-RETRY",
+      "milestone": "M15",
+      "required_behaviour": "Transient integration failure then bounded successful retry",
+      "status": "closed",
+      "evidence_test": "tests/test_m15_reliability_correction.py::M15RetryAndQuarantineTests::test_transient_failure_then_successful_retry",
+      "owner_milestone": "M15"
+    },
+    {
+      "id": "VD-M15-RETRY-EXHAUSTION",
+      "milestone": "M15",
+      "required_behaviour": "Retry exhaustion and dead-letter persistence",
+      "status": "closed",
+      "evidence_test": "tests/test_m15_reliability_correction.py::test_retry_exhaustion_dead_letter",
+      "owner_milestone": "M15"
+    },
+    {
+      "id": "VD-M16-TRANSIENT-READ-RETRY",
+      "milestone": "M16",
+      "required_behaviour": "Transient MCP read failure then successful retry",
+      "status": "closed",
+      "evidence_test": "tests/test_m20_targeted_completion_audit.py",
+      "owner_milestone": "M20"
+    },
+    {
+      "id": "VD-M16-READ-EXHAUSTION",
+      "milestone": "M16",
+      "required_behaviour": "Bounded read retry exhaustion",
+      "status": "closed",
+      "evidence_test": "agent_evaluation/reliability_harness.py::probe_read_retry_exhaustion",
+      "owner_milestone": "M20"
+    },
+    {
+      "id": "VD-M16-PERMANENT-READ",
+      "milestone": "M16",
+      "required_behaviour": "Permanent read errors not retried",
+      "status": "closed",
+      "evidence_test": "agent_evaluation/reliability_harness.py::probe_permanent_read_not_retried",
+      "owner_milestone": "M20"
+    },
+    {
+      "id": "VD-M16-MUTATION-RECONCILE",
+      "milestone": "M16",
+      "required_behaviour": "Ambiguous mutation timeout reconciled via durable operation id (not blind retry)",
+      "status": "closed",
+      "evidence_test": "tests/test_m20_targeted_completion_audit.py::M20M13AuthoritativeMutationTests::test_stdio_m13_committed_exact_persisted_counts",
+      "owner_milestone": "M20"
+    },
+    {
+      "id": "VD-M17-SPECIALIST-TIMEOUT",
+      "milestone": "M17",
+      "required_behaviour": "Specialist timeout surfaced without claiming mutation rollback",
+      "status": "closed",
+      "evidence_test": "tests/test_m20_a2a_reliability.py::M20A2AReliabilityTests::test_specialist_timeout_without_mutation_retry",
+      "owner_milestone": "M20"
+    },
+    {
+      "id": "VD-M17-CANCEL-NO-ROLLBACK",
+      "milestone": "M17",
+      "required_behaviour": "Task cancellation does not imply committed business reversal",
+      "status": "closed",
+      "evidence_test": "tests/test_m17_completion_audit.py::test_cancel_after_committed_transaction_acknowledges_no_rollback",
+      "owner_milestone": "M17"
+    },
+    {
+      "id": "VD-M17-RETRY-EXHAUSTION-A2A",
+      "milestone": "M17",
+      "required_behaviour": "Bounded transient specialist READ retry (bridge attempt cap); uncertain MUTATIONS use M16 reconciliation not automatic non-idempotent retry",
+      "status": "partially_closed",
+      "evidence_test": "tests/test_m20_a2a_reliability.py",
+      "notes": "READ_SKILL_RETRY allows at most two bridge attempts; exhaustive fault matrix for all skills not complete.",
+      "owner_milestone": "M21"
+    },
+    {
+      "id": "VD-M17-DUPLICATE-DELEGATION",
+      "milestone": "M17",
+      "required_behaviour": "Duplicate parallel delegation must not double-consume approvals",
+      "status": "partially_closed",
+      "evidence_test": "tests/test_m17_completion_audit.py::test_parallel_a2a_single_consumed_approval",
+      "notes": "Approval consumption evidenced; full duplicate delegation matrix incomplete.",
+      "owner_milestone": "M21"
+    },
+    {
+      "id": "VD-M18-STALE-ANALYTICS",
+      "milestone": "M18",
+      "required_behaviour": "Stale analytical evidence not presented as current operational state",
+      "status": "closed",
+      "evidence_test": "tests/test_m20_analytical_freshness.py",
+      "owner_milestone": "M20"
+    },
+    {
+      "id": "VD-M19-RUNTIME-ISOLATION",
+      "milestone": "M19",
+      "required_behaviour": "Concurrent evaluation workers isolated on configured NOVA_* runtime paths",
+      "status": "partially_closed",
+      "evidence_test": "tests/test_m20_runtime_isolation.py",
+      "notes": "Global in-process singletons (metrics, specialist pools) may still be shared — not full parallel regression safety.",
+      "owner_milestone": "M21"
+    }
+  ]
+}

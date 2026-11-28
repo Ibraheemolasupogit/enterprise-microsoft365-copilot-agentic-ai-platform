@@ -18,6 +18,8 @@ async def mcp_call_tool(
     *,
     fixture_token: str,
     workflow_db: Path | None = None,
+    durable_ops_db: Path | None = None,
+    extra_env: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     from mcp import ClientSession, StdioServerParameters
     from mcp.client.stdio import stdio_client
@@ -27,6 +29,10 @@ async def mcp_call_tool(
     env["NOVA_MCP_FIXTURE_TOKEN"] = fixture_token
     if workflow_db is not None:
         env["NOVA_INTEGRATION_WORKFLOW_DB"] = str(workflow_db)
+    if durable_ops_db is not None:
+        env["NOVA_DURABLE_OPS_DB"] = str(durable_ops_db)
+    if extra_env:
+        env.update(extra_env)
     params = StdioServerParameters(command=sys.executable, args=["-m", "integration.mcp"], env=env)
     async with stdio_client(params) as (read, write):
         async with ClientSession(read, write) as session:
@@ -42,6 +48,8 @@ def mcp_call_tool_sync(
     *,
     fixture_token: str,
     workflow_db: Path | None = None,
+    durable_ops_db: Path | None = None,
+    extra_env: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     return asyncio.run(
         mcp_call_tool(
@@ -49,5 +57,7 @@ def mcp_call_tool_sync(
             arguments,
             fixture_token=fixture_token,
             workflow_db=workflow_db,
+            durable_ops_db=durable_ops_db,
+            extra_env=extra_env,
         )
     )

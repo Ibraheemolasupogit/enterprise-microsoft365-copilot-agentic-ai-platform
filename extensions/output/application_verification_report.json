@@ -20,6 +20,7 @@
           ],
           "missing_data": [],
           "ok": true,
+          "presented_as_current": true,
           "provenance": [
             "assessment/output/current_state_assessment.json"
           ],
@@ -31,7 +32,20 @@
               "readiness_gate_passed": false
             }
           ],
-          "synthetic": true
+          "synthetic": true,
+          "temporal": {
+            "evaluation_time": "2026-11-15T12:00:00+00:00",
+            "freshness_requirement_seconds": 86400,
+            "missing_data": [],
+            "operational_vs_historical": "operational",
+            "provenance": [
+              "assessment/output/current_state_assessment.json"
+            ],
+            "snapshot_time": "2026-11-15T12:00:00+00:00",
+            "source_observation_time": "2026-11-15T12:00:00+00:00",
+            "staleness_state": "fresh",
+            "synthetic": true
+          }
         },
         "synthetic": true,
         "terminology_resolved": {
