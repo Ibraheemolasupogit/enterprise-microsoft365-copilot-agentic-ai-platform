@@ -1,6 +1,6 @@
 # Verification debt register
 
-**Last updated:** 2026-11-28 (M21)
+**Last updated:** 2026-11-28 (M22)
 **Status:** implemented (register); closure evidenced by executable tests only
 **Machine-readable copy:** `agent_evaluation/data/verification_debt_register.json`
 

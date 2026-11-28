@@ -110,6 +110,9 @@
 | EV-20261128-73 | M21 | Platform ALM release readiness | script output | `platform_alm/output/release_readiness_assessment.json` | Gates A–E local; F failed; G blocked | Not production authorisation |
 | EV-20261128-74 | M21 | M21 unit and full regression | test report | `tests/test_m21_*.py`, `unittest discover` | **468** tests OK (**2** skipped) (local) | Includes M20/M21 fixes |
 | EV-20261128-75 | M21 | Release manifest integrity | script output | `platform_alm/output/release_manifest.json` | Checksums for canonical artefacts | Working-tree dirty flag when applicable |
+| EV-20261128-76 | M22 | Distributed trace evidence (Scenarios B & F) | script output | `enterprise_operations/output/distributed_trace_evidence.json` | Correlation IDs; transport vs conceptual spans | Local execution only |
+| EV-20261128-77 | M22 | Operational readiness assessment | script output | `enterprise_operations/output/operational_readiness_assessment.json` | Independent M22 gate; M2/M19/M20/M21 preserved | Not Copilot rollout authorisation |
+| EV-20261128-78 | M22 | M22 unit and full regression | test report | `tests/test_m22_*.py`, `unittest discover` | **520** tests OK (**2** skipped) (local) | Includes M22 targeted completion audit |
 | EV-20261127-71 | M20 | M4 checksum regression (M20) | test report | `tests/test_m20_completion_audit.py` | Body checksum `e3ba589f…662e4c` unchanged | Generator seed 42 |
 
 ---

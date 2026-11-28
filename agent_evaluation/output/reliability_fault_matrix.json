@@ -48,19 +48,29 @@
       "reconciliation_state": "failed"
     },
     "m16_mutation_timeout_reconcile_committed": {
+      "authoritative_persistence_counts": {
+        "approval_consumptions": 1,
+        "business_records": 1,
+        "idempotency_records": 1,
+        "integration_events": 1
+      },
       "business_records_created": 1,
+      "count_source": "durable_operation_ledger_reconciliation_payload",
+      "duplicate_reconciliation_suppressed": true,
+      "operation_id": "EX-7A9CC32AA60A",
       "passed": true,
       "persisted_counts": {
         "approval_consumptions": 1,
         "business_records": 1,
         "idempotency_records": 1,
-        "integration_events": 0
+        "integration_events": 1
       },
       "reconciliation_state": "committed",
       "timeout_reasons": [
         "TIMEOUT_BOUNDARY",
         "UNDERLYING_MUTATION_STATE_UNKNOWN"
-      ]
+      ],
+      "transaction_evidence_complete": true
     },
     "m16_permanent_read_no_retry": {
       "passed": true,

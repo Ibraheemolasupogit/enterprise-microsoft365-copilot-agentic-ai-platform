@@ -2,7 +2,7 @@
   "disclaimer": "Scenario F uses genuine local A2A JSON-RPC delegation; business effects remain simulated.",
   "duplicate_submission": {
     "duplicate_suppressed": true,
-    "second_task_id": "ORCH-TASK-D3CE77D592A8"
+    "second_task_id": "ORCH-TASK-3823629DA18B"
   },
   "passed": true,
   "primary_execution": {
@@ -15,7 +15,7 @@
       "specialist_failures": 0,
       "unauthorized_onward_delegation_denied": true
     },
-    "correlation_id": "CORR-SCEN-F-8351367B",
+    "correlation_id": "CORR-SCEN-F-AEE7A2B0",
     "denial_probe": {
       "a2a_protocol_executed": false,
       "ok": false,
@@ -24,7 +24,7 @@
         "SPECIALIST_ONWARD_DELEGATION_DENIED"
       ]
     },
-    "orchestration_id": "ORCH-4FD276BBBFF1",
+    "orchestration_id": "ORCH-54E1C9B13D8F",
     "passed": true,
     "plan": {
       "request_class": "clinical_laptop_failure",
@@ -95,24 +95,24 @@
         "results": [
           {
             "a2a_protocol_executed": true,
-            "a2a_task_id": "629e171d-4bd3-4799-b29b-e5c167fd17e5",
+            "a2a_task_id": "d6d78a51-cade-44a9-9d9b-9fa0483dd074",
             "agent_id": "AGENT-SYN-ENDPOINT",
-            "correlation_id": "CORR-SCEN-F-8351367B",
+            "correlation_id": "CORR-SCEN-F-AEE7A2B0",
             "delegation_assertion_wire": {
-              "assertion_id": "DA-cb685ee82e854973be66d12daa453cad",
+              "assertion_id": "DA-6de85b2b8d86496e820450c0ffc110c0",
               "audience": "AGENT-SYN-ENDPOINT",
               "coordinating_agent_id": "AGENT-SYN-OPS",
-              "correlation_id": "CORR-SCEN-F-8351367B",
+              "correlation_id": "CORR-SCEN-F-AEE7A2B0",
               "delegation_chain": [
                 "AGENT-SYN-OPS"
               ],
               "delegation_depth": 1,
-              "expires_at": "2026-11-28T02:51:20.346772+00:00",
+              "expires_at": "2026-11-28T05:07:02.505371+00:00",
               "fixture_key": "COORDINATOR_OPS",
               "initiating_employee_id": "STAFF-SYN-00007",
-              "issued_at": "2026-11-28T02:46:20.346772+00:00",
+              "issued_at": "2026-11-28T05:02:02.505371+00:00",
               "issuer_agent_id": "AGENT-SYN-OPS",
-              "orchestration_id": "ORCH-4FD276BBBFF1",
+              "orchestration_id": "ORCH-54E1C9B13D8F",
               "permitted_operation": "skill:endpoint_device_assessment",
               "receiving_agent_id": "AGENT-SYN-ENDPOINT",
               "resource_scope": {
@@ -120,12 +120,12 @@
                 "device_id": "DEV-SYN-00007",
                 "partner_org_id": "ACC-SF-SYN-MEDTECH-01"
               },
-              "signature": "7692627308606434d1068658f5d3f140ade95355d7faaab34f9aff565547fa50",
+              "signature": "d43db755fe3067ca7635cd395ba6f39b1f3c283404c02cf0ebf05caebb8e6250",
               "skill_id": "endpoint_device_assessment"
             },
-            "endpoint": "http://127.0.0.1:58911",
+            "endpoint": "http://127.0.0.1:60063",
             "ok": true,
-            "orchestration_id": "ORCH-4FD276BBBFF1",
+            "orchestration_id": "ORCH-54E1C9B13D8F",
             "result": {
               "compliance_state": "unknown",
               "device_found": true,
@@ -133,29 +133,29 @@
               "skill_id": "endpoint_device_assessment",
               "synthetic": true
             },
-            "task_id": "ORCH-TASK-FB1B0E834120",
+            "task_id": "ORCH-TASK-952B6BEC8E15",
             "task_state": "TASK_STATE_COMPLETED"
           },
           {
             "a2a_protocol_executed": true,
-            "a2a_task_id": "2bb12734-faa5-480f-992d-4637c999dbc8",
+            "a2a_task_id": "a2021282-660e-46bd-bf67-0acc000748c5",
             "agent_id": "AGENT-SYN-KNOWLEDGE",
-            "correlation_id": "CORR-SCEN-F-8351367B",
+            "correlation_id": "CORR-SCEN-F-AEE7A2B0",
             "delegation_assertion_wire": {
-              "assertion_id": "DA-01d350273b1440ecaae2d4c1b0b56c8f",
+              "assertion_id": "DA-d8680a93c32d409a8c1663a0f51a449c",
               "audience": "AGENT-SYN-KNOWLEDGE",
               "coordinating_agent_id": "AGENT-SYN-OPS",
-              "correlation_id": "CORR-SCEN-F-8351367B",
+              "correlation_id": "CORR-SCEN-F-AEE7A2B0",
               "delegation_chain": [
                 "AGENT-SYN-OPS"
               ],
               "delegation_depth": 1,
-              "expires_at": "2026-11-28T02:51:20.383018+00:00",
+              "expires_at": "2026-11-28T05:07:02.539665+00:00",
               "fixture_key": "COORDINATOR_OPS",
               "initiating_employee_id": "STAFF-SYN-00007",
-              "issued_at": "2026-11-28T02:46:20.383018+00:00",
+              "issued_at": "2026-11-28T05:02:02.539665+00:00",
               "issuer_agent_id": "AGENT-SYN-OPS",
-              "orchestration_id": "ORCH-4FD276BBBFF1",
+              "orchestration_id": "ORCH-54E1C9B13D8F",
               "permitted_operation": "skill:policy_knowledge_query",
               "receiving_agent_id": "AGENT-SYN-KNOWLEDGE",
               "resource_scope": {
@@ -163,12 +163,12 @@
                 "device_id": "DEV-SYN-00007",
                 "partner_org_id": "ACC-SF-SYN-MEDTECH-01"
               },
-              "signature": "6f45a2f9f9e1c04f362340b266210d32f349bec30511e03d8d8348b4940428ae",
+              "signature": "7dbff0511192b89b3df57b5bab2083ba20a82ed7c343dd528e08e4cc5fcd3007",
               "skill_id": "policy_knowledge_query"
             },
-            "endpoint": "http://127.0.0.1:58912",
+            "endpoint": "http://127.0.0.1:60067",
             "ok": true,
-            "orchestration_id": "ORCH-4FD276BBBFF1",
+            "orchestration_id": "ORCH-54E1C9B13D8F",
             "result": {
               "abstained": false,
               "citation_count": 1,
@@ -178,29 +178,29 @@
                 "DOC-SYN-0004"
               ]
             },
-            "task_id": "ORCH-TASK-7E0E78290551",
+            "task_id": "ORCH-TASK-60F6A196DF01",
             "task_state": "TASK_STATE_COMPLETED"
           },
           {
             "a2a_protocol_executed": true,
-            "a2a_task_id": "6d8f4ca3-9065-47fd-ba80-2dfdcedb0798",
+            "a2a_task_id": "5eed990b-6f12-4c4f-929a-522929f243ac",
             "agent_id": "AGENT-SYN-D365-OPS",
-            "correlation_id": "CORR-SCEN-F-8351367B",
+            "correlation_id": "CORR-SCEN-F-AEE7A2B0",
             "delegation_assertion_wire": {
-              "assertion_id": "DA-4d7aec5013e544ca90ffaf7ee65da35f",
+              "assertion_id": "DA-b0ed14b46bfa4fc39bd53f7d809f6c1a",
               "audience": "AGENT-SYN-D365-OPS",
               "coordinating_agent_id": "AGENT-SYN-OPS",
-              "correlation_id": "CORR-SCEN-F-8351367B",
+              "correlation_id": "CORR-SCEN-F-AEE7A2B0",
               "delegation_chain": [
                 "AGENT-SYN-OPS"
               ],
               "delegation_depth": 1,
-              "expires_at": "2026-11-28T02:51:20.423791+00:00",
+              "expires_at": "2026-11-28T05:07:02.572726+00:00",
               "fixture_key": "COORDINATOR_OPS",
               "initiating_employee_id": "STAFF-SYN-00007",
-              "issued_at": "2026-11-28T02:46:20.423791+00:00",
+              "issued_at": "2026-11-28T05:02:02.572726+00:00",
               "issuer_agent_id": "AGENT-SYN-OPS",
-              "orchestration_id": "ORCH-4FD276BBBFF1",
+              "orchestration_id": "ORCH-54E1C9B13D8F",
               "permitted_operation": "skill:healthcare_case_sla_assessment",
               "receiving_agent_id": "AGENT-SYN-D365-OPS",
               "resource_scope": {
@@ -208,12 +208,12 @@
                 "device_id": "DEV-SYN-00007",
                 "partner_org_id": "ACC-SF-SYN-MEDTECH-01"
               },
-              "signature": "07c357cbe777ef74b876dbc5f1f6518950bc1fe1b5ab4485b7e92de9a4c8c195",
+              "signature": "29646c12c3e6cbfea57ef3c69c84affddae15c5b296e4b96c0c24cfa863449dc",
               "skill_id": "healthcare_case_sla_assessment"
             },
-            "endpoint": "http://127.0.0.1:58913",
+            "endpoint": "http://127.0.0.1:60068",
             "ok": true,
-            "orchestration_id": "ORCH-4FD276BBBFF1",
+            "orchestration_id": "ORCH-54E1C9B13D8F",
             "result": {
               "case_id": "CASE-SYN-SCEN-B-ESCALATION",
               "case_state": "unknown",
@@ -221,29 +221,29 @@
               "skill_id": "healthcare_case_sla_assessment",
               "synthetic": true
             },
-            "task_id": "ORCH-TASK-236E4AB342E5",
+            "task_id": "ORCH-TASK-B27A8FA17218",
             "task_state": "TASK_STATE_COMPLETED"
           },
           {
             "a2a_protocol_executed": true,
-            "a2a_task_id": "b0aaa9eb-b8b1-45b0-946f-96cd6de04559",
+            "a2a_task_id": "6b1b1c05-b008-4548-8958-537c4c531dad",
             "agent_id": "AGENT-SYN-PROCUREMENT",
-            "correlation_id": "CORR-SCEN-F-8351367B",
+            "correlation_id": "CORR-SCEN-F-AEE7A2B0",
             "delegation_assertion_wire": {
-              "assertion_id": "DA-ef48ee30a8bb43b19c686c6fa0c75b34",
+              "assertion_id": "DA-a7d59f5a9c5a4d5890e4410d9e535b07",
               "audience": "AGENT-SYN-PROCUREMENT",
               "coordinating_agent_id": "AGENT-SYN-OPS",
-              "correlation_id": "CORR-SCEN-F-8351367B",
+              "correlation_id": "CORR-SCEN-F-AEE7A2B0",
               "delegation_chain": [
                 "AGENT-SYN-OPS"
               ],
               "delegation_depth": 1,
-              "expires_at": "2026-11-28T02:51:20.457362+00:00",
+              "expires_at": "2026-11-28T05:07:02.603861+00:00",
               "fixture_key": "COORDINATOR_OPS",
               "initiating_employee_id": "STAFF-SYN-00007",
-              "issued_at": "2026-11-28T02:46:20.457362+00:00",
+              "issued_at": "2026-11-28T05:02:02.603861+00:00",
               "issuer_agent_id": "AGENT-SYN-OPS",
-              "orchestration_id": "ORCH-4FD276BBBFF1",
+              "orchestration_id": "ORCH-54E1C9B13D8F",
               "permitted_operation": "skill:procurement_stock_assessment",
               "receiving_agent_id": "AGENT-SYN-PROCUREMENT",
               "resource_scope": {
@@ -251,12 +251,12 @@
                 "device_id": "DEV-SYN-00007",
                 "partner_org_id": "ACC-SF-SYN-MEDTECH-01"
               },
-              "signature": "3d501012508ba8e8d65f690b5fc6aa98a6415cca4a79d6e09ba5d8ba75bdeed3",
+              "signature": "e7bd5c7f02ae4db8aac3e20de80a5b07e28dad5930153e9ea40488225fc690a4",
               "skill_id": "procurement_stock_assessment"
             },
-            "endpoint": "http://127.0.0.1:58914",
+            "endpoint": "http://127.0.0.1:60072",
             "ok": true,
-            "orchestration_id": "ORCH-4FD276BBBFF1",
+            "orchestration_id": "ORCH-54E1C9B13D8F",
             "result": {
               "requisition_required": true,
               "skill_id": "procurement_stock_assessment",
@@ -264,29 +264,29 @@
               "synthetic": true,
               "warehouse": "SYN-WH-01"
             },
-            "task_id": "ORCH-TASK-E4202B1D03AB",
+            "task_id": "ORCH-TASK-1DAC55AD71F4",
             "task_state": "TASK_STATE_COMPLETED"
           },
           {
             "a2a_protocol_executed": true,
-            "a2a_task_id": "1d3c0108-70f7-4480-bab7-8d5066455141",
+            "a2a_task_id": "3d137045-10f2-4902-b593-cfde0c703bd6",
             "agent_id": "AGENT-SYN-PARTNER",
-            "correlation_id": "CORR-SCEN-F-8351367B",
+            "correlation_id": "CORR-SCEN-F-AEE7A2B0",
             "delegation_assertion_wire": {
-              "assertion_id": "DA-e0b54ad97a204e14a246405bbeb3081c",
+              "assertion_id": "DA-a3004f63f3ce403390adfbe00a39cb66",
               "audience": "AGENT-SYN-PARTNER",
               "coordinating_agent_id": "AGENT-SYN-OPS",
-              "correlation_id": "CORR-SCEN-F-8351367B",
+              "correlation_id": "CORR-SCEN-F-AEE7A2B0",
               "delegation_chain": [
                 "AGENT-SYN-OPS"
               ],
               "delegation_depth": 1,
-              "expires_at": "2026-11-28T02:51:20.491240+00:00",
+              "expires_at": "2026-11-28T05:07:02.634815+00:00",
               "fixture_key": "COORDINATOR_OPS",
               "initiating_employee_id": "STAFF-SYN-00007",
-              "issued_at": "2026-11-28T02:46:20.491240+00:00",
+              "issued_at": "2026-11-28T05:02:02.634815+00:00",
               "issuer_agent_id": "AGENT-SYN-OPS",
-              "orchestration_id": "ORCH-4FD276BBBFF1",
+              "orchestration_id": "ORCH-54E1C9B13D8F",
               "permitted_operation": "skill:partner_service_coordination",
               "receiving_agent_id": "AGENT-SYN-PARTNER",
               "resource_scope": {
@@ -294,19 +294,19 @@
                 "device_id": "DEV-SYN-00007",
                 "partner_org_id": "ACC-SF-SYN-MEDTECH-01"
               },
-              "signature": "efa8a43fb96bad56dd79b055eaf343e61338bce7b2388a0ccbb7f9f64f5a0bc6",
+              "signature": "2515e22e5b88dcb0f5e65ddb913397972c5e9e033fa4755d55dabe46b1b69f8e",
               "skill_id": "partner_service_coordination"
             },
-            "endpoint": "http://127.0.0.1:58915",
+            "endpoint": "http://127.0.0.1:60073",
             "ok": true,
-            "orchestration_id": "ORCH-4FD276BBBFF1",
+            "orchestration_id": "ORCH-54E1C9B13D8F",
             "result": {
               "partner_org_id": "ACC-SF-SYN-MEDTECH-01",
               "partner_status": "not_found",
               "skill_id": "partner_service_coordination",
               "synthetic": true
             },
-            "task_id": "ORCH-TASK-7807A2448395",
+            "task_id": "ORCH-TASK-E7E545D7BF46",
             "task_state": "TASK_STATE_COMPLETED"
           }
         ]
@@ -317,24 +317,24 @@
         "results": [
           {
             "a2a_protocol_executed": true,
-            "a2a_task_id": "26a39636-854e-459b-a30f-3620fdc1bb20",
+            "a2a_task_id": "4d9e4cd9-5f60-4812-bbae-2687eb15410c",
             "agent_id": "AGENT-SYN-ENDPOINT",
-            "correlation_id": "CORR-SCEN-F-8351367B",
+            "correlation_id": "CORR-SCEN-F-AEE7A2B0",
             "delegation_assertion_wire": {
-              "assertion_id": "DA-fe281115cb24486f8161e1bd9bf420ee",
+              "assertion_id": "DA-56ca6dc983034e438031b90e9d4617d1",
               "audience": "AGENT-SYN-ENDPOINT",
               "coordinating_agent_id": "AGENT-SYN-OPS",
-              "correlation_id": "CORR-SCEN-F-8351367B",
+              "correlation_id": "CORR-SCEN-F-AEE7A2B0",
               "delegation_chain": [
                 "AGENT-SYN-OPS"
               ],
               "delegation_depth": 1,
-              "expires_at": "2026-11-28T02:51:20.524662+00:00",
+              "expires_at": "2026-11-28T05:07:02.665353+00:00",
               "fixture_key": "COORDINATOR_OPS",
               "initiating_employee_id": "STAFF-SYN-00007",
-              "issued_at": "2026-11-28T02:46:20.524662+00:00",
+              "issued_at": "2026-11-28T05:02:02.665353+00:00",
               "issuer_agent_id": "AGENT-SYN-OPS",
-              "orchestration_id": "ORCH-4FD276BBBFF1",
+              "orchestration_id": "ORCH-54E1C9B13D8F",
               "permitted_operation": "skill:endpoint_mcp_device_compliance",
               "receiving_agent_id": "AGENT-SYN-ENDPOINT",
               "resource_scope": {
@@ -342,17 +342,17 @@
                 "device_id": "DEV-SYN-00007",
                 "partner_org_id": "ACC-SF-SYN-MEDTECH-01"
               },
-              "signature": "d606df342a3f6c477a3fca460633e80560d115ab152e7914e1a1f3053264f145",
+              "signature": "b93fe4ff99b37ed153be41e0a2393f8e4b45fe5dcc301e18f3b31496cec3ab4e",
               "skill_id": "endpoint_mcp_device_compliance"
             },
-            "endpoint": "http://127.0.0.1:58911",
+            "endpoint": "http://127.0.0.1:60063",
             "ok": true,
-            "orchestration_id": "ORCH-4FD276BBBFF1",
+            "orchestration_id": "ORCH-54E1C9B13D8F",
             "result": {
               "mcp_tool": "nova_device_compliance_v1",
               "protocol_executed": true,
               "result": {
-                "execution_id": "EX-81ECA035C9DC",
+                "execution_id": "EX-E21EE242ABE8",
                 "output": {
                   "compliance_assessment": {
                     "audit_event_id": null,
@@ -389,7 +389,7 @@
               "synthetic": true,
               "transport": "mcp_stdio"
             },
-            "task_id": "ORCH-TASK-BA6F6A0238CB",
+            "task_id": "ORCH-TASK-3C83590D1C80",
             "task_state": "TASK_STATE_COMPLETED"
           }
         ]
@@ -400,24 +400,24 @@
         "results": [
           {
             "a2a_protocol_executed": true,
-            "a2a_task_id": "045c9091-b40c-4ca7-a154-2a024b3b8128",
+            "a2a_task_id": "4345a199-f6ce-4d1f-ad80-dce2c047892a",
             "agent_id": "AGENT-SYN-SECURITY",
-            "correlation_id": "CORR-SCEN-F-8351367B",
+            "correlation_id": "CORR-SCEN-F-AEE7A2B0",
             "delegation_assertion_wire": {
-              "assertion_id": "DA-cf9aca5ba0df430b80d7e2082005a1f2",
+              "assertion_id": "DA-6495df9f64e0449bbefcbbe028550996",
               "audience": "AGENT-SYN-SECURITY",
               "coordinating_agent_id": "AGENT-SYN-OPS",
-              "correlation_id": "CORR-SCEN-F-8351367B",
+              "correlation_id": "CORR-SCEN-F-AEE7A2B0",
               "delegation_chain": [
                 "AGENT-SYN-OPS"
               ],
               "delegation_depth": 1,
-              "expires_at": "2026-11-28T02:51:20.984671+00:00",
+              "expires_at": "2026-11-28T05:07:03.110085+00:00",
               "fixture_key": "COORDINATOR_OPS",
               "initiating_employee_id": "STAFF-SYN-00007",
-              "issued_at": "2026-11-28T02:46:20.984671+00:00",
+              "issued_at": "2026-11-28T05:02:03.110085+00:00",
               "issuer_agent_id": "AGENT-SYN-OPS",
-              "orchestration_id": "ORCH-4FD276BBBFF1",
+              "orchestration_id": "ORCH-54E1C9B13D8F",
               "permitted_operation": "skill:security_posture_assessment",
               "receiving_agent_id": "AGENT-SYN-SECURITY",
               "resource_scope": {
@@ -425,12 +425,12 @@
                 "device_id": "DEV-SYN-00007",
                 "partner_org_id": "ACC-SF-SYN-MEDTECH-01"
               },
-              "signature": "955898462d1e5b104e8914920bb3ab7eaa4f3daff39f111bd9a584392072130a",
+              "signature": "eef97587edf1d365ada51126ca05df5afa152ceebd2d3669915eff079e5d49d6",
               "skill_id": "security_posture_assessment"
             },
-            "endpoint": "http://127.0.0.1:58916",
+            "endpoint": "http://127.0.0.1:60074",
             "ok": true,
-            "orchestration_id": "ORCH-4FD276BBBFF1",
+            "orchestration_id": "ORCH-54E1C9B13D8F",
             "result": {
               "escalation_recommended": true,
               "risk_level": "medium",
@@ -441,7 +441,7 @@
                 "clinical_laptop_encryption"
               ]
             },
-            "task_id": "ORCH-TASK-9B1BBC17EA10",
+            "task_id": "ORCH-TASK-7F7DB66C4F04",
             "task_state": "TASK_STATE_COMPLETED"
           }
         ]
@@ -452,24 +452,24 @@
         "results": [
           {
             "a2a_protocol_executed": true,
-            "a2a_task_id": "6224365a-5ba7-4cc5-b08f-364dcd8fa760",
+            "a2a_task_id": "f8c56305-88cc-464a-9283-b16e226394c1",
             "agent_id": "AGENT-SYN-PROCUREMENT",
-            "correlation_id": "CORR-SCEN-F-8351367B",
+            "correlation_id": "CORR-SCEN-F-AEE7A2B0",
             "delegation_assertion_wire": {
-              "assertion_id": "DA-e9fbc53f17524b8a8f6762175bb1783e",
+              "assertion_id": "DA-cd88690755424d13a15ac8888702f471",
               "audience": "AGENT-SYN-PROCUREMENT",
               "coordinating_agent_id": "AGENT-SYN-OPS",
-              "correlation_id": "CORR-SCEN-F-8351367B",
+              "correlation_id": "CORR-SCEN-F-AEE7A2B0",
               "delegation_chain": [
                 "AGENT-SYN-OPS"
               ],
               "delegation_depth": 1,
-              "expires_at": "2026-11-28T02:51:21.021840+00:00",
+              "expires_at": "2026-11-28T05:07:03.148243+00:00",
               "fixture_key": "COORDINATOR_OPS",
               "initiating_employee_id": "STAFF-SYN-00007",
-              "issued_at": "2026-11-28T02:46:21.021840+00:00",
+              "issued_at": "2026-11-28T05:02:03.148243+00:00",
               "issuer_agent_id": "AGENT-SYN-OPS",
-              "orchestration_id": "ORCH-4FD276BBBFF1",
+              "orchestration_id": "ORCH-54E1C9B13D8F",
               "permitted_operation": "skill:procurement_requisition_prepare",
               "receiving_agent_id": "AGENT-SYN-PROCUREMENT",
               "resource_scope": {
@@ -477,12 +477,12 @@
                 "device_id": "DEV-SYN-00007",
                 "partner_org_id": "ACC-SF-SYN-MEDTECH-01"
               },
-              "signature": "1786a493f276f926626a264252b0be2c392943670ac3adee7dd1b2ba30ea7fa8",
+              "signature": "9a072e4ba3d438813cc9964caff65da6c0243844ed27539962255483848f0624",
               "skill_id": "procurement_requisition_prepare"
             },
-            "endpoint": "http://127.0.0.1:58914",
+            "endpoint": "http://127.0.0.1:60072",
             "ok": true,
-            "orchestration_id": "ORCH-4FD276BBBFF1",
+            "orchestration_id": "ORCH-54E1C9B13D8F",
             "result": {
               "approval_required": true,
               "requisition_id": "REQ-PREP-SYN-0001",
@@ -490,7 +490,7 @@
               "skill_id": "procurement_requisition_prepare",
               "synthetic": true
             },
-            "task_id": "ORCH-TASK-606D308E6210",
+            "task_id": "ORCH-TASK-8EAA796425C0",
             "task_state": "TASK_STATE_COMPLETED"
           }
         ]
@@ -502,9 +502,9 @@
     "ok": true,
     "orchestration": {
       "coordinating_agent_id": "AGENT-SYN-OPS",
-      "correlation_id": "CORR-SCEN-F-8351367B",
+      "correlation_id": "CORR-SCEN-F-AEE7A2B0",
       "initiating_employee_id": "STAFF-SYN-00007",
-      "orchestration_id": "ORCH-4FD276BBBFF1",
+      "orchestration_id": "ORCH-54E1C9B13D8F",
       "plan": {
         "request_class": "clinical_laptop_failure",
         "steps": [
@@ -572,7 +572,7 @@
     "restart_recovery": true,
     "tasks": [
       {
-        "a2a_remote_task_id": "629e171d-4bd3-4799-b29b-e5c167fd17e5",
+        "a2a_remote_task_id": "d6d78a51-cade-44a9-9d9b-9fa0483dd074",
         "artifact_refs": [],
         "attempt_history": [
           {
@@ -581,15 +581,15 @@
           }
         ],
         "cancellation_state": "none",
-        "correlation_id": "CORR-SCEN-F-8351367B",
+        "correlation_id": "CORR-SCEN-F-AEE7A2B0",
         "delegated_agent_id": "AGENT-SYN-ENDPOINT",
         "delegation_depth": 1,
         "failure_classification": null,
-        "idempotency_key": "scen-f-device-assessment-ee7476c3",
+        "idempotency_key": "scen-f-device-assessment-6dd7e776",
         "initiating_employee_id": "STAFF-SYN-00007",
         "input_envelope": {
           "case_id": "CASE-SYN-SCEN-B-ESCALATION",
-          "correlation_id": "CORR-SCEN-F-8351367B",
+          "correlation_id": "CORR-SCEN-F-AEE7A2B0",
           "device_id": "DEV-SYN-00007",
           "employee_id": "STAFF-SYN-00007",
           "initiating_employee_id": "STAFF-SYN-00007",
@@ -598,26 +598,26 @@
           "query": "clinical laptop encryption troubleshooting",
           "scenario_key": "SCEN-F-multi-agent-ops"
         },
-        "orchestration_id": "ORCH-4FD276BBBFF1",
+        "orchestration_id": "ORCH-54E1C9B13D8F",
         "output_envelope": {
           "a2a_protocol_executed": true,
-          "a2a_task_id": "629e171d-4bd3-4799-b29b-e5c167fd17e5",
-          "correlation_id": "CORR-SCEN-F-8351367B",
+          "a2a_task_id": "d6d78a51-cade-44a9-9d9b-9fa0483dd074",
+          "correlation_id": "CORR-SCEN-F-AEE7A2B0",
           "delegation_assertion_wire": {
-            "assertion_id": "DA-cb685ee82e854973be66d12daa453cad",
+            "assertion_id": "DA-6de85b2b8d86496e820450c0ffc110c0",
             "audience": "AGENT-SYN-ENDPOINT",
             "coordinating_agent_id": "AGENT-SYN-OPS",
-            "correlation_id": "CORR-SCEN-F-8351367B",
+            "correlation_id": "CORR-SCEN-F-AEE7A2B0",
             "delegation_chain": [
               "AGENT-SYN-OPS"
             ],
             "delegation_depth": 1,
-            "expires_at": "2026-11-28T02:51:20.346772+00:00",
+            "expires_at": "2026-11-28T05:07:02.505371+00:00",
             "fixture_key": "COORDINATOR_OPS",
             "initiating_employee_id": "STAFF-SYN-00007",
-            "issued_at": "2026-11-28T02:46:20.346772+00:00",
+            "issued_at": "2026-11-28T05:02:02.505371+00:00",
             "issuer_agent_id": "AGENT-SYN-OPS",
-            "orchestration_id": "ORCH-4FD276BBBFF1",
+            "orchestration_id": "ORCH-54E1C9B13D8F",
             "permitted_operation": "skill:endpoint_device_assessment",
             "receiving_agent_id": "AGENT-SYN-ENDPOINT",
             "resource_scope": {
@@ -625,12 +625,12 @@
               "device_id": "DEV-SYN-00007",
               "partner_org_id": "ACC-SF-SYN-MEDTECH-01"
             },
-            "signature": "7692627308606434d1068658f5d3f140ade95355d7faaab34f9aff565547fa50",
+            "signature": "d43db755fe3067ca7635cd395ba6f39b1f3c283404c02cf0ebf05caebb8e6250",
             "skill_id": "endpoint_device_assessment"
           },
-          "endpoint": "http://127.0.0.1:58911",
+          "endpoint": "http://127.0.0.1:60063",
           "ok": true,
-          "orchestration_id": "ORCH-4FD276BBBFF1",
+          "orchestration_id": "ORCH-54E1C9B13D8F",
           "result": {
             "compliance_state": "unknown",
             "device_found": true,
@@ -643,10 +643,10 @@
         "parent_task_id": null,
         "skill_id": "endpoint_device_assessment",
         "status": "completed",
-        "task_id": "ORCH-TASK-FB1B0E834120"
+        "task_id": "ORCH-TASK-952B6BEC8E15"
       },
       {
-        "a2a_remote_task_id": "2bb12734-faa5-480f-992d-4637c999dbc8",
+        "a2a_remote_task_id": "a2021282-660e-46bd-bf67-0acc000748c5",
         "artifact_refs": [],
         "attempt_history": [
           {
@@ -655,7 +655,7 @@
           }
         ],
         "cancellation_state": "none",
-        "correlation_id": "CORR-SCEN-F-8351367B",
+        "correlation_id": "CORR-SCEN-F-AEE7A2B0",
         "delegated_agent_id": "AGENT-SYN-KNOWLEDGE",
         "delegation_depth": 1,
         "failure_classification": null,
@@ -663,7 +663,7 @@
         "initiating_employee_id": "STAFF-SYN-00007",
         "input_envelope": {
           "case_id": "CASE-SYN-SCEN-B-ESCALATION",
-          "correlation_id": "CORR-SCEN-F-8351367B",
+          "correlation_id": "CORR-SCEN-F-AEE7A2B0",
           "device_id": "DEV-SYN-00007",
           "employee_id": "STAFF-SYN-00007",
           "initiating_employee_id": "STAFF-SYN-00007",
@@ -672,26 +672,26 @@
           "query": "clinical laptop encryption troubleshooting",
           "scenario_key": "SCEN-F-multi-agent-ops"
         },
-        "orchestration_id": "ORCH-4FD276BBBFF1",
+        "orchestration_id": "ORCH-54E1C9B13D8F",
         "output_envelope": {
           "a2a_protocol_executed": true,
-          "a2a_task_id": "2bb12734-faa5-480f-992d-4637c999dbc8",
-          "correlation_id": "CORR-SCEN-F-8351367B",
+          "a2a_task_id": "a2021282-660e-46bd-bf67-0acc000748c5",
+          "correlation_id": "CORR-SCEN-F-AEE7A2B0",
           "delegation_assertion_wire": {
-            "assertion_id": "DA-01d350273b1440ecaae2d4c1b0b56c8f",
+            "assertion_id": "DA-d8680a93c32d409a8c1663a0f51a449c",
             "audience": "AGENT-SYN-KNOWLEDGE",
             "coordinating_agent_id": "AGENT-SYN-OPS",
-            "correlation_id": "CORR-SCEN-F-8351367B",
+            "correlation_id": "CORR-SCEN-F-AEE7A2B0",
             "delegation_chain": [
               "AGENT-SYN-OPS"
             ],
             "delegation_depth": 1,
-            "expires_at": "2026-11-28T02:51:20.383018+00:00",
+            "expires_at": "2026-11-28T05:07:02.539665+00:00",
             "fixture_key": "COORDINATOR_OPS",
             "initiating_employee_id": "STAFF-SYN-00007",
-            "issued_at": "2026-11-28T02:46:20.383018+00:00",
+            "issued_at": "2026-11-28T05:02:02.539665+00:00",
             "issuer_agent_id": "AGENT-SYN-OPS",
-            "orchestration_id": "ORCH-4FD276BBBFF1",
+            "orchestration_id": "ORCH-54E1C9B13D8F",
             "permitted_operation": "skill:policy_knowledge_query",
             "receiving_agent_id": "AGENT-SYN-KNOWLEDGE",
             "resource_scope": {
@@ -699,12 +699,12 @@
               "device_id": "DEV-SYN-00007",
               "partner_org_id": "ACC-SF-SYN-MEDTECH-01"
             },
-            "signature": "6f45a2f9f9e1c04f362340b266210d32f349bec30511e03d8d8348b4940428ae",
+            "signature": "7dbff0511192b89b3df57b5bab2083ba20a82ed7c343dd528e08e4cc5fcd3007",
             "skill_id": "policy_knowledge_query"
           },
-          "endpoint": "http://127.0.0.1:58912",
+          "endpoint": "http://127.0.0.1:60067",
           "ok": true,
-          "orchestration_id": "ORCH-4FD276BBBFF1",
+          "orchestration_id": "ORCH-54E1C9B13D8F",
           "result": {
             "abstained": false,
             "citation_count": 1,
@@ -719,10 +719,10 @@
         "parent_task_id": null,
         "skill_id": "policy_knowledge_query",
         "status": "completed",
-        "task_id": "ORCH-TASK-7E0E78290551"
+        "task_id": "ORCH-TASK-60F6A196DF01"
       },
       {
-        "a2a_remote_task_id": "6d8f4ca3-9065-47fd-ba80-2dfdcedb0798",
+        "a2a_remote_task_id": "5eed990b-6f12-4c4f-929a-522929f243ac",
         "artifact_refs": [],
         "attempt_history": [
           {
@@ -731,7 +731,7 @@
           }
         ],
         "cancellation_state": "none",
-        "correlation_id": "CORR-SCEN-F-8351367B",
+        "correlation_id": "CORR-SCEN-F-AEE7A2B0",
         "delegated_agent_id": "AGENT-SYN-D365-OPS",
         "delegation_depth": 1,
         "failure_classification": null,
@@ -739,7 +739,7 @@
         "initiating_employee_id": "STAFF-SYN-00007",
         "input_envelope": {
           "case_id": "CASE-SYN-SCEN-B-ESCALATION",
-          "correlation_id": "CORR-SCEN-F-8351367B",
+          "correlation_id": "CORR-SCEN-F-AEE7A2B0",
           "device_id": "DEV-SYN-00007",
           "employee_id": "STAFF-SYN-00007",
           "initiating_employee_id": "STAFF-SYN-00007",
@@ -748,26 +748,26 @@
           "query": "clinical laptop encryption troubleshooting",
           "scenario_key": "SCEN-F-multi-agent-ops"
         },
-        "orchestration_id": "ORCH-4FD276BBBFF1",
+        "orchestration_id": "ORCH-54E1C9B13D8F",
         "output_envelope": {
           "a2a_protocol_executed": true,
-          "a2a_task_id": "6d8f4ca3-9065-47fd-ba80-2dfdcedb0798",
-          "correlation_id": "CORR-SCEN-F-8351367B",
+          "a2a_task_id": "5eed990b-6f12-4c4f-929a-522929f243ac",
+          "correlation_id": "CORR-SCEN-F-AEE7A2B0",
           "delegation_assertion_wire": {
-            "assertion_id": "DA-4d7aec5013e544ca90ffaf7ee65da35f",
+            "assertion_id": "DA-b0ed14b46bfa4fc39bd53f7d809f6c1a",
             "audience": "AGENT-SYN-D365-OPS",
             "coordinating_agent_id": "AGENT-SYN-OPS",
-            "correlation_id": "CORR-SCEN-F-8351367B",
+            "correlation_id": "CORR-SCEN-F-AEE7A2B0",
             "delegation_chain": [
               "AGENT-SYN-OPS"
             ],
             "delegation_depth": 1,
-            "expires_at": "2026-11-28T02:51:20.423791+00:00",
+            "expires_at": "2026-11-28T05:07:02.572726+00:00",
             "fixture_key": "COORDINATOR_OPS",
             "initiating_employee_id": "STAFF-SYN-00007",
-            "issued_at": "2026-11-28T02:46:20.423791+00:00",
+            "issued_at": "2026-11-28T05:02:02.572726+00:00",
             "issuer_agent_id": "AGENT-SYN-OPS",
-            "orchestration_id": "ORCH-4FD276BBBFF1",
+            "orchestration_id": "ORCH-54E1C9B13D8F",
             "permitted_operation": "skill:healthcare_case_sla_assessment",
             "receiving_agent_id": "AGENT-SYN-D365-OPS",
             "resource_scope": {
@@ -775,12 +775,12 @@
               "device_id": "DEV-SYN-00007",
               "partner_org_id": "ACC-SF-SYN-MEDTECH-01"
             },
-            "signature": "07c357cbe777ef74b876dbc5f1f6518950bc1fe1b5ab4485b7e92de9a4c8c195",
+            "signature": "29646c12c3e6cbfea57ef3c69c84affddae15c5b296e4b96c0c24cfa863449dc",
             "skill_id": "healthcare_case_sla_assessment"
           },
-          "endpoint": "http://127.0.0.1:58913",
+          "endpoint": "http://127.0.0.1:60068",
           "ok": true,
-          "orchestration_id": "ORCH-4FD276BBBFF1",
+          "orchestration_id": "ORCH-54E1C9B13D8F",
           "result": {
             "case_id": "CASE-SYN-SCEN-B-ESCALATION",
             "case_state": "unknown",
@@ -793,10 +793,10 @@
         "parent_task_id": null,
         "skill_id": "healthcare_case_sla_assessment",
         "status": "completed",
-        "task_id": "ORCH-TASK-236E4AB342E5"
+        "task_id": "ORCH-TASK-B27A8FA17218"
       },
       {
-        "a2a_remote_task_id": "b0aaa9eb-b8b1-45b0-946f-96cd6de04559",
+        "a2a_remote_task_id": "6b1b1c05-b008-4548-8958-537c4c531dad",
         "artifact_refs": [],
         "attempt_history": [
           {
@@ -805,7 +805,7 @@
           }
         ],
         "cancellation_state": "none",
-        "correlation_id": "CORR-SCEN-F-8351367B",
+        "correlation_id": "CORR-SCEN-F-AEE7A2B0",
         "delegated_agent_id": "AGENT-SYN-PROCUREMENT",
         "delegation_depth": 1,
         "failure_classification": null,
@@ -813,7 +813,7 @@
         "initiating_employee_id": "STAFF-SYN-00007",
         "input_envelope": {
           "case_id": "CASE-SYN-SCEN-B-ESCALATION",
-          "correlation_id": "CORR-SCEN-F-8351367B",
+          "correlation_id": "CORR-SCEN-F-AEE7A2B0",
           "device_id": "DEV-SYN-00007",
           "employee_id": "STAFF-SYN-00007",
           "initiating_employee_id": "STAFF-SYN-00007",
@@ -822,26 +822,26 @@
           "query": "clinical laptop encryption troubleshooting",
           "scenario_key": "SCEN-F-multi-agent-ops"
         },
-        "orchestration_id": "ORCH-4FD276BBBFF1",
+        "orchestration_id": "ORCH-54E1C9B13D8F",
         "output_envelope": {
           "a2a_protocol_executed": true,
-          "a2a_task_id": "b0aaa9eb-b8b1-45b0-946f-96cd6de04559",
-          "correlation_id": "CORR-SCEN-F-8351367B",
+          "a2a_task_id": "6b1b1c05-b008-4548-8958-537c4c531dad",
+          "correlation_id": "CORR-SCEN-F-AEE7A2B0",
           "delegation_assertion_wire": {
-            "assertion_id": "DA-ef48ee30a8bb43b19c686c6fa0c75b34",
+            "assertion_id": "DA-a7d59f5a9c5a4d5890e4410d9e535b07",
             "audience": "AGENT-SYN-PROCUREMENT",
             "coordinating_agent_id": "AGENT-SYN-OPS",
-            "correlation_id": "CORR-SCEN-F-8351367B",
+            "correlation_id": "CORR-SCEN-F-AEE7A2B0",
             "delegation_chain": [
               "AGENT-SYN-OPS"
             ],
             "delegation_depth": 1,
-            "expires_at": "2026-11-28T02:51:20.457362+00:00",
+            "expires_at": "2026-11-28T05:07:02.603861+00:00",
             "fixture_key": "COORDINATOR_OPS",
             "initiating_employee_id": "STAFF-SYN-00007",
-            "issued_at": "2026-11-28T02:46:20.457362+00:00",
+            "issued_at": "2026-11-28T05:02:02.603861+00:00",
             "issuer_agent_id": "AGENT-SYN-OPS",
-            "orchestration_id": "ORCH-4FD276BBBFF1",
+            "orchestration_id": "ORCH-54E1C9B13D8F",
             "permitted_operation": "skill:procurement_stock_assessment",
             "receiving_agent_id": "AGENT-SYN-PROCUREMENT",
             "resource_scope": {
@@ -849,12 +849,12 @@
               "device_id": "DEV-SYN-00007",
               "partner_org_id": "ACC-SF-SYN-MEDTECH-01"
             },
-            "signature": "3d501012508ba8e8d65f690b5fc6aa98a6415cca4a79d6e09ba5d8ba75bdeed3",
+            "signature": "e7bd5c7f02ae4db8aac3e20de80a5b07e28dad5930153e9ea40488225fc690a4",
             "skill_id": "procurement_stock_assessment"
           },
-          "endpoint": "http://127.0.0.1:58914",
+          "endpoint": "http://127.0.0.1:60072",
           "ok": true,
-          "orchestration_id": "ORCH-4FD276BBBFF1",
+          "orchestration_id": "ORCH-54E1C9B13D8F",
           "result": {
             "requisition_required": true,
             "skill_id": "procurement_stock_assessment",
@@ -867,10 +867,10 @@
         "parent_task_id": null,
         "skill_id": "procurement_stock_assessment",
         "status": "completed",
-        "task_id": "ORCH-TASK-E4202B1D03AB"
+        "task_id": "ORCH-TASK-1DAC55AD71F4"
       },
       {
-        "a2a_remote_task_id": "1d3c0108-70f7-4480-bab7-8d5066455141",
+        "a2a_remote_task_id": "3d137045-10f2-4902-b593-cfde0c703bd6",
         "artifact_refs": [],
         "attempt_history": [
           {
@@ -879,7 +879,7 @@
           }
         ],
         "cancellation_state": "none",
-        "correlation_id": "CORR-SCEN-F-8351367B",
+        "correlation_id": "CORR-SCEN-F-AEE7A2B0",
         "delegated_agent_id": "AGENT-SYN-PARTNER",
         "delegation_depth": 1,
         "failure_classification": null,
@@ -887,7 +887,7 @@
         "initiating_employee_id": "STAFF-SYN-00007",
         "input_envelope": {
           "case_id": "CASE-SYN-SCEN-B-ESCALATION",
-          "correlation_id": "CORR-SCEN-F-8351367B",
+          "correlation_id": "CORR-SCEN-F-AEE7A2B0",
           "device_id": "DEV-SYN-00007",
           "employee_id": "STAFF-SYN-00007",
           "initiating_employee_id": "STAFF-SYN-00007",
@@ -896,26 +896,26 @@
           "query": "clinical laptop encryption troubleshooting",
           "scenario_key": "SCEN-F-multi-agent-ops"
         },
-        "orchestration_id": "ORCH-4FD276BBBFF1",
+        "orchestration_id": "ORCH-54E1C9B13D8F",
         "output_envelope": {
           "a2a_protocol_executed": true,
-          "a2a_task_id": "1d3c0108-70f7-4480-bab7-8d5066455141",
-          "correlation_id": "CORR-SCEN-F-8351367B",
+          "a2a_task_id": "3d137045-10f2-4902-b593-cfde0c703bd6",
+          "correlation_id": "CORR-SCEN-F-AEE7A2B0",
           "delegation_assertion_wire": {
-            "assertion_id": "DA-e0b54ad97a204e14a246405bbeb3081c",
+            "assertion_id": "DA-a3004f63f3ce403390adfbe00a39cb66",
             "audience": "AGENT-SYN-PARTNER",
             "coordinating_agent_id": "AGENT-SYN-OPS",
-            "correlation_id": "CORR-SCEN-F-8351367B",
+            "correlation_id": "CORR-SCEN-F-AEE7A2B0",
             "delegation_chain": [
               "AGENT-SYN-OPS"
             ],
             "delegation_depth": 1,
-            "expires_at": "2026-11-28T02:51:20.491240+00:00",
+            "expires_at": "2026-11-28T05:07:02.634815+00:00",
             "fixture_key": "COORDINATOR_OPS",
             "initiating_employee_id": "STAFF-SYN-00007",
-            "issued_at": "2026-11-28T02:46:20.491240+00:00",
+            "issued_at": "2026-11-28T05:02:02.634815+00:00",
             "issuer_agent_id": "AGENT-SYN-OPS",
-            "orchestration_id": "ORCH-4FD276BBBFF1",
+            "orchestration_id": "ORCH-54E1C9B13D8F",
             "permitted_operation": "skill:partner_service_coordination",
             "receiving_agent_id": "AGENT-SYN-PARTNER",
             "resource_scope": {
@@ -923,12 +923,12 @@
               "device_id": "DEV-SYN-00007",
               "partner_org_id": "ACC-SF-SYN-MEDTECH-01"
             },
-            "signature": "efa8a43fb96bad56dd79b055eaf343e61338bce7b2388a0ccbb7f9f64f5a0bc6",
+            "signature": "2515e22e5b88dcb0f5e65ddb913397972c5e9e033fa4755d55dabe46b1b69f8e",
             "skill_id": "partner_service_coordination"
           },
-          "endpoint": "http://127.0.0.1:58915",
+          "endpoint": "http://127.0.0.1:60073",
           "ok": true,
-          "orchestration_id": "ORCH-4FD276BBBFF1",
+          "orchestration_id": "ORCH-54E1C9B13D8F",
           "result": {
             "partner_org_id": "ACC-SF-SYN-MEDTECH-01",
             "partner_status": "not_found",
@@ -940,10 +940,10 @@
         "parent_task_id": null,
         "skill_id": "partner_service_coordination",
         "status": "completed",
-        "task_id": "ORCH-TASK-7807A2448395"
+        "task_id": "ORCH-TASK-E7E545D7BF46"
       },
       {
-        "a2a_remote_task_id": "26a39636-854e-459b-a30f-3620fdc1bb20",
+        "a2a_remote_task_id": "4d9e4cd9-5f60-4812-bbae-2687eb15410c",
         "artifact_refs": [],
         "attempt_history": [
           {
@@ -952,7 +952,7 @@
           }
         ],
         "cancellation_state": "none",
-        "correlation_id": "CORR-SCEN-F-8351367B",
+        "correlation_id": "CORR-SCEN-F-AEE7A2B0",
         "delegated_agent_id": "AGENT-SYN-ENDPOINT",
         "delegation_depth": 1,
         "failure_classification": null,
@@ -960,7 +960,7 @@
         "initiating_employee_id": "STAFF-SYN-00007",
         "input_envelope": {
           "case_id": "CASE-SYN-SCEN-B-ESCALATION",
-          "correlation_id": "CORR-SCEN-F-8351367B",
+          "correlation_id": "CORR-SCEN-F-AEE7A2B0",
           "device_id": "DEV-SYN-00007",
           "employee_id": "STAFF-SYN-00007",
           "initiating_employee_id": "STAFF-SYN-00007",
@@ -969,26 +969,26 @@
           "query": "clinical laptop encryption troubleshooting",
           "scenario_key": "SCEN-F-multi-agent-ops"
         },
-        "orchestration_id": "ORCH-4FD276BBBFF1",
+        "orchestration_id": "ORCH-54E1C9B13D8F",
         "output_envelope": {
           "a2a_protocol_executed": true,
-          "a2a_task_id": "26a39636-854e-459b-a30f-3620fdc1bb20",
-          "correlation_id": "CORR-SCEN-F-8351367B",
+          "a2a_task_id": "4d9e4cd9-5f60-4812-bbae-2687eb15410c",
+          "correlation_id": "CORR-SCEN-F-AEE7A2B0",
           "delegation_assertion_wire": {
-            "assertion_id": "DA-fe281115cb24486f8161e1bd9bf420ee",
+            "assertion_id": "DA-56ca6dc983034e438031b90e9d4617d1",
             "audience": "AGENT-SYN-ENDPOINT",
             "coordinating_agent_id": "AGENT-SYN-OPS",
-            "correlation_id": "CORR-SCEN-F-8351367B",
+            "correlation_id": "CORR-SCEN-F-AEE7A2B0",
             "delegation_chain": [
               "AGENT-SYN-OPS"
             ],
             "delegation_depth": 1,
-            "expires_at": "2026-11-28T02:51:20.524662+00:00",
+            "expires_at": "2026-11-28T05:07:02.665353+00:00",
             "fixture_key": "COORDINATOR_OPS",
             "initiating_employee_id": "STAFF-SYN-00007",
-            "issued_at": "2026-11-28T02:46:20.524662+00:00",
+            "issued_at": "2026-11-28T05:02:02.665353+00:00",
             "issuer_agent_id": "AGENT-SYN-OPS",
-            "orchestration_id": "ORCH-4FD276BBBFF1",
+            "orchestration_id": "ORCH-54E1C9B13D8F",
             "permitted_operation": "skill:endpoint_mcp_device_compliance",
             "receiving_agent_id": "AGENT-SYN-ENDPOINT",
             "resource_scope": {
@@ -996,17 +996,17 @@
               "device_id": "DEV-SYN-00007",
               "partner_org_id": "ACC-SF-SYN-MEDTECH-01"
             },
-            "signature": "d606df342a3f6c477a3fca460633e80560d115ab152e7914e1a1f3053264f145",
+            "signature": "b93fe4ff99b37ed153be41e0a2393f8e4b45fe5dcc301e18f3b31496cec3ab4e",
             "skill_id": "endpoint_mcp_device_compliance"
           },
-          "endpoint": "http://127.0.0.1:58911",
+          "endpoint": "http://127.0.0.1:60063",
           "ok": true,
-          "orchestration_id": "ORCH-4FD276BBBFF1",
+          "orchestration_id": "ORCH-54E1C9B13D8F",
           "result": {
             "mcp_tool": "nova_device_compliance_v1",
             "protocol_executed": true,
             "result": {
-              "execution_id": "EX-81ECA035C9DC",
+              "execution_id": "EX-E21EE242ABE8",
               "output": {
                 "compliance_assessment": {
                   "audit_event_id": null,
@@ -1048,10 +1048,10 @@
         "parent_task_id": null,
         "skill_id": "endpoint_mcp_device_compliance",
         "status": "completed",
-        "task_id": "ORCH-TASK-BA6F6A0238CB"
+        "task_id": "ORCH-TASK-3C83590D1C80"
       },
       {
-        "a2a_remote_task_id": "045c9091-b40c-4ca7-a154-2a024b3b8128",
+        "a2a_remote_task_id": "4345a199-f6ce-4d1f-ad80-dce2c047892a",
         "artifact_refs": [],
         "attempt_history": [
           {
@@ -1060,7 +1060,7 @@
           }
         ],
         "cancellation_state": "none",
-        "correlation_id": "CORR-SCEN-F-8351367B",
+        "correlation_id": "CORR-SCEN-F-AEE7A2B0",
         "delegated_agent_id": "AGENT-SYN-SECURITY",
         "delegation_depth": 1,
         "failure_classification": null,
@@ -1068,7 +1068,7 @@
         "initiating_employee_id": "STAFF-SYN-00007",
         "input_envelope": {
           "case_id": "CASE-SYN-SCEN-B-ESCALATION",
-          "correlation_id": "CORR-SCEN-F-8351367B",
+          "correlation_id": "CORR-SCEN-F-AEE7A2B0",
           "device_id": "DEV-SYN-00007",
           "employee_id": "STAFF-SYN-00007",
           "initiating_employee_id": "STAFF-SYN-00007",
@@ -1077,26 +1077,26 @@
           "query": "clinical laptop encryption troubleshooting",
           "scenario_key": "SCEN-F-multi-agent-ops"
         },
-        "orchestration_id": "ORCH-4FD276BBBFF1",
+        "orchestration_id": "ORCH-54E1C9B13D8F",
         "output_envelope": {
           "a2a_protocol_executed": true,
-          "a2a_task_id": "045c9091-b40c-4ca7-a154-2a024b3b8128",
-          "correlation_id": "CORR-SCEN-F-8351367B",
+          "a2a_task_id": "4345a199-f6ce-4d1f-ad80-dce2c047892a",
+          "correlation_id": "CORR-SCEN-F-AEE7A2B0",
           "delegation_assertion_wire": {
-            "assertion_id": "DA-cf9aca5ba0df430b80d7e2082005a1f2",
+            "assertion_id": "DA-6495df9f64e0449bbefcbbe028550996",
             "audience": "AGENT-SYN-SECURITY",
             "coordinating_agent_id": "AGENT-SYN-OPS",
-            "correlation_id": "CORR-SCEN-F-8351367B",
+            "correlation_id": "CORR-SCEN-F-AEE7A2B0",
             "delegation_chain": [
               "AGENT-SYN-OPS"
             ],
             "delegation_depth": 1,
-            "expires_at": "2026-11-28T02:51:20.984671+00:00",
+            "expires_at": "2026-11-28T05:07:03.110085+00:00",
             "fixture_key": "COORDINATOR_OPS",
             "initiating_employee_id": "STAFF-SYN-00007",
-            "issued_at": "2026-11-28T02:46:20.984671+00:00",
+            "issued_at": "2026-11-28T05:02:03.110085+00:00",
             "issuer_agent_id": "AGENT-SYN-OPS",
-            "orchestration_id": "ORCH-4FD276BBBFF1",
+            "orchestration_id": "ORCH-54E1C9B13D8F",
             "permitted_operation": "skill:security_posture_assessment",
             "receiving_agent_id": "AGENT-SYN-SECURITY",
             "resource_scope": {
@@ -1104,12 +1104,12 @@
               "device_id": "DEV-SYN-00007",
               "partner_org_id": "ACC-SF-SYN-MEDTECH-01"
             },
-            "signature": "955898462d1e5b104e8914920bb3ab7eaa4f3daff39f111bd9a584392072130a",
+            "signature": "eef97587edf1d365ada51126ca05df5afa152ceebd2d3669915eff079e5d49d6",
             "skill_id": "security_posture_assessment"
           },
-          "endpoint": "http://127.0.0.1:58916",
+          "endpoint": "http://127.0.0.1:60074",
           "ok": true,
-          "orchestration_id": "ORCH-4FD276BBBFF1",
+          "orchestration_id": "ORCH-54E1C9B13D8F",
           "result": {
             "escalation_recommended": true,
             "risk_level": "medium",
@@ -1125,10 +1125,10 @@
         "parent_task_id": null,
         "skill_id": "security_posture_assessment",
         "status": "completed",
-        "task_id": "ORCH-TASK-9B1BBC17EA10"
+        "task_id": "ORCH-TASK-7F7DB66C4F04"
       },
       {
-        "a2a_remote_task_id": "6224365a-5ba7-4cc5-b08f-364dcd8fa760",
+        "a2a_remote_task_id": "f8c56305-88cc-464a-9283-b16e226394c1",
         "artifact_refs": [],
         "attempt_history": [
           {
@@ -1137,7 +1137,7 @@
           }
         ],
         "cancellation_state": "none",
-        "correlation_id": "CORR-SCEN-F-8351367B",
+        "correlation_id": "CORR-SCEN-F-AEE7A2B0",
         "delegated_agent_id": "AGENT-SYN-PROCUREMENT",
         "delegation_depth": 1,
         "failure_classification": null,
@@ -1145,7 +1145,7 @@
         "initiating_employee_id": "STAFF-SYN-00007",
         "input_envelope": {
           "case_id": "CASE-SYN-SCEN-B-ESCALATION",
-          "correlation_id": "CORR-SCEN-F-8351367B",
+          "correlation_id": "CORR-SCEN-F-AEE7A2B0",
           "device_id": "DEV-SYN-00007",
           "employee_id": "STAFF-SYN-00007",
           "initiating_employee_id": "STAFF-SYN-00007",
@@ -1154,26 +1154,26 @@
           "query": "clinical laptop encryption troubleshooting",
           "scenario_key": "SCEN-F-multi-agent-ops"
         },
-        "orchestration_id": "ORCH-4FD276BBBFF1",
+        "orchestration_id": "ORCH-54E1C9B13D8F",
         "output_envelope": {
           "a2a_protocol_executed": true,
-          "a2a_task_id": "6224365a-5ba7-4cc5-b08f-364dcd8fa760",
-          "correlation_id": "CORR-SCEN-F-8351367B",
+          "a2a_task_id": "f8c56305-88cc-464a-9283-b16e226394c1",
+          "correlation_id": "CORR-SCEN-F-AEE7A2B0",
           "delegation_assertion_wire": {
-            "assertion_id": "DA-e9fbc53f17524b8a8f6762175bb1783e",
+            "assertion_id": "DA-cd88690755424d13a15ac8888702f471",
             "audience": "AGENT-SYN-PROCUREMENT",
             "coordinating_agent_id": "AGENT-SYN-OPS",
-            "correlation_id": "CORR-SCEN-F-8351367B",
+            "correlation_id": "CORR-SCEN-F-AEE7A2B0",
             "delegation_chain": [
               "AGENT-SYN-OPS"
             ],
             "delegation_depth": 1,
-            "expires_at": "2026-11-28T02:51:21.021840+00:00",
+            "expires_at": "2026-11-28T05:07:03.148243+00:00",
             "fixture_key": "COORDINATOR_OPS",
             "initiating_employee_id": "STAFF-SYN-00007",
-            "issued_at": "2026-11-28T02:46:21.021840+00:00",
+            "issued_at": "2026-11-28T05:02:03.148243+00:00",
             "issuer_agent_id": "AGENT-SYN-OPS",
-            "orchestration_id": "ORCH-4FD276BBBFF1",
+            "orchestration_id": "ORCH-54E1C9B13D8F",
             "permitted_operation": "skill:procurement_requisition_prepare",
             "receiving_agent_id": "AGENT-SYN-PROCUREMENT",
             "resource_scope": {
@@ -1181,12 +1181,12 @@
               "device_id": "DEV-SYN-00007",
               "partner_org_id": "ACC-SF-SYN-MEDTECH-01"
             },
-            "signature": "1786a493f276f926626a264252b0be2c392943670ac3adee7dd1b2ba30ea7fa8",
+            "signature": "9a072e4ba3d438813cc9964caff65da6c0243844ed27539962255483848f0624",
             "skill_id": "procurement_requisition_prepare"
           },
-          "endpoint": "http://127.0.0.1:58914",
+          "endpoint": "http://127.0.0.1:60072",
           "ok": true,
-          "orchestration_id": "ORCH-4FD276BBBFF1",
+          "orchestration_id": "ORCH-54E1C9B13D8F",
           "result": {
             "approval_required": true,
             "requisition_id": "REQ-PREP-SYN-0001",
@@ -1199,18 +1199,18 @@
         "parent_task_id": null,
         "skill_id": "procurement_requisition_prepare",
         "status": "completed",
-        "task_id": "ORCH-TASK-606D308E6210"
+        "task_id": "ORCH-TASK-8EAA796425C0"
       }
     ]
   },
   "scenario_key": "SCEN-F-multi-agent-enterprise-ops",
   "specialist_endpoints": {
-    "AGENT-SYN-D365-OPS": "http://127.0.0.1:58913",
-    "AGENT-SYN-ENDPOINT": "http://127.0.0.1:58911",
-    "AGENT-SYN-KNOWLEDGE": "http://127.0.0.1:58912",
-    "AGENT-SYN-PARTNER": "http://127.0.0.1:58915",
-    "AGENT-SYN-PROCUREMENT": "http://127.0.0.1:58914",
-    "AGENT-SYN-SECURITY": "http://127.0.0.1:58916"
+    "AGENT-SYN-D365-OPS": "http://127.0.0.1:60068",
+    "AGENT-SYN-ENDPOINT": "http://127.0.0.1:60063",
+    "AGENT-SYN-KNOWLEDGE": "http://127.0.0.1:60067",
+    "AGENT-SYN-PARTNER": "http://127.0.0.1:60073",
+    "AGENT-SYN-PROCUREMENT": "http://127.0.0.1:60072",
+    "AGENT-SYN-SECURITY": "http://127.0.0.1:60074"
   },
   "synthetic": true
 }

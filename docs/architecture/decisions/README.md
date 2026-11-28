@@ -37,6 +37,7 @@ ADRs capture material architectural and programme decisions for the NOVA Healthc
 | [ADR-029](ADR-029-unified-security-governance-human-approval.md) | Unified security, governance and human approval | Accepted |
 | [ADR-030](ADR-030-enterprise-agent-evaluation-reliability.md) | Enterprise agent evaluation and reliability | Accepted |
 | [ADR-031](ADR-031-secure-enterprise-cicd-platform-alm.md) | Secure enterprise CI/CD and platform ALM | Accepted |
+| [ADR-032](ADR-032-unified-enterprise-observability-operating-model.md) | Unified enterprise observability and operating model | Accepted |
 
 ## ADR template
 

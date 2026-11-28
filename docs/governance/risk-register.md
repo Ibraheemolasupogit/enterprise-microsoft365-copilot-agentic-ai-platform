@@ -47,6 +47,7 @@
 | R-28 | M19 local security gate mistaken for production readiness or NHS/regulatory accreditation | 4 | 3 | 12 | Medium | ADR-029; `production_deployment_authorized: false`; M2 gate unchanged; explicit disclaimers on readiness artefact | P-SEC-01 | Open |
 | R-29 | M20 local evaluation mistaken for live LLM quality or Microsoft-hosted agent certification | 4 | 3 | 12 | Medium | ADR-030; `generative_model_evaluation: false`; golden dataset disclaimers; separate M2 Copilot gate | P-ARC-01 | Open |
 | R-30 | Local software release readiness mistaken for production deployment authorisation or native ALM completion | 4 | 3 | 12 | Medium | ADR-031; independent gates A–G; production environment contract fails closed; `production_deployment_authorized: false` in M21 outputs | P-SEC-01 | Open |
+| R-31 | Local operational observability mistaken for native Microsoft 365 or Azure Monitor production operating capability | 4 | 3 | 12 | Medium | ADR-032; `native_monitoring_deployed: false`; separate M22 operational readiness vs Copilot rollout; reference-only native mapping | P-SEC-01 | Open |
 
 ---
 

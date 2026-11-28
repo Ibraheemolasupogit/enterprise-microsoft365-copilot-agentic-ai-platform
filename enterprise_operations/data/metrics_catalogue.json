@@ -1,0 +1,93 @@
+{
+  "catalogue_id": "NOVA-OPS-METRICS-V1",
+  "metrics": [
+    {
+      "metric_id": "METRIC-REQ-VOLUME",
+      "purpose": "Integration and tool request volume",
+      "unit": "count",
+      "source": "integration.observability.audit",
+      "calculation": "Count of audit records in observation window",
+      "observation_window": "session",
+      "owner": "Microsoft 365 platform administration",
+      "target": null,
+      "data_availability": "measured_local",
+      "escalation": "Sustained zero telemetry with active workloads"
+    },
+    {
+      "metric_id": "METRIC-OP-SUCCESS",
+      "purpose": "Successful tool operations",
+      "unit": "count",
+      "source": "integration.observability.audit",
+      "calculation": "outcome=success",
+      "observation_window": "session",
+      "owner": "Integration engineering",
+      "data_availability": "measured_local"
+    },
+    {
+      "metric_id": "METRIC-OP-FAIL",
+      "purpose": "Failed tool operations",
+      "unit": "count",
+      "source": "integration.observability.audit",
+      "calculation": "outcome=error",
+      "observation_window": "session",
+      "owner": "Integration engineering",
+      "data_availability": "measured_local"
+    },
+    {
+      "metric_id": "METRIC-ERROR-RATE",
+      "purpose": "Error rate for integration operations",
+      "unit": "ratio",
+      "source": "integration.observability.audit",
+      "calculation": "errors / total",
+      "numerator": "METRIC-OP-FAIL",
+      "denominator": "METRIC-REQ-VOLUME",
+      "observation_window": "session",
+      "owner": "Reliability engineering",
+      "target": 0.05,
+      "data_availability": "calculated_local",
+      "escalation": "Threshold breach raises ALR-ELEVATED-FAILURE-RATE"
+    },
+    {
+      "metric_id": "METRIC-AGENT-INVOCATIONS",
+      "purpose": "Golden evaluation case executions",
+      "unit": "count",
+      "source": "agent_evaluation",
+      "calculation": "executed cases from aggregate results",
+      "owner": "Agent platform ownership",
+      "data_availability": "persisted_evidence"
+    },
+    {
+      "metric_id": "METRIC-EVAL-GATE",
+      "purpose": "M20 evaluation gate status",
+      "unit": "boolean",
+      "source": "agent_evaluation/output",
+      "owner": "AI engineering",
+      "data_availability": "persisted_evidence"
+    },
+    {
+      "metric_id": "METRIC-RELEASE-GATE",
+      "purpose": "M21 local release readiness",
+      "unit": "boolean",
+      "source": "platform_alm/output",
+      "owner": "Release management",
+      "data_availability": "persisted_evidence"
+    },
+    {
+      "metric_id": "METRIC-COPILOT-BLOCKERS",
+      "purpose": "M2 Copilot readiness blockers",
+      "unit": "count",
+      "source": "assessment/output",
+      "owner": "Executive sponsor",
+      "target": 0,
+      "data_availability": "persisted_evidence"
+    },
+    {
+      "metric_id": "METRIC-VERIFICATION-DEBT-OPEN",
+      "purpose": "Outstanding verification debt items",
+      "unit": "count",
+      "source": "agent_evaluation/data/verification_debt_register.json",
+      "owner": "Programme architecture",
+      "data_availability": "persisted_evidence"
+    }
+  ]
+}

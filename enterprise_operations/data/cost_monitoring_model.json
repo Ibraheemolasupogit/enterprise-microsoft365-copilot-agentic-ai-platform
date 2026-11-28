@@ -1,0 +1,40 @@
+{
+  "model_id": "NOVA-COST-OBS-V1",
+  "currency": "GBP",
+  "disclaimer": "Unit prices are configurable assumptions — not verified Microsoft invoices.",
+  "cost_drivers": [
+    {
+      "driver_id": "M365-LICENSING",
+      "category": "Microsoft 365 licensing",
+      "local_observed_quantity": null,
+      "configurable_unit_price_gbp": null,
+      "data_availability": "unavailable"
+    },
+    {
+      "driver_id": "COPILOT-LICENSING",
+      "category": "Copilot licensing",
+      "local_observed_quantity": null,
+      "data_availability": "illustrative_capacity_assumption"
+    },
+    {
+      "driver_id": "GITHUB-ACTIONS-MINUTES",
+      "category": "GitHub Actions execution",
+      "local_observed_quantity": null,
+      "configurable_unit_price_gbp": 0.0,
+      "data_availability": "unverified_remote_execution",
+      "note": "Workflow defined; remote execution not evidenced"
+    },
+    {
+      "driver_id": "FABRIC-CAPACITY",
+      "category": "Fabric capacity",
+      "data_availability": "unavailable"
+    },
+    {
+      "driver_id": "OPERATIONAL-SUPPORT-EFFORT",
+      "category": "Operational support effort",
+      "unit": "hours",
+      "local_observed_quantity": null,
+      "data_availability": "forecast"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "limitations": [
+    "Unverified GitHub-hosted CI execution",
+    "Unverified native Microsoft ALM",
+    "Unverified native platform monitoring",
+    "Full transitive dependency locking limitation",
+    "Dependency vulnerability scanning limitation",
+    "Reference-only branch protection",
+    "Cryptographic release signing limitation"
+  ],
+  "synthetic": true
+}

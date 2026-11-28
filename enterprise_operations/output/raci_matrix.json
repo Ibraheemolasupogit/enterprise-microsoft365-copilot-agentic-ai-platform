@@ -1,0 +1,82 @@
+{
+  "activities": [
+    {
+      "A": "Microsoft 365 platform administration",
+      "C": "Security operations",
+      "I": "Executive sponsor",
+      "R": "IT service desk",
+      "activity": "Service monitoring"
+    },
+    {
+      "A": "Microsoft 365 platform administration",
+      "C": "Clinical operations leadership",
+      "I": "Executive sponsor",
+      "R": "IT service desk",
+      "activity": "Incident triage"
+    },
+    {
+      "A": "Security operations",
+      "C": "Information governance",
+      "I": "Executive sponsor",
+      "R": "Security operations",
+      "activity": "Security incident response"
+    },
+    {
+      "A": "Clinical operations leadership",
+      "C": "Security operations",
+      "I": "AI engineering",
+      "R": "Agent platform ownership",
+      "activity": "Agent approval"
+    },
+    {
+      "A": "Security operations",
+      "C": "Agent platform ownership",
+      "I": "AI engineering",
+      "R": "Security operations",
+      "activity": "Agent suspension"
+    },
+    {
+      "A": "Agent platform ownership",
+      "C": "Information governance",
+      "I": "Release management",
+      "R": "AI engineering",
+      "activity": "Evaluation maintenance"
+    },
+    {
+      "A": "Microsoft 365 platform administration",
+      "C": "External partner integration",
+      "I": "IT service desk",
+      "R": "Integration engineering",
+      "activity": "Integration recovery"
+    },
+    {
+      "A": "Executive sponsor",
+      "C": "Security operations",
+      "I": "Finance and procurement",
+      "R": "Release management",
+      "activity": "Release approval"
+    },
+    {
+      "A": "Executive sponsor",
+      "C": "Release management",
+      "I": "Programme architecture",
+      "R": "Microsoft 365 platform administration",
+      "activity": "Production deployment"
+    },
+    {
+      "A": "Executive sponsor",
+      "C": "Microsoft 365 platform administration",
+      "I": "Programme architecture",
+      "R": "Finance and procurement",
+      "activity": "Cost monitoring"
+    },
+    {
+      "A": "Executive sponsor",
+      "C": "Data engineering and analytics",
+      "I": "Clinical operations leadership",
+      "R": "Microsoft 365 platform administration",
+      "activity": "Operational reporting"
+    }
+  ],
+  "matrix_id": "NOVA-OPS-RACI-V1"
+}

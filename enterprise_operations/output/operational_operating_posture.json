@@ -1,0 +1,9 @@
+{
+  "correlation_scenarios_passed": true,
+  "local_operational_readiness_passed": true,
+  "milestone": "M22",
+  "native_monitoring_deployed": false,
+  "production_deployment_authorized": false,
+  "runbook_count": 15,
+  "synthetic": true
+}

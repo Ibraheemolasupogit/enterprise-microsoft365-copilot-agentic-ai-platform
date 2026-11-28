@@ -400,16 +400,15 @@ class EnterpriseOperationsService:
                     idempotency_key=str(idem_key) if idem_key else None,
                     approval_id=approval_id,
                 )
-                fault_active = (
+                fault_blocks_m13 = (
                     RUNTIME_STATE.force_mutation_failure
-                    or RUNTIME_STATE.mutation_delay_seconds > 0
                     or os.environ.get("NOVA_FAULT_MUTATION_FAILURE") == "1"
-                    or bool(os.environ.get("NOVA_FAULT_MUTATION_DELAY_SECONDS", "").strip())
+                    or RUNTIME_STATE.mutation_delay_seconds > 0
                 )
                 use_m13 = (
                     self._workflow_db is not None
                     and target_internal == "service_request_prepare"
-                    and not fault_active
+                    and not fault_blocks_m13
                 )
                 wf_before = snapshot_effects(self._workflow_db) if use_m13 else None
                 if use_m13:
@@ -461,7 +460,7 @@ class EnterpriseOperationsService:
                         self._durable_ledger.mark_committed(
                             execution_id,
                             business_record_count=max(0, created),
-                            integration_event_count=0,
+                            integration_event_count=1 if created == 1 else 0,
                             approval_consumed=consumed,
                         )
                 elif result.status == "error":

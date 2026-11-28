@@ -148,18 +148,34 @@ def probe_ambiguous_mutation_committed_reconciliation() -> dict[str, Any]:
             )
         time.sleep(2.0)
         recon = ops.reconcile_operation(operation_id=timed.execution_id or "", identity=identity)
+        recon_repeat = ops.reconcile_operation(operation_id=timed.execution_id or "", identity=identity)
         created = len(RUNTIME_STATE.simulated_service_requests) - sr_before
         counts = (recon.output or {}).get("persisted_counts", {})
+        authoritative_counts = {
+            "business_records": counts.get("business_records"),
+            "integration_events": counts.get("integration_events"),
+            "approval_consumptions": counts.get("approval_consumptions"),
+            "idempotency_records": counts.get("idempotency_records"),
+        }
+        repeat_counts = (recon_repeat.output or {}).get("persisted_counts", {})
+        duplicate_reconcile_ok = repeat_counts == counts
+        effects_expected = all(authoritative_counts.get(k) == 1 for k in authoritative_counts)
         return {
             "passed": timed.status == "error"
             and "TIMEOUT_BOUNDARY" in (timed.reason_codes or [])
             and recon.output.get("reconciliation_state") == "committed"
             and created == 1
-            and counts.get("business_records") == 1,
+            and counts.get("business_records") == 1
+            and duplicate_reconcile_ok,
             "timeout_reasons": timed.reason_codes,
             "reconciliation_state": (recon.output or {}).get("reconciliation_state"),
+            "operation_id": timed.execution_id,
             "business_records_created": created,
             "persisted_counts": counts,
+            "authoritative_persistence_counts": authoritative_counts,
+            "count_source": "durable_operation_ledger_reconciliation_payload",
+            "duplicate_reconciliation_suppressed": duplicate_reconcile_ok,
+            "transaction_evidence_complete": effects_expected and all(authoritative_counts[k] is not None for k in authoritative_counts),
         }
 
 

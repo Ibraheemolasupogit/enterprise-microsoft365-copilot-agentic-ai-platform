@@ -1,0 +1,115 @@
+{
+  "independent_gates_snapshot": {
+    "m20_evaluation_gate_passed": true,
+    "m21_local_release_ready": true,
+    "m21_production_deployment_authorized": false
+  },
+  "inventory": [
+    {
+      "emitted": true,
+      "id": "INT-AUDIT",
+      "implemented": true,
+      "name": "Integration tool audit log",
+      "notes": "GLOBAL_AUDIT_LOG \u2014 ephemeral unless scenario captures export",
+      "path": "integration/observability/audit.py",
+      "persisted": false,
+      "source": "in_process"
+    },
+    {
+      "emitted": true,
+      "id": "INT-METRICS",
+      "implemented": true,
+      "name": "Integration invocation metrics",
+      "path": "integration/observability/metrics.py",
+      "persisted": false,
+      "source": "in_process"
+    },
+    {
+      "emitted": true,
+      "id": "M17-ORCH-AUDIT",
+      "implemented": true,
+      "name": "Multi-agent orchestration audit",
+      "path": "multi_agent/observability/audit.py",
+      "persisted": false,
+      "source": "scenario_execution"
+    },
+    {
+      "emitted": true,
+      "id": "M19-SEC-AUDIT",
+      "implemented": true,
+      "name": "Security audit contract",
+      "path": "security_assurance/audit_contract.py",
+      "persisted": true,
+      "source": "security_assurance/output"
+    },
+    {
+      "artefact_present": true,
+      "emitted": true,
+      "id": "M20-EVAL",
+      "name": "Agent evaluation case results",
+      "path": "agent_evaluation/output/evaluation_case_results.json",
+      "persisted": true,
+      "source": "deterministic_scenario"
+    },
+    {
+      "artefact_present": true,
+      "emitted": true,
+      "id": "M21-GATES",
+      "name": "Delivery gate results",
+      "path": "platform_alm/output/delivery_gate_results.json",
+      "persisted": true,
+      "source": "gate_execution"
+    },
+    {
+      "emitted": true,
+      "id": "DURABLE-OPS",
+      "implemented": true,
+      "name": "Durable operation ledger",
+      "path": "integration/reliability/durable_operations.py",
+      "persisted": true,
+      "source": "local_sqlite"
+    },
+    {
+      "emitted": false,
+      "id": "AZURE-MONITOR",
+      "name": "Azure Monitor / Application Insights",
+      "notes": "Not deployed \u2014 reference mapping only",
+      "path": null,
+      "persisted": false,
+      "source": "native_platform_reference"
+    },
+    {
+      "emitted": false,
+      "id": "M365-SERVICE-HEALTH",
+      "name": "Microsoft 365 admin centre service health",
+      "path": null,
+      "persisted": false,
+      "source": "native_platform_reference"
+    }
+  ],
+  "milestone": "M22",
+  "preserved_mechanisms": [
+    "integration.observability.audit",
+    "integration.observability.metrics",
+    "multi_agent.observability",
+    "security_assurance.audit_contract",
+    "agent_evaluation metrics and gate",
+    "platform_alm gates"
+  ],
+  "summary": {
+    "actually_emitted_locally": 7,
+    "documented_gaps": [
+      "No verified native Azure Monitor or Sentinel ingestion",
+      "In-process integration metrics lost between unrelated test runs unless exported",
+      "Copilot Studio production analytics not evidenced",
+      "Remote GitHub Actions execution not evidenced"
+    ],
+    "native_reference_only": [
+      "AZURE-MONITOR",
+      "M365-SERVICE-HEALTH"
+    ],
+    "persisted_evidence_sources": 4,
+    "telemetry_sources_catalogued": 9
+  },
+  "synthetic": true
+}

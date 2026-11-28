@@ -1,0 +1,47 @@
+{
+  "register_id": "NOVA-AGENT-OPS-REGISTER-V1",
+  "agents": [
+    {
+      "agent_id": "AGENT-SYN-OPS",
+      "purpose": "Operations coordinator",
+      "business_owner": "Clinical operations leadership",
+      "technical_owner": "Agent platform ownership",
+      "security_owner": "Security operations",
+      "approved_capabilities": ["delegation", "orchestration_plan"],
+      "permitted_knowledge_sources": ["internal_policies_index"],
+      "approved_tools": ["a2a_delegate"],
+      "dependencies": ["multi_agent", "integration"],
+      "identity_requirements": "A2A operations fixture token",
+      "evaluation_version": "M20-golden",
+      "release_version": "NOVA-M21-LOCAL-001",
+      "lifecycle_state": "approved_for_local_release",
+      "native_tenant_operational": false,
+      "known_limitations": "Deterministic orchestration — not live Copilot Studio",
+      "escalation_path": "IT service desk → AI engineering",
+      "review_frequency": "monthly",
+      "retirement_criteria": "Superseded by authorised native agent with evaluation parity"
+    },
+    {
+      "agent_id": "AGENT-SYN-KNOWLEDGE",
+      "purpose": "Policy knowledge assistant",
+      "business_owner": "Information governance",
+      "technical_owner": "AI engineering",
+      "security_owner": "Information governance",
+      "lifecycle_state": "operational",
+      "native_tenant_operational": false,
+      "current_operational_status": "local_deterministic",
+      "escalation_path": "Information governance"
+    },
+    {
+      "agent_id": "AGENT-SYN-ENDPOINT",
+      "purpose": "Endpoint assessment specialist",
+      "business_owner": "Endpoint engineering",
+      "technical_owner": "Endpoint engineering",
+      "security_owner": "Security operations",
+      "lifecycle_state": "suspended",
+      "current_operational_status": "suspended_local_enforcement",
+      "known_limitations": "Suspended agents must not delegate mutations",
+      "escalation_path": "Endpoint engineering"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "incident_count": 3,
+  "incidents": [
+    {
+      "alert_instance_id": "ALR-BCAB011FA8",
+      "correlation_id": null,
+      "created_at_utc": "2026-11-28T05:01:25.865097+00:00",
+      "duplicate_alert_count": 0,
+      "incident_class": "integration",
+      "incident_id": "INC-CE21000838",
+      "linked_authoritative_records": [],
+      "owner": "Integration engineering",
+      "resolution_evidence": null,
+      "severity": "P2",
+      "source_alert_id": "ALR-RETRY-EXHAUSTION",
+      "status": "open",
+      "synthetic": true,
+      "title": "ALR-RETRY-EXHAUSTION",
+      "updated_at_utc": "2026-11-28T05:01:25.865097+00:00"
+    },
+    {
+      "alert_instance_id": "ALR-7F6206DC0D",
+      "correlation_id": null,
+      "created_at_utc": "2026-11-28T05:01:25.865106+00:00",
+      "duplicate_alert_count": 0,
+      "incident_class": "service",
+      "incident_id": "INC-B059FB759E",
+      "linked_authoritative_records": [],
+      "owner": "Reliability engineering",
+      "resolution_evidence": null,
+      "severity": "P2",
+      "source_alert_id": "ALR-ERROR-BUDGET-BREACH",
+      "status": "open",
+      "synthetic": true,
+      "title": "ALR-ERROR-BUDGET-BREACH",
+      "updated_at_utc": "2026-11-28T05:01:25.865106+00:00"
+    },
+    {
+      "alert_instance_id": "ALR-B687D4B87A",
+      "correlation_id": null,
+      "created_at_utc": "2026-11-28T05:01:25.865111+00:00",
+      "duplicate_alert_count": 0,
+      "incident_class": "data_quality",
+      "incident_id": "INC-6FA393CE27",
+      "linked_authoritative_records": [],
+      "owner": "Data engineering and analytics",
+      "resolution_evidence": null,
+      "severity": "P3",
+      "source_alert_id": "ALR-STALE-ANALYTICS",
+      "status": "open",
+      "synthetic": true,
+      "title": "ALR-STALE-ANALYTICS",
+      "updated_at_utc": "2026-11-28T05:01:25.865111+00:00"
+    }
+  ],
+  "milestone": "M22",
+  "open_incidents_remain_until_recovery_evidence": true,
+  "synthetic": true
+}

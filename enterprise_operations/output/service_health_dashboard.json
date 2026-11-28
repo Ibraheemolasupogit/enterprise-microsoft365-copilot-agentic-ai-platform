@@ -1,0 +1,233 @@
+{
+  "agent_operations": {
+    "agent_count": 3,
+    "operational_agents": 1,
+    "suspended_agents": 1
+  },
+  "data_provenance": {
+    "historical_scenario_evidence": false,
+    "live_tenant_health_claimed": false,
+    "persisted_gate_json_is_historical": true,
+    "session_telemetry": {
+      "availability_observation_status": "calculated_local",
+      "distributed_transport_spans": 25,
+      "in_process_audit_excluded_from_transport_total": true,
+      "in_process_audit_records": 1,
+      "operational_availability_claimed": false,
+      "session_transport_observations": 25,
+      "subprocess_isolation_explanation": "MCP stdio subprocess audit is not merged into parent GLOBAL_AUDIT_LOG; distributed transport spans are taken from scenario step and A2A HTTP evidence.",
+      "subprocess_transport_step_spans": 9,
+      "telemetry_reconciliation": {
+        "conceptual_span_total": 5,
+        "correlation_propagation_note": "Scenario correlation identifiers are assigned at scenario boundaries and attached to reconstructed step spans; subprocess MCP does not independently prove header propagation.",
+        "distributed_transport_span_total": 25,
+        "in_process_audit_counted_as_distributed_transport": false,
+        "in_process_operational_observations": 2,
+        "minimum_transport_boundary_met": true,
+        "session_transport_observations": 25,
+        "span_origins": {
+          "a2a_http_jsonrpc": 16,
+          "in_process_tool_audit": 2,
+          "mcp_stdio_subprocess": 7,
+          "orchestration_audit_event": 2,
+          "orchestration_in_process": 1,
+          "rest_loopback": 2,
+          "scenario_boundary": 1,
+          "workflow_transaction_record": 1
+        },
+        "unique_distributed_transport_spans": 25
+      }
+    },
+    "synthetic_operating_histories_labelled": true
+  },
+  "executive_overview": {
+    "copilot_gate_blockers": 26,
+    "copilot_maturity_score": 1.15,
+    "evaluation_gate_passed": true,
+    "open_alerts": 3,
+    "open_incidents": 3,
+    "production_deployment_authorized": false,
+    "release_ready_local": true
+  },
+  "generated_at_utc": "2026-11-28T05:01:25.868756+00:00",
+  "milestone": "M22",
+  "missing_data_policy": "null and unavailable fields rendered explicitly",
+  "reliability_operations": {
+    "integration_audit_counts": {
+      "denied": 0,
+      "error": 0,
+      "success": 1,
+      "total": 1
+    },
+    "recovery_scenarios": 6
+  },
+  "scenario_replay_label": false,
+  "security_governance": {
+    "m21_gate_snapshot": {
+      "A_repository_integrity": {
+        "gates": {
+          "A_repository_integrity": {
+            "full_validate_repo_executed": false,
+            "label": "Repository and software integrity",
+            "passed": true,
+            "regression_ok": true,
+            "regression_verification_method": "unittest_exit_0",
+            "structure_ok": true
+          },
+          "B_local_security_assurance": {
+            "evidence_missing": false,
+            "evidence_path": "security_assurance/output/local_security_readiness_assessment.json",
+            "label": "Local security assurance (M19)",
+            "passed": true,
+            "verification_method": "evidence_json"
+          },
+          "C_local_agent_evaluation": {
+            "evidence_missing": false,
+            "evidence_path": "agent_evaluation/output/evaluation_readiness_gate.json",
+            "label": "Local agent evaluation (M20 strict)",
+            "passed": true,
+            "report_only_used": false,
+            "verification_method": "evidence_json"
+          },
+          "D_release_artefact_integrity": {
+            "environment_contracts": {
+              "all_valid": true,
+              "environments": {
+                "development": {
+                  "environment": "development",
+                  "errors": [],
+                  "synthetic": true,
+                  "valid": true
+                },
+                "local": {
+                  "environment": "local",
+                  "errors": [],
+                  "synthetic": true,
+                  "valid": true
+                },
+                "preproduction": {
+                  "environment": "preproduction",
+                  "errors": [],
+                  "synthetic": true,
+                  "valid": true
+                },
+                "production": {
+                  "environment": "production",
+                  "errors": [
+                    "PRODUCTION_FIXTURE_CREDENTIAL:dataverse",
+                    "PRODUCTION_DEPLOYMENT_EVIDENCE_UNAVAILABLE",
+                    "NATIVE_PLATFORM_READINESS_MISSING",
+                    "MISSING_REQUIRED_SETTING:DEPLOYMENT_AUTHORIZATION_REF",
+                    "UNAUTHORIZED_EXTERNAL_ENDPOINT:https://api.nova-healthcare-syn.example.invalid"
+                  ],
+                  "synthetic": true,
+                  "valid": false
+                },
+                "test": {
+                  "environment": "test",
+                  "errors": [],
+                  "synthetic": true,
+                  "valid": true
+                },
+                "uat": {
+                  "environment": "uat",
+                  "errors": [],
+                  "synthetic": true,
+                  "valid": true
+                }
+              },
+              "production_fail_closed": true
+            },
+            "label": "Release artefact integrity",
+            "manifest": {
+              "errors": [],
+              "valid": true
+            },
+            "passed": true,
+            "prerequisites": {
+              "errors": [],
+              "valid": true
+            }
+          },
+          "E_local_release_readiness": {
+            "label": "Local software release readiness",
+            "notes": "Distinct from production deployment authorisation; does not assume CI sibling jobs without evidence.",
+            "passed": true
+          },
+          "F_copilot_business_rollout": {
+            "blocker_count": 26,
+            "expected_failed": true,
+            "label": "Copilot business rollout readiness (M2)",
+            "maturity": 1.15,
+            "passed": false,
+            "status": "failed_with_26_blockers_as_expected"
+          },
+          "G_native_production_deployment": {
+            "label": "Native production deployment readiness",
+            "passed": false,
+            "reasons": [
+              "NATIVE_VALIDATION_NOT_AUTHORISED",
+              "NO_LIVE_TENANT_DEPLOYMENT"
+            ],
+            "status": "blocked"
+          },
+          "independent_gate_results": true,
+          "unconditional_global_success": false
+        },
+        "release_manifest": {
+          "artefact_checksums": {
+            "agent_evaluation/data/golden_evaluation_dataset.json": "559e1af51a910b57538d7937abacba795acc57499fa13bec3fd11b127329887b",
+            "enterprise/output/manifest.json": "17107f74ad0cc41936fbe34a3a6899f10b09567e41773c99d471774137b607cf",
+            "integration/rest/openapi.yaml": "1b372f7e26dd66a8551bc0badf76ec029e35ee6299af9291fb20d602bcb4a29d",
+            "platform_alm/output/nova_policy_knowledge_agent.zip": "b86b5fc2242d6b746c6bb03d58c58648045d47c05a141758bea003a4e2b33c11",
+            "security_assurance/data/control_catalogue.json": "969304deb63e33672048611f366e81916fa96062c2c431e4455a6dbc7c433345"
+          },
+          "build_basis": "dirty_working_tree",
+          "commit_exclusive_claim_valid": false,
+          "component_versions": {
+            "a2a_sdk": "multi_agent/requirements-a2a.txt",
+            "evaluation_dataset": "golden_evaluation_dataset.json",
+            "mcp_sdk": "integration/requirements-mcp.txt"
+          },
+          "configuration_schema_version": "1.0.0",
+          "cryptographic_signing_implemented": false,
+          "dependency_manifest_status": "direct_pip_requirements_pinned_transitive_not_fully_locked",
+          "evaluation_dataset_version": "golden_evaluation_dataset.json",
+          "evaluation_policy_version": "agent_evaluation/data/evaluation_threshold_policy.json",
+          "generated_package_checksums": {
+            "platform_alm/output/nova_policy_knowledge_agent.zip": "b86b5fc2242d6b746c6bb03d58c58648045d47c05a141758bea003a4e2b33c11"
+          },
+          "intended_environment": "test",
+          "interface_contract_versions": {
+            "a2a_agent_card": "1.0.0",
+            "delegation_assertion": "1.0.0",
+            "mcp_tool_catalogue": "1.0.0",
+            "rest_openapi": "1.0.0"
+          },
+          "known_limitations": [
+            "Manifest fingerprints working-tree content when dirty.",
+            "Not a cryptographically signed supply-chain attestation.",
+            "SBOM and cryptographic signing are design-only in M21.",
+            "Native Microsoft platform deployment not executed."
+          ],
+          "m4_canonical_checksum_sha256": "e3ba589fe3d6f0aa11c5d73720e4180d113908bb6a078330ab771ec38f662e4c",
+          "provenance_warning": "Artefacts incorporate uncommitted working-tree changes; not exclusively from source commit.",
+          "release_id": "NOVA-M21-LOCAL-001",
+          "sbom_generated": false,
+          "security_control_catalogue_version": "security_assurance/data/control_catalogue.json",
+          "source_artefact_checksums": {
+            "agent_evaluation/data/golden_evaluation_dataset.json": "559e1af51a910b57538d7937abacba795acc57499fa13bec3fd11b127329887b",
+            "enterprise/output/manifest.json": "17107f74ad0cc41936fbe34a3a6899f10b09567e41773c99d471774137b607cf",
+            "integration/rest/openapi.yaml": "1b372f7e26dd66a8551bc0badf76ec029e35ee6299af9291fb20d602bcb4a29d",
+            "security_assurance/data/control_catalogue.json": "969304deb63e33672048611f366e81916fa96062c2c431e4455a6dbc7c433345"
+          },
+          "source_commit": "4af2cba3cc4c168c5231f22874c4fce89c2311b3",
+          "synthetic": true,
+          "working_tree_dirty": true
+        }
+      }
+    },
+    "security_gate_passed": true
+  },
+  "synthetic": true
+}

@@ -93,6 +93,37 @@ class NovaCustomExtensionApp:
             code = HTTPStatus.OK if response.ok else HTTPStatus.BAD_REQUEST
             return code, {"correlation_id": correlation_id, **response.to_dict()}
 
+        if route == "/v1/operations/dashboard" and method == "GET":
+            from enterprise_operations.dashboard import RESTRICTED_DASHBOARD_ROLES
+
+            role = auth.identity.analytical_role_id or auth.identity.concierge_role_id or "ROLE-EMPLOYEE"
+            if role not in RESTRICTED_DASHBOARD_ROLES and role not in {"ROLE-AI-ENGINEERING", "ROLE-EMPLOYEE"}:
+                return HTTPStatus.FORBIDDEN, {
+                    "ok": False,
+                    "reason_codes": ["OPERATIONS_DASHBOARD_DENIED"],
+                    "milestone": "M22",
+                    "synthetic": True,
+                }
+            from enterprise_operations.dashboard import build_dashboard_payload
+            from enterprise_operations.paths import OUTPUT_DIR
+            import json as _json
+
+            def _read_out(name: str) -> dict:
+                path = OUTPUT_DIR / name
+                return _json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+
+            from enterprise_operations.dashboard_policy import apply_role_redaction
+
+            payload = build_dashboard_payload(
+                metrics=_read_out("operational_metrics_report.json"),
+                alerts=_read_out("operational_alerts.json"),
+                incidents=_read_out("operational_incidents.json"),
+                recovery=_read_out("incident_recovery_evidence.json"),
+                agent_register=_read_out("agent_operating_register.json"),
+            )
+            payload = apply_role_redaction(payload, role_id=role)
+            return HTTPStatus.OK, {"ok": True, "milestone": "M22", "role_id": role, "dashboard": payload, "synthetic": True}
+
         if route == "/v1/tasks/status" and method == "GET":
             task_id = (parse_qs(parsed.query).get("task_id") or [""])[0]
             if not re.fullmatch(r"[A-Z0-9-]{6,64}", task_id):
@@ -224,6 +255,20 @@ class NovaCustomExtensionApp:
                     error="" if payload.get("ok") else ", ".join(payload.get("reason_codes", [])),
                 ),
             )
+        if route == "/ui/operations":
+            headers = {"Authorization": f"Bearer {token}"}
+            status, payload = self.handle_request("GET", "/v1/operations/dashboard", headers, None)
+            from enterprise_operations.dashboard import render_operations_html
+
+            if status != HTTPStatus.OK:
+                return status, "text/html; charset=utf-8", render_portal(error=", ".join(payload.get("reason_codes", [])))
+            dash = payload.get("dashboard", {})
+            html_body = render_operations_html(
+                role_id=payload.get("role_id", "ROLE-EMPLOYEE"),
+                payload=dash,
+                authorised=True,
+            )
+            return status, "text/html; charset=utf-8", html_body
         if route == "/ui/support":
             req_type = (form.get("request_type") or ["general"])[0]
             body = json.dumps({"request_type": req_type}).encode()

@@ -8,6 +8,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) prin
 
 ### Added
 
+- Milestone 22 observability and operating model: `enterprise_operations/` telemetry contract, Scenario B/F correlation, metrics/SLI/SLO, alerts, incidents, six recovery scenarios, runbooks, agent operating register, M18 dashboard extension, ADR-032 (`tests/test_m22_*.py`, `PYTHONPATH=. python3 -m enterprise_operations`).
+
 - Milestone 21 platform ALM: `platform_alm/` release manifest, environment contracts, promotion and approval policy, split GitHub Actions CI jobs, M365 declarative agent package build (local), ADR-031, delivery documentation (`tests/test_m21_platform_alm.py`, `PYTHONPATH=. python3 -m platform_alm`).
 - Authoritative `unauthorized_business_effect_count` from structured `security_effect_summary` evidence; portfolio summary generator without trailing whitespace.
 

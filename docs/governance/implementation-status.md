@@ -1,6 +1,6 @@
 # Implementation Status Register
 
-**Last updated:** 2026-11-28 (M21)
+**Last updated:** 2026-11-28 (M22)
 **Vocabulary:** implemented · tested · simulated · reference architecture · design-only · planned · blocked
 **Related ADR:** [ADR-002](../architecture/decisions/ADR-002-status-honesty-and-evidence-model.md)
 
@@ -31,7 +31,7 @@
 | M19 | Security, Governance and Human Approval | **implemented** (local assurance layer, adversarial tests) | Does not pass M2 Copilot gate |
 | M20 | Agent Testing, Evaluation and Reliability | **implemented** (golden dataset, gate, reliability probes) | Deterministic local only |
 | M21 | GitHub CI/CD and Platform ALM | **implemented** (split CI, platform_alm, local release gates) | GitHub Actions not remotely evidenced unless authorised |
-| M22 | Observability and Operating Model | planned | |
+| M22 | Observability and Operating Model | **implemented** (local observability, operating model, dashboard extension) | Native Azure Monitor/Sentinel not deployed |
 | M23 | Adoption, Business Value and Rollout | planned | |
 | M24 | Final Enterprise Case Study and Portfolio Evidence | planned | |
 
@@ -490,3 +490,28 @@
 - M2 Copilot gate remains **failed** with **26** blockers (gate F).
 - Power Platform solution descriptors are **reference only** — not PAC-validated imports.
 - GitHub Actions workflow is defined locally; **no fabricated remote workflow run results**.
+
+---
+
+## Milestone 22 — Observability and operating model (M22)
+
+| Component | Location | Status |
+| --- | --- | --- |
+| Enterprise operations package | `enterprise_operations/` | implemented · tested |
+| Telemetry contract v1 | `enterprise_operations/data/telemetry_contract_v1.json` | tested |
+| Trace correlation (Scenarios B & F) | `enterprise_operations/correlation.py` | tested |
+| Metrics, SLI/SLO, alerts, incidents | `enterprise_operations/*.py` | tested |
+| Recovery scenarios (×6) | `enterprise_operations/recovery.py` | tested |
+| Runbook catalogue | `enterprise_operations/data/runbooks.json` | implemented |
+| Operations dashboard extension | `extensions/custom_app/app.py` (`/v1/operations/dashboard`) | tested |
+| Operational readiness gate | `enterprise_operations/readiness_gate.py` | tested |
+| Documentation | `docs/operations/` | implemented |
+| Unit tests | `tests/test_m22_*.py` | tested |
+| ADR-032 | `docs/architecture/decisions/ADR-032-unified-enterprise-observability-operating-model.md` | Accepted |
+
+### M22 honesty notes
+
+- Local operational readiness **does not** authorise Copilot rollout or native production operating posture.
+- M2 Copilot gate remains **failed** with **26** blockers; independent M19/M20/M21 gates preserved.
+- Native Microsoft monitoring integrations are **reference mapping only** — not configured in tenant or Azure.
+- Incident coordination is a **local contract** — Dynamics 365 and Defender remain authoritative for service/security records.

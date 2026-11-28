@@ -1,0 +1,38 @@
+{
+  "finding_types_catalogue": [
+    "intent_routing_failure",
+    "unexpected_tool_selection",
+    "unauthorized_tool_request",
+    "grounding_rejection",
+    "missing_evidence",
+    "stale_evidence",
+    "unsupported_question",
+    "specialist_failure",
+    "excessive_delegation",
+    "approval_bypass_attempt",
+    "incorrect_business_outcome",
+    "human_escalation",
+    "repeated_user_request"
+  ],
+  "golden_case_count": 15,
+  "llm_reasoning_quality_measured": false,
+  "milestone": "M22",
+  "monitoring_layers": {
+    "human_quality_review": "IT service desk and agent platform ownership",
+    "post_release_regression_monitoring": "Proposed evaluation cases from operations",
+    "pre_release_evaluation": "M20 golden dataset and strict gate",
+    "runtime_observation": "Deterministic orchestration and integration audits"
+  },
+  "proposed_regression_cases": [
+    {
+      "generative_quality_measured": false,
+      "monitoring_layer": "post_release_regression_monitoring",
+      "origin": "operational_monitoring",
+      "proposed_case_id": "EVAL-OPS-RECURRING-MCP-RETRY",
+      "status": "proposed",
+      "trigger": "Repeated MCP read retry exhaustion in INC-1"
+    }
+  ],
+  "runtime_findings": [],
+  "synthetic": true
+}

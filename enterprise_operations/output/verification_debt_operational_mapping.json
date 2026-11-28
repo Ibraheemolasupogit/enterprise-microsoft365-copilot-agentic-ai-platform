@@ -1,0 +1,49 @@
+{
+  "milestone": "M22",
+  "monitoring_only_closure_forbidden": true,
+  "partial_debt_mappings": [
+    {
+      "debt_id": "VD-M17-RETRY-EXHAUSTION-A2A",
+      "detection_rule": "ALR-RETRY-EXHAUSTION",
+      "monitoring_requirement": "Detect recurrence via integration and orchestration audits",
+      "operational_risk": "Residual architectural limitation \u2014 monitoring does not remove weakness",
+      "remaining_verification": "",
+      "response_runbook": "RB-A2A-SPECIALIST-FAILURE",
+      "risk_owner": "Programme architecture",
+      "runbook_present": true,
+      "status": "partially_closed"
+    },
+    {
+      "debt_id": "VD-M17-DUPLICATE-DELEGATION",
+      "detection_rule": "ALR-RETRY-EXHAUSTION",
+      "monitoring_requirement": "Detect recurrence via integration and orchestration audits",
+      "operational_risk": "Residual architectural limitation \u2014 monitoring does not remove weakness",
+      "remaining_verification": "",
+      "response_runbook": "RB-MCP-TRANSPORT-FAILURE",
+      "risk_owner": "Programme architecture",
+      "runbook_present": true,
+      "status": "partially_closed"
+    },
+    {
+      "debt_id": "VD-M19-RUNTIME-ISOLATION",
+      "detection_rule": "ALR-RETRY-EXHAUSTION",
+      "monitoring_requirement": "Detect recurrence via integration and orchestration audits",
+      "operational_risk": "Residual architectural limitation \u2014 monitoring does not remove weakness",
+      "remaining_verification": "",
+      "response_runbook": "RB-RUNTIME-STATE-CORRUPTION",
+      "risk_owner": "Programme architecture",
+      "runbook_present": true,
+      "status": "partially_closed"
+    }
+  ],
+  "retained_limitations": [
+    "Unverified GitHub-hosted CI execution",
+    "Unverified native Microsoft ALM",
+    "Unverified native platform monitoring",
+    "Full transitive dependency locking limitation",
+    "Dependency vulnerability scanning limitation",
+    "Reference-only branch protection",
+    "Cryptographic release signing limitation"
+  ],
+  "synthetic": true
+}

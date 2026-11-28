@@ -1,0 +1,16 @@
+{
+  "matrix_id": "NOVA-OPS-RACI-V1",
+  "activities": [
+    {"activity": "Service monitoring", "R": "IT service desk", "A": "Microsoft 365 platform administration", "C": "Security operations", "I": "Executive sponsor"},
+    {"activity": "Incident triage", "R": "IT service desk", "A": "Microsoft 365 platform administration", "C": "Clinical operations leadership", "I": "Executive sponsor"},
+    {"activity": "Security incident response", "R": "Security operations", "A": "Security operations", "C": "Information governance", "I": "Executive sponsor"},
+    {"activity": "Agent approval", "R": "Agent platform ownership", "A": "Clinical operations leadership", "C": "Security operations", "I": "AI engineering"},
+    {"activity": "Agent suspension", "R": "Security operations", "A": "Security operations", "C": "Agent platform ownership", "I": "AI engineering"},
+    {"activity": "Evaluation maintenance", "R": "AI engineering", "A": "Agent platform ownership", "C": "Information governance", "I": "Release management"},
+    {"activity": "Integration recovery", "R": "Integration engineering", "A": "Microsoft 365 platform administration", "C": "External partner integration", "I": "IT service desk"},
+    {"activity": "Release approval", "R": "Release management", "A": "Executive sponsor", "C": "Security operations", "I": "Finance and procurement"},
+    {"activity": "Production deployment", "R": "Microsoft 365 platform administration", "A": "Executive sponsor", "C": "Release management", "I": "Programme architecture"},
+    {"activity": "Cost monitoring", "R": "Finance and procurement", "A": "Executive sponsor", "C": "Microsoft 365 platform administration", "I": "Programme architecture"},
+    {"activity": "Operational reporting", "R": "Microsoft 365 platform administration", "A": "Executive sponsor", "C": "Data engineering and analytics", "I": "Clinical operations leadership"}
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "actual_microsoft_invoice": false,
+  "cost_drivers": [
+    {
+      "availability": "unavailable",
+      "category": "Microsoft 365 licensing",
+      "configurable_unit_price_gbp": null,
+      "data_availability": "unavailable",
+      "driver_id": "M365-LICENSING",
+      "estimated_cost_gbp": null,
+      "local_observed_quantity": null,
+      "observed_quantity": null
+    },
+    {
+      "availability": "illustrative_capacity_assumption",
+      "category": "Copilot licensing",
+      "data_availability": "illustrative_capacity_assumption",
+      "driver_id": "COPILOT-LICENSING",
+      "estimated_cost_gbp": null,
+      "local_observed_quantity": null,
+      "observed_quantity": null
+    },
+    {
+      "availability": "unverified_remote_execution",
+      "category": "GitHub Actions execution",
+      "configurable_unit_price_gbp": 0.0,
+      "data_availability": "unverified_remote_execution",
+      "driver_id": "GITHUB-ACTIONS-MINUTES",
+      "estimated_cost_gbp": null,
+      "local_observed_quantity": null,
+      "note": "Workflow defined; remote execution not evidenced",
+      "observed_quantity": null
+    },
+    {
+      "availability": "unavailable",
+      "category": "Fabric capacity",
+      "data_availability": "unavailable",
+      "driver_id": "FABRIC-CAPACITY",
+      "estimated_cost_gbp": null,
+      "observed_quantity": null
+    },
+    {
+      "availability": "forecast",
+      "category": "Operational support effort",
+      "data_availability": "forecast",
+      "driver_id": "OPERATIONAL-SUPPORT-EFFORT",
+      "estimated_cost_gbp": null,
+      "local_observed_quantity": null,
+      "observed_quantity": null,
+      "unit": "hours"
+    }
+  ],
+  "currency": "GBP",
+  "formula_note": "estimated_cost_gbp = observed_quantity \u00d7 configurable_unit_price_gbp when both present",
+  "milestone": "M22",
+  "synthetic": true,
+  "unit_prices_verified": false
+}

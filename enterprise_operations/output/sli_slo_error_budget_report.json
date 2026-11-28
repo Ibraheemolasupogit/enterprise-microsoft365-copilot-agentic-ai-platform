@@ -1,0 +1,195 @@
+{
+  "measurement_boundary": "local_deterministic_execution_only",
+  "milestone": "M22",
+  "observed_operations_in_session": {
+    "availability_sli_from_single_success": false,
+    "minimum_required_for_availability_sli": 5,
+    "success": 1,
+    "total": 25
+  },
+  "services": [
+    {
+      "alert_threshold": 0.99,
+      "criticality": "high",
+      "error_budget": {
+        "allowed_failures": 0.1250000000000001,
+        "calculated_at_utc": "2026-11-28T05:01:19.524420+00:00",
+        "contractual_commitment": false,
+        "error_budget_consumed": 191.99999999999983,
+        "error_budget_remaining": -23.875,
+        "illustrative_assumption": true,
+        "observation_window_operations": 25,
+        "observed_failures": 24,
+        "slo_target": 0.995,
+        "status": "budget_exhausted",
+        "synthetic_history": null
+      },
+      "error_budget_policy": "Freeze risky releases when budget exhausted",
+      "escalation_policy": "P2 \u2014 AI engineering and information governance",
+      "exclusions": "Unsupported or abstained queries",
+      "illustrative_assumption": true,
+      "includes_latency_sli": false,
+      "local_session_sli_eligible": true,
+      "observation_window": "30d",
+      "proposed_slo": 0.995,
+      "service_id": "SVC-POLICY-KNOWLEDGE",
+      "service_owner": "Information governance",
+      "sli_calculation": {
+        "errors": [],
+        "latency_attainment_sli": null,
+        "latency_threshold_ms": null,
+        "success_rate_sli": 0.04,
+        "successful_eligible_operations": 1,
+        "total_eligible_operations": 25
+      },
+      "synthetic_weekly_history_separate": true,
+      "user_facing_capability": "Policy knowledge assistant"
+    },
+    {
+      "alert_threshold": 0.985,
+      "criticality": "high",
+      "error_budget": {
+        "allowed_failures": 0.2500000000000002,
+        "calculated_at_utc": "2026-11-28T05:01:19.524433+00:00",
+        "contractual_commitment": false,
+        "error_budget_consumed": 95.99999999999991,
+        "error_budget_remaining": -23.75,
+        "illustrative_assumption": true,
+        "observation_window_operations": 25,
+        "observed_failures": 24,
+        "slo_target": 0.99,
+        "status": "budget_exhausted",
+        "synthetic_history": [
+          {
+            "allowed_failures": 1.0000000000000009,
+            "error_budget_consumed": 0.9999999999999991,
+            "label": "synthetic_operating_history",
+            "observed_failures": 1,
+            "success": 99,
+            "total": 100,
+            "window": "week-1"
+          },
+          {
+            "status": "zero_denominator",
+            "success": 0,
+            "total": 0,
+            "window": "week-2"
+          },
+          {
+            "allowed_failures": 0.5000000000000004,
+            "error_budget_consumed": 3.9999999999999964,
+            "label": "synthetic_operating_history",
+            "observed_failures": 2,
+            "success": 48,
+            "total": 50,
+            "window": "week-3"
+          }
+        ]
+      },
+      "error_budget_policy": "Increase human review when budget <10%",
+      "escalation_policy": "P2 \u2014 IT service desk and agent platform",
+      "exclusions": "Denied authorisation outcomes",
+      "includes_latency_sli": true,
+      "latency_threshold_ms": 5000,
+      "local_session_sli_eligible": true,
+      "observation_window": "30d",
+      "proposed_slo": 0.99,
+      "service_id": "SVC-OPS-CONCIERGE",
+      "service_owner": "Clinical operations leadership",
+      "sli_calculation": {
+        "errors": [],
+        "latency_attainment_sli": 1.0,
+        "latency_threshold_ms": 5000,
+        "success_rate_sli": 0.04,
+        "successful_eligible_operations": 1,
+        "total_eligible_operations": 25
+      },
+      "synthetic_operating_history": [
+        {
+          "success": 99,
+          "total": 100,
+          "window": "week-1"
+        },
+        {
+          "success": 0,
+          "total": 0,
+          "window": "week-2"
+        },
+        {
+          "success": 48,
+          "total": 50,
+          "window": "week-3"
+        }
+      ],
+      "synthetic_weekly_history_separate": true,
+      "user_facing_capability": "Operations Concierge"
+    },
+    {
+      "criticality": "high",
+      "error_budget": {
+        "allowed_failures": 0.5000000000000004,
+        "calculated_at_utc": "2026-11-28T05:01:19.524436+00:00",
+        "contractual_commitment": false,
+        "error_budget_consumed": 47.99999999999996,
+        "error_budget_remaining": -23.5,
+        "illustrative_assumption": true,
+        "observation_window_operations": 25,
+        "observed_failures": 24,
+        "slo_target": 0.98,
+        "status": "budget_exhausted",
+        "synthetic_history": null
+      },
+      "includes_latency_sli": true,
+      "latency_threshold_ms": 3000,
+      "local_session_sli_eligible": true,
+      "observation_window": "7d",
+      "proposed_slo": 0.98,
+      "service_id": "SVC-MCP",
+      "service_owner": "Integration engineering",
+      "sli_calculation": {
+        "errors": [],
+        "latency_attainment_sli": 1.0,
+        "latency_threshold_ms": 3000,
+        "success_rate_sli": 0.04,
+        "successful_eligible_operations": 1,
+        "total_eligible_operations": 25
+      },
+      "synthetic_weekly_history_separate": true,
+      "user_facing_capability": "MCP integration transport"
+    },
+    {
+      "criticality": "high",
+      "error_budget": {
+        "allowed_failures": 0.7500000000000007,
+        "calculated_at_utc": "2026-11-28T05:01:19.524438+00:00",
+        "contractual_commitment": false,
+        "error_budget_consumed": 31.99999999999997,
+        "error_budget_remaining": -23.25,
+        "illustrative_assumption": true,
+        "observation_window_operations": 25,
+        "observed_failures": 24,
+        "slo_target": 0.97,
+        "status": "budget_exhausted",
+        "synthetic_history": null
+      },
+      "includes_latency_sli": false,
+      "local_session_sli_eligible": true,
+      "observation_window": "7d",
+      "proposed_slo": 0.97,
+      "service_id": "SVC-A2A",
+      "service_owner": "Agent platform ownership",
+      "sli_calculation": {
+        "errors": [],
+        "latency_attainment_sli": null,
+        "latency_threshold_ms": null,
+        "success_rate_sli": 0.04,
+        "successful_eligible_operations": 1,
+        "total_eligible_operations": 25
+      },
+      "synthetic_weekly_history_separate": true,
+      "user_facing_capability": "A2A coordinator"
+    }
+  ],
+  "synthetic": true,
+  "zero_denominator_tested": true
+}

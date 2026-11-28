@@ -1,0 +1,57 @@
+{
+  "catalogue_id": "NOVA-SLO-V1",
+  "services": [
+    {
+      "service_id": "SVC-POLICY-KNOWLEDGE",
+      "service_owner": "Information governance",
+      "criticality": "high",
+      "user_facing_capability": "Policy knowledge assistant",
+      "proposed_slo": 0.995,
+      "observation_window": "30d",
+      "includes_latency_sli": false,
+      "error_budget_policy": "Freeze risky releases when budget exhausted",
+      "alert_threshold": 0.99,
+      "escalation_policy": "P2 — AI engineering and information governance",
+      "exclusions": "Unsupported or abstained queries",
+      "illustrative_assumption": true
+    },
+    {
+      "service_id": "SVC-OPS-CONCIERGE",
+      "service_owner": "Clinical operations leadership",
+      "criticality": "high",
+      "user_facing_capability": "Operations Concierge",
+      "proposed_slo": 0.99,
+      "observation_window": "30d",
+      "includes_latency_sli": true,
+      "latency_threshold_ms": 5000,
+      "error_budget_policy": "Increase human review when budget <10%",
+      "alert_threshold": 0.985,
+      "escalation_policy": "P2 — IT service desk and agent platform",
+      "exclusions": "Denied authorisation outcomes",
+      "synthetic_operating_history": [
+        {"window": "week-1", "total": 100, "success": 99},
+        {"window": "week-2", "total": 0, "success": 0},
+        {"window": "week-3", "total": 50, "success": 48}
+      ]
+    },
+    {
+      "service_id": "SVC-MCP",
+      "service_owner": "Integration engineering",
+      "criticality": "high",
+      "user_facing_capability": "MCP integration transport",
+      "proposed_slo": 0.98,
+      "observation_window": "7d",
+      "includes_latency_sli": true,
+      "latency_threshold_ms": 3000
+    },
+    {
+      "service_id": "SVC-A2A",
+      "service_owner": "Agent platform ownership",
+      "criticality": "high",
+      "user_facing_capability": "A2A coordinator",
+      "proposed_slo": 0.97,
+      "observation_window": "7d",
+      "includes_latency_sli": false
+    }
+  ]
+}

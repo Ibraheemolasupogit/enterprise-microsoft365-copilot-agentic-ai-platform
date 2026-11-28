@@ -1,0 +1,23 @@
+{
+  "alert_rules_evaluated": 7,
+  "copilot_rollout_readiness": false,
+  "failures": [],
+  "independent_gate_outcomes": {
+    "m19_security_gate_passed": true,
+    "m20_evaluation_gate_passed": true,
+    "m21_local_release_ready": true,
+    "m21_production_deployment_authorized": false,
+    "m22_operational_readiness_passed": true
+  },
+  "local_operational_readiness_passed": true,
+  "local_release_readiness": true,
+  "m2_blocker_count": 26,
+  "m2_copilot_gate_preserved": true,
+  "m2_maturity_preserved": true,
+  "metric_calculations_present": true,
+  "milestone": "M22",
+  "native_production_operating_readiness": false,
+  "production_deployment_authorized": false,
+  "recovery_scenarios_executed": 6,
+  "synthetic": true
+}

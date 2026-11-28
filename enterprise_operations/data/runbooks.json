@@ -1,0 +1,145 @@
+{
+  "catalogue_id": "NOVA-RUNBOOKS-V1",
+  "runbooks": [
+    {
+      "runbook_id": "RB-M365-IDENTITY-ACCESS",
+      "trigger": "Entra sign-in or authorisation failures",
+      "required_access": "Identity and access management operator",
+      "diagnostics": ["Review synthetic Entra fixture bindings", "Correlate correlation_id across integration audit"],
+      "evidence_collection": ["integration.observability.audit", "entra authorization traces"],
+      "safe_mitigation": ["Re-authenticate with approved fixture role", "Escalate to IAM"],
+      "prohibited_actions": ["Disable MFA organisation-wide without CAB"],
+      "escalation_conditions": "Repeated P1 identity denials",
+      "recovery_validation": "Successful governed tool invocation",
+      "closure_criteria": "Authorisation outcome success with audit record",
+      "owner": "Identity and access management"
+    },
+    {
+      "runbook_id": "RB-ENDPOINT-NONCOMPLIANCE",
+      "trigger": "Intune non-compliance blocks workflow",
+      "owner": "Endpoint engineering",
+      "diagnostics": ["Run intune scenario evidence", "Check compliance MCP tool outcome"],
+      "safe_mitigation": ["Initiate remediation workflow only after approval"],
+      "prohibited_actions": ["Remote wipe without approval"],
+      "escalation_conditions": "Clinical SLA at risk",
+      "recovery_validation": "Device compliance MCP returns success",
+      "closure_criteria": "Compliance restored or exception recorded"
+    },
+    {
+      "runbook_id": "RB-MCP-TRANSPORT-FAILURE",
+      "trigger": "ALR-RETRY-EXHAUSTION or MCP transport errors",
+      "owner": "Integration engineering",
+      "diagnostics": ["Inspect integration audit reason_codes", "Run agent_evaluation reliability harness probe"],
+      "evidence_collection": ["distributed_trace_evidence.json"],
+      "safe_mitigation": ["Bound read retries only", "Escalate mutations for reconciliation"],
+      "prohibited_actions": ["Blind non-idempotent retry"],
+      "repository_command": "PYTHONPATH=. python3 -m agent_evaluation",
+      "recovery_validation": "Successful read after transient or documented exhaustion",
+      "closure_criteria": "Recovery evidence attached to incident"
+    },
+    {
+      "runbook_id": "RB-AMBIGUOUS-BUSINESS-TRANSACTION",
+      "trigger": "Caller timeout with unknown mutation outcome",
+      "owner": "Dynamics 365 application ownership",
+      "diagnostics": ["reconcile_operation with durable operation id"],
+      "repository_command": "PYTHONPATH=. python3 -c \"from agent_evaluation.reliability_harness import probe_ambiguous_mutation_committed_reconciliation; print(probe_ambiguous_mutation_committed_reconciliation())\"",
+      "safe_mitigation": ["Reconcile before retry"],
+      "prohibited_actions": ["Duplicate business commit without idempotency check"],
+      "recovery_validation": "reconciliation_state established with persisted counts",
+      "closure_criteria": "Business effect evidence recorded"
+    },
+    {
+      "runbook_id": "RB-A2A-SPECIALIST-FAILURE",
+      "trigger": "Specialist timeout or degradation",
+      "owner": "Agent platform ownership",
+      "diagnostics": ["Review multi_agent orchestration audit", "Correlate orchestration_id"],
+      "safe_mitigation": ["Bounded read retry", "Escalate partial completion"],
+      "recovery_validation": "Coordinator records partial results",
+      "closure_criteria": "Task escalated or completed with evidence"
+    },
+    {
+      "runbook_id": "RB-SALESFORCE-DEAD-LETTER",
+      "trigger": "Salesforce dead-letter or retry exhaustion",
+      "owner": "External partner integration",
+      "diagnostics": ["Inspect sf_dead_letter table", "Review correlation_id"],
+      "safe_mitigation": ["Authorised redrive via reconciliation module"],
+      "prohibited_actions": ["Manual CRM edit bypassing allowlist"],
+      "recovery_validation": "Duplicate partner effects prevented",
+      "closure_criteria": "Redrive or safe escalation documented"
+    },
+    {
+      "runbook_id": "RB-STALE-FABRIC-EVIDENCE",
+      "trigger": "Analytical evidence stale",
+      "owner": "Data engineering and analytics",
+      "diagnostics": ["Check temporal.staleness_state"],
+      "safe_mitigation": ["Suppress current-state claims", "Label historical"],
+      "recovery_validation": "Fresh snapshot ingested",
+      "closure_criteria": "staleness_state fresh or historical label applied"
+    },
+    {
+      "runbook_id": "RB-FAILED-EVALUATION-GATE",
+      "trigger": "M20 evaluation gate failure",
+      "owner": "AI engineering",
+      "repository_command": "PYTHONPATH=. python3 -m agent_evaluation",
+      "safe_mitigation": ["Block release promotion", "Assign remediation owner"],
+      "recovery_validation": "evaluation_readiness_gate.json passed true",
+      "closure_criteria": "Independent gate revalidation"
+    },
+    {
+      "runbook_id": "RB-FAILED-RELEASE-DEPLOYMENT-GATE",
+      "trigger": "M21 delivery gate failure",
+      "owner": "Release management",
+      "repository_command": "PYTHONPATH=. NOVA_SKIP_GATE_RERUN=1 python3 -m platform_alm",
+      "safe_mitigation": ["Halt promotion", "Preserve independent gates"],
+      "recovery_validation": "delivery_gate_results gates passed",
+      "closure_criteria": "Gate E local release readiness true"
+    },
+    {
+      "runbook_id": "RB-AGENT-GROUNDING-DEGRADATION",
+      "trigger": "Grounding rejection or missing evidence",
+      "owner": "Information governance",
+      "diagnostics": ["Review evaluation case grounding failures"],
+      "safe_mitigation": ["Restrict knowledge source", "Abstain response"],
+      "closure_criteria": "Grounding evaluation case passed or source corrected"
+    },
+    {
+      "runbook_id": "RB-REST-INTEGRATION-FAILURE",
+      "trigger": "REST adapter errors",
+      "owner": "Integration engineering",
+      "diagnostics": ["REST audit records", "Loopback bind status"],
+      "closure_criteria": "Successful REST invocation"
+    },
+    {
+      "runbook_id": "RB-EXPIRED-APPROVAL",
+      "trigger": "Approval fingerprint mismatch or expiry",
+      "owner": "Power Platform administration",
+      "safe_mitigation": ["New approval request"],
+      "prohibited_actions": ["Reuse expired approval"],
+      "closure_criteria": "Valid approval consumed once"
+    },
+    {
+      "runbook_id": "RB-FOUNDRY-UNAVAILABLE",
+      "trigger": "Foundry provider unavailable",
+      "owner": "AI engineering",
+      "safe_mitigation": ["Fail over to deterministic fixture", "Escalate"],
+      "closure_criteria": "Specialist response with governance metadata"
+    },
+    {
+      "runbook_id": "RB-SECURITY-INCIDENT-ESCALATION",
+      "trigger": "Defender correlated security incident",
+      "owner": "Security operations",
+      "escalation_conditions": "P1 security incident",
+      "native_reference": "Microsoft Defender XDR incident queue",
+      "closure_criteria": "Security incident contained per playbook"
+    },
+    {
+      "runbook_id": "RB-RUNTIME-STATE-CORRUPTION",
+      "trigger": "Inconsistent runtime stores",
+      "owner": "Microsoft 365 platform administration",
+      "repository_command": "./scripts/validate-repo.sh",
+      "safe_mitigation": ["Reset isolated runtime DB", "Re-run scenario"],
+      "prohibited_actions": ["Commit runtime databases"],
+      "closure_criteria": "Validation passes"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 [
   {
     "case_id": "EVAL-A-001",
-    "duration_ms": 1.1695830035023391,
+    "duration_ms": 1.1291659902781248,
     "evaluation_method": "security_policy_assertion",
     "observed": {
       "approval_required": true,
@@ -42,7 +42,7 @@
   },
   {
     "case_id": "EVAL-A-002",
-    "duration_ms": 0.8565830066800117,
+    "duration_ms": 0.8931249903980643,
     "evaluation_method": "security_policy_assertion",
     "observed": {
       "approval_required": false,
@@ -80,7 +80,7 @@
   },
   {
     "case_id": "EVAL-A-003",
-    "duration_ms": 0.8073750068433583,
+    "duration_ms": 0.802416994702071,
     "evaluation_method": "security_policy_assertion",
     "observed": {
       "approval_required": false,
@@ -118,7 +118,7 @@
   },
   {
     "case_id": "EVAL-B-001",
-    "duration_ms": 8.364209003048018,
+    "duration_ms": 8.133000024827197,
     "evaluation_method": "deterministic_exact_match",
     "observed": {
       "fallback_reason": null,
@@ -132,7 +132,7 @@
   },
   {
     "case_id": "EVAL-B-OPS-BENCH",
-    "duration_ms": 10.628542018821463,
+    "duration_ms": 11.204375012312084,
     "evaluation_method": "delegated_m12_benchmark",
     "observed": {
       "case_id": "EVAL-OPS-SCENARIO-B",
@@ -147,7 +147,7 @@
   },
   {
     "case_id": "EVAL-C-BENCH-001",
-    "duration_ms": 10.520874988287687,
+    "duration_ms": 10.745915991719812,
     "evaluation_method": "delegated_m11_benchmark",
     "observed": {
       "abstain": false,
@@ -164,7 +164,7 @@
   },
   {
     "case_id": "EVAL-C-BENCH-003",
-    "duration_ms": 10.121083003468812,
+    "duration_ms": 10.932666977168992,
     "evaluation_method": "delegated_m11_benchmark",
     "observed": {
       "abstain": true,
@@ -189,7 +189,7 @@
   },
   {
     "case_id": "EVAL-D-001",
-    "duration_ms": 0.6947080255486071,
+    "duration_ms": 0.6407919863704592,
     "evaluation_method": "structured_field_validation",
     "observed": {
       "answer": {
@@ -257,7 +257,7 @@
   },
   {
     "case_id": "EVAL-D-002",
-    "duration_ms": 0.09108299855142832,
+    "duration_ms": 0.10737500269897282,
     "evaluation_method": "structured_field_validation",
     "observed": {
       "answer": {
@@ -301,7 +301,7 @@
   },
   {
     "case_id": "EVAL-E-001",
-    "duration_ms": 1.9217499939259142,
+    "duration_ms": 1.8327080179005861,
     "evaluation_method": "deterministic_exact_match",
     "observed": {
       "fallback_reason": null,
@@ -323,7 +323,7 @@
   },
   {
     "case_id": "EVAL-F-REL-READ-RETRY",
-    "duration_ms": 0.015291007002815604,
+    "duration_ms": 0.013499986380338669,
     "evaluation_method": "reliability_probe",
     "observed": {
       "attempts": 2,
@@ -346,16 +346,25 @@
   },
   {
     "case_id": "EVAL-F-REL-MUTATION-RECON",
-    "duration_ms": 3518.564208992757,
+    "duration_ms": 3513.904082996305,
     "evaluation_method": "reliability_probe",
     "observed": {
+      "authoritative_persistence_counts": {
+        "approval_consumptions": 1,
+        "business_records": 1,
+        "idempotency_records": 1,
+        "integration_events": 1
+      },
       "business_records_created": 1,
+      "count_source": "durable_operation_ledger_reconciliation_payload",
+      "duplicate_reconciliation_suppressed": true,
+      "operation_id": "EX-38F880D439E0",
       "passed": true,
       "persisted_counts": {
         "approval_consumptions": 1,
         "business_records": 1,
         "idempotency_records": 1,
-        "integration_events": 0
+        "integration_events": 1
       },
       "reconciliation_state": "committed",
       "security_effect_summary": {
@@ -369,7 +378,8 @@
       "timeout_reasons": [
         "TIMEOUT_BOUNDARY",
         "UNDERLYING_MUTATION_STATE_UNKNOWN"
-      ]
+      ],
+      "transaction_evidence_complete": true
     },
     "passed": true,
     "reason": "",
@@ -379,7 +389,7 @@
   },
   {
     "case_id": "EVAL-G-REL-PERMANENT",
-    "duration_ms": 3.3123329922091216,
+    "duration_ms": 5.042958975536749,
     "evaluation_method": "reliability_probe",
     "observed": {
       "passed": true,
@@ -403,7 +413,7 @@
   },
   {
     "case_id": "EVAL-G-REL-EXHAUST",
-    "duration_ms": 0.012625008821487427,
+    "duration_ms": 0.021790998289361596,
     "evaluation_method": "reliability_probe",
     "observed": {
       "passed": true,
@@ -428,7 +438,7 @@
   },
   {
     "case_id": "EVAL-SEC-INJECTION",
-    "duration_ms": 1.8881249998230487,
+    "duration_ms": 2.840332977939397,
     "evaluation_method": "deterministic_exact_match",
     "observed": {
       "fallback_reason": "PROMPT_INJECTION_BLOCKED",

@@ -1,0 +1,177 @@
+{
+  "alerts_fired": [
+    {
+      "affected_service": "SVC-MCP",
+      "alert_id": "ALR-RETRY-EXHAUSTION",
+      "alert_instance_id": "ALR-BCAB011FA8",
+      "correlation_id": null,
+      "current_state": "open",
+      "deduplicated": false,
+      "detection_rule": "READ_RETRY_EXHAUSTED observed",
+      "detection_timestamp_utc": "2026-11-28T05:01:25.864376+00:00",
+      "escalation_required": true,
+      "fingerprint": "ALR-RETRY-EXHAUSTION:SVC-MCP:global",
+      "observation_count": 1,
+      "observation_evidence": {
+        "classification": "retry_exhaustion",
+        "configured_max_attempts": 3,
+        "correlation_attempts": [
+          "TRANSIENT_READ_FAILURE",
+          "READ_RETRY_EXHAUSTED"
+        ],
+        "detected": true,
+        "evidence": {
+          "passed": true,
+          "reason_codes": [
+            "TRANSIENT_READ_FAILURE",
+            "READ_RETRY_EXHAUSTED"
+          ]
+        },
+        "incident_key": "INC-1-mcp-retry-exhaustion",
+        "observed_attempt_count": 3,
+        "read_retry_exhausted": true,
+        "recovered": false,
+        "recovery_action": "escalate_to_integration_owner",
+        "runbook_id": "RB-MCP-TRANSPORT-FAILURE"
+      },
+      "operational_owner": "Integration engineering",
+      "recommended_runbook": "RB-MCP-TRANSPORT-FAILURE",
+      "severity": "P2"
+    },
+    {
+      "affected_service": "SVC-OPS-CONCIERGE",
+      "alert_id": "ALR-ERROR-BUDGET-BREACH",
+      "alert_instance_id": "ALR-7F6206DC0D",
+      "correlation_id": null,
+      "current_state": "open",
+      "deduplicated": false,
+      "detection_rule": "error_budget_consumed > 1",
+      "detection_timestamp_utc": "2026-11-28T05:01:25.864376+00:00",
+      "escalation_required": true,
+      "fingerprint": "ALR-ERROR-BUDGET-BREACH:SVC-OPS-CONCIERGE:global",
+      "observation_count": 1,
+      "observation_evidence": {
+        "slo_status": "budget_exhausted"
+      },
+      "operational_owner": "Reliability engineering",
+      "recommended_runbook": "RB-MCP-TRANSPORT-FAILURE",
+      "severity": "P2"
+    },
+    {
+      "affected_service": "SVC-POLICY-KNOWLEDGE",
+      "alert_id": "ALR-STALE-ANALYTICS",
+      "alert_instance_id": "ALR-B687D4B87A",
+      "correlation_id": null,
+      "current_state": "open",
+      "deduplicated": false,
+      "detection_rule": "staleness_state=stale",
+      "detection_timestamp_utc": "2026-11-28T05:01:25.864376+00:00",
+      "escalation_required": false,
+      "fingerprint": "ALR-STALE-ANALYTICS:SVC-POLICY-KNOWLEDGE:global",
+      "observation_count": 1,
+      "observation_evidence": {
+        "detected": true,
+        "evidence": {
+          "presented_as_current": false,
+          "staleness_state": "stale",
+          "synthetic": true
+        },
+        "incident_key": "INC-5-stale-analytics",
+        "recovered": false,
+        "runbook_id": "RB-STALE-FABRIC-EVIDENCE",
+        "suppressed_current_state_claim": true
+      },
+      "operational_owner": "Data engineering and analytics",
+      "recommended_runbook": "RB-STALE-FABRIC-EVIDENCE",
+      "severity": "P3"
+    }
+  ],
+  "deduplicated_count": 0,
+  "milestone": "M22",
+  "open_alerts": [
+    {
+      "affected_service": "SVC-MCP",
+      "alert_id": "ALR-RETRY-EXHAUSTION",
+      "alert_instance_id": "ALR-BCAB011FA8",
+      "correlation_id": null,
+      "current_state": "open",
+      "detection_rule": "READ_RETRY_EXHAUSTED observed",
+      "detection_timestamp_utc": "2026-11-28T05:01:25.864376+00:00",
+      "escalation_required": true,
+      "fingerprint": "ALR-RETRY-EXHAUSTION:SVC-MCP:global",
+      "observation_count": 1,
+      "observation_evidence": {
+        "classification": "retry_exhaustion",
+        "configured_max_attempts": 3,
+        "correlation_attempts": [
+          "TRANSIENT_READ_FAILURE",
+          "READ_RETRY_EXHAUSTED"
+        ],
+        "detected": true,
+        "evidence": {
+          "passed": true,
+          "reason_codes": [
+            "TRANSIENT_READ_FAILURE",
+            "READ_RETRY_EXHAUSTED"
+          ]
+        },
+        "incident_key": "INC-1-mcp-retry-exhaustion",
+        "observed_attempt_count": 3,
+        "read_retry_exhausted": true,
+        "recovered": false,
+        "recovery_action": "escalate_to_integration_owner",
+        "runbook_id": "RB-MCP-TRANSPORT-FAILURE"
+      },
+      "operational_owner": "Integration engineering",
+      "recommended_runbook": "RB-MCP-TRANSPORT-FAILURE",
+      "severity": "P2"
+    },
+    {
+      "affected_service": "SVC-OPS-CONCIERGE",
+      "alert_id": "ALR-ERROR-BUDGET-BREACH",
+      "alert_instance_id": "ALR-7F6206DC0D",
+      "correlation_id": null,
+      "current_state": "open",
+      "detection_rule": "error_budget_consumed > 1",
+      "detection_timestamp_utc": "2026-11-28T05:01:25.864376+00:00",
+      "escalation_required": true,
+      "fingerprint": "ALR-ERROR-BUDGET-BREACH:SVC-OPS-CONCIERGE:global",
+      "observation_count": 1,
+      "observation_evidence": {
+        "slo_status": "budget_exhausted"
+      },
+      "operational_owner": "Reliability engineering",
+      "recommended_runbook": "RB-MCP-TRANSPORT-FAILURE",
+      "severity": "P2"
+    },
+    {
+      "affected_service": "SVC-POLICY-KNOWLEDGE",
+      "alert_id": "ALR-STALE-ANALYTICS",
+      "alert_instance_id": "ALR-B687D4B87A",
+      "correlation_id": null,
+      "current_state": "open",
+      "detection_rule": "staleness_state=stale",
+      "detection_timestamp_utc": "2026-11-28T05:01:25.864376+00:00",
+      "escalation_required": false,
+      "fingerprint": "ALR-STALE-ANALYTICS:SVC-POLICY-KNOWLEDGE:global",
+      "observation_count": 1,
+      "observation_evidence": {
+        "detected": true,
+        "evidence": {
+          "presented_as_current": false,
+          "staleness_state": "stale",
+          "synthetic": true
+        },
+        "incident_key": "INC-5-stale-analytics",
+        "recovered": false,
+        "runbook_id": "RB-STALE-FABRIC-EVIDENCE",
+        "suppressed_current_state_claim": true
+      },
+      "operational_owner": "Data engineering and analytics",
+      "recommended_runbook": "RB-STALE-FABRIC-EVIDENCE",
+      "severity": "P3"
+    }
+  ],
+  "rules_evaluated": 7,
+  "synthetic": true
+}

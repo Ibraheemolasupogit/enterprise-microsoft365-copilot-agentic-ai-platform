@@ -932,6 +932,44 @@ else
 fi
 
 # ---------------------------------------------------------------------------
+# 28. Milestone 22 enterprise observability and operating model
+# ---------------------------------------------------------------------------
+REQUIRED_M22=(
+  "enterprise_operations/__main__.py"
+  "enterprise_operations/telemetry_contract.py"
+  "enterprise_operations/readiness_gate.py"
+  "enterprise_operations/data/telemetry_contract_v1.json"
+  "enterprise_operations/data/runbooks.json"
+  "docs/architecture/decisions/ADR-032-unified-enterprise-observability-operating-model.md"
+  "docs/operations/observability-gap-assessment.md"
+  "tests/test_m22_operations.py"
+  "tests/test_m22_completion_audit.py"
+  "tests/test_m22_targeted_completion_audit.py"
+)
+
+for f in "${REQUIRED_M22[@]}"; do
+  if [[ -f "$f" ]]; then
+    pass "M22 artefact exists: $f"
+  else
+    fail "Missing M22 artefact: $f"
+  fi
+done
+
+if [[ "${NOVA_VALIDATE_SKIP_DELIVERY_GATES:-0}" == "1" ]]; then
+  info "M22 gate execution skipped in this validate-repo invocation"
+elif PYTHONPATH=. python3 -m enterprise_operations >/dev/null 2>&1; then
+  pass "M22 operational scenarios and readiness gate passed"
+else
+  fail "M22 check failed (run PYTHONPATH=. python3 -m enterprise_operations)"
+fi
+
+if git ls-files --error-unmatch enterprise_operations/runtime/* >/dev/null 2>&1; then
+  fail "Mutable enterprise_operations runtime must not be tracked in Git"
+else
+  pass "enterprise_operations/runtime not tracked"
+fi
+
+# ---------------------------------------------------------------------------
 # 19. AGENTS.md milestone discipline markers
 # ---------------------------------------------------------------------------
 if grep -q "Milestone discipline\|synthetic data\|British English" AGENTS.md; then

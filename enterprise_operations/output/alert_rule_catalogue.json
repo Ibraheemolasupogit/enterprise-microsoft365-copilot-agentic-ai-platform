@@ -1,0 +1,63 @@
+{
+  "catalogue_id": "NOVA-ALERT-RULES-V1",
+  "rules": [
+    {
+      "alert_id": "ALR-ELEVATED-FAILURE-RATE",
+      "detection_rule": "error_rate >= 0.3 AND total >= 5",
+      "owner": "Integration engineering",
+      "runbook_id": "RB-MCP-TRANSPORT-FAILURE",
+      "service": "SVC-MCP",
+      "severity": "P2",
+      "threshold": 0.3
+    },
+    {
+      "alert_id": "ALR-RETRY-EXHAUSTION",
+      "detection_rule": "READ_RETRY_EXHAUSTED observed",
+      "owner": "Integration engineering",
+      "runbook_id": "RB-MCP-TRANSPORT-FAILURE",
+      "service": "SVC-MCP",
+      "severity": "P2"
+    },
+    {
+      "alert_id": "ALR-EVAL-GATE-FAIL",
+      "detection_rule": "M20 evaluation_gate_passed is false",
+      "owner": "AI engineering",
+      "runbook_id": "RB-FAILED-EVALUATION-GATE",
+      "service": "SVC-OPS-CONCIERGE",
+      "severity": "P1"
+    },
+    {
+      "alert_id": "ALR-RELEASE-GATE-FAIL",
+      "detection_rule": "M21 local_software_release_ready is false",
+      "owner": "Release management",
+      "runbook_id": "RB-FAILED-RELEASE-DEPLOYMENT-GATE",
+      "service": "SVC-OPS-CONCIERGE",
+      "severity": "P1"
+    },
+    {
+      "alert_id": "ALR-ERROR-BUDGET-BREACH",
+      "detection_rule": "error_budget_consumed > 1",
+      "owner": "Reliability engineering",
+      "runbook_id": "RB-MCP-TRANSPORT-FAILURE",
+      "service": "SVC-OPS-CONCIERGE",
+      "severity": "P2"
+    },
+    {
+      "alert_id": "ALR-STALE-ANALYTICS",
+      "detection_rule": "staleness_state=stale",
+      "owner": "Data engineering and analytics",
+      "runbook_id": "RB-STALE-FABRIC-EVIDENCE",
+      "service": "SVC-POLICY-KNOWLEDGE",
+      "severity": "P3"
+    },
+    {
+      "alert_id": "ALR-MANDATORY-TELEMETRY-MISSING",
+      "detection_rule": "zero integration audit records during active scenario",
+      "fire_when_no_session_telemetry": false,
+      "owner": "Microsoft 365 platform administration",
+      "runbook_id": "RB-MCP-TRANSPORT-FAILURE",
+      "service": "SVC-MCP",
+      "severity": "P3"
+    }
+  ]
+}

@@ -58,8 +58,8 @@ Build a coherent **Enterprise Microsoft 365, Copilot & Agentic AI Transformation
 
 ## Milestone context (current)
 
-**Current milestone:** M21 — GitHub CI/CD and Platform ALM (complete)
-**Next milestone:** M22 — Observability and Operating Model
+**Current milestone:** M22 — Observability and Operating Model (complete)
+**Next milestone:** M23 — Adoption, Business Value and Rollout
 
 When asked to continue the programme, default to the next incomplete milestone unless the user specifies otherwise. Always STOP when the requested milestone is complete unless further work is authorised.
 

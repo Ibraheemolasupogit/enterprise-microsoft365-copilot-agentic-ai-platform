@@ -52,6 +52,11 @@ def render_portal(
     </label>
     <button type="submit">Run governed enquiry</button>
   </form>
+  <h2>Operations dashboard (M22)</h2>
+  <form method="post" action="/ui/operations">
+    <input type="hidden" name="csrf_token" value="{html.escape(csrf_token)}" />
+    <button type="submit">Open role-aware operations view</button>
+  </form>
   <h2>Operational support</h2>
   <form method="post" action="/ui/support">
     <input type="hidden" name="csrf_token" value="{html.escape(csrf_token)}" />

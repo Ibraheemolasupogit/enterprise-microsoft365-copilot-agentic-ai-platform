@@ -1,0 +1,63 @@
+{
+  "agents": [
+    {
+      "agent_id": "AGENT-SYN-OPS",
+      "approved_capabilities": [
+        "delegation",
+        "orchestration_plan"
+      ],
+      "approved_tools": [
+        "a2a_delegate"
+      ],
+      "business_owner": "Clinical operations leadership",
+      "dependencies": [
+        "multi_agent",
+        "integration"
+      ],
+      "escalation_path": "IT service desk \u2192 AI engineering",
+      "evaluation_version": "M20-golden",
+      "identity_requirements": "A2A operations fixture token",
+      "known_limitations": "Deterministic orchestration \u2014 not live Copilot Studio",
+      "lifecycle_state": "approved_for_local_release",
+      "native_tenant_operational": false,
+      "permitted_knowledge_sources": [
+        "internal_policies_index"
+      ],
+      "purpose": "Operations coordinator",
+      "release_version": "NOVA-M21-LOCAL-001",
+      "retirement_criteria": "Superseded by authorised native agent with evaluation parity",
+      "review_frequency": "monthly",
+      "security_owner": "Security operations",
+      "technical_owner": "Agent platform ownership"
+    },
+    {
+      "agent_id": "AGENT-SYN-KNOWLEDGE",
+      "business_owner": "Information governance",
+      "current_operational_status": "local_deterministic",
+      "escalation_path": "Information governance",
+      "lifecycle_state": "operational",
+      "native_tenant_operational": false,
+      "purpose": "Policy knowledge assistant",
+      "security_owner": "Information governance",
+      "technical_owner": "AI engineering"
+    },
+    {
+      "agent_id": "AGENT-SYN-ENDPOINT",
+      "business_owner": "Endpoint engineering",
+      "current_operational_status": "suspended_local_enforcement",
+      "escalation_path": "Endpoint engineering",
+      "known_limitations": "Suspended agents must not delegate mutations",
+      "lifecycle_state": "suspended",
+      "purpose": "Endpoint assessment specialist",
+      "security_owner": "Security operations",
+      "technical_owner": "Endpoint engineering"
+    }
+  ],
+  "m365_agent_management_reference": {
+    "documentation": "https://learn.microsoft.com/microsoft-365/admin/manage/manage-agents",
+    "native_operational_claimed": false,
+    "note": "Agent 365 management capabilities are reference architecture only until authorised tenant validation.",
+    "product": "Microsoft Copilot Studio / Agent 365"
+  },
+  "register_id": "NOVA-AGENT-OPS-REGISTER-V1"
+}

@@ -1,0 +1,34 @@
+{
+  "backlog_id": "NOVA-OPS-IMPROVEMENT-V1",
+  "synthetic": true,
+  "items": [
+    {
+      "priority": 1,
+      "title": "Close VD-M17-RETRY-EXHAUSTION-A2A with fuller multi-specialist exhaustion evidence",
+      "source": "verification_debt",
+      "owner": "Integration engineering",
+      "type": "verification"
+    },
+    {
+      "priority": 2,
+      "title": "Add evaluation case for recurring MCP retry exhaustion",
+      "source": "operational_monitoring",
+      "owner": "AI engineering",
+      "type": "evaluation_case"
+    },
+    {
+      "priority": 3,
+      "title": "Document native Azure Monitor ingestion path with tenant validation plan",
+      "source": "gap_assessment",
+      "owner": "Microsoft 365 platform administration",
+      "type": "architecture"
+    },
+    {
+      "priority": 4,
+      "title": "Evidence remote GitHub Actions execution",
+      "source": "verification_debt",
+      "owner": "Release management",
+      "type": "verification"
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "controlled_gate_failure_execution": {
+    "alert_simulation_only": false,
+    "canonical_gate_files_unmodified": true,
+    "committed_evaluation_gate_still_passed": true,
+    "controlled_gate_execution": true,
+    "gate_failed_reasons": [
+      "MANDATORY_CASES_ABSENT",
+      "CRITICAL_SECURITY_VIOLATION",
+      "THRESHOLD_BREACH",
+      "REGRESSION_DETECTED",
+      "SECURITY_EFFECT_EVIDENCE_INCOMPLETE"
+    ],
+    "in_memory_gate_passed": false,
+    "incident_created": true,
+    "incident_owner": "AI engineering",
+    "local_release_acceptance_blocked_in_memory": true,
+    "m20_failure_alert_detected": true,
+    "remediation_owner_assigned": true,
+    "revalidation_required_before_resolution": true,
+    "unauthorized_resolution_denied": true
+  },
+  "correlation_id": "CORR-RECOVERY-C9CDFC2E",
+  "incidents": {
+    "INC-1-mcp-retry-exhaustion": {
+      "classification": "retry_exhaustion",
+      "configured_max_attempts": 3,
+      "correlation_attempts": [
+        "TRANSIENT_READ_FAILURE",
+        "READ_RETRY_EXHAUSTED"
+      ],
+      "detected": true,
+      "evidence": {
+        "passed": true,
+        "reason_codes": [
+          "TRANSIENT_READ_FAILURE",
+          "READ_RETRY_EXHAUSTED"
+        ]
+      },
+      "incident_key": "INC-1-mcp-retry-exhaustion",
+      "observed_attempt_count": 3,
+      "read_retry_exhausted": true,
+      "recovered": false,
+      "recovery_action": "escalate_to_integration_owner",
+      "runbook_id": "RB-MCP-TRANSPORT-FAILURE"
+    },
+    "INC-2-ambiguous-mutation": {
+      "detected": true,
+      "evidence": {
+        "authoritative_persistence_counts": {
+          "approval_consumptions": 1,
+          "business_records": 1,
+          "idempotency_records": 1,
+          "integration_events": 1
+        },
+        "count_source": "durable_operation_ledger_reconciliation_payload",
+        "duplicate_effects_prevented": true,
+        "duplicate_reconciliation_suppressed": true,
+        "operation_id": "EX-F55ECF60238D",
+        "persisted_counts": {
+          "approval_consumptions": 1,
+          "business_records": 1,
+          "idempotency_records": 1,
+          "integration_events": 1
+        },
+        "reconciliation_state": "committed",
+        "reconciliation_state_initially_unknown": true,
+        "transaction_counts_observed": {
+          "approval_consumptions": 1,
+          "business_records": 1,
+          "idempotency_records": 1,
+          "integration_events": 1
+        },
+        "transaction_evidence_complete": true
+      },
+      "incident_key": "INC-2-ambiguous-mutation",
+      "mutation_outcome_unknown_until_reconciled": false,
+      "outcome_unknown_initially": true,
+      "reconciled": true,
+      "recovered": true,
+      "resolved_after_evidence": true,
+      "runbook_id": "RB-AMBIGUOUS-BUSINESS-TRANSACTION"
+    },
+    "INC-3-a2a-specialist-degradation": {
+      "comprehensive_a2a_reliability_claimed": false,
+      "detected": true,
+      "escalated": false,
+      "evidence": {
+        "orchestration_id": "ORCH-7C30740762C6",
+        "orchestration_status": null
+      },
+      "incident_key": "INC-3-a2a-specialist-degradation",
+      "partial_results_preserved": true,
+      "recovered": true,
+      "runbook_id": "RB-A2A-SPECIALIST-FAILURE"
+    },
+    "INC-4-salesforce-sync-failure": {
+      "dead_letter_alone_not_recovery": true,
+      "detected": true,
+      "duplicate_effects_prevented": true,
+      "escalation_status": "reconciliation_required",
+      "evidence": {
+        "final_status": "dead_letter",
+        "reason_codes": [
+          "RETRY_EXHAUSTED"
+        ],
+        "source_reference": "EVT-SF-PROBE-M22"
+      },
+      "incident_key": "INC-4-salesforce-sync-failure",
+      "recovered": false,
+      "runbook_id": "RB-SALESFORCE-DEAD-LETTER"
+    },
+    "INC-5-stale-analytics": {
+      "detected": true,
+      "evidence": {
+        "presented_as_current": false,
+        "staleness_state": "stale",
+        "synthetic": true
+      },
+      "incident_key": "INC-5-stale-analytics",
+      "recovered": false,
+      "runbook_id": "RB-STALE-FABRIC-EVIDENCE",
+      "suppressed_current_state_claim": true
+    },
+    "INC-6-gate-failure": {
+      "controlled_execution": true,
+      "detected": true,
+      "evidence": {
+        "alert_simulation_only": false,
+        "canonical_gate_files_unmodified": true,
+        "committed_evaluation_gate_still_passed": true,
+        "controlled_gate_execution": true,
+        "gate_failed_reasons": [
+          "MANDATORY_CASES_ABSENT",
+          "CRITICAL_SECURITY_VIOLATION",
+          "THRESHOLD_BREACH",
+          "REGRESSION_DETECTED",
+          "SECURITY_EFFECT_EVIDENCE_INCOMPLETE"
+        ],
+        "in_memory_gate_passed": false,
+        "incident_created": true,
+        "incident_owner": "AI engineering",
+        "local_release_acceptance_blocked_in_memory": true,
+        "m20_failure_alert_detected": true,
+        "remediation_owner_assigned": true,
+        "revalidation_required_before_resolution": true,
+        "unauthorized_resolution_denied": true
+      },
+      "incident_key": "INC-6-gate-failure",
+      "recovered": false,
+      "release_readiness_blocked_in_memory": true,
+      "remediation_required": true,
+      "runbook_id": "RB-FAILED-EVALUATION-GATE"
+    }
+  },
+  "milestone": "M22",
+  "scenarios_executed": 6,
+  "synthetic": true
+}
