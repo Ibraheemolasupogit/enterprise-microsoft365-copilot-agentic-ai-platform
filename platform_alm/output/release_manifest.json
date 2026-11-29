@@ -45,7 +45,7 @@
     "integration/rest/openapi.yaml": "1b372f7e26dd66a8551bc0badf76ec029e35ee6299af9291fb20d602bcb4a29d",
     "security_assurance/data/control_catalogue.json": "969304deb63e33672048611f366e81916fa96062c2c431e4455a6dbc7c433345"
   },
-  "source_commit": "39390e6d5c2cc655948d417efa889069efd6eb93",
+  "source_commit": "a8def15555f8baaf7a1d94bd0fd4c45b22e6ff19",
   "synthetic": true,
   "working_tree_dirty": true
 }

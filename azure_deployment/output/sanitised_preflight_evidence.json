@@ -20,7 +20,7 @@
   "blockers": [
     "DEPLOYMENT_WRITE_NOT_EVIDENCED"
   ],
-  "captured_at_utc": "2026-11-28T23:22:23Z",
+  "captured_at_utc": "2026-11-28T23:48:02Z",
   "container_apps_regional": {
     "container_apps_region_count": 46,
     "evidence_source": "az_provider_show_microsoft_app",

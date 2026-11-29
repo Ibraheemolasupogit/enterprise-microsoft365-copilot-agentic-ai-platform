@@ -9,7 +9,7 @@
   "metric_count": 9,
   "metrics": [
     {
-      "calculated_at_utc": "2026-11-28T23:22:16.535685+00:00",
+      "calculated_at_utc": "2026-11-28T17:18:21.675003+00:00",
       "calculation": "Count of audit records in observation window",
       "data_availability": "measured_local",
       "data_availability_observed": "measured_local",
@@ -24,7 +24,7 @@
       "value": 1
     },
     {
-      "calculated_at_utc": "2026-11-28T23:22:16.535690+00:00",
+      "calculated_at_utc": "2026-11-28T17:18:21.675006+00:00",
       "calculation": "outcome=success",
       "data_availability": "measured_local",
       "data_availability_observed": "measured_local",
@@ -37,7 +37,7 @@
       "value": 1
     },
     {
-      "calculated_at_utc": "2026-11-28T23:22:16.535692+00:00",
+      "calculated_at_utc": "2026-11-28T17:18:21.675007+00:00",
       "calculation": "outcome=error",
       "data_availability": "measured_local",
       "data_availability_observed": "measured_local",
@@ -50,7 +50,7 @@
       "value": 0
     },
     {
-      "calculated_at_utc": "2026-11-28T23:22:16.535693+00:00",
+      "calculated_at_utc": "2026-11-28T17:18:21.675009+00:00",
       "calculation": "errors / total",
       "data_availability": "calculated_local",
       "data_availability_observed": "calculated_local",
@@ -67,7 +67,7 @@
       "value": 0.0
     },
     {
-      "calculated_at_utc": "2026-11-28T23:22:16.535695+00:00",
+      "calculated_at_utc": "2026-11-28T17:18:21.675010+00:00",
       "calculation": "executed cases from aggregate results",
       "data_availability": "persisted_evidence",
       "data_availability_observed": "persisted_evidence",
@@ -80,7 +80,7 @@
       "value": null
     },
     {
-      "calculated_at_utc": "2026-11-28T23:22:16.535774+00:00",
+      "calculated_at_utc": "2026-11-28T17:18:21.675053+00:00",
       "data_availability": "persisted_evidence",
       "data_availability_observed": "persisted_evidence",
       "metric_id": "METRIC-EVAL-GATE",
@@ -92,7 +92,7 @@
       "value": true
     },
     {
-      "calculated_at_utc": "2026-11-28T23:22:16.535829+00:00",
+      "calculated_at_utc": "2026-11-28T17:18:21.675098+00:00",
       "data_availability": "persisted_evidence",
       "data_availability_observed": "persisted_evidence",
       "metric_id": "METRIC-RELEASE-GATE",
@@ -104,7 +104,7 @@
       "value": true
     },
     {
-      "calculated_at_utc": "2026-11-28T23:22:16.535831+00:00",
+      "calculated_at_utc": "2026-11-28T17:18:21.675100+00:00",
       "data_availability": "persisted_evidence",
       "data_availability_observed": "persisted_evidence",
       "metric_id": "METRIC-COPILOT-BLOCKERS",
@@ -117,7 +117,7 @@
       "value": 26
     },
     {
-      "calculated_at_utc": "2026-11-28T23:22:16.536043+00:00",
+      "calculated_at_utc": "2026-11-28T17:18:21.675290+00:00",
       "data_availability": "persisted_evidence",
       "data_availability_observed": "persisted_evidence",
       "metric_id": "METRIC-VERIFICATION-DEBT-OPEN",
