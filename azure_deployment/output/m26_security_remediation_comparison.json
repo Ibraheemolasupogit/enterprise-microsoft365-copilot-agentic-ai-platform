@@ -1,0 +1,82 @@
+{
+  "base_image_evaluation": {
+    "authoritative_sources": [
+      "https://security-tracker.debian.org/tracker/CVE-2023-45853",
+      "https://security-tracker.debian.org/tracker/CVE-2025-7458",
+      "https://security-tracker.debian.org/tracker/source-package/zlib",
+      "https://security-tracker.debian.org/tracker/source-package/sqlite3"
+    ],
+    "bookworm_residual_disposition": {
+      "CVE-2023-45853": {
+        "debian_bookworm_status": "vulnerable (ignored)",
+        "note": "Debian documents MiniZip as not built in bookworm zlib binaries; Trivy still reports CRITICAL on zlib1g package version.",
+        "trixie_package": "zlib1g 1:1.3.dfsg+really1.3.1-1+deb13u1",
+        "trixie_tracker_status": "fixed"
+      },
+      "CVE-2025-7458": {
+        "debian_bookworm_status": "vulnerable (no DSA — minor issue)",
+        "sqlite_upstream": "Fixed in SQLite source from 3.42.0; bookworm ships 3.40.1-2+deb12u2",
+        "trixie_package": "libsqlite3-0 3.46.1-7+deb13u2",
+        "trixie_tracker_status": "fixed"
+      }
+    },
+    "candidate": "python:3.12.16-slim-trixie@sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217",
+    "decision": "selected",
+    "linux_amd64_manifest": "sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217",
+    "operational_trade_offs": "Debian 13 (trixie) stable channel vs bookworm LTS familiarity; official Docker Library Python image retained; MCP 1.30.0 and a2a-sdk 1.3.1 unchanged."
+  },
+  "before": {
+    "base_image": "python:3.12.8-slim-bookworm (unpinned)",
+    "fixable_unique_critical": 6,
+    "fixable_unique_high": 32,
+    "image_id": "sha256:5831ec5f1bbb3236344a55b46237b3bec28e8cef2c83feba0ff46ac8c8201100",
+    "size_bytes": 76706353,
+    "tag": "nova-agent-workload:m26-before",
+    "trivy_rows_high_critical": 154,
+    "unique_critical": 8,
+    "unique_cve_count": 68,
+    "unique_high": 60
+  },
+  "after_bookworm_dist_upgrade": {
+    "base_image": "python:3.12.16-slim-bookworm@sha256:1475c4f5b6bcb7d35e57661d6f5d7429ec4041275633c15f2b49350ac898276d",
+    "fixable_unique_critical": 0,
+    "fixable_unique_high": 0,
+    "hardening_actions": [
+      "digest-pinned bookworm slim",
+      "apt-get dist-upgrade"
+    ],
+    "image_id": "sha256:613e4832566c25640c0341e5619779b152e1ff5b9fbf250f90e5effd7296d75c",
+    "residual_unique_critical": [
+      "CVE-2023-45853",
+      "CVE-2025-7458"
+    ],
+    "size_bytes": 78452110,
+    "trivy_rows_high_critical": 97,
+    "unique_critical": 2,
+    "unique_cve_count": 30,
+    "unique_high": 28
+  },
+  "after_hardened": {
+    "base_image": "python:3.12.16-slim-trixie@sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217",
+    "fixable_unique_critical": 0,
+    "fixable_unique_high": 0,
+    "hardening_actions": [
+      "digest-pinned trixie slim",
+      "apt-get dist-upgrade in builder and runtime",
+      "removed apt package caches"
+    ],
+    "image_id": "sha256:7b5c61737ed6d9a7e19c6e51547a42ac0df6ce450596e5403e4ff1a90a42a78f",
+    "runtime_compatibility_verified": true,
+    "size_bytes": 76236135,
+    "trivy_rows_high_critical": 53,
+    "unique_critical": 0,
+    "unique_cve_count": 13,
+    "unique_high": 13
+  },
+  "captured_at_utc": "2026-11-29T15:16:00Z",
+  "milestone": "M26",
+  "note": "Selected production candidate is after_hardened (trixie). Bookworm dist-upgrade could not clear scanner-reported CRITICAL without base migration.",
+  "security_deployment_accepted": true,
+  "synthetic": true,
+  "trivy_db_downloaded_at": "2026-11-29T15:10:31Z"
+}

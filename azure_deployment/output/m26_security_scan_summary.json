@@ -1,0 +1,57 @@
+{
+  "captured_at_utc": "2026-11-29T15:16:00Z",
+  "gitleaks": {
+    "commits_scanned": 22,
+    "full_history_exit_code": 0,
+    "history_scan_range": "complete branch history (--all)",
+    "no_leaks": true,
+    "working_tree_exit_code": 0
+  },
+  "image_secrets_check": {
+    "runtime_user": "nova",
+    "synthetic_fixture_tokens_in_image": "present_by_design in extensions/data auth fixtures — not production secrets",
+    "uid_in_container": 10001
+  },
+  "milestone": "M26",
+  "pip_audit": {
+    "exit_code": 0,
+    "requirements_files": [
+      "integration/requirements-mcp.txt",
+      "multi_agent/requirements-a2a.txt"
+    ],
+    "vulnerabilities_reported": 0
+  },
+  "security_gate": {
+    "deployment_threshold_breached": false,
+    "failure_reasons": [],
+    "max_allowable_critical_unique": 0,
+    "max_allowable_fixable_high": 0
+  },
+  "selected_base_image": "python:3.12.16-slim-trixie",
+  "syft_sbom": {
+    "bytes": 1389648,
+    "path": "azure_deployment/output/m26_syft_sbom.json",
+    "target_digest": "sha256:7b5c61737ed6d9a7e19c6e51547a42ac0df6ce450596e5403e4ff1a90a42a78f"
+  },
+  "synthetic": true,
+  "trivy_dockerfile": {
+    "exit_code": 0,
+    "high_critical_misconfigurations": 0,
+    "target": "Dockerfile"
+  },
+  "trivy_image": {
+    "critical_count": 0,
+    "exit_code": 0,
+    "fixable_critical_unique": 0,
+    "fixable_high_unique": 0,
+    "high_count": 53,
+    "note": "0 unique CRITICAL; 13 unique HIGH without reported fix version (Debian tracker fix_deferred/affected).",
+    "severity_filter": "HIGH,CRITICAL",
+    "suppressions_applied": false,
+    "target": "nova-agent-workload@sha256:7b5c61737ed6d9a7e19c6e51547a42ac0df6ce450596e5403e4ff1a90a42a78f",
+    "total_high_critical_rows": 53,
+    "unique_critical": 0,
+    "unique_high": 13
+  },
+  "vulnerability_triage_path": "azure_deployment/output/m26_vulnerability_triage.json"
+}

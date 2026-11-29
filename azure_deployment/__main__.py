@@ -301,17 +301,17 @@ def write_documentation(
             "| Milestone | Scope | M25 status |",
             "| --- | --- | --- |",
             "| M25 | Production readiness and Azure preflight | **complete (assessment)** |",
-            "| M26 | Cloud infrastructure and secure delivery | planned |",
+            "| M26 | Cloud infrastructure and secure delivery | **complete (local implementation)** |",
             "| M27 | Live Azure deployment and operational validation | blocked (unauthorised) |",
             "| M28 | FinOps, teardown and final cloud assurance | planned |",
             "",
-            "## M26 recommended scope",
+            "## M26 delivered scope",
             "",
-            "- Dockerfile and multi-stage build for monolithic runtime",
-            "- Bicep modules for resource group, ACR, Container Apps environment and app",
-            "- GitHub Actions OIDC to Azure (federated credential)",
-            "- Entra app registration design replacing fixture authentication for ingress",
-            "- Key Vault integration for delegation signing material",
+            "- Dockerfile, container runtime and enterprise agent workspace",
+            "- Bicep modules (compile-only until M27)",
+            "- Manual Azure deployment workflow scaffold",
+            "- Cloud authentication design with Easy Auth principal mapping",
+            "- Teardown and smoke script guards",
             "",
             "## M27–M28 mandatory evidence",
             "",
@@ -322,14 +322,39 @@ def write_documentation(
     )
 
 
+def run_m26_assessment(*, skip_docker_build: bool = True) -> int:
+    from azure_deployment.m26_gate import evaluate_m26_assurance_gate
+
+    gate = evaluate_m26_assurance_gate(skip_docker_build=skip_docker_build)
+    _write_json("m26_assurance_gate.json", gate)
+    if not gate["m26_implementation_gate_passed"]:
+        print("M26 assurance gate FAILED:", ", ".join(gate["failures"]), file=sys.stderr)
+        return 1
+    print("M26 local implementation gate passed (cloud deployment not authorised)")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="M25 Azure deployment preflight (read-only)")
+    parser = argparse.ArgumentParser(description="Azure deployment assessment (M25 preflight / M26 local gate)")
     parser.add_argument(
         "--skip-live-preflight",
         action="store_true",
         help="Use offline preflight stub (no az subprocess)",
     )
+    parser.add_argument(
+        "--m26",
+        action="store_true",
+        help="Run M26 local implementation assurance gate only",
+    )
+    parser.add_argument(
+        "--m26-docker",
+        action="store_true",
+        help="Include Docker build smoke when running --m26",
+    )
     args = parser.parse_args(argv)
+
+    if args.m26:
+        return run_m26_assessment(skip_docker_build=not args.m26_docker)
 
     preflight = (
         {

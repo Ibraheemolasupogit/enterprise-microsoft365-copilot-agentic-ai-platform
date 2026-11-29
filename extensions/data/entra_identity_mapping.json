@@ -1,0 +1,47 @@
+{
+  "synthetic": true,
+  "milestone": "M26",
+  "disclaimer": "Design-time Entra object-id to NOVA RBAC mapping for cloud mode demonstration. No live registration in M26.",
+  "trust_boundary": "Values are placeholders; M27 substitutes authorised app registration principal IDs.",
+  "application_roles": [
+    {
+      "role_id": "ROLE-EMPLOYEE",
+      "entra_role_value": "Nova.Employee",
+      "employee_id": "STAFF-SYN-00007",
+      "concierge_role_id": "ROLE-EMPLOYEE",
+      "analytical_role_id": "ROLE-EMPLOYEE",
+      "may_approve_human_operations": false
+    },
+    {
+      "role_id": "ROLE-HELPDESK",
+      "entra_role_value": "Nova.Helpdesk",
+      "employee_id": "STAFF-SYN-00005",
+      "concierge_role_id": "ROLE-HELPDESK",
+      "analytical_role_id": "ROLE-HELPDESK",
+      "may_approve_human_operations": true
+    },
+    {
+      "role_id": "ROLE-EXEC-OPS",
+      "entra_role_value": "Nova.ExecutiveOps",
+      "employee_id": "STAFF-SYN-00005",
+      "concierge_role_id": "ROLE-EXEC-OPS",
+      "analytical_role_id": "ROLE-EXEC-OPS",
+      "may_approve_human_operations": false
+    },
+    {
+      "role_id": "ROLE-AI-ENGINEERING",
+      "entra_role_value": "Nova.AIEngineering",
+      "employee_id": "STAFF-SYN-00001",
+      "concierge_role_id": "ROLE-AI-ENGINEERING",
+      "analytical_role_id": "ROLE-AI-ENGINEERING",
+      "may_approve_human_operations": false
+    }
+  ],
+  "headers": {
+    "client_principal": "X-MS-CLIENT-PRINCIPAL",
+    "client_principal_id": "X-MS-CLIENT-PRINCIPAL-ID",
+    "client_principal_name": "X-MS-CLIENT-PRINCIPAL-NAME",
+    "correlation_id": "X-Correlation-Id"
+  },
+  "cloud_mode_rejects_fixture_bearer": true
+}

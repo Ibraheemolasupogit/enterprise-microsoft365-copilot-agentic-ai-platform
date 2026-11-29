@@ -1,6 +1,6 @@
 # Initial Risk Register
 
-**Last updated:** 2026-11-28
+**Last updated:** 2026-11-29 (M26)
 **Status:** implemented (register); risk treatments largely design-only
 **Scoring:** Impact × Likelihood on a 1–5 scale; Score = Impact × Likelihood
 
@@ -53,6 +53,8 @@
 | R-34 | M25 Azure readiness assessment mistaken for live deployment or approved cloud spend | 5 | 3 | 15 | High | ADR-035; M25 gate; `cloud_provisioning_authorised: false`; sanitised preflight evidence; FinOps and teardown plans | P-ADM-01 | Open |
 | R-35 | Fixture-authenticated APIs exposed publicly during M27 | 5 | 2 | 10 | Medium | Entra authentication in M26; ingress hardening; rate limits; no public MCP HTTP | P-SEC-01 | Open |
 | R-36 | Residual Azure charges after incomplete M28 teardown | 4 | 3 | 12 | Medium | M28 verification checklist; ACR and Log Analytics residual checks; budget alerts not treated as caps | P-ADM-01 | Open |
+| R-37 | M26 container/Bicep artefacts mistaken for live Azure deployment or Entra integration | 5 | 3 | 15 | High | M26 gate; `human_provisioning_authorisation: false`; ADR-036; screenshot guide forbids placeholder cloud evidence | P-ADM-01 | Open |
+| R-38 | Ephemeral SQLite in cloud container mistaken for durable enterprise persistence | 4 | 3 | 12 | Medium | `m26-persistence-assessment.md`; single-replica Bicep; honesty in readiness endpoint | P-ARC-01 | Open |
 
 ---
 

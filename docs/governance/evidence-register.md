@@ -1,6 +1,6 @@
 # Evidence Register
 
-**Last updated:** 2026-11-28 (M25)
+**Last updated:** 2026-11-29 (M26)
 **Rule:** Only record evidence that actually exists. Do not invent results.
 
 ---
@@ -10,7 +10,7 @@
 | Field | Description |
 | --- | --- |
 | Evidence ID | Unique ID (`EV-YYYYMMDD-##`) |
-| Milestone | M1–M25 |
+| Milestone | M1–M26 |
 | Claim | What assertion the evidence supports |
 | Type | doc review · script output · test report · screenshot · config export · other |
 | Location | Path or link inside repo |
@@ -125,6 +125,13 @@
 | EV-20261128-M25-02 | M25 | Sanitised subscription preflight evidence | script output | `azure_deployment/output/sanitised_preflight_evidence.json` | Read-only collector; identifiers sanitised | Offline when `az` unavailable |
 | EV-20261128-M25-03 | M25 | M25 unit and authorisation tests | test report | `tests/test_m25_preflight.py`, `tests/test_m25_completion_audit.py` | Preflight read-only and authorisation checks | No cloud resources touched |
 | EV-20261128-M25-04 | M25 | Live Azure CLI read-only preflight | script output | `azure_deployment/output/sanitised_preflight_evidence.json` | CLI **2.93.0**; subscription **Enabled**; UK South Container Apps in provider metadata | Does not authorise provisioning; identifiers sanitised |
+| EV-20261129-M26-01 | M26 | M26 local implementation assurance gate | script output | `azure_deployment/output/m26_assurance_gate.json` | Bicep compile OK (Bicep **0.49.2**); Python runtime smoke; cloud fixture rejection | No live Entra; no Azure write; Docker build not run (daemon unavailable) |
+| EV-20261129-M26-02 | M26 | M26 unit tests | test report | `tests/test_m26_*.py` | M26 tests OK; full suite **591** tests, **OK** (after M18 UI lineage string) | Long-running local suite (~8 min) |
+| EV-20261129-M26-03 | M26 | Gitleaks repository scan | script output | local `gitleaks detect` | **Exit 0**; no leaks | Scope: workspace scan |
+| EV-20261129-M26-04 | M26 | Trivy Dockerfile misconfiguration scan | script output | `Dockerfile` | **0** HIGH/CRITICAL misconfigurations reported | Not a full image CVE scan (image not built) |
+| EV-20261129-M26-05 | M26 | Container build and runtime assurance (linux/amd64) | script output | `azure_deployment/output/m26_container_runtime_evidence.json` | Hardened image `sha256:613e4832…`; A2A+MCP; idempotency probe; forged Easy Auth 401 on cloud mode | Local loopback; Easy Auth ingress not verifiable locally (M27 blocker) |
+| EV-20261129-M26-06 | M26 | Container security scans and base-image evaluation | script output | `m26_security_scan_summary.json`, `m26_security_remediation_comparison.json`, `m26_vulnerability_triage.json`, `m26_residual_security_risk.json` | Bookworm hardening: 2 unique CRITICAL; **trixie selected**: 0 unique CRITICAL / 13 unique HIGH (0 fixable); `security_deployment_accepted`: true | Debian tracker consulted for CVE-2023-45853 and CVE-2025-7458 |
+| EV-20261129-M26-07 | M26 | Gitleaks full history | script output | `gitleaks detect --all` | Exit 0; 22 commits | Not a substitute for secret rotation |
 
 ---
 

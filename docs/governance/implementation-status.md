@@ -1,6 +1,6 @@
 # Implementation Status Register
 
-**Last updated:** 2026-11-28 (M25)
+**Last updated:** 2026-11-29 (M26)
 **Vocabulary:** implemented · tested · simulated · reference architecture · design-only · planned · blocked
 **Related ADR:** [ADR-002](../architecture/decisions/ADR-002-status-honesty-and-evidence-model.md)
 
@@ -35,6 +35,7 @@
 | M23 | Adoption, Business Value and Rollout | **implemented** (business value models, rollout planning, dashboard extension) | Pilot and Copilot rollout not authorized |
 | M24 | Final Enterprise Case Study and Portfolio Evidence | **implemented** (portfolio assurance; local acceptance only) | Native deployment blocked |
 | M25 | Azure Deployment Readiness and Preflight | **implemented** (assessment · read-only preflight) | Cloud provisioning not authorised |
+| M26 | Azure Infrastructure and Secure Application Delivery | **implemented** (local validation only) | Live Entra and cloud deploy blocked (M27) |
 
 ---
 
@@ -592,3 +593,28 @@
 - Azure CLI preflight may be **offline** when `az` is missing or the operator is unauthenticated; unresolved blockers must not be represented as successful live preflight.
 - **Live read-only preflight** (when authenticated) establishes UK South Container Apps availability via `Microsoft.App` provider metadata; formal quota headroom remains **unverified** until M26.
 - **No Azure resources** created, registered, assigned or deleted during M25.
+
+---
+
+## Milestone 26 — Azure infrastructure and secure application delivery (M26)
+
+| Component | Location | Status |
+| --- | --- | --- |
+| Container image and runtime | `Dockerfile`, `container/runtime.py` | implemented · tested (Python smoke; Docker when available) |
+| Enterprise agent UI | `extensions/custom_app/enterprise_ui.py`, extended `app.py` | implemented · tested |
+| Cloud authentication | `extensions/custom_app/cloud_auth.py`, `entra_identity_mapping.json` | implemented · tested |
+| Agent orchestration bridge | `extensions/custom_app/agent_bridge.py` | implemented · tested |
+| Bicep modules | `infrastructure/bicep/` | implemented · compile validated when `az bicep` available |
+| Deployment workflow scaffold | `.github/workflows/azure-deploy.yml` | design-only (live jobs disabled) |
+| M26 assurance gate | `azure_deployment/m26_gate.py` | tested |
+| ADR-036 | `docs/architecture/decisions/ADR-036-cloud-authentication-and-container-runtime.md` | Accepted |
+
+### M26 honesty notes
+
+- **M26 local implementation acceptance ≠ M27 cloud authorisation.**
+- **Cloud provisioning authorised:** false · **Human provisioning authorisation:** false.
+- **Live Entra integration:** not verified (no app registration in M26).
+- **Azure write validation** and **actual cloud deployment** remain unverified.
+- **Container security deployment acceptance:** true on selected **trixie** base (`m26_security_remediation_comparison.json`); zero unique CRITICAL and zero fixable HIGH/CRITICAL at last Trivy scan; thirteen residual unique HIGH without Debian fix version reported.
+- **Easy Auth trust boundary:** syntactic forged `X-MS-CLIENT-PRINCIPAL` rejected in cloud fixture test locally; ACA ingress header stripping not verifiable without M27 deploy.
+- **No Azure resources** created, registered, assigned or deleted during M26.

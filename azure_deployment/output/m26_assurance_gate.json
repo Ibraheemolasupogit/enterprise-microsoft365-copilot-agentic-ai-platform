@@ -1,0 +1,427 @@
+{
+  "acceptance_criteria": {
+    "actual_cloud_deployment_completed": false,
+    "azure_write_validation_completed": false,
+    "bicep_compilation_passed": true,
+    "cloud_authentication_controls_implemented": true,
+    "cloud_provisioning_readiness": false,
+    "container_idempotency_verified": true,
+    "container_image_build_verified": true,
+    "deployment_automation_prepared": true,
+    "fixable_critical_vulnerabilities_remaining": 0,
+    "fixable_high_vulnerabilities_remaining": 0,
+    "human_provisioning_authorisation": false,
+    "infrastructure_implementation_complete": true,
+    "interactive_agent_runtime_verified": true,
+    "live_easy_auth_verified": false,
+    "live_entra_integration_verified": false,
+    "local_container_execution_verified": true,
+    "native_enterprise_production_deployment_authorised": false,
+    "residual_critical_vulnerabilities": 0,
+    "security_deployment_accepted": true,
+    "teardown_automation_prepared": true,
+    "vulnerability_remediation_applied": true
+  },
+  "bicep_validation": {
+    "arm_json_valid": true,
+    "available": true,
+    "bicep_file": "infrastructure/bicep/main.bicep",
+    "compiled": true,
+    "compiler": "az_bicep",
+    "exit_code": 0,
+    "milestone": "M26",
+    "note": "Compilation does not prove successful cloud deployment.",
+    "synthetic": true
+  },
+  "container_validation": {
+    "checks": {
+      "agent_compliance_query": {
+        "ok": true,
+        "status": 200
+      },
+      "agent_laptop_workflow": {
+        "correlation_id": "CORR-M26-CONTAINER-01",
+        "deterministic": true,
+        "has_a2a_phase": true,
+        "has_mcp_phase": true,
+        "status": 200,
+        "trace_phases": [
+          "coordinator",
+          "a2a_delegation",
+          "a2a_delegation",
+          "a2a_delegation",
+          "a2a_delegation",
+          "a2a_delegation",
+          "a2a_delegation",
+          "mcp_tool",
+          "a2a_delegation",
+          "a2a_delegation"
+        ]
+      },
+      "approval_prepare_trace": {
+        "approval_required_phase": true,
+        "status": 200,
+        "tool_status": "awaiting_approval"
+      },
+      "approval_replay_http": {
+        "approval_id": "APR-OPS-fbe6e265c8242622",
+        "first_decide_status": 200,
+        "first_ok": true,
+        "second_decide_status": 403,
+        "second_reasons": [
+          "APPROVAL_NOT_PENDING"
+        ],
+        "second_rejected": true
+      },
+      "cloud_mode": {
+        "easy_auth_ingress_required_m27": true,
+        "fixture_reasons": [
+          "FIXTURE_TOKEN_REJECTED_CLOUD_MODE"
+        ],
+        "fixture_rejected_status": 401,
+        "forged_mapped_principal_accepted_locally": false,
+        "forged_mapped_principal_without_easy_auth_status": 401,
+        "m27_blocker": "Application trusts X-MS-CLIENT-PRINCIPAL when present; ACA must strip/forged headers at ingress",
+        "untrusted_principal_status": 401,
+        "untrusted_reasons": [
+          "CLOUD_BEARER_JWT_NOT_CONFIGURED_M27"
+        ]
+      },
+      "dashboards": {
+        "business_value_ok": true,
+        "business_value_status": 200,
+        "operations_ok": true,
+        "operations_status": 200
+      },
+      "enterprise_ui": {
+        "has_m18_lineage": true,
+        "has_nova_branding": true,
+        "status": 200
+      },
+      "graceful_shutdown": {
+        "stop_deferred_to_script_trap": true
+      },
+      "idempotency_orchestration": {
+        "duplicate_suppressed_on_second": true,
+        "first": {
+          "duplicate_suppressed": false,
+          "second_task_id": "ORCH-TASK-605B7F3AE49D"
+        },
+        "orchestration_duplicate_probe": true,
+        "second": {
+          "duplicate_suppressed": true,
+          "second_task_id": "ORCH-TASK-817734A6A34A"
+        }
+      },
+      "integration_rest_idempotency": {
+        "duplicate_suppressed_on_second": true,
+        "first_round": {
+          "output": {
+            "correlation_id": "CORR-M13-95bda9c27dd05201",
+            "durable_operation_id": "EX-6F0509F6ED30",
+            "dynamics_persisted": false,
+            "execution_id": "WFX-ee1747f125e9",
+            "idempotent_replay": false,
+            "integration_event": {
+              "correlation_id": "CORR-M13-95bda9c27dd05201",
+              "created_at_utc": "2026-11-29T15:15:02.876204+00:00",
+              "dynamics_persisted": 0,
+              "event_id": "EVT-2c58c3a9a739",
+              "event_type": "service_case_create_request",
+              "integration_target": "dynamics_365_customer_service",
+              "payload_json": "{\"correlation_id\": \"CORR-M13-95bda9c27dd05201\", \"device_evidence_ref\": null, \"dynamics_case_persisted\": false, \"implementation_status\": \"planned_m14\", \"integration_target\": \"dynamics_365_customer_service\", \"m12_session_id\": \"EX-6F0509F6ED30\", \"service_case\": {\"case_id\": \"CASE-SYN-M13-D117FBE2\", \"category\": \"general\", \"device_id\": \"DEV-SYN-00007\", \"dynamics_implementation\": \"m14_local_simulation\", \"queue_id\": \"QUEUE-SYN-DESKTOP\", \"requester_employee_id\": \"STAFF-SYN-00007\", \"status\": \"submitted\", \"synthetic\": true, \"title\": \"M26 REST idempotency\"}, \"service_request_id\": \"SR-SYN-d5ad669f0a\"}"
+            },
+            "reason_codes": [],
+            "requisition_id": null,
+            "service_request_id": "SR-SYN-d5ad669f0a",
+            "status": "success"
+          },
+          "round": 1,
+          "status": "success"
+        },
+        "integration_rest_loopback_probe": true,
+        "note": "Approval seeded via shared SQLite authz engine; execute via loopback REST /v1/actions/execute",
+        "second_idempotent_replay": true,
+        "second_round": {
+          "output": {
+            "correlation_id": "CORR-M13-95bda9c27dd05201",
+            "durable_operation_id": "EX-0030AF3FC5BA",
+            "dynamics_persisted": false,
+            "execution_id": "WFX-ee1747f125e9",
+            "idempotent_replay": true,
+            "integration_event": {
+              "correlation_id": "CORR-M13-95bda9c27dd05201",
+              "created_at_utc": "2026-11-29T15:15:02.876204+00:00",
+              "dynamics_persisted": 0,
+              "event_id": "EVT-2c58c3a9a739",
+              "event_type": "service_case_create_request",
+              "integration_target": "dynamics_365_customer_service",
+              "payload_json": "{\"correlation_id\": \"CORR-M13-95bda9c27dd05201\", \"device_evidence_ref\": null, \"dynamics_case_persisted\": false, \"implementation_status\": \"planned_m14\", \"integration_target\": \"dynamics_365_customer_service\", \"m12_session_id\": \"EX-6F0509F6ED30\", \"service_case\": {\"case_id\": \"CASE-SYN-M13-D117FBE2\", \"category\": \"general\", \"device_id\": \"DEV-SYN-00007\", \"dynamics_implementation\": \"m14_local_simulation\", \"queue_id\": \"QUEUE-SYN-DESKTOP\", \"requester_employee_id\": \"STAFF-SYN-00007\", \"status\": \"submitted\", \"synthetic\": true, \"title\": \"M26 REST idempotency\"}, \"service_request_id\": \"SR-SYN-d5ad669f0a\"}"
+            },
+            "reason_codes": [
+              "IDEMPOTENT_REPLAY"
+            ],
+            "requisition_id": null,
+            "service_request_id": "SR-SYN-d5ad669f0a",
+            "status": "success"
+          },
+          "round": 2,
+          "status": "success"
+        }
+      },
+      "liveness": {
+        "body": {
+          "milestone": "M26",
+          "shutdown_requested": false,
+          "status": "alive",
+          "synthetic": true
+        },
+        "status": 200
+      },
+      "readiness": {
+        "body": {
+          "milestone": "M26",
+          "persistence_ephemeral": false,
+          "ready": true,
+          "runtime_mode": "local",
+          "synthetic": true
+        },
+        "status": 200
+      },
+      "replay_observation": {
+        "distinct_correlation_ids": true,
+        "first_status": 200,
+        "note": "Distinct correlation per request; business idempotency enforced in integration layer not re-tested here without shared DB",
+        "second_status": 200
+      },
+      "separation_of_duties": {
+        "employee_decide_status": 403,
+        "employee_denied": true,
+        "helpdesk_decide_status": 403
+      },
+      "structured_logs": {
+        "has_correlation": true,
+        "has_json_logs": true
+      },
+      "unauthenticated_denied": {
+        "ok": true,
+        "status": 401
+      }
+    },
+    "docker_available": true,
+    "image_build_succeeded": true,
+    "local_smoke_passed": true,
+    "skipped": false,
+    "source": "m26_container_runtime_evidence.json"
+  },
+  "failures": [],
+  "m25_preflight_gate_honesty": {
+    "cloud_provisioning_authorised": false,
+    "native_production_deployment_authorised": false
+  },
+  "m26_implementation_gate_passed": true,
+  "milestone": "M26",
+  "python_runtime_smoke": {
+    "cloud_fixture_reasons": [
+      "FIXTURE_TOKEN_REJECTED_CLOUD_MODE"
+    ],
+    "cloud_fixture_rejected": true,
+    "health_status": 200,
+    "milestone": "M26",
+    "ready": true,
+    "ready_status": 200
+  },
+  "remaining_m27_blockers": [
+    "HUMAN_CLOUD_PROVISIONING_NOT_AUTHORISED",
+    "ENTRA_APP_REGISTRATION_NOT_CREATED",
+    "ACR_IMAGE_PUSH_NOT_EXECUTED",
+    "LIVE_AZURE_DEPLOYMENT_NOT_EXECUTED",
+    "AZURE_EASY_AUTH_NOT_VALIDATED_LIVE"
+  ],
+  "residual_security_risk": {
+    "captured_at_utc": "2026-11-29T15:16:00Z",
+    "milestone": "M26",
+    "residual_critical": [],
+    "residual_high_summary": {
+      "fixable_count": 0,
+      "note": "Trivy reports affected/fix_deferred HIGH entries without Debian fix version at scan time; no fixable unique HIGH or CRITICAL.",
+      "predominant_packages": [
+        "libssl3t64",
+        "libsqlite3-0",
+        "bsdutils",
+        "libsystemd0",
+        "perl-base"
+      ],
+      "unique_count": 13
+    },
+    "retired_bookworm_critical_disposition": [
+      {
+        "cve": "CVE-2023-45853",
+        "eliminated_by": "zlib1g 1:1.3.dfsg+really1.3.1-1+deb13u1 on trixie",
+        "former_bookworm_status": "will_not_fix / ignored (MiniZip not in binary zlib)",
+        "package": "zlib1g"
+      },
+      {
+        "cve": "CVE-2025-7458",
+        "eliminated_by": "libsqlite3-0 3.46.1-7+deb13u2 on trixie",
+        "former_bookworm_status": "vulnerable (no DSA on bookworm)",
+        "package": "libsqlite3-0"
+      }
+    ],
+    "security_deployment_accepted": true,
+    "synthetic": true
+  },
+  "security_deployment_gate_passed": true,
+  "security_remediation_comparison": {
+    "after_bookworm_dist_upgrade": {
+      "base_image": "python:3.12.16-slim-bookworm@sha256:1475c4f5b6bcb7d35e57661d6f5d7429ec4041275633c15f2b49350ac898276d",
+      "fixable_unique_critical": 0,
+      "fixable_unique_high": 0,
+      "hardening_actions": [
+        "digest-pinned bookworm slim",
+        "apt-get dist-upgrade"
+      ],
+      "image_id": "sha256:613e4832566c25640c0341e5619779b152e1ff5b9fbf250f90e5effd7296d75c",
+      "residual_unique_critical": [
+        "CVE-2023-45853",
+        "CVE-2025-7458"
+      ],
+      "size_bytes": 78452110,
+      "trivy_rows_high_critical": 97,
+      "unique_critical": 2,
+      "unique_cve_count": 30,
+      "unique_high": 28
+    },
+    "after_hardened": {
+      "base_image": "python:3.12.16-slim-trixie@sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217",
+      "fixable_unique_critical": 0,
+      "fixable_unique_high": 0,
+      "hardening_actions": [
+        "digest-pinned trixie slim",
+        "apt-get dist-upgrade in builder and runtime",
+        "removed apt package caches"
+      ],
+      "image_id": "sha256:7b5c61737ed6d9a7e19c6e51547a42ac0df6ce450596e5403e4ff1a90a42a78f",
+      "runtime_compatibility_verified": true,
+      "size_bytes": 76236135,
+      "trivy_rows_high_critical": 53,
+      "unique_critical": 0,
+      "unique_cve_count": 13,
+      "unique_high": 13
+    },
+    "base_image_evaluation": {
+      "authoritative_sources": [
+        "https://security-tracker.debian.org/tracker/CVE-2023-45853",
+        "https://security-tracker.debian.org/tracker/CVE-2025-7458",
+        "https://security-tracker.debian.org/tracker/source-package/zlib",
+        "https://security-tracker.debian.org/tracker/source-package/sqlite3"
+      ],
+      "bookworm_residual_disposition": {
+        "CVE-2023-45853": {
+          "debian_bookworm_status": "vulnerable (ignored)",
+          "note": "Debian documents MiniZip as not built in bookworm zlib binaries; Trivy still reports CRITICAL on zlib1g package version.",
+          "trixie_package": "zlib1g 1:1.3.dfsg+really1.3.1-1+deb13u1",
+          "trixie_tracker_status": "fixed"
+        },
+        "CVE-2025-7458": {
+          "debian_bookworm_status": "vulnerable (no DSA \u2014 minor issue)",
+          "sqlite_upstream": "Fixed in SQLite source from 3.42.0; bookworm ships 3.40.1-2+deb12u2",
+          "trixie_package": "libsqlite3-0 3.46.1-7+deb13u2",
+          "trixie_tracker_status": "fixed"
+        }
+      },
+      "candidate": "python:3.12.16-slim-trixie@sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217",
+      "decision": "selected",
+      "linux_amd64_manifest": "sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217",
+      "operational_trade_offs": "Debian 13 (trixie) stable channel vs bookworm LTS familiarity; official Docker Library Python image retained; MCP 1.30.0 and a2a-sdk 1.3.1 unchanged."
+    },
+    "before": {
+      "base_image": "python:3.12.8-slim-bookworm (unpinned)",
+      "fixable_unique_critical": 6,
+      "fixable_unique_high": 32,
+      "image_id": "sha256:5831ec5f1bbb3236344a55b46237b3bec28e8cef2c83feba0ff46ac8c8201100",
+      "size_bytes": 76706353,
+      "tag": "nova-agent-workload:m26-before",
+      "trivy_rows_high_critical": 154,
+      "unique_critical": 8,
+      "unique_cve_count": 68,
+      "unique_high": 60
+    },
+    "captured_at_utc": "2026-11-29T15:16:00Z",
+    "milestone": "M26",
+    "note": "Selected production candidate is after_hardened (trixie). Bookworm dist-upgrade could not clear scanner-reported CRITICAL without base migration.",
+    "security_deployment_accepted": true,
+    "synthetic": true,
+    "trivy_db_downloaded_at": "2026-11-29T15:10:31Z"
+  },
+  "security_review_notes": [],
+  "security_scan_summary": {
+    "captured_at_utc": "2026-11-29T15:16:00Z",
+    "gitleaks": {
+      "commits_scanned": 22,
+      "full_history_exit_code": 0,
+      "history_scan_range": "complete branch history (--all)",
+      "no_leaks": true,
+      "working_tree_exit_code": 0
+    },
+    "gitleaks_working_tree": {
+      "available": false
+    },
+    "image_secrets_check": {
+      "runtime_user": "nova",
+      "synthetic_fixture_tokens_in_image": "present_by_design in extensions/data auth fixtures \u2014 not production secrets",
+      "uid_in_container": 10001
+    },
+    "milestone": "M26",
+    "pip_audit": {
+      "exit_code": 0,
+      "requirements_files": [
+        "integration/requirements-mcp.txt",
+        "multi_agent/requirements-a2a.txt"
+      ],
+      "vulnerabilities_reported": 0
+    },
+    "security_gate": {
+      "deployment_threshold_breached": false,
+      "failure_reasons": [],
+      "max_allowable_critical_unique": 0,
+      "max_allowable_fixable_high": 0
+    },
+    "selected_base_image": "python:3.12.16-slim-trixie",
+    "syft_sbom": {
+      "bytes": 1389648,
+      "path": "azure_deployment/output/m26_syft_sbom.json",
+      "target_digest": "sha256:7b5c61737ed6d9a7e19c6e51547a42ac0df6ce450596e5403e4ff1a90a42a78f"
+    },
+    "synthetic": true,
+    "trivy_dockerfile": {
+      "exit_code": 0,
+      "high_critical_misconfigurations": 0,
+      "target": "Dockerfile"
+    },
+    "trivy_image": {
+      "critical_count": 0,
+      "exit_code": 0,
+      "fixable_critical_unique": 0,
+      "fixable_high_unique": 0,
+      "high_count": 53,
+      "note": "0 unique CRITICAL; 13 unique HIGH without reported fix version (Debian tracker fix_deferred/affected).",
+      "severity_filter": "HIGH,CRITICAL",
+      "suppressions_applied": false,
+      "target": "nova-agent-workload@sha256:7b5c61737ed6d9a7e19c6e51547a42ac0df6ce450596e5403e4ff1a90a42a78f",
+      "total_high_critical_rows": 53,
+      "unique_critical": 0,
+      "unique_high": 13
+    },
+    "trivy_image_high_critical": {
+      "available": false
+    },
+    "vulnerability_triage_path": "azure_deployment/output/m26_vulnerability_triage.json"
+  },
+  "status_labels": {
+    "m26_local_implementation": "implemented",
+    "m27_cloud_deployment": "planned",
+    "m28_teardown": "planned"
+  },
+  "synthetic": true
+}

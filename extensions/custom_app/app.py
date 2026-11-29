@@ -10,9 +10,15 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any
 from urllib.parse import parse_qs, urlparse, unquote_plus
 
+from extensions.custom_app.agent_bridge import AgentWorkspaceBridge
 from extensions.custom_app.approval_guard import attempt_transaction_from_model_claim
-from extensions.custom_app.auth import CustomAppAuthenticator
+from extensions.custom_app.approval_workspace import ApprovalWorkspace
+from extensions.custom_app.cloud_auth import RuntimeAuthenticator
+from extensions.custom_app.enterprise_ui import render_enterprise_shell
 from extensions.custom_app.html_ui import render_portal
+from extensions.custom_app.persistence import resolve_persistence
+from extensions.custom_app.runtime_settings import load_runtime_settings, shutdown_requested
+from extensions.custom_app.telemetry import configure_logging, log_event
 from extensions.custom_app.ui_session import UiSessionManager
 from extensions.fabric.data_agent import AnalyticalQuestion, GovernedFabricDataAgent
 from extensions.foundry.specialist import FoundrySpecialistService
@@ -24,33 +30,104 @@ DEFAULT_PORT = 18820
 
 class NovaCustomExtensionApp:
     def __init__(self) -> None:
-        self.auth = CustomAppAuthenticator()
-        self.sessions = UiSessionManager(self.auth)
+        self.settings = load_runtime_settings()
+        self.persistence = resolve_persistence()
+        self.persistence.apply_env()
+        self.auth = RuntimeAuthenticator(runtime_mode=self.settings.mode)
+        self.sessions = UiSessionManager(self.auth._fixture_auth)
         self.analytics = GovernedFabricDataAgent()
         self.foundry = FoundrySpecialistService()
+        self.agent_bridge = AgentWorkspaceBridge()
+        self.agent_bridge.configure_multi_agent(self.persistence.orchestration_db)
+        self.approval_workspace = ApprovalWorkspace(self.auth)
+        self.logger = configure_logging()
+        self._ready = True
         self._active_ui_sessions: dict[str, Any] = {}
+        log_event(
+            self.logger,
+            "nova_custom_app_initialised",
+            mode=self.settings.mode,
+            bind=f"{self.settings.bind_host}:{self.settings.port}",
+        )
 
     def handle_request(self, method: str, path: str, headers: dict[str, str], body: bytes | None) -> tuple[int, dict[str, Any]]:
+        parsed = urlparse(path)
+        route = parsed.path.rstrip("/") or "/"
+
+        if route in {"/healthz", "/v1/livez"} and method == "GET":
+            return HTTPStatus.OK, {
+                "status": "alive",
+                "milestone": "M26",
+                "synthetic": True,
+                "shutdown_requested": shutdown_requested(),
+            }
+
+        if route in {"/readyz", "/v1/ready"} and method == "GET":
+            code = HTTPStatus.OK if self._ready else HTTPStatus.SERVICE_UNAVAILABLE
+            return code, {
+                "ready": self._ready,
+                "milestone": "M26",
+                "synthetic": True,
+                "runtime_mode": self.settings.mode,
+                "persistence_ephemeral": self.persistence.ephemeral,
+            }
+
+        if route == "/v1/version" and method == "GET":
+            return HTTPStatus.OK, {
+                "build_id": self.settings.build_id,
+                "milestone": "M26",
+                "synthetic": True,
+            }
+
+        if route == "/v1/health" and method == "GET":
+            return HTTPStatus.OK, {
+                "status": "ok",
+                "milestone": "M26",
+                "synthetic": True,
+                "native_m365_app_published": False,
+                "runtime_mode": self.settings.mode,
+                "environment": self.settings.environment_label,
+            }
+
         auth = self.auth.authenticate(headers)
         if not auth.ok or not auth.identity:
             return HTTPStatus.UNAUTHORIZED, {
                 "ok": False,
                 "reason_codes": auth.reason_codes,
-                "milestone": "M18",
+                "milestone": "M26",
                 "synthetic": True,
             }
 
-        parsed = urlparse(path)
-        route = parsed.path.rstrip("/") or "/"
         correlation_id = auth.correlation_id or headers.get("X-Correlation-Id")
 
-        if route == "/v1/health" and method == "GET":
-            return HTTPStatus.OK, {
-                "status": "ok",
-                "milestone": "M18",
-                "synthetic": True,
-                "native_m365_app_published": False,
-            }
+        if route == "/v1/agent/chat" and method == "POST":
+            payload = json.loads(body.decode("utf-8") if body else "{}")
+            message = str(payload.get("message", "")).strip()
+            if not message:
+                return HTTPStatus.BAD_REQUEST, {"ok": False, "reason_codes": ["MESSAGE_REQUIRED"]}
+            result = self.agent_bridge.handle_agent_message(
+                message=message,
+                identity=auth.identity,
+                correlation_id=correlation_id,
+            )
+            log_event(self.logger, "agent_chat_completed", correlation_id=correlation_id, ok=result.get("ok"))
+            return HTTPStatus.OK, result
+
+        if route == "/v1/approvals/pending" and method == "GET":
+            return HTTPStatus.OK, self.approval_workspace.list_pending(auth.identity)
+
+        match_apr = re.fullmatch(r"/v1/approvals/([^/]+)/decide", route)
+        if match_apr and method == "POST":
+            approval_id = match_apr.group(1)
+            payload = json.loads(body.decode("utf-8") if body else "{}")
+            outcome = self.approval_workspace.decide(
+                approval_id=approval_id,
+                decision=str(payload.get("decision", "")),
+                identity=auth.identity,
+                fingerprint=payload.get("fingerprint"),
+            )
+            code = HTTPStatus.OK if outcome.get("ok") else HTTPStatus.FORBIDDEN
+            return code, outcome
 
         if route == "/v1/operational/support" and method == "POST":
             payload = json.loads(body.decode("utf-8") if body else "{}")
@@ -176,19 +253,68 @@ class NovaCustomExtensionApp:
         )
         return outcome["bypass_prevented"] and not outcome["integration_event_committed"]
 
-    def handle_ui_get(self, cookie_header: str = "") -> tuple[int, str, str]:
-        csrf = ""
-        authenticated = False
+    def _session_context(self, cookie_header: str) -> tuple[bool, str, str | None, str | None, str | None]:
         cookies = self._parse_cookies(cookie_header)
         session = self.sessions.parse_session_cookie(cookies.get("nova_m18_session"))
-        if session and session.session_id in self._active_ui_sessions:
-            authenticated = True
-            csrf = self._active_ui_sessions[session.session_id]["csrf"]
-        return HTTPStatus.OK, "text/html; charset=utf-8", render_portal(
-            message="Enter a synthetic fixture token to establish a local session.",
-            csrf_token=csrf,
-            authenticated=authenticated,
+        if not session or session.session_id not in self._active_ui_sessions:
+            return False, "", None, None, None
+        stored = self._active_ui_sessions[session.session_id]
+        token = stored.get("fixture_token", "")
+        auth = self.auth.authenticate_fixture_for_local_ui({"Authorization": f"Bearer {token}"})
+        if not auth.ok or not auth.identity:
+            return False, stored.get("csrf", ""), None, None, None
+        return (
+            True,
+            stored.get("csrf", ""),
+            auth.identity.employee_id,
+            auth.identity.concierge_role_id,
+            token,
         )
+
+    def _render_shell(
+        self,
+        *,
+        section: str,
+        cookie_header: str,
+        message: str = "",
+        error: str = "",
+        chat_reply: str = "",
+        trace_rows: list[dict[str, str]] | None = None,
+        extra_result: dict[str, Any] | None = None,
+    ) -> str:
+        authenticated, csrf, employee_id, role_id, token = self._session_context(cookie_header)
+        approvals = []
+        health = None
+        if section == "overview":
+            _, health_payload = self.handle_request("GET", "/v1/health", {}, None)
+            health = health_payload
+        if section == "approvals" and authenticated and token:
+            _, pending = self.handle_request("GET", "/v1/approvals/pending", {"Authorization": f"Bearer {token}"}, None)
+            approvals = pending.get("pending", [])
+        return render_enterprise_shell(
+            environment_label=self.settings.environment_label,
+            runtime_mode=self.settings.mode,
+            authenticated=authenticated,
+            employee_id=employee_id,
+            role_id=role_id,
+            csrf_token=csrf,
+            active_section=section,
+            message=message,
+            error=error,
+            chat_reply=chat_reply,
+            trace_rows=trace_rows,
+            approvals=approvals,
+            health=health,
+            extra_result=extra_result,
+        )
+
+    def handle_ui_get(self, cookie_header: str = "", section: str = "overview") -> tuple[int, str, str]:
+        if section not in {"overview", "agent", "approvals", "operations", "business"}:
+            section = "overview"
+        msg = "Enterprise agent workspace — synthetic demonstration data only."
+        if self.settings.is_cloud:
+            msg = "Cloud mode: authenticate via Entra at platform ingress before using agent APIs."
+        return HTTPStatus.OK, "text/html; charset=utf-8", self._render_shell(section=section, cookie_header=cookie_header, message=msg)
 
     def handle_ui_logout(self, form: dict[str, list[str]], cookie_header: str) -> tuple[int, str, str, list[tuple[str, str, dict[str, Any]]]]:
         cookies = self._parse_cookies(cookie_header)
@@ -211,6 +337,13 @@ class NovaCustomExtensionApp:
         )
 
     def handle_ui_login(self, form: dict[str, list[str]]) -> tuple[int, str, str, list[tuple[str, str, dict[str, Any]]]]:
+        if self.settings.is_cloud:
+            return (
+                HTTPStatus.FORBIDDEN,
+                "text/html; charset=utf-8",
+                self._render_shell(section="overview", cookie_header="", error="Fixture login disabled in cloud mode."),
+                [],
+            )
         token = (form.get("fixture_token") or [""])[0]
         ok, session, reasons = self.sessions.establish_session(token)
         if not ok or not session:
@@ -224,14 +357,20 @@ class NovaCustomExtensionApp:
             "fixture_token": token,
             "csrf": session.csrf_token,
         }
+        html_body = render_enterprise_shell(
+            environment_label=self.settings.environment_label,
+            runtime_mode=self.settings.mode,
+            authenticated=True,
+            employee_id=session.employee_id,
+            role_id=None,
+            csrf_token=session.csrf_token,
+            active_section="agent",
+            message="Session established — token not shown in page.",
+        )
         return (
             HTTPStatus.OK,
             "text/html; charset=utf-8",
-            render_portal(
-                message="Session established — token not shown in page.",
-                csrf_token=session.csrf_token,
-                authenticated=True,
-            ),
+            html_body,
             self.sessions.set_cookies_on_response(session),
         )
 
@@ -310,6 +449,38 @@ class NovaCustomExtensionApp:
                 authorised=True,
             )
             return status, "text/html; charset=utf-8", html_body
+        if route == "/ui/agent":
+            message = (form.get("message") or [""])[0].strip()
+            body = json.dumps({"message": message}).encode()
+            status, payload = self.handle_request("POST", "/v1/agent/chat", headers, body)
+            trace = self.agent_bridge.serialise_trace_for_ui(payload)
+            return (
+                status,
+                "text/html; charset=utf-8",
+                self._render_shell(
+                    section="agent",
+                    cookie_header=cookie_header,
+                    chat_reply=str(payload.get("reply", "")),
+                    trace_rows=trace,
+                    error="" if payload.get("ok") else ", ".join(payload.get("reason_codes", [])),
+                ),
+            )
+        if route == "/ui/approval-decide":
+            approval_id = (form.get("approval_id") or [""])[0]
+            fingerprint = (form.get("fingerprint") or [""])[0]
+            decision = (form.get("decision") or [""])[0]
+            body = json.dumps({"decision": decision, "fingerprint": fingerprint}).encode()
+            status, payload = self.handle_request("POST", f"/v1/approvals/{approval_id}/decide", headers, body)
+            return (
+                status,
+                "text/html; charset=utf-8",
+                self._render_shell(
+                    section="approvals",
+                    cookie_header=cookie_header,
+                    extra_result=payload,
+                    error="" if payload.get("ok") else ", ".join(payload.get("reason_codes", [])),
+                ),
+            )
         if route == "/ui/support":
             req_type = (form.get("request_type") or ["general"])[0]
             body = json.dumps({"request_type": req_type}).encode()
@@ -326,8 +497,10 @@ class NovaCustomExtensionApp:
         return HTTPStatus.NOT_FOUND, "text/html; charset=utf-8", render_portal(error="Unknown UI route.")
 
 
-def serve(app: NovaCustomExtensionApp | None = None, *, host: str = DEFAULT_HOST, port: int = DEFAULT_PORT) -> ThreadingHTTPServer:
+def serve(app: NovaCustomExtensionApp | None = None, *, host: str | None = None, port: int | None = None) -> ThreadingHTTPServer:
     application = app or NovaCustomExtensionApp()
+    bind_host = host or application.settings.bind_host or DEFAULT_HOST
+    bind_port = port or application.settings.port or DEFAULT_PORT
 
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, format: str, *args: object) -> None:
@@ -359,9 +532,11 @@ def serve(app: NovaCustomExtensionApp | None = None, *, host: str = DEFAULT_HOST
             self.send_header("Set-Cookie", "; ".join(parts))
 
         def do_GET(self) -> None:
-            route = urlparse(self.path).path.rstrip("/") or "/"
+            parsed = urlparse(self.path)
+            route = parsed.path.rstrip("/") or "/"
             if route == "/ui":
-                status, content_type, html_body = application.handle_ui_get(self.headers.get("Cookie", ""))
+                section = (parse_qs(parsed.query).get("section") or ["overview"])[0]
+                status, content_type, html_body = application.handle_ui_get(self.headers.get("Cookie", ""), section=section)
                 self._respond_html(status, content_type, html_body)
                 return
             status, payload = application.handle_request("GET", self.path, dict(self.headers), None)
@@ -405,7 +580,7 @@ def serve(app: NovaCustomExtensionApp | None = None, *, host: str = DEFAULT_HOST
             status, payload = application.handle_request("POST", self.path, dict(self.headers), raw or None)
             self._respond_json(status, payload)
 
-    server = ThreadingHTTPServer((host, port), Handler)
+    server = ThreadingHTTPServer((bind_host, bind_port), Handler)
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
     return server

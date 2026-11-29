@@ -1122,10 +1122,56 @@ for f in "${DEPLOYMENT_CURATED_OUTPUTS[@]}"; do
 done
 
 if git ls-files --error-unmatch azure_deployment/runtime/* >/dev/null 2>&1; then
-  fail "Mutable azure_deployment runtime must not be tracked in Git"
+  fail "Mutable azure_deployment/runtime must not be tracked in Git"
 else
   pass "azure_deployment/runtime not tracked"
 fi
+
+# ---------------------------------------------------------------------------
+# 32. Milestone 26 Azure container implementation
+# ---------------------------------------------------------------------------
+REQUIRED_M26=(
+  "Dockerfile"
+  ".dockerignore"
+  "container/runtime.py"
+  "infrastructure/bicep/main.bicep"
+  "extensions/custom_app/cloud_auth.py"
+  "docs/architecture/decisions/ADR-036-cloud-authentication-and-container-runtime.md"
+  "tests/test_m26_cloud_auth.py"
+  "tests/test_m26_completion_audit.py"
+)
+
+for f in "${REQUIRED_M26[@]}"; do
+  if [[ -f "$f" ]]; then
+    pass "M26 artefact exists: $f"
+  else
+    fail "Missing M26 artefact: $f"
+  fi
+done
+
+if [[ "${NOVA_VALIDATE_SKIP_M26_GATE:-0}" == "1" ]]; then
+  info "M26 assurance gate skipped in this validate-repo invocation"
+elif PYTHONPATH=. python3 -m azure_deployment --m26 >/dev/null 2>&1; then
+  pass "M26 local implementation assurance gate passed"
+else
+  fail "M26 check failed (run PYTHONPATH=. python3 -m azure_deployment --m26)"
+fi
+
+M26_CURATED_OUTPUTS=(
+  "azure_deployment/output/m26_assurance_gate.json"
+  "azure_deployment/output/m26_container_runtime_evidence.json"
+  "azure_deployment/output/m26_security_scan_summary.json"
+)
+
+for f in "${M26_CURATED_OUTPUTS[@]}"; do
+  if [[ ! -f "$f" ]]; then
+    fail "Missing curated M26 evidence snapshot: $f"
+  elif ! git ls-files --error-unmatch "$f" >/dev/null 2>&1; then
+    fail "Curated M26 evidence must be tracked in Git: $f"
+  else
+    pass "Curated M26 evidence tracked: $f"
+  fi
+done
 
 # ---------------------------------------------------------------------------
 # 19. AGENTS.md milestone discipline markers

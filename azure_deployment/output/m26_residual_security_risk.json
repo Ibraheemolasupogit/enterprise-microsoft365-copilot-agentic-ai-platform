@@ -1,0 +1,33 @@
+{
+  "captured_at_utc": "2026-11-29T15:16:00Z",
+  "milestone": "M26",
+  "residual_critical": [],
+  "residual_high_summary": {
+    "fixable_count": 0,
+    "note": "Trivy reports affected/fix_deferred HIGH entries without Debian fix version at scan time; no fixable unique HIGH or CRITICAL.",
+    "predominant_packages": [
+      "libssl3t64",
+      "libsqlite3-0",
+      "bsdutils",
+      "libsystemd0",
+      "perl-base"
+    ],
+    "unique_count": 13
+  },
+  "retired_bookworm_critical_disposition": [
+    {
+      "cve": "CVE-2023-45853",
+      "eliminated_by": "zlib1g 1:1.3.dfsg+really1.3.1-1+deb13u1 on trixie",
+      "former_bookworm_status": "will_not_fix / ignored (MiniZip not in binary zlib)",
+      "package": "zlib1g"
+    },
+    {
+      "cve": "CVE-2025-7458",
+      "eliminated_by": "libsqlite3-0 3.46.1-7+deb13u2 on trixie",
+      "former_bookworm_status": "vulnerable (no DSA on bookworm)",
+      "package": "libsqlite3-0"
+    }
+  ],
+  "security_deployment_accepted": true,
+  "synthetic": true
+}

@@ -3,17 +3,17 @@
 | Milestone | Scope | M25 status |
 | --- | --- | --- |
 | M25 | Production readiness and Azure preflight | **complete (assessment)** |
-| M26 | Cloud infrastructure and secure delivery | planned |
+| M26 | Cloud infrastructure and secure delivery | **complete (local implementation)** |
 | M27 | Live Azure deployment and operational validation | blocked (unauthorised) |
 | M28 | FinOps, teardown and final cloud assurance | planned |
 
-## M26 recommended scope
+## M26 delivered scope
 
-- Dockerfile and multi-stage build for monolithic runtime
-- Bicep modules for resource group, ACR, Container Apps environment and app
-- GitHub Actions OIDC to Azure (federated credential)
-- Entra app registration design replacing fixture authentication for ingress
-- Key Vault integration for delegation signing material
+- Dockerfile, container runtime and enterprise agent workspace
+- Bicep modules (compile-only until M27)
+- Manual Azure deployment workflow scaffold
+- Cloud authentication design with Easy Auth principal mapping
+- Teardown and smoke script guards
 
 ## M27–M28 mandatory evidence
 

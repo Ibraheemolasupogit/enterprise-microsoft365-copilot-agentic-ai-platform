@@ -1,0 +1,52 @@
+name: Azure deployment (manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment_name:
+        description: NOVA deployment environment name
+        required: true
+        default: m27-demo
+      confirm_human_authorisation:
+        description: Confirm human cloud provisioning authorisation
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    environment: nova-azure-deployment
+    steps:
+      - uses: actions/checkout@11bd71901b8122268add27a0df5498828ef581a7
+      - name: Fail closed without authorisation
+        run: |
+          if [ "${{ inputs.confirm_human_authorisation }}" != "true" ]; then
+            echo "Human authorisation not confirmed — aborting"
+            exit 3
+          fi
+          echo "M26 workflow scaffold only — live Azure deployment deferred to authorised M27 run"
+
+  bicep-what-if:
+    needs: guard
+    runs-on: ubuntu-latest
+    if: false
+    steps:
+      - uses: actions/checkout@11bd71901b8122268add27a0df5498828ef581a7
+      - name: Azure login (OIDC)
+        uses: azure/login@1e2bef41b366486177a4255b0bb6ea3438a00d46
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - name: Bicep what-if
+        run: |
+          az bicep build --file infrastructure/bicep/main.bicep --stdout > /dev/null
+          az deployment sub what-if \
+            --location uksouth \
+            --template-file infrastructure/bicep/main.bicep \
+            --parameters environmentName=${{ inputs.environment_name }}
