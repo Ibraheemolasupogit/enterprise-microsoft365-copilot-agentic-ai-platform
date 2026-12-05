@@ -1,35 +1,25 @@
 param location string
 param namingPrefix string
 param tags object
-param logAnalyticsCustomerId string
-@secure()
-param logAnalyticsSharedKey string
+param managedEnvironmentId string
 param containerImage string
 param buildId string
 param userAssignedIdentityId string
 param acrLoginServer string
+@description('When false the app has no external HTTPS ingress (stage 2 pre-validation).')
+param enableExternalIngress bool = false
+@secure()
+param delegationSigningKey string
+@secure()
+param entraClientSecret string
+param entraClientSecretName string = 'microsoft-provider-authentication-secret'
+param configureEasyAuth bool = true
+param entraTenantId string
+param entraClientId string
+@allowed(['Return401', 'RedirectToLoginPage'])
+param unauthenticatedClientAction string = 'Return401'
 
-resource env 'Microsoft.App/managedEnvironments@2024-03-01' = {
-  name: 'cae-${namingPrefix}'
-  location: location
-  tags: tags
-  properties: {
-    appLogsConfiguration: {
-      destination: 'log-analytics'
-      logAnalyticsConfiguration: {
-        customerId: logAnalyticsCustomerId
-        sharedKey: logAnalyticsSharedKey
-      }
-    }
-    zoneRedundant: false
-    workloadProfiles: [
-      {
-        name: 'Consumption'
-        workloadProfileType: 'Consumption'
-      }
-    ]
-  }
-}
+var openIdIssuer = 'https://login.microsoftonline.com/${entraTenantId}/v2.0'
 
 resource app 'Microsoft.App/containerApps@2024-03-01' = {
   name: 'ca-${namingPrefix}-agent'
@@ -42,15 +32,30 @@ resource app 'Microsoft.App/containerApps@2024-03-01' = {
     }
   }
   properties: {
-    managedEnvironmentId: env.id
+    managedEnvironmentId: managedEnvironmentId
     configuration: {
       ingress: {
-        external: true
+        external: enableExternalIngress
         targetPort: 8080
         transport: 'auto'
         allowInsecure: false
       }
-      secrets: []
+      registries: empty(acrLoginServer) ? [] : [
+        {
+          server: acrLoginServer
+          identity: userAssignedIdentityId
+        }
+      ]
+      secrets: [
+        {
+          name: 'delegation-signing-key'
+          value: delegationSigningKey
+        }
+        {
+          name: entraClientSecretName
+          value: entraClientSecret
+        }
+      ]
     }
     template: {
       containers: [
@@ -67,12 +72,20 @@ resource app 'Microsoft.App/containerApps@2024-03-01' = {
               value: 'cloud'
             }
             {
+              name: 'NOVA_ENTRA_AUTH_ENABLED'
+              value: '1'
+            }
+            {
               name: 'NOVA_BUILD_ID'
               value: buildId
             }
             {
               name: 'PORT'
               value: '8080'
+            }
+            {
+              name: 'NOVA_A2A_DELEGATION_SIGNING_KEY'
+              secretRef: 'delegation-signing-key'
             }
           ]
           probes: [
@@ -105,6 +118,45 @@ resource app 'Microsoft.App/containerApps@2024-03-01' = {
   }
 }
 
+resource authConfig 'Microsoft.App/containerApps/authConfigs@2024-03-01' = if (configureEasyAuth && enableExternalIngress) {
+  parent: app
+  name: 'current'
+  properties: {
+    platform: {
+      enabled: true
+    }
+    globalValidation: {
+      unauthenticatedClientAction: unauthenticatedClientAction
+      excludedPaths: [
+        '/healthz'
+        '/readyz'
+        '/.auth/login/aad/callback'
+        '/.auth/logout'
+        '/.auth/refresh'
+      ]
+    }
+    httpSettings: {
+      requireHttps: true
+    }
+    identityProviders: {
+      azureActiveDirectory: {
+        enabled: true
+        isAutoProvisioned: false
+        registration: {
+          clientId: entraClientId
+          clientSecretSettingName: entraClientSecretName
+          openIdIssuer: openIdIssuer
+        }
+        validation: {
+          allowedAudiences: [
+            entraClientId
+          ]
+        }
+      }
+    }
+  }
+}
+
 output name string = app.name
 output fqdn string = app.properties.configuration.ingress.fqdn
-output environmentId string = env.id
+output easyAuthConfigured bool = configureEasyAuth && enableExternalIngress

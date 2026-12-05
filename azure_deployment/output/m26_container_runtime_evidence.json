@@ -1,181 +1,36 @@
 {
+  "assurance_failure": {
+    "container_platform": "linux/amd64",
+    "duration_seconds_approx": 14,
+    "exception": "AttributeError: 'str' object has no attribute 'get'",
+    "failing_step": "agent_laptop_workflow_post (non-JSON HTTP body before idempotency probes)",
+    "host_architecture": "aarch64",
+    "recommendation": "Authoritative pass requires .github/workflows/container-assurance-amd64.yml on ubuntu-latest (native AMD64)."
+  },
   "base_url": "http://127.0.0.1:18080",
   "checks": {
-    "agent_compliance_query": {
-      "ok": true,
-      "status": 200
-    },
-    "agent_laptop_workflow": {
-      "correlation_id": "CORR-M26-CONTAINER-01",
-      "deterministic": true,
-      "has_a2a_phase": true,
-      "has_mcp_phase": true,
-      "status": 200,
-      "trace_phases": [
-        "coordinator",
-        "a2a_delegation",
-        "a2a_delegation",
-        "a2a_delegation",
-        "a2a_delegation",
-        "a2a_delegation",
-        "a2a_delegation",
-        "mcp_tool",
-        "a2a_delegation",
-        "a2a_delegation"
-      ]
-    },
-    "approval_prepare_trace": {
-      "approval_required_phase": true,
-      "status": 200,
-      "tool_status": "awaiting_approval"
-    },
-    "approval_replay_http": {
-      "approval_id": "APR-OPS-fbe6e265c8242622",
-      "first_decide_status": 200,
-      "first_ok": true,
-      "second_decide_status": 403,
-      "second_reasons": [
-        "APPROVAL_NOT_PENDING"
-      ],
-      "second_rejected": true
-    },
-    "cloud_mode": {
-      "easy_auth_ingress_required_m27": true,
-      "fixture_reasons": [
-        "FIXTURE_TOKEN_REJECTED_CLOUD_MODE"
-      ],
-      "fixture_rejected_status": 401,
-      "forged_mapped_principal_accepted_locally": false,
-      "forged_mapped_principal_without_easy_auth_status": 401,
-      "m27_blocker": "Application trusts X-MS-CLIENT-PRINCIPAL when present; ACA must strip/forged headers at ingress",
-      "untrusted_principal_status": 401,
-      "untrusted_reasons": [
-        "CLOUD_BEARER_JWT_NOT_CONFIGURED_M27"
-      ]
-    },
-    "dashboards": {
-      "business_value_ok": true,
-      "business_value_status": 200,
-      "operations_ok": true,
-      "operations_status": 200
-    },
     "enterprise_ui": {
-      "has_m18_lineage": true,
-      "has_nova_branding": true,
-      "status": 200
-    },
-    "graceful_shutdown": {
-      "stop_deferred_to_script_trap": true
-    },
-    "idempotency_orchestration": {
-      "duplicate_suppressed_on_second": true,
-      "first": {
-        "duplicate_suppressed": false,
-        "second_task_id": "ORCH-TASK-605B7F3AE49D"
-      },
-      "orchestration_duplicate_probe": true,
-      "second": {
-        "duplicate_suppressed": true,
-        "second_task_id": "ORCH-TASK-817734A6A34A"
-      }
-    },
-    "integration_rest_idempotency": {
-      "duplicate_suppressed_on_second": true,
-      "first_round": {
-        "output": {
-          "correlation_id": "CORR-M13-95bda9c27dd05201",
-          "durable_operation_id": "EX-6F0509F6ED30",
-          "dynamics_persisted": false,
-          "execution_id": "WFX-ee1747f125e9",
-          "idempotent_replay": false,
-          "integration_event": {
-            "correlation_id": "CORR-M13-95bda9c27dd05201",
-            "created_at_utc": "2026-11-29T15:15:02.876204+00:00",
-            "dynamics_persisted": 0,
-            "event_id": "EVT-2c58c3a9a739",
-            "event_type": "service_case_create_request",
-            "integration_target": "dynamics_365_customer_service",
-            "payload_json": "{\"correlation_id\": \"CORR-M13-95bda9c27dd05201\", \"device_evidence_ref\": null, \"dynamics_case_persisted\": false, \"implementation_status\": \"planned_m14\", \"integration_target\": \"dynamics_365_customer_service\", \"m12_session_id\": \"EX-6F0509F6ED30\", \"service_case\": {\"case_id\": \"CASE-SYN-M13-D117FBE2\", \"category\": \"general\", \"device_id\": \"DEV-SYN-00007\", \"dynamics_implementation\": \"m14_local_simulation\", \"queue_id\": \"QUEUE-SYN-DESKTOP\", \"requester_employee_id\": \"STAFF-SYN-00007\", \"status\": \"submitted\", \"synthetic\": true, \"title\": \"M26 REST idempotency\"}, \"service_request_id\": \"SR-SYN-d5ad669f0a\"}"
-          },
-          "reason_codes": [],
-          "requisition_id": null,
-          "service_request_id": "SR-SYN-d5ad669f0a",
-          "status": "success"
-        },
-        "round": 1,
-        "status": "success"
-      },
-      "integration_rest_loopback_probe": true,
-      "note": "Approval seeded via shared SQLite authz engine; execute via loopback REST /v1/actions/execute",
-      "second_idempotent_replay": true,
-      "second_round": {
-        "output": {
-          "correlation_id": "CORR-M13-95bda9c27dd05201",
-          "durable_operation_id": "EX-0030AF3FC5BA",
-          "dynamics_persisted": false,
-          "execution_id": "WFX-ee1747f125e9",
-          "idempotent_replay": true,
-          "integration_event": {
-            "correlation_id": "CORR-M13-95bda9c27dd05201",
-            "created_at_utc": "2026-11-29T15:15:02.876204+00:00",
-            "dynamics_persisted": 0,
-            "event_id": "EVT-2c58c3a9a739",
-            "event_type": "service_case_create_request",
-            "integration_target": "dynamics_365_customer_service",
-            "payload_json": "{\"correlation_id\": \"CORR-M13-95bda9c27dd05201\", \"device_evidence_ref\": null, \"dynamics_case_persisted\": false, \"implementation_status\": \"planned_m14\", \"integration_target\": \"dynamics_365_customer_service\", \"m12_session_id\": \"EX-6F0509F6ED30\", \"service_case\": {\"case_id\": \"CASE-SYN-M13-D117FBE2\", \"category\": \"general\", \"device_id\": \"DEV-SYN-00007\", \"dynamics_implementation\": \"m14_local_simulation\", \"queue_id\": \"QUEUE-SYN-DESKTOP\", \"requester_employee_id\": \"STAFF-SYN-00007\", \"status\": \"submitted\", \"synthetic\": true, \"title\": \"M26 REST idempotency\"}, \"service_request_id\": \"SR-SYN-d5ad669f0a\"}"
-          },
-          "reason_codes": [
-            "IDEMPOTENT_REPLAY"
-          ],
-          "requisition_id": null,
-          "service_request_id": "SR-SYN-d5ad669f0a",
-          "status": "success"
-        },
-        "round": 2,
-        "status": "success"
-      }
+      "transport": "curl"
     },
     "liveness": {
-      "body": {
-        "milestone": "M26",
-        "shutdown_requested": false,
-        "status": "alive",
-        "synthetic": true
-      },
-      "status": 200
+      "transport": "curl"
     },
     "readiness": {
-      "body": {
-        "milestone": "M26",
-        "persistence_ephemeral": false,
-        "ready": true,
-        "runtime_mode": "local",
-        "synthetic": true
-      },
-      "status": 200
-    },
-    "replay_observation": {
-      "distinct_correlation_ids": true,
-      "first_status": 200,
-      "note": "Distinct correlation per request; business idempotency enforced in integration layer not re-tested here without shared DB",
-      "second_status": 200
-    },
-    "separation_of_duties": {
-      "employee_decide_status": 403,
-      "employee_denied": true,
-      "helpdesk_decide_status": 403
-    },
-    "structured_logs": {
-      "has_correlation": true,
-      "has_json_logs": true
+      "transport": "curl"
     },
     "unauthenticated_denied": {
-      "ok": true,
-      "status": 401
+      "transport": "curl"
     }
   },
-  "container_idempotency_verified": true,
-  "container_runtime_assurance_passed": true,
-  "milestone": "M26",
+  "checks_incomplete": true,
+  "container_idempotency_verified": false,
+  "container_runtime_assurance_passed": false,
+  "diagnostics": {
+    "host_http_client": "curl"
+  },
+  "failure_note": "Assurance driver exited non-zero; see stderr / assurance_failure",
+  "last_run_utc": "2026-12-05T04:01:38Z",
+  "local_config_image_id": "sha256:82de8cee760872dcbdc634f4ab0cf3b29ca18de2fe6560e41653c592923b99b2",
+  "milestone": "M27A.2",
   "synthetic": true
 }

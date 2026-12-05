@@ -1,7 +1,7 @@
 # ADR-036: Cloud authentication and monolithic container runtime
 
-**Status:** Accepted (M26)  
-**Date:** 2026-11-29  
+**Status:** Accepted (M26)
+**Date:** 2026-11-29
 **Related:** ADR-035, ADR-013, ADR-026, ADR-027
 
 ## Context

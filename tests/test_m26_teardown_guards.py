@@ -20,11 +20,20 @@ class M26TeardownGuardTests(unittest.TestCase):
             subscription_id="11111111-1111-1111-1111-111111111111",
             resource_group="rg-nova-m28-m27-demo-uksouth",
             mock_inventory=[
-                {"name": "ca-nova", "tags": {"programme": "enterprise-microsoft365-copilot-agentic-ai-platform", "teardown_planned": "M28", "deployment_id": "DEPLOY-M27-001"}},
+                {
+                    "name": "ca-nova",
+                    "type": "Microsoft.App/containerApps",
+                    "tags": {
+                        "programme": "enterprise-microsoft365-copilot-agentic-ai-platform",
+                        "teardown_planned": "M28",
+                        "deployment_id": "DEPLOY-M27-001",
+                    },
+                },
             ],
         )
         self.assertTrue(out["dry_run"])
         self.assertFalse(out["destructive_executed"])
+        self.assertEqual(out["failures"], [])
 
 
 if __name__ == "__main__":

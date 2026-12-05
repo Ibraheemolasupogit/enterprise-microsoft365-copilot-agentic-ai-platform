@@ -1,33 +1,32 @@
+// Compile-safe aggregate template — M27 live provisioning uses stage1-foundation.bicep and stage2-application.bicep.
 targetScope = 'subscription'
 
-@description('Dedicated NOVA deployment environment identifier (e.g. m27-demo).')
 param environmentName string
-
-@description('Azure region for temporary portfolio deployment.')
 param location string = 'uksouth'
-
-@description('Organisation cost attribution tag.')
 param costCentre string = 'NOVA-PORTFOLIO-M28'
-
-@description('Sanitised subscription ID guard — deployment workflows must inject the live value at runtime only.')
+param deploymentId string = 'DEPLOY-COMPILE-ONLY'
 param expectedSubscriptionId string = '00000000-0000-0000-0000-000000000000'
-
-@description('Container image digest or tag pushed to ACR (set during M27 only).')
 param containerImage string = 'mcr.microsoft.com/azuredocs/containerapps-helloworld:latest'
-
-@description('Optional build id surfaced to the application.')
-param buildId string = 'unversioned-m26'
+param buildId string = 'unversioned-m27a1'
+param entraTenantId string = '00000000-0000-0000-0000-000000000001'
+param entraClientId string = '00000000-0000-0000-0000-000000000002'
+@secure()
+param entraClientSecret string = 'compile-placeholder'
+@secure()
+param delegationSigningKey string = 'compile-placeholder-signing-key'
 
 var namingPrefix = 'nova-m28-${environmentName}'
 var resourceGroupName = 'rg-${namingPrefix}-${location}'
 var acrName = take('novam28${replace(environmentName, '-', '')}', 50)
+
 var commonTags = {
   organisation: 'NOVA Healthcare Services (fictional)'
   programme: 'enterprise-microsoft365-copilot-agentic-ai-platform'
-  milestone: 'M26'
+  milestone: 'M27'
   environment: environmentName
   cost_centre: costCentre
   deployment_owner: 'portfolio-engineering'
+  deployment_id: deploymentId
   teardown_planned: 'M28'
   synthetic_data_only: 'true'
   expected_subscription_guard: expectedSubscriptionId
@@ -70,8 +69,8 @@ module registry 'modules/container-registry.bicep' = {
   }
 }
 
-module containerApp 'modules/container-app.bicep' = {
-  name: 'acaDeploy'
+module containerEnvironment 'modules/container-apps-environment.bicep' = {
+  name: 'caeDeploy'
   scope: rg
   params: {
     location: location
@@ -79,10 +78,36 @@ module containerApp 'modules/container-app.bicep' = {
     tags: commonTags
     logAnalyticsCustomerId: logAnalytics.outputs.customerId
     logAnalyticsSharedKey: logAnalytics.outputs.primarySharedKey
+  }
+}
+
+module acrPull 'modules/acr-pull-role.bicep' = {
+  name: 'acrPullDeploy'
+  scope: rg
+  params: {
+    registryName: acrName
+    managedIdentityPrincipalId: identity.outputs.principalId
+  }
+}
+
+module containerApp 'modules/container-app.bicep' = {
+  name: 'acaDeploy'
+  scope: rg
+  params: {
+    location: location
+    namingPrefix: namingPrefix
+    tags: commonTags
+    managedEnvironmentId: containerEnvironment.outputs.environmentId
     containerImage: containerImage
     buildId: buildId
     userAssignedIdentityId: identity.outputs.identityId
     acrLoginServer: registry.outputs.loginServer
+    delegationSigningKey: delegationSigningKey
+    entraClientSecret: entraClientSecret
+    entraTenantId: entraTenantId
+    entraClientId: entraClientId
+    enableExternalIngress: false
+    configureEasyAuth: false
   }
 }
 
@@ -90,4 +115,4 @@ output resourceGroupName string = rg.name
 output containerAppName string = containerApp.outputs.name
 output containerRegistryLoginServer string = registry.outputs.loginServer
 output managedIdentityPrincipalId string = identity.outputs.principalId
-output deploymentNote string = 'Bicep compilation only in M26 — no live deployment.'
+output deploymentNote string = 'Compile aggregate — use stage1/stage2 scripts for live M27 deployment.'

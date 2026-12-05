@@ -23,13 +23,16 @@ def check_required_documents() -> list[str]:
 
 
 def check_m24_portfolio_gate_intact() -> list[str]:
+    """Evaluate M24 in-process — do not rely on stale portfolio_assurance_gate.json after regression."""
+    from portfolio_assurance.gate import evaluate_portfolio_gate
+
     path = REPO_ROOT / "portfolio_assurance/output/portfolio_assurance_gate.json"
     if not path.is_file():
         return ["MISSING_M24_GATE_EVIDENCE"]
-    gate = _load_json(path)
+    gate = evaluate_portfolio_gate()
     failures: list[str] = []
     if not gate.get("portfolio_assurance_gate_passed"):
-        failures.append("M24_PORTFOLIO_GATE_NOT_PASSED")
+        failures.extend(gate.get("failures") or ["M24_PORTFOLIO_GATE_NOT_PASSED"])
     if gate.get("native_deployment_authorised"):
         failures.append("M24_NATIVE_DEPLOYMENT_INCORRECTLY_AUTHORISED")
     if gate.get("programme_milestones_complete") != 24:

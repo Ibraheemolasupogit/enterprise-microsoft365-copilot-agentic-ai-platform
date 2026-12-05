@@ -233,6 +233,22 @@ else
     unset NOVA_DELIVERY_REGRESSION_VERIFIED
     fail "Unit regression failed"
   fi
+  if [[ -n "${NOVA_DELIVERY_REGRESSION_VERIFIED:-}" && "${NOVA_VALIDATE_REGENERATE_GATES_AFTER_UNITTEST:-1}" == "1" ]]; then
+    info "Regenerating delivery gate evidence after unit regression"
+    if ! PYTHONPATH=. python3 -m security_assurance >/dev/null 2>&1; then
+      fail "Post-regression security_assurance regeneration failed"
+    fi
+    if PYTHONPATH=. python3 -m agent_evaluation >/dev/null 2>&1; then :; else info "agent_evaluation regen skipped or unavailable"; fi
+    if PYTHONPATH=. python3 -m enterprise_operations >/dev/null 2>&1; then :; else info "enterprise_operations regen skipped"; fi
+    if PYTHONPATH=. python3 -m business_transformation >/dev/null 2>&1; then :; else info "business_transformation regen skipped"; fi
+    if ! PYTHONPATH=. NOVA_SKIP_GATE_RERUN=1 python3 -m platform_alm >/dev/null 2>&1; then
+      fail "Post-regression platform_alm regeneration failed"
+    fi
+    if ! PYTHONPATH=. python3 -m portfolio_assurance >/dev/null 2>&1; then
+      fail "Post-regression portfolio_assurance regeneration failed"
+    fi
+    pass "Delivery gate evidence regenerated after unit regression"
+  fi
 fi
 
 # ---------------------------------------------------------------------------

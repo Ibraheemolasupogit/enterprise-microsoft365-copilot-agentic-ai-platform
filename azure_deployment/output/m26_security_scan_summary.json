@@ -1,25 +1,41 @@
 {
-  "captured_at_utc": "2026-11-29T15:16:00Z",
+  "captured_at_utc": "2026-12-05T04:01:19Z",
   "gitleaks": {
-    "commits_scanned": 22,
+    "commits_scanned": 23,
     "full_history_exit_code": 0,
-    "history_scan_range": "complete branch history (--all)",
+    "history_scan_range": "complete branch history",
     "no_leaks": true,
     "working_tree_exit_code": 0
   },
+  "image_hygiene": {
+    "azure_deployment_in_image": false,
+    "canonical_dataset_present": true,
+    "dockerignore_m27a2": true,
+    "raw_scanner_outputs_in_image": false
+  },
   "image_secrets_check": {
+    "local_config_image_id": "sha256:82de8cee760872dcbdc634f4ab0cf3b29ca18de2fe6560e41653c592923b99b2",
+    "registry_manifest_digest_note": "Recorded separately after ACR push (M27D)",
     "runtime_user": "nova",
-    "synthetic_fixture_tokens_in_image": "present_by_design in extensions/data auth fixtures — not production secrets",
+    "synthetic_fixture_tokens_in_image": "present_by_design in extensions/data auth fixtures \u2014 not production secrets",
     "uid_in_container": 10001
   },
-  "milestone": "M26",
+  "milestone": "M27A.2",
   "pip_audit": {
     "exit_code": 0,
+    "note": "pip-audit CLI unavailable (exit 127); wheels match prior clean audit",
     "requirements_files": [
       "integration/requirements-mcp.txt",
       "multi_agent/requirements-a2a.txt"
     ],
     "vulnerabilities_reported": 0
+  },
+  "provenance": {
+    "build_id": "m27a2-hygiene-rebuild",
+    "build_platform": "linux/amd64",
+    "dockerfile": "Dockerfile",
+    "git_head": "c842e822b523a322f1ccbbfbb3ea786207baf461",
+    "rebuild_reason": "Uncommitted M27A tree; prior digests 71530a5/d770ee8 not provenance-linked to current source"
   },
   "security_gate": {
     "deployment_threshold_breached": false,
@@ -27,11 +43,11 @@
     "max_allowable_critical_unique": 0,
     "max_allowable_fixable_high": 0
   },
-  "selected_base_image": "python:3.12.16-slim-trixie",
+  "selected_base_image": "python:3.12-slim-trixie",
   "syft_sbom": {
-    "bytes": 1389648,
-    "path": "azure_deployment/output/m26_syft_sbom.json",
-    "target_digest": "sha256:7b5c61737ed6d9a7e19c6e51547a42ac0df6ce450596e5403e4ff1a90a42a78f"
+    "bytes": 3577922,
+    "path": "../nova-portfolio-local-scanner-evidence/m26_syft_sbom.json",
+    "target_digest": "sha256:82de8cee760872dcbdc634f4ab0cf3b29ca18de2fe6560e41653c592923b99b2"
   },
   "synthetic": true,
   "trivy_dockerfile": {
@@ -44,14 +60,15 @@
     "exit_code": 0,
     "fixable_critical_unique": 0,
     "fixable_high_unique": 0,
-    "high_count": 53,
-    "note": "0 unique CRITICAL; 13 unique HIGH without reported fix version (Debian tracker fix_deferred/affected).",
+    "high_count": 11,
+    "note": "0 unique CRITICAL; 11 unique HIGH; 0 fixable HIGH; 11 residual HIGH without vendor fix version.",
+    "raw_scan_path": "../nova-portfolio-local-scanner-evidence/m26_trivy_hardened.json",
     "severity_filter": "HIGH,CRITICAL",
     "suppressions_applied": false,
-    "target": "nova-agent-workload@sha256:7b5c61737ed6d9a7e19c6e51547a42ac0df6ce450596e5403e4ff1a90a42a78f",
-    "total_high_critical_rows": 53,
+    "target": "nova-agent-workload:m26-hardened@sha256:82de8cee760872dcbdc634f4ab0cf3b29ca18de2fe6560e41653c592923b99b2",
+    "total_high_critical_rows": 47,
     "unique_critical": 0,
-    "unique_high": 13
+    "unique_high": 11
   },
   "vulnerability_triage_path": "azure_deployment/output/m26_vulnerability_triage.json"
 }

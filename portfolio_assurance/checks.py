@@ -41,7 +41,10 @@ def check_m2_gate_unchanged() -> list[str]:
 
 
 def check_prior_gates() -> list[str]:
+    import os
+
     failures: list[str] = []
+    live_after_regression = os.environ.get("NOVA_DELIVERY_REGRESSION_VERIFIED") == "1"
     gate_files = {
         "M19": (REPO_ROOT / "security_assurance/output/local_security_readiness_assessment.json", "local_security_assurance_gate_passed"),
         "M20": (REPO_ROOT / "agent_evaluation/output/evaluation_readiness_gate.json", "evaluation_gate_passed"),
@@ -52,6 +55,33 @@ def check_prior_gates() -> list[str]:
     for label, (path, passed_key) in gate_files.items():
         if not path.is_file():
             failures.append(f"MISSING_{label}_GATE_EVIDENCE")
+            continue
+        if live_after_regression and label == "M19":
+            from security_assurance.scenarios.runner import run_security_evaluation
+
+            if not run_security_evaluation().get("passed"):
+                failures.append(f"{label}_GATE_NOT_PASSED")
+            continue
+        if live_after_regression and label == "M20":
+            from agent_evaluation.gate import evaluate_gate
+
+            payload = _load_json(path)
+            if os.environ.get("NOVA_SKIP_GATE_RERUN") != "1":
+                import subprocess
+                import sys
+
+                subprocess.run([sys.executable, "-m", "agent_evaluation"], cwd=REPO_ROOT, check=False)
+                payload = _load_json(path)
+            if not payload.get(passed_key):
+                failures.append(f"{label}_GATE_NOT_PASSED")
+            continue
+        if live_after_regression and label == "M21":
+            from platform_alm.gates import evaluate_gates
+
+            skip = os.environ.get("NOVA_SKIP_GATE_RERUN") == "1"
+            gates = evaluate_gates(execute_m19_m20=not skip)
+            if not gates["gates"]["E_local_release_readiness"].get("passed"):
+                failures.append(f"{label}_GATE_NOT_PASSED")
             continue
         payload = _load_json(path)
         if not payload.get(passed_key):

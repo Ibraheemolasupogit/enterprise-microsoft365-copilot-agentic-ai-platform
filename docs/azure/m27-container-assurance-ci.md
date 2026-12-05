@@ -1,0 +1,40 @@
+# M27 native AMD64 container assurance (authoritative CI path)
+
+Local `linux/amd64` emulation on Apple Silicon is **closed** for assurance troubleshooting. The authoritative environment is **GitHub Actions `ubuntu-latest`** (native AMD64).
+
+## Workflow
+
+- File: `.github/workflows/container-assurance-amd64.yml`
+- Trigger: **`workflow_dispatch` only** (no push, no Azure deploy coupling)
+- Orchestration: `scripts/ci-native-amd64-container-validation.sh`
+- Permissions: `contents: read` only
+
+## Execution sequence
+
+1. Checkout **exact** `github.sha` (pinned `actions/checkout` SHA).
+2. Record **pre-build** provenance → `ci-artifacts/native-amd64/image_provenance.json`.
+3. Build `nova-agent-workload:m26-hardened` for `linux/amd64` from the checked-out tree.
+4. Record **post-build** `container_image_id` (immutable digest for this run).
+5. Trivy (DB refresh + image + Dockerfile) → `scanner-raw/` (artifact only).
+6. Syft SBOM → `scanner-raw/syft_sbom.json`.
+7. `pip-audit` on MCP/A2A requirements.
+8. Curated `m26_security_scan_summary.json` in artifact dir (bound to **CI image ID**).
+9. `m26-container-runtime-assurance.sh` with `NOVA_CI_NATIVE_AMD64=1`.
+10. Full unit regression (`python3 -m unittest discover -s tests`).
+11. `./scripts/validate-repo.sh` with `NOVA_DELIVERY_REGRESSION_VERIFIED=1`.
+
+The job **fails** if any mandatory step fails. Artifacts upload **`if: always()`** via `ci-artifacts/native-amd64/`.
+
+## Image provenance
+
+- Local reference (M27A.2): `sha256:82de8cee760872dcbdc634f4ab0cf3b29ca18de2fe6560e41653c592923b99b2` — **not** assumed equal to CI output.
+- CI binds scan, SBOM and runtime evidence to the **actual** `container_image_id` in `image_provenance.json`.
+- Fields recorded: Git SHA, Dockerfile base digest, platform, build timestamps, Trivy DB download time.
+
+## Committed gate evidence
+
+CI writes **ephemeral** mirrors under `ci-artifacts/` and (during the job only) may copy summaries into `azure_deployment/output/` for in-runner gate evaluation. **Do not** commit CI mirrors to `main` to manufacture a pass; merge only after human review of green artifacts.
+
+## Branch recommendation
+
+Use temporary branch `validation/m27-native-amd64` for the isolated validation commit (handoff only — create via commands in M27A.3 report).

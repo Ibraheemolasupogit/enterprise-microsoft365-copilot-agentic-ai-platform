@@ -1,6 +1,6 @@
 # Sanitised Azure subscription preflight evidence
 
-**Captured (UTC):** 2026-11-28T23:48:02Z
+**Captured (UTC):** 2026-12-05T04:34:52Z
 **Classification:** sanitised — subscription and tenant identifiers are hashed
 
 ## Read-only policy (M25)

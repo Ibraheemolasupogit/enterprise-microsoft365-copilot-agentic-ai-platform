@@ -1,6 +1,6 @@
 # M26 persistence and reliability assessment
 
-**Status:** design-only  
+**Status:** design-only
 **Milestone:** M26
 
 ## SQLite usage

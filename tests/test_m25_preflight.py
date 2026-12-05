@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 import unittest
@@ -92,6 +93,8 @@ class M25PreflightTests(unittest.TestCase):
         self.assertIn("DEPLOYMENT_WRITE_NOT_EVIDENCED", gate["unresolved_deployment_blockers"])
 
     def test_assessment_can_pass_while_provisioning_not_ready(self) -> None:
+        os.environ["NOVA_DELIVERY_REGRESSION_VERIFIED"] = "1"
+        os.environ.setdefault("NOVA_A2A_DELEGATION_SIGNING_KEY", "SYNTHETIC-M25-PREFLIGHT-KEY")
         gate = evaluate_deployment_preflight_gate()
         if not gate["acceptance_criteria"].get("azure_authentication_verified"):
             self.skipTest("Azure authentication unavailable in this environment")
