@@ -5,7 +5,7 @@ Local `linux/amd64` emulation on Apple Silicon is **closed** for assurance troub
 ## Workflow
 
 - File: `.github/workflows/container-assurance-amd64.yml`
-- Trigger: **`workflow_dispatch` only** (no push, no Azure deploy coupling)
+- Trigger: **`workflow_dispatch`** and **`push`** to `validation/m27-native-amd64` only (no Azure deploy coupling)
 - Orchestration: `scripts/ci-native-amd64-container-validation.sh`
 - Permissions: `contents: read` only
 
@@ -15,8 +15,8 @@ Local `linux/amd64` emulation on Apple Silicon is **closed** for assurance troub
 2. Record **pre-build** provenance → `ci-artifacts/native-amd64/image_provenance.json`.
 3. Build `nova-agent-workload:m26-hardened` for `linux/amd64` from the checked-out tree.
 4. Record **post-build** `container_image_id` (immutable digest for this run).
-5. Trivy (DB refresh + image + Dockerfile) → `scanner-raw/` (artifact only).
-6. Syft SBOM → `scanner-raw/syft_sbom.json`.
+5. Trivy **v0.77.0** (release tarball + `sha256sum` verify, DB refresh + image + Dockerfile) → `scanner-raw/` (artifact only).
+6. Syft **v1.57.2** (release tarball + checksum verify) SBOM → `scanner-raw/syft_sbom.json`.
 7. `pip-audit` on MCP/A2A requirements.
 8. Curated `m26_security_scan_summary.json` in artifact dir (bound to **CI image ID**).
 9. `m26-container-runtime-assurance.sh` with `NOVA_CI_NATIVE_AMD64=1`.
@@ -38,3 +38,7 @@ CI writes **ephemeral** mirrors under `ci-artifacts/` and (during the job only) 
 ## Branch recommendation
 
 Use temporary branch `validation/m27-native-amd64` for the isolated validation commit (handoff only — create via commands in M27A.3 report).
+
+## Operational notes (non-blocking)
+
+GitHub Actions may emit **Node.js 20 deprecation** warnings for older action runtimes. This is recorded for backlog hygiene only; it is **not** treated as a container runtime assurance root cause unless a job step explicitly fails on it.

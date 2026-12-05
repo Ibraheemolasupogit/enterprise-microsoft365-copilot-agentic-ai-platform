@@ -55,6 +55,11 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+_REPO_ROOT = Path("""${ROOT}""")
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
+from scripts.container_assurance_http import curl_exchange, parse_json_object_response, redact_diagnostic_body
+
 BASE = "${BASE}"
 OUT = Path("${OUT}")
 EMPLOYEE = "FIXTURE-TOKEN-EMPLOYEE-00007"
@@ -85,19 +90,6 @@ def _parse_response(status: int, raw: str):
         return status, text
 
 
-def _sanitize_body(raw: str, limit: int = 480) -> str:
-    return " ".join(raw.split())[:limit]
-
-
-def _infer_content_type(body: str) -> str:
-    s = body.strip()
-    if s.startswith("{"):
-        return "application/json"
-    if s.startswith("<"):
-        return "text/html"
-    return "text/plain"
-
-
 def _record_http_failure(
     endpoint: str,
     method: str,
@@ -105,17 +97,20 @@ def _record_http_failure(
     raw_body: str,
     *,
     json_required: bool,
+    content_type: str = "",
+    parse_meta: dict | None = None,
 ) -> None:
-    evidence.setdefault("http_failures", []).append(
-        {
-            "endpoint": endpoint,
-            "method": method,
-            "http_status": status,
-            "content_type_inferred": _infer_content_type(raw_body),
-            "body_preview_sanitised": _sanitize_body(raw_body),
-            "json_required": json_required,
-        }
-    )
+    entry = {
+        "endpoint": endpoint,
+        "method": method,
+        "http_status": status,
+        "content_type": content_type or "unknown",
+        "body_preview_redacted": redact_diagnostic_body(raw_body),
+        "json_required": json_required,
+    }
+    if parse_meta:
+        entry["parse_meta"] = parse_meta
+    evidence.setdefault("http_failures", []).append(entry)
 
 
 def http_mutate_json(
@@ -130,17 +125,32 @@ def http_mutate_json(
         raise RuntimeError(f"assurance container not running before {path}")
     hdrs = dict(headers or {})
     hdrs.setdefault("Content-Type", "application/json")
-    status, raw = curl_get(path, timeout=timeout, method=method, headers=hdrs, body=body)
-    status_p, payload = _parse_response(status, raw)
-    if not isinstance(payload, dict):
-        _record_http_failure(path, method, status_p, raw, json_required=True)
+    status, raw, hdrs = curl_get(path, timeout=timeout, method=method, headers=hdrs, body=body)
+    content_type = hdrs.get("content-type", "")
+    payload, meta = parse_json_object_response(
+        status=status,
+        raw_body=raw,
+        content_type=content_type,
+        endpoint=path,
+        method=method,
+    )
+    if payload is None:
+        _record_http_failure(
+            path,
+            method,
+            status,
+            raw,
+            json_required=True,
+            content_type=content_type,
+            parse_meta=meta,
+        )
         evidence["container_runtime_assurance_passed"] = False
         evidence["checks_incomplete"] = True
         OUT.write_text(json.dumps(evidence, indent=2, sort_keys=True) + "\n", encoding="utf-8")
         raise RuntimeError(
-            f"JSON_REQUIRED:{path}:status={status_p}:preview={_sanitize_body(raw, 200)}"
+            f"JSON_REQUIRED:{path}:status={status}:preview={redact_diagnostic_body(raw, 200)}"
         )
-    return status_p, payload
+    return status, payload
 
 
 def http_read(method: str, path: str, headers: dict | None = None, body: bytes | None = None, *, timeout: int = 30):
@@ -179,38 +189,15 @@ def curl_get(
     method: str = "GET",
     headers: dict[str, str] | None = None,
     body: bytes | None = None,
-) -> tuple[int, str]:
-    cmd = [
-        "curl",
-        "-sS",
-        "-w",
-        "\nHTTP_STATUS:%{http_code}",
-        "--max-time",
-        str(timeout),
-        "-X",
-        method,
-    ]
-    for k, v in (headers or {}).items():
-        cmd.extend(["-H", f"{k}: {v}"])
-    if body is not None:
-        cmd.extend(["--data-binary", "@-"])
-    cmd.append(f"{BASE}{path}")
-    run_kwargs: dict = {"capture_output": True, "check": False}
-    if body is not None:
-        run_kwargs["input"] = body
-    proc = subprocess.run(cmd, **run_kwargs)
-    raw_out = (proc.stdout or b"").decode("utf-8", errors="replace")
-    if proc.returncode != 0 and not raw_out:
-        raise RuntimeError(f"curl_failed:{path}:{proc.stderr[:200]}")
-    marker = "\nHTTP_STATUS:"
-    if marker not in raw_out:
-        raise RuntimeError(f"curl_bad_status:{path}:{raw_out[-120:]}")
-    body_text, status_line = raw_out.rsplit(marker, 1)
-    try:
-        status = int(status_line.strip())
-    except ValueError as exc:
-        raise RuntimeError(f"curl_bad_status:{path}:{status_line!r}") from exc
-    return status, body_text
+) -> tuple[int, str, dict[str, str]]:
+    return curl_exchange(
+        BASE,
+        path,
+        timeout=timeout,
+        method=method,
+        headers=headers,
+        body=body,
+    )
 
 
 LOCAL_IMAGE_ID = """${LOCAL_IMAGE_ID}"""
@@ -224,7 +211,7 @@ evidence: dict = {
     "diagnostics": {"host_http_client": "curl"},
 }
 
-st, health_raw = curl_get("/healthz", timeout=30)
+st, health_raw, _health_hdrs = curl_get("/healthz", timeout=30)
 try:
     health = json.loads(health_raw) if health_raw.strip().startswith("{") else health_raw
 except json.JSONDecodeError:
@@ -232,7 +219,7 @@ except json.JSONDecodeError:
 import time
 
 time.sleep(2)
-st2, ready_raw = curl_get("/readyz", timeout=30)
+st2, ready_raw, _ready_hdrs = curl_get("/readyz", timeout=30)
 try:
     ready = json.loads(ready_raw) if ready_raw.strip().startswith("{") else ready_raw
 except json.JSONDecodeError:
@@ -240,7 +227,7 @@ except json.JSONDecodeError:
 evidence["checks"]["liveness"] = {"status": st, "body": health, "transport": "curl"}
 evidence["checks"]["readiness"] = {"status": st2, "body": ready, "transport": "curl"}
 
-st, ui = curl_get("/ui", timeout=90)
+st, ui, _ui_hdrs = curl_get("/ui", timeout=90)
 evidence["checks"]["enterprise_ui"] = {
     "status": st,
     "has_nova_branding": "NOVA Healthcare Services" in ui,
@@ -248,7 +235,7 @@ evidence["checks"]["enterprise_ui"] = {
     "transport": "curl",
 }
 
-st, denied_raw = curl_get("/v1/agent/chat", timeout=30)
+st, denied_raw, _denied_hdrs = curl_get("/v1/agent/chat", timeout=30)
 try:
     denied = json.loads(denied_raw) if denied_raw.strip().startswith("{") else denied_raw
 except json.JSONDecodeError:
@@ -282,27 +269,61 @@ st, compliance = http_mutate_json(
 )
 evidence["checks"]["agent_compliance_query"] = {"status": st, "ok": compliance.get("ok")}
 
-st, ops_raw = curl_get(
+st, ops_raw, ops_hdrs = curl_get(
     "/v1/operations/dashboard",
     timeout=60,
     headers={"Authorization": f"Bearer {EMPLOYEE}"},
 )
-st_bv, bv_raw = curl_get(
+st_bv, bv_raw, bv_hdrs = curl_get(
     "/v1/business-value/dashboard",
     timeout=60,
     headers={"Authorization": f"Bearer {EMPLOYEE}"},
 )
-try:
-    ops = json.loads(ops_raw) if ops_raw.strip().startswith("{") else ops_raw
-    bv = json.loads(bv_raw) if bv_raw.strip().startswith("{") else bv_raw
-except json.JSONDecodeError:
-    ops, bv = ops_raw, bv_raw
+ops_ct = ops_hdrs.get("content-type", "")
+bv_ct = bv_hdrs.get("content-type", "")
+ops, ops_meta = parse_json_object_response(
+    status=st,
+    raw_body=ops_raw,
+    content_type=ops_ct,
+    endpoint="/v1/operations/dashboard",
+    method="GET",
+)
+bv, bv_meta = parse_json_object_response(
+    status=st_bv,
+    raw_body=bv_raw,
+    content_type=bv_ct,
+    endpoint="/v1/business-value/dashboard",
+    method="GET",
+)
+for label, status_code, raw, hdrs, payload, meta in (
+    ("operations", st, ops_raw, ops_hdrs, ops, ops_meta),
+    ("business_value", st_bv, bv_raw, bv_hdrs, bv, bv_meta),
+):
+    if payload is None:
+        _record_http_failure(
+            meta.get("endpoint", label),
+            "GET",
+            status_code,
+            raw,
+            json_required=True,
+            content_type=hdrs.get("content-type", ""),
+            parse_meta=meta,
+        )
 evidence["checks"]["dashboards"] = {
     "operations_status": st,
-    "operations_ok": ops.get("ok"),
+    "operations_content_type": ops_ct,
+    "operations_ok": bool(ops and ops.get("ok")),
+    "operations_parse_error": ops_meta.get("parse_error"),
     "business_value_status": st_bv,
-    "business_value_ok": bv.get("ok"),
+    "business_value_content_type": bv_ct,
+    "business_value_ok": bool(bv and bv.get("ok")),
+    "business_value_parse_error": bv_meta.get("parse_error"),
 }
+if ops is None or bv is None:
+    evidence["checks_incomplete"] = True
+    evidence["container_runtime_assurance_passed"] = False
+    OUT.write_text(json.dumps(evidence, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    raise RuntimeError("JSON_REQUIRED:dashboard endpoints returned non-object JSON")
 
 st, prep = http_mutate_json(
     "POST",
@@ -661,6 +682,8 @@ passed = (
         or evidence["checks"].get("approval_replay_http", {}).get("skipped")
     )
     and evidence["checks"].get("integration_rest_idempotency", {}).get("duplicate_suppressed_on_second", False)
+    and evidence["checks"].get("dashboards", {}).get("operations_ok") is True
+    and evidence["checks"].get("dashboards", {}).get("business_value_ok") is True
 )
 orch_idem = evidence["checks"].get("idempotency_orchestration", {}).get("duplicate_suppressed_on_second", False)
 rest_dup = evidence["checks"].get("integration_rest_idempotency", {}).get("duplicate_suppressed_on_second", False)

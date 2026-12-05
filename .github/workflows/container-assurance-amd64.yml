@@ -56,16 +56,32 @@ jobs:
           pip install -r multi_agent/requirements-a2a.txt
           pip install pip-audit
 
-      - name: Install Trivy scanner
+      - name: Install Trivy scanner (pinned release)
         timeout-minutes: 10
+        env:
+          TRIVY_VERSION: "0.77.0"
+          TRIVY_SHA256: "c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6"
         run: |
-          curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sh -s -- -b /usr/local/bin
+          set -euo pipefail
+          curl -sfL -o trivy.tgz \
+            "https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}/trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz"
+          echo "${TRIVY_SHA256}  trivy.tgz" | sha256sum -c -
+          tar -xzf trivy.tgz -C /usr/local/bin trivy
+          rm -f trivy.tgz
           trivy --version
 
-      - name: Install Syft (SBOM)
+      - name: Install Syft (pinned release)
         timeout-minutes: 10
+        env:
+          SYFT_VERSION: "1.57.2"
+          SYFT_SHA256: "ad92bd3ec1b94a3df01d4d0aec199afa9c42b72e86da436ff5f837914d32706b"
         run: |
-          curl -sSfL https://raw.githubusercontent.com/anchore/syft/main/install.sh | sh -s -- -b /usr/local/bin
+          set -euo pipefail
+          curl -sfL -o syft.tgz \
+            "https://github.com/anchore/syft/releases/download/v${SYFT_VERSION}/syft_${SYFT_VERSION}_linux_amd64.tar.gz"
+          echo "${SYFT_SHA256}  syft.tgz" | sha256sum -c -
+          tar -xzf syft.tgz -C /usr/local/bin syft
+          rm -f syft.tgz
           syft version
 
       - name: Provision ephemeral delegation signing material

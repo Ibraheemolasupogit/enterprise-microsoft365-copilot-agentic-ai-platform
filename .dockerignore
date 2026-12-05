@@ -21,10 +21,15 @@ azure_deployment
 security_assurance/output/**
 platform_alm/**
 portfolio_assurance/**
-business_transformation/**
 agent_evaluation/**
 **/output/**
 !enterprise/output/canonical_dataset.json
+!enterprise_operations/output/operational_metrics_report.json
+!enterprise_operations/output/operational_alerts.json
+!enterprise_operations/output/operational_incidents.json
+!enterprise_operations/output/incident_recovery_evidence.json
+!enterprise_operations/output/agent_operating_register.json
+!business_transformation/output/business_value_dashboard.json
 !extensions/data/**
 !integration/data/**
 !multi_agent/data/**
