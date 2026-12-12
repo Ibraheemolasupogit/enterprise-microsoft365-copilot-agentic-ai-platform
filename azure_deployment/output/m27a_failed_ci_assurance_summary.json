@@ -1,0 +1,20 @@
+{
+  "artifact_note": "Failed-run bundle preserved outside repository under m27a5-ci-evidence-archive/failed-run-47485216614/",
+  "container_image_id": "sha256:ee0193cb0d9f2e03615175acd9c297bb81abf4f64d7033904055c43ec261430b",
+  "failure": {
+    "assurance_exit_code": 1,
+    "diagnostic": "AttributeError: 'str' object has no attribute 'get' during container runtime assurance (agent laptop workflow response parsing).",
+    "phase": "container_runtime_assurance",
+    "remediation_commit": "068408d04d1a1a3fe792290d3709374055f1f00b",
+    "security_scans_completed_before_failure": true
+  },
+  "git_commit_sha": "0c0b2745ffc6906cae47c41910d353d66dd11550",
+  "milestone": "M27A.3",
+  "run_id": 47485216614,
+  "run_started_utc": "2026-12-05T05:42:44Z",
+  "run_url": "https://github.com/Ibraheemolasupogit/enterprise-microsoft365-copilot-agentic-ai-platform/actions/runs/47485216614",
+  "status": "historical_engineering_evidence",
+  "successor_run_id": 47486035909,
+  "synthetic": true,
+  "workflow": ".github/workflows/container-assurance-amd64.yml"
+}

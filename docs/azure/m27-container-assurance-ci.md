@@ -27,9 +27,11 @@ The job **fails** if any mandatory step fails. Artifacts upload **`if: always()`
 
 ## Image provenance
 
-- Local reference (M27A.2): `sha256:82de8cee760872dcbdc634f4ab0cf3b29ca18de2fe6560e41653c592923b99b2` — **not** assumed equal to CI output.
+- **Authoritative CI pass (M27A.5):** GitHub Actions run [47486035909](https://github.com/Ibraheemolasupogit/enterprise-microsoft365-copilot-agentic-ai-platform/actions/runs/47486035909) at commit `068408d04d1a1a3fe792290d3709374055f1f00b` produced `sha256:40b05ece6698fc9e10fbb88234de03373c42796c92495246890a0717502d120c` (linux/amd64). Curated index: [`m27a-authoritative-ci-evidence.md`](m27a-authoritative-ci-evidence.md).
+- Local reference (M27A.2): `sha256:82de8cee760872dcbdc634f4ab0cf3b29ca18de2fe6560e41653c592923b99b2` — **superseded**; not assumed equal to CI output.
 - CI binds scan, SBOM and runtime evidence to the **actual** `container_image_id` in `image_provenance.json`.
 - Fields recorded: Git SHA, Dockerfile base digest, platform, build timestamps, Trivy DB download time.
+- The CI image is **not** retained on a registry after the job; authorised M27D publish must re-build, re-scan and record a new digest before push.
 
 ## Committed gate evidence
 

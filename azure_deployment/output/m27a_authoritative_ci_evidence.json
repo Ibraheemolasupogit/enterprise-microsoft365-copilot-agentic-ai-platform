@@ -1,0 +1,148 @@
+{
+  "artifact_archive": {
+    "artifact_id": 15919500523,
+    "artifact_name": "m27a-native-amd64-evidence",
+    "expires_at_utc": "2027-01-04T06:14:27Z",
+    "github_reported_zip_digest_sha256": "ceb4d49d85fe786d5f8d713d489c68eaa6309897fac2c26e8cf6ac42c7b2ba5a",
+    "local_archive_path_note": "Preserved outside repository at ~/Desktop/GitHub_repository/m27a5-ci-evidence-archive/m27a-native-amd64-evidence-15919500523.zip (verified 2026-12-12 UTC)",
+    "size_in_bytes": 710502,
+    "verified_zip_digest_sha256": "ceb4d49d85fe786d5f8d713d489c68eaa6309897fac2c26e8cf6ac42c7b2ba5a",
+    "verified_zip_digest_match": true
+  },
+  "container_image": {
+    "authoritative_for_m27a": true,
+    "image_tag": "nova-agent-workload:m26-hardened",
+    "linux_amd64_config_digest": "sha256:40b05ece6698fc9e10fbb88234de03373c42796c92495246890a0717502d120c",
+    "registry_manifest_digest": null,
+    "retained_after_ci_run": false,
+    "retention_note": "Image existed only on the ephemeral GitHub Actions runner Docker daemon; not exported in the evidence ZIP and not pushed to a registry during M27A."
+  },
+  "curated_artifact_inventory": {
+    "committed_to_git": [
+      "azure_deployment/output/m27a_authoritative_ci_evidence.json",
+      "azure_deployment/output/m27a_failed_ci_assurance_summary.json",
+      "azure_deployment/output/m26_security_scan_summary.json",
+      "azure_deployment/output/m26_container_runtime_evidence.json",
+      "azure_deployment/output/m26_residual_security_risk.json",
+      "docs/azure/m27a-authoritative-ci-evidence.md"
+    ],
+    "git_workflow_artifact_only": [
+      "ci-validation.log",
+      "image_provenance.json",
+      "m26_assurance_gate.ci-mirror.json",
+      "scanner-raw/pip_audit.json",
+      "scanner-raw/syft_sbom.json",
+      "scanner-raw/trivy_dockerfile.json",
+      "scanner-raw/trivy_image.json",
+      "unittest_result.txt",
+      "validate_repo_result.txt"
+    ]
+  },
+  "deployment_candidate_continuity": {
+    "immutable_digest_assumed_on_rebuild": false,
+    "planned_m27d_sequence": [
+      "Checkout exact authorised git commit (068408d04d1a1a3fe792290d3709374055f1f00b or successor tagged for deploy).",
+      "Run Native AMD64 container assurance workflow or equivalent orchestration to build, scan, assure and regress.",
+      "Record container_image_id from image_provenance.json before any registry push.",
+      "Execute NOVA_DEPLOY_MODE=publish-image only after human authorisation; pin ACA to registry manifest digest, not local docker inspect ID alone.",
+      "Treat CI run 47486035909 digest as historical evidence unless a new authorised run reproduces and re-records digest equality."
+    ],
+    "status": "design-only"
+  },
+  "github_actions": {
+    "job_id": 145567779903,
+    "job_name": "Build, scan, assure, regress, validate",
+    "run_id": 47486035909,
+    "run_url": "https://github.com/Ibraheemolasupogit/enterprise-microsoft365-copilot-agentic-ai-platform/actions/runs/47486035909",
+    "workflow": ".github/workflows/container-assurance-amd64.yml",
+    "workflow_conclusion": "success",
+    "workflow_finished_utc": "2026-12-05T06:14:32Z",
+    "workflow_started_utc": "2026-12-05T05:52:37Z"
+  },
+  "git_source": {
+    "branch": "validation/m27-native-amd64",
+    "commit_sha": "068408d04d1a1a3fe792290d3709374055f1f00b",
+    "commit_short": "068408d"
+  },
+  "milestone": "M27A.5",
+  "prior_failed_ci_run": {
+    "documented_in": "azure_deployment/output/m27a_failed_ci_assurance_summary.json",
+    "failure_class": "container_runtime_assurance",
+    "run_id": 47485216614,
+    "run_url": "https://github.com/Ibraheemolasupogit/enterprise-microsoft365-copilot-agentic-ai-platform/actions/runs/47485216614"
+  },
+  "regression": {
+    "full_unittest_runs_in_job": 2,
+    "skipped": 4,
+    "skipped_reasons": [
+      "tests.test_m19_targeted_audit.M19RegressionOrderAudit (2 tests): NOVA_M19_ORDER_AUDIT not set — optional cross-order full regression audit.",
+      "tests.test_m25_preflight (2 tests): live Azure authentication unavailable in CI — skipTest guards prevent false live preflight claims."
+    ],
+    "tests_collected": 613,
+    "tests_failed": 0,
+    "tests_passed": 609,
+    "unittest_exit_code": 0
+  },
+  "repository_validation": {
+    "exit_code": 0,
+    "no_delivery_regression_substitute": true,
+    "note": "Authoritative counts from CI with NOVA_DELIVERY_REGRESSION_VERIFIED=1 after green unittest.",
+    "results_passed": 369,
+    "results_failed": 0
+  },
+  "runner": {
+    "architecture": "x86_64",
+    "label": "ubuntu-latest",
+    "platform": "linux/amd64"
+  },
+  "scanners": {
+    "pip_audit": {
+      "dependencies_audited": 46,
+      "exit_code": 0,
+      "fixes_reported": 0,
+      "vulnerabilities_reported": 0
+    },
+    "syft": {
+      "sbom_bytes": 3646711,
+      "version_note": "Syft v1.57.2 per workflow (raw SBOM in workflow artifact only)"
+    },
+    "trivy": {
+      "checks_bundle_downloaded_utc": "2026-12-05T05:53:48Z",
+      "dockerfile_scan_exit_code": 0,
+      "dockerfile_high_critical_misconfigurations": 0,
+      "image_scan_exit_code": 0,
+      "image_scan_finished_utc": "2026-12-05T05:53:51Z",
+      "version_note": "Trivy v0.77.0 per workflow",
+      "vulnerability_db_download_completed_utc": "2026-12-05T05:53:46Z",
+      "vulnerability_db_source": "mirror.gcr.io/aquasec/trivy-db:2"
+    }
+  },
+  "security_gate": {
+    "deployment_threshold_breached": false,
+    "failure_reasons": [],
+    "fixable_unique_critical": 0,
+    "fixable_unique_high": 0,
+    "residual_unique_critical": 0,
+    "residual_unique_high": 11,
+    "residual_unique_high_cves": [
+      "CVE-2025-69720",
+      "CVE-2026-119373",
+      "CVE-2026-119374",
+      "CVE-2026-119379",
+      "CVE-2026-16742",
+      "CVE-2026-54369",
+      "CVE-2026-76642",
+      "CVE-2026-78408",
+      "CVE-2026-78409",
+      "CVE-2026-78410",
+      "CVE-2026-9538"
+    ],
+    "trivy_high_critical_row_count": 47
+  },
+  "superseded_evidence": {
+    "apple_silicon_amd64_emulation": "closed for assurance — not authoritative",
+    "local_m27a2_image_id": "sha256:82de8cee760872dcbdc634f4ab0cf3b29ca18de2fe6560e41653c592923b99b2",
+    "note": "Committed azure_deployment/output files before M27A.5 reflected local emulation or pre-fix CI failure; M27A.5 re-binds curated JSON to run 47486035909."
+  },
+  "synthetic": true
+}

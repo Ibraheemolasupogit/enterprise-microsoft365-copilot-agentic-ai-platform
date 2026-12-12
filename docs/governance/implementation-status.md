@@ -36,6 +36,7 @@
 | M24 | Final Enterprise Case Study and Portfolio Evidence | **implemented** (portfolio assurance; local acceptance only) | Native deployment blocked |
 | M25 | Azure Deployment Readiness and Preflight | **implemented** (assessment · read-only preflight) | Cloud provisioning not authorised |
 | M26 | Azure Infrastructure and Secure Application Delivery | **implemented** (local validation only) | Live Entra and cloud deploy blocked (M27) |
+| M27A | Native AMD64 container assurance (CI) | **tested** (authoritative CI pass) | M27B cloud deploy **blocked** (unauthorised) |
 
 ---
 
@@ -618,3 +619,22 @@
 - **Container security deployment acceptance:** true on selected **trixie** base (`m26_security_remediation_comparison.json`); zero unique CRITICAL and zero fixable HIGH/CRITICAL at last Trivy scan; thirteen residual unique HIGH without Debian fix version reported.
 - **Easy Auth trust boundary:** syntactic forged `X-MS-CLIENT-PRINCIPAL` rejected in cloud fixture test locally; ACA ingress header stripping not verifiable without M27 deploy.
 - **No Azure resources** created, registered, assigned or deleted during M26.
+
+---
+
+## Milestone 27A — Native AMD64 container assurance and engineering closure (M27A)
+
+| Component | Location | Status |
+| --- | --- | --- |
+| Isolated AMD64 CI workflow | `.github/workflows/container-assurance-amd64.yml` | tested (GitHub Actions run 47486035909) |
+| Validation orchestration | `scripts/ci-native-amd64-container-validation.sh` | tested |
+| Authoritative evidence index | `docs/azure/m27a-authoritative-ci-evidence.md`, `azure_deployment/output/m27a_authoritative_ci_evidence.json` | tested (curated from CI artefact) |
+| M27 deploy guards and ops (design) | `azure_deployment/deploy_guards.py`, `deploy_ops.py`, `docs/azure/m27-two-stage-deployment.md` | implemented · tested (unit) |
+
+### M27A honesty notes
+
+- **M27B live Azure deployment:** blocked — human provisioning authorisation and expenditure not granted.
+- **Authoritative container assurance:** GitHub Actions **ubuntu-latest** (native AMD64), **not** local emulation on Apple Silicon.
+- **CI deployment candidate digest:** `sha256:40b05ece6698fc9e10fbb88234de03373c42796c92495246890a0717502d120c` at commit `068408d04d1a1a3fe792290d3709374055f1f00b`; image **not** retained after CI; ACR push **not** executed.
+- **Security deployment acceptance:** true on CI scan — **0** fixable unique HIGH/CRITICAL; **11** residual unique HIGH without Debian fix version at scan time.
+- **M26 assurance JSON in Git** rebinding to CI is for portfolio review; merge to `main` requires human review (M27A.5 checkpoint).

@@ -64,7 +64,7 @@
         "tool_status": "awaiting_approval"
       },
       "approval_replay_http": {
-        "approval_id": "APR-OPS-fbe6e265c8242622",
+        "approval_id": "APR-OPS-1e2b9d20b90f2a0d",
         "first_decide_status": 200,
         "first_ok": true,
         "second_decide_status": 403,
@@ -88,15 +88,20 @@
         ]
       },
       "dashboards": {
+        "business_value_content_type": "application/json",
         "business_value_ok": true,
+        "business_value_parse_error": null,
         "business_value_status": 200,
+        "operations_content_type": "application/json",
         "operations_ok": true,
+        "operations_parse_error": null,
         "operations_status": 200
       },
       "enterprise_ui": {
         "has_m18_lineage": true,
         "has_nova_branding": true,
-        "status": 200
+        "status": 200,
+        "transport": "curl"
       },
       "graceful_shutdown": {
         "stop_deferred_to_script_trap": true
@@ -105,35 +110,35 @@
         "duplicate_suppressed_on_second": true,
         "first": {
           "duplicate_suppressed": false,
-          "second_task_id": "ORCH-TASK-605B7F3AE49D"
+          "second_task_id": "ORCH-TASK-CB7C4A5DEB22"
         },
         "orchestration_duplicate_probe": true,
         "second": {
           "duplicate_suppressed": true,
-          "second_task_id": "ORCH-TASK-817734A6A34A"
+          "second_task_id": "ORCH-TASK-FD09E1F126C0"
         }
       },
       "integration_rest_idempotency": {
         "duplicate_suppressed_on_second": true,
         "first_round": {
           "output": {
-            "correlation_id": "CORR-M13-95bda9c27dd05201",
-            "durable_operation_id": "EX-6F0509F6ED30",
+            "correlation_id": "CORR-M13-9f7e8d8b205e56f1",
+            "durable_operation_id": "EX-5C8FDC667CE8",
             "dynamics_persisted": false,
-            "execution_id": "WFX-ee1747f125e9",
+            "execution_id": "WFX-966e5f049bc5",
             "idempotent_replay": false,
             "integration_event": {
-              "correlation_id": "CORR-M13-95bda9c27dd05201",
-              "created_at_utc": "2026-11-29T15:15:02.876204+00:00",
+              "correlation_id": "CORR-M13-9f7e8d8b205e56f1",
+              "created_at_utc": "2026-12-05T05:54:32.764879+00:00",
               "dynamics_persisted": 0,
-              "event_id": "EVT-2c58c3a9a739",
+              "event_id": "EVT-8f5f7502cd0d",
               "event_type": "service_case_create_request",
               "integration_target": "dynamics_365_customer_service",
-              "payload_json": "{\"correlation_id\": \"CORR-M13-95bda9c27dd05201\", \"device_evidence_ref\": null, \"dynamics_case_persisted\": false, \"implementation_status\": \"planned_m14\", \"integration_target\": \"dynamics_365_customer_service\", \"m12_session_id\": \"EX-6F0509F6ED30\", \"service_case\": {\"case_id\": \"CASE-SYN-M13-D117FBE2\", \"category\": \"general\", \"device_id\": \"DEV-SYN-00007\", \"dynamics_implementation\": \"m14_local_simulation\", \"queue_id\": \"QUEUE-SYN-DESKTOP\", \"requester_employee_id\": \"STAFF-SYN-00007\", \"status\": \"submitted\", \"synthetic\": true, \"title\": \"M26 REST idempotency\"}, \"service_request_id\": \"SR-SYN-d5ad669f0a\"}"
+              "payload_json": "{\"correlation_id\": \"CORR-M13-9f7e8d8b205e56f1\", \"device_evidence_ref\": null, \"dynamics_case_persisted\": false, \"implementation_status\": \"planned_m14\", \"integration_target\": \"dynamics_365_customer_service\", \"m12_session_id\": \"EX-5C8FDC667CE8\", \"service_case\": {\"case_id\": \"CASE-SYN-M13-3467A530\", \"category\": \"general\", \"device_id\": \"DEV-SYN-00007\", \"dynamics_implementation\": \"m14_local_simulation\", \"queue_id\": \"QUEUE-SYN-DESKTOP\", \"requester_employee_id\": \"STAFF-SYN-00007\", \"status\": \"submitted\", \"synthetic\": true, \"title\": \"M26 REST idempotency\"}, \"service_request_id\": \"SR-SYN-1b74aebfbe\"}"
             },
             "reason_codes": [],
             "requisition_id": null,
-            "service_request_id": "SR-SYN-d5ad669f0a",
+            "service_request_id": "SR-SYN-1b74aebfbe",
             "status": "success"
           },
           "round": 1,
@@ -144,25 +149,25 @@
         "second_idempotent_replay": true,
         "second_round": {
           "output": {
-            "correlation_id": "CORR-M13-95bda9c27dd05201",
-            "durable_operation_id": "EX-0030AF3FC5BA",
+            "correlation_id": "CORR-M13-9f7e8d8b205e56f1",
+            "durable_operation_id": "EX-53EF6469F49B",
             "dynamics_persisted": false,
-            "execution_id": "WFX-ee1747f125e9",
+            "execution_id": "WFX-966e5f049bc5",
             "idempotent_replay": true,
             "integration_event": {
-              "correlation_id": "CORR-M13-95bda9c27dd05201",
-              "created_at_utc": "2026-11-29T15:15:02.876204+00:00",
+              "correlation_id": "CORR-M13-9f7e8d8b205e56f1",
+              "created_at_utc": "2026-12-05T05:54:32.764879+00:00",
               "dynamics_persisted": 0,
-              "event_id": "EVT-2c58c3a9a739",
+              "event_id": "EVT-8f5f7502cd0d",
               "event_type": "service_case_create_request",
               "integration_target": "dynamics_365_customer_service",
-              "payload_json": "{\"correlation_id\": \"CORR-M13-95bda9c27dd05201\", \"device_evidence_ref\": null, \"dynamics_case_persisted\": false, \"implementation_status\": \"planned_m14\", \"integration_target\": \"dynamics_365_customer_service\", \"m12_session_id\": \"EX-6F0509F6ED30\", \"service_case\": {\"case_id\": \"CASE-SYN-M13-D117FBE2\", \"category\": \"general\", \"device_id\": \"DEV-SYN-00007\", \"dynamics_implementation\": \"m14_local_simulation\", \"queue_id\": \"QUEUE-SYN-DESKTOP\", \"requester_employee_id\": \"STAFF-SYN-00007\", \"status\": \"submitted\", \"synthetic\": true, \"title\": \"M26 REST idempotency\"}, \"service_request_id\": \"SR-SYN-d5ad669f0a\"}"
+              "payload_json": "{\"correlation_id\": \"CORR-M13-9f7e8d8b205e56f1\", \"device_evidence_ref\": null, \"dynamics_case_persisted\": false, \"implementation_status\": \"planned_m14\", \"integration_target\": \"dynamics_365_customer_service\", \"m12_session_id\": \"EX-5C8FDC667CE8\", \"service_case\": {\"case_id\": \"CASE-SYN-M13-3467A530\", \"category\": \"general\", \"device_id\": \"DEV-SYN-00007\", \"dynamics_implementation\": \"m14_local_simulation\", \"queue_id\": \"QUEUE-SYN-DESKTOP\", \"requester_employee_id\": \"STAFF-SYN-00007\", \"status\": \"submitted\", \"synthetic\": true, \"title\": \"M26 REST idempotency\"}, \"service_request_id\": \"SR-SYN-1b74aebfbe\"}"
             },
             "reason_codes": [
               "IDEMPOTENT_REPLAY"
             ],
             "requisition_id": null,
-            "service_request_id": "SR-SYN-d5ad669f0a",
+            "service_request_id": "SR-SYN-1b74aebfbe",
             "status": "success"
           },
           "round": 2,
@@ -176,7 +181,8 @@
           "status": "alive",
           "synthetic": true
         },
-        "status": 200
+        "status": 200,
+        "transport": "curl"
       },
       "readiness": {
         "body": {
@@ -186,7 +192,8 @@
           "runtime_mode": "local",
           "synthetic": true
         },
-        "status": 200
+        "status": 200,
+        "transport": "curl"
       },
       "replay_observation": {
         "distinct_correlation_ids": true,
@@ -205,14 +212,17 @@
       },
       "unauthenticated_denied": {
         "ok": true,
-        "status": 401
+        "status": 401,
+        "transport": "curl"
       }
     },
+    "container_runtime_assurance_passed": true,
     "docker_available": true,
     "image_build_succeeded": true,
+    "local_config_image_id": "sha256:40b05ece6698fc9e10fbb88234de03373c42796c92495246890a0717502d120c",
     "local_smoke_passed": true,
     "skipped": false,
-    "source": "m26_container_runtime_evidence.json"
+    "source": "m26_container_runtime_evidence.json (CI run 47486035909)"
   },
   "failures": [],
   "m25_preflight_gate_honesty": {
@@ -239,7 +249,7 @@
     "AZURE_EASY_AUTH_NOT_VALIDATED_LIVE"
   ],
   "residual_security_risk": {
-    "captured_at_utc": "2026-11-29T15:16:00Z",
+    "captured_at_utc": "2026-12-05T05:54:09Z",
     "milestone": "M26",
     "residual_critical": [],
     "residual_high_summary": {
@@ -252,7 +262,7 @@
         "libsystemd0",
         "perl-base"
       ],
-      "unique_count": 13
+      "unique_count": 11
     },
     "retired_bookworm_critical_disposition": [
       {
@@ -356,72 +366,84 @@
   },
   "security_review_notes": [],
   "security_scan_summary": {
-    "captured_at_utc": "2026-11-29T15:16:00Z",
-    "gitleaks": {
-      "commits_scanned": 22,
-      "full_history_exit_code": 0,
-      "history_scan_range": "complete branch history (--all)",
-      "no_leaks": true,
-      "working_tree_exit_code": 0
-    },
-    "gitleaks_working_tree": {
-      "available": false
+    "captured_at_utc": "2026-12-05T05:54:09Z",
+    "ci_native_amd64": true,
+    "image_hygiene": {
+      "azure_deployment_in_image": false,
+      "canonical_dataset_present": true,
+      "dockerignore_m27a2": true,
+      "raw_scanner_outputs_in_image": false
     },
     "image_secrets_check": {
+      "local_config_image_id": "sha256:40b05ece6698fc9e10fbb88234de03373c42796c92495246890a0717502d120c",
       "runtime_user": "nova",
-      "synthetic_fixture_tokens_in_image": "present_by_design in extensions/data auth fixtures \u2014 not production secrets",
       "uid_in_container": 10001
     },
-    "milestone": "M26",
+    "milestone": "M27A.5",
     "pip_audit": {
       "exit_code": 0,
-      "requirements_files": [
-        "integration/requirements-mcp.txt",
-        "multi_agent/requirements-a2a.txt"
-      ],
-      "vulnerabilities_reported": 0
+      "raw_scan_path": "scanner-raw/pip_audit.json (artifact only)"
     },
+    "provenance_path": "image_provenance.json",
     "security_gate": {
       "deployment_threshold_breached": false,
-      "failure_reasons": [],
-      "max_allowable_critical_unique": 0,
-      "max_allowable_fixable_high": 0
+      "failure_reasons": []
     },
-    "selected_base_image": "python:3.12.16-slim-trixie",
     "syft_sbom": {
-      "bytes": 1389648,
-      "path": "azure_deployment/output/m26_syft_sbom.json",
-      "target_digest": "sha256:7b5c61737ed6d9a7e19c6e51547a42ac0df6ce450596e5403e4ff1a90a42a78f"
+      "bytes": 3646711,
+      "path": "scanner-raw/syft_sbom.json (artifact only)",
+      "target_digest": "sha256:40b05ece6698fc9e10fbb88234de03373c42796c92495246890a0717502d120c"
     },
     "synthetic": true,
     "trivy_dockerfile": {
       "exit_code": 0,
-      "high_critical_misconfigurations": 0,
       "target": "Dockerfile"
     },
     "trivy_image": {
-      "critical_count": 0,
       "exit_code": 0,
-      "fixable_critical_unique": 0,
-      "fixable_high_unique": 0,
-      "high_count": 53,
-      "note": "0 unique CRITICAL; 13 unique HIGH without reported fix version (Debian tracker fix_deferred/affected).",
+      "fixable_unique_critical": 0,
+      "fixable_unique_high": 0,
+      "note": "0 CRITICAL; 11 HIGH; 11 residual HIGH without fix version.",
+      "raw_scan_path": "scanner-raw/trivy_image.json (artifact only)",
+      "residual_high_cves": [
+        "CVE-2025-69720",
+        "CVE-2026-119373",
+        "CVE-2026-119374",
+        "CVE-2026-119379",
+        "CVE-2026-16742",
+        "CVE-2026-54369",
+        "CVE-2026-76642",
+        "CVE-2026-78408",
+        "CVE-2026-78409",
+        "CVE-2026-78410",
+        "CVE-2026-9538"
+      ],
       "severity_filter": "HIGH,CRITICAL",
-      "suppressions_applied": false,
-      "target": "nova-agent-workload@sha256:7b5c61737ed6d9a7e19c6e51547a42ac0df6ce450596e5403e4ff1a90a42a78f",
-      "total_high_critical_rows": 53,
+      "target": "nova-agent-workload:m26-hardened@sha256:40b05ece6698fc9e10fbb88234de03373c42796c92495246890a0717502d120c",
+      "total_high_critical_rows": 47,
       "unique_critical": 0,
-      "unique_high": 13
+      "unique_high": 11
     },
-    "trivy_image_high_critical": {
-      "available": false
+    "authoritative_ci": {
+      "authoritative_ci_run_id": 47486035909,
+      "authoritative_ci_run_url": "https://github.com/Ibraheemolasupogit/enterprise-microsoft365-copilot-agentic-ai-platform/actions/runs/47486035909",
+      "authoritative_git_commit": "068408d04d1a1a3fe792290d3709374055f1f00b",
+      "milestone_label": "M27A.5",
+      "supersedes_local_m27a2_emulation": true
     },
-    "vulnerability_triage_path": "azure_deployment/output/m26_vulnerability_triage.json"
+    "historical_local_m27a2_note": "Prior committed summary referenced local image sha256:82de8cee\u2026 and partial pip-audit; superseded by GitHub Actions run 47486035909."
   },
   "status_labels": {
     "m26_local_implementation": "implemented",
     "m27_cloud_deployment": "planned",
     "m28_teardown": "planned"
   },
-  "synthetic": true
+  "synthetic": true,
+  "m27a_authoritative_ci": {
+    "authoritative_ci_run_id": 47486035909,
+    "authoritative_ci_run_url": "https://github.com/Ibraheemolasupogit/enterprise-microsoft365-copilot-agentic-ai-platform/actions/runs/47486035909",
+    "authoritative_git_commit": "068408d04d1a1a3fe792290d3709374055f1f00b",
+    "milestone_label": "M27A.5",
+    "supersedes_local_m27a2_emulation": true
+  }
 }

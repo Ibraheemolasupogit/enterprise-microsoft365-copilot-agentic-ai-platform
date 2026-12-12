@@ -1,10 +1,10 @@
 {
-  "captured_at_utc": "2026-11-29T15:16:00Z",
-  "milestone": "M26",
+  "captured_at_utc": "2026-12-05T05:54:09Z",
+  "milestone": "M27A.5",
   "residual_critical": [],
   "residual_high_summary": {
     "fixable_count": 0,
-    "note": "Trivy reports affected/fix_deferred HIGH entries without Debian fix version at scan time; no fixable unique HIGH or CRITICAL.",
+    "note": "Counts from native AMD64 CI Trivy scan on run 47486035909; Trivy reports affected/fix_deferred HIGH entries without Debian fix version at scan time; no fixable unique HIGH or CRITICAL.",
     "predominant_packages": [
       "libssl3t64",
       "libsqlite3-0",
@@ -12,7 +12,7 @@
       "libsystemd0",
       "perl-base"
     ],
-    "unique_count": 13
+    "unique_count": 11
   },
   "retired_bookworm_critical_disposition": [
     {
@@ -29,5 +29,7 @@
     }
   ],
   "security_deployment_accepted": true,
-  "synthetic": true
+  "synthetic": true,
+  "deployment_candidate_image_id": "sha256:40b05ece6698fc9e10fbb88234de03373c42796c92495246890a0717502d120c",
+  "authoritative_ci_run_id": 47486035909
 }

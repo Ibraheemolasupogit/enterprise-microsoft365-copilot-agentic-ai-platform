@@ -37,7 +37,7 @@ Script modes:
 
 | Identifier | Purpose |
 | --- | --- |
-| `docker inspect` config hash / `sha256:7b5c6173…` | Local build configuration identity (M26/M27A assurance) |
+| `docker inspect` config hash / CI `container_image_id` | Build configuration identity — authoritative native AMD64 CI: `sha256:40b05ece…2d120c` (run 47486035909) |
 | `*.azurecr.io/nova-agent-workload@sha256:…` | Authoritative pull reference for Azure Container Apps (record after push) |
 
-Do not treat local and registry digests as interchangeable.
+Do not treat local, CI-runner, and registry digests as interchangeable. Rebuilds are not guaranteed to reproduce the same digest without reproducible build controls.

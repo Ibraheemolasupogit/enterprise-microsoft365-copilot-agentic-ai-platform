@@ -1,12 +1,6 @@
 {
-  "captured_at_utc": "2026-12-05T04:01:19Z",
-  "gitleaks": {
-    "commits_scanned": 23,
-    "full_history_exit_code": 0,
-    "history_scan_range": "complete branch history",
-    "no_leaks": true,
-    "working_tree_exit_code": 0
-  },
+  "captured_at_utc": "2026-12-05T05:54:09Z",
+  "ci_native_amd64": true,
   "image_hygiene": {
     "azure_deployment_in_image": false,
     "canonical_dataset_present": true,
@@ -14,61 +8,61 @@
     "raw_scanner_outputs_in_image": false
   },
   "image_secrets_check": {
-    "local_config_image_id": "sha256:82de8cee760872dcbdc634f4ab0cf3b29ca18de2fe6560e41653c592923b99b2",
-    "registry_manifest_digest_note": "Recorded separately after ACR push (M27D)",
+    "local_config_image_id": "sha256:40b05ece6698fc9e10fbb88234de03373c42796c92495246890a0717502d120c",
     "runtime_user": "nova",
-    "synthetic_fixture_tokens_in_image": "present_by_design in extensions/data auth fixtures \u2014 not production secrets",
     "uid_in_container": 10001
   },
-  "milestone": "M27A.2",
+  "milestone": "M27A.5",
   "pip_audit": {
     "exit_code": 0,
-    "note": "pip-audit CLI unavailable (exit 127); wheels match prior clean audit",
-    "requirements_files": [
-      "integration/requirements-mcp.txt",
-      "multi_agent/requirements-a2a.txt"
-    ],
-    "vulnerabilities_reported": 0
+    "raw_scan_path": "scanner-raw/pip_audit.json (artifact only)"
   },
-  "provenance": {
-    "build_id": "m27a2-hygiene-rebuild",
-    "build_platform": "linux/amd64",
-    "dockerfile": "Dockerfile",
-    "git_head": "c842e822b523a322f1ccbbfbb3ea786207baf461",
-    "rebuild_reason": "Uncommitted M27A tree; prior digests 71530a5/d770ee8 not provenance-linked to current source"
-  },
+  "provenance_path": "image_provenance.json",
   "security_gate": {
     "deployment_threshold_breached": false,
-    "failure_reasons": [],
-    "max_allowable_critical_unique": 0,
-    "max_allowable_fixable_high": 0
+    "failure_reasons": []
   },
-  "selected_base_image": "python:3.12-slim-trixie",
   "syft_sbom": {
-    "bytes": 3577922,
-    "path": "../nova-portfolio-local-scanner-evidence/m26_syft_sbom.json",
-    "target_digest": "sha256:82de8cee760872dcbdc634f4ab0cf3b29ca18de2fe6560e41653c592923b99b2"
+    "bytes": 3646711,
+    "path": "scanner-raw/syft_sbom.json (artifact only)",
+    "target_digest": "sha256:40b05ece6698fc9e10fbb88234de03373c42796c92495246890a0717502d120c"
   },
   "synthetic": true,
   "trivy_dockerfile": {
     "exit_code": 0,
-    "high_critical_misconfigurations": 0,
     "target": "Dockerfile"
   },
   "trivy_image": {
-    "critical_count": 0,
     "exit_code": 0,
-    "fixable_critical_unique": 0,
-    "fixable_high_unique": 0,
-    "high_count": 11,
-    "note": "0 unique CRITICAL; 11 unique HIGH; 0 fixable HIGH; 11 residual HIGH without vendor fix version.",
-    "raw_scan_path": "../nova-portfolio-local-scanner-evidence/m26_trivy_hardened.json",
+    "fixable_unique_critical": 0,
+    "fixable_unique_high": 0,
+    "note": "0 CRITICAL; 11 HIGH; 11 residual HIGH without fix version.",
+    "raw_scan_path": "scanner-raw/trivy_image.json (artifact only)",
+    "residual_high_cves": [
+      "CVE-2025-69720",
+      "CVE-2026-119373",
+      "CVE-2026-119374",
+      "CVE-2026-119379",
+      "CVE-2026-16742",
+      "CVE-2026-54369",
+      "CVE-2026-76642",
+      "CVE-2026-78408",
+      "CVE-2026-78409",
+      "CVE-2026-78410",
+      "CVE-2026-9538"
+    ],
     "severity_filter": "HIGH,CRITICAL",
-    "suppressions_applied": false,
-    "target": "nova-agent-workload:m26-hardened@sha256:82de8cee760872dcbdc634f4ab0cf3b29ca18de2fe6560e41653c592923b99b2",
+    "target": "nova-agent-workload:m26-hardened@sha256:40b05ece6698fc9e10fbb88234de03373c42796c92495246890a0717502d120c",
     "total_high_critical_rows": 47,
     "unique_critical": 0,
     "unique_high": 11
   },
-  "vulnerability_triage_path": "azure_deployment/output/m26_vulnerability_triage.json"
+  "authoritative_ci": {
+    "authoritative_ci_run_id": 47486035909,
+    "authoritative_ci_run_url": "https://github.com/Ibraheemolasupogit/enterprise-microsoft365-copilot-agentic-ai-platform/actions/runs/47486035909",
+    "authoritative_git_commit": "068408d04d1a1a3fe792290d3709374055f1f00b",
+    "milestone_label": "M27A.5",
+    "supersedes_local_m27a2_emulation": true
+  },
+  "historical_local_m27a2_note": "Prior committed summary referenced local image sha256:82de8cee\u2026 and partial pip-audit; superseded by GitHub Actions run 47486035909."
 }
