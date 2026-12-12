@@ -3,7 +3,9 @@
 # Build example: docker buildx build --platform linux/amd64 -t nova-agent-workload:m26 .
 
 # Pinned linux/amd64 manifest for python:3.12.16-slim-trixie (Debian trixie-slim).
-# Selected after M26 base-image evaluation: eliminates bookworm residual CRITICAL OS CVEs (zlib/sqlite3).
+# Verified via `docker buildx imagetools inspect` (linux/amd64 digest unchanged on Hub as of M27C.1c).
+# Debian DSA-6693-1 (CVE-2026-136270) glibc uplift is applied via trixie-security apt in build stages until
+# docker-library/python rebases onto a newer debian:trixie-slim snapshot.
 ARG PYTHON_BASE_IMAGE=docker.io/library/python:3.12-slim-trixie@sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217
 
 FROM ${PYTHON_BASE_IMAGE} AS builder
@@ -16,6 +18,7 @@ WORKDIR /build
 
 RUN apt-get update \
     && apt-get -y dist-upgrade --no-install-recommends \
+    && apt-get install -y --no-install-recommends libc6 libc-bin \
     && apt-get install -y --no-install-recommends gcc \
     && rm -rf /var/lib/apt/lists/* /var/cache/apt/archives/*
 
@@ -42,6 +45,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 RUN apt-get update \
     && apt-get -y dist-upgrade --no-install-recommends \
+    && apt-get install -y --no-install-recommends libc6 libc-bin ca-certificates \
     && rm -rf /var/lib/apt/lists/* /var/cache/apt/archives/* \
     && groupadd --gid 10001 nova \
     && useradd --uid 10001 --gid nova --create-home --shell /usr/sbin/nologin nova \

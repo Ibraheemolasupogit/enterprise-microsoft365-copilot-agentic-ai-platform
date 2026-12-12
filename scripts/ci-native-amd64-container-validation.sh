@@ -33,6 +33,10 @@ NOVA_IMAGE_TAG="${IMAGE_TAG}" NOVA_CONTAINER_PLATFORM="${PLATFORM}" "${ROOT}/scr
 
 IMAGE_ID="$(docker image inspect "${IMAGE_TAG}" --format '{{.Id}}')"
 echo "built_image_id=${IMAGE_ID}"
+DEPLOY_SHORT="$(git rev-parse --short=7 HEAD)"
+DEPLOY_CANDIDATE_TAG="nova-agent-workload:m27-deploy-${DEPLOY_SHORT}"
+docker tag "${IMAGE_TAG}" "${DEPLOY_CANDIDATE_TAG}"
+echo "deployment_candidate_tag=${DEPLOY_CANDIDATE_TAG}"
 
 python3 "${ROOT}/scripts/ci_record_image_provenance.py" \
   --artifact-dir "${ARTIFACT_DIR}" \
@@ -89,6 +93,9 @@ s=json.load(open('${ARTIFACT_DIR}/m26_security_scan_summary.json'))
 if s.get('security_gate',{}).get('deployment_threshold_breached'):
     print('BLOCKED: security gate', s['security_gate'].get('failure_reasons'))
     sys.exit(1)
+if s.get('security_gate',{}).get('dockerfile_unresolved_ids'):
+    print('BLOCKED: Dockerfile misconfigs', s['security_gate'].get('dockerfile_unresolved_ids'))
+    sys.exit(1)
 "
 
 echo "--- container runtime assurance ---"
@@ -125,5 +132,19 @@ echo "validate_repo_exit=${VALIDATE_EC}" | tee "${ARTIFACT_DIR}/validate_repo_re
 cp azure_deployment/output/m26_assurance_gate.json "${ARTIFACT_DIR}/m26_assurance_gate.ci-mirror.json" 2>/dev/null || true
 
 echo "finished_utc=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+if [[ "${VALIDATE_EC}" -eq 0 ]]; then
+  echo "--- deployment candidate export (all gates passed) ---"
+  EXPORT_IMAGE_ID="$(docker image inspect "${IMAGE_TAG}" --format '{{.Id}}')"
+  if [[ "${EXPORT_IMAGE_ID}" != "${IMAGE_ID}" ]]; then
+    echo "BLOCKED: image ID drift between build and export (built=${IMAGE_ID} export=${EXPORT_IMAGE_ID})" >&2
+    exit 4
+  fi
+  python3 "${ROOT}/scripts/ci_export_deployment_candidate.py" \
+    --artifact-dir "${ARTIFACT_DIR}" \
+    --image-tag "${IMAGE_TAG}" \
+    --expected-image-id "${IMAGE_ID}" \
+    --workflow-run-id "${GITHUB_RUN_ID:-}"
+  echo "deployment_candidate_exported=1"
+fi
 echo "image_id=${IMAGE_ID}"
 exit "${VALIDATE_EC}"

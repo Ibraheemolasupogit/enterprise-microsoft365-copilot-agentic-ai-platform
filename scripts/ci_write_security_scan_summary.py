@@ -6,43 +6,19 @@ from __future__ import annotations
 import argparse
 import json
 import subprocess
-from collections import Counter
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+_REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
 
-def _rollup_trivy(path: Path) -> dict:
-    if not path.is_file():
-        return {"available": False}
-    payload = json.loads(path.read_text(encoding="utf-8"))
-    vulns: list[dict] = []
-    for result in payload.get("Results") or []:
-        for row in result.get("Vulnerabilities") or []:
-            vulns.append(row)
-    by_cve: dict[str, dict] = {}
-    for row in vulns:
-        cve = row.get("VulnerabilityID") or "UNKNOWN"
-        if cve not in by_cve:
-            by_cve[cve] = {
-                "severity": row.get("Severity"),
-                "fixed_version": row.get("FixedVersion") or None,
-            }
-    crit = [c for c in by_cve.values() if c["severity"] == "CRITICAL"]
-    high = [c for c in by_cve.values() if c["severity"] == "HIGH"]
-    fix_crit = [c for c in crit if c["fixed_version"]]
-    fix_high = [c for c in high if c["fixed_version"]]
-    return {
-        "unique_critical": len(crit),
-        "unique_high": len(high),
-        "fixable_unique_critical": len(fix_crit),
-        "fixable_unique_high": len(fix_high),
-        "total_high_critical_rows": len(vulns),
-        "residual_high_cves": sorted(
-            cve
-            for cve, meta in by_cve.items()
-            if meta["severity"] == "HIGH" and not meta["fixed_version"]
-        ),
-    }
+from azure_deployment.ci_security_gate import (  # noqa: E402
+    evaluate_deployment_security_gate,
+    rollup_trivy_dockerfile_misconfigurations,
+    rollup_trivy_image_vulnerabilities,
+)
 
 
 def main() -> None:
@@ -56,7 +32,8 @@ def main() -> None:
     args = parser.parse_args()
 
     art = Path(args.artifact_dir)
-    rollup = _rollup_trivy(art / "scanner-raw" / "trivy_image.json")
+    rollup = rollup_trivy_image_vulnerabilities(art / "scanner-raw" / "trivy_image.json")
+    docker_rollup = rollup_trivy_dockerfile_misconfigurations(art / "scanner-raw" / "trivy_dockerfile.json")
     hyg = subprocess.run(
         [
             "docker",
@@ -75,16 +52,17 @@ def main() -> None:
     )
     uid_s = (hyg.stdout or "").strip().splitlines()[-1] if hyg.returncode == 0 else ""
     sbom = art / "scanner-raw" / "syft_sbom.json"
-    failures: list[str] = []
-    if rollup.get("unique_critical", 0):
-        failures.append("UNIQUE_CRITICAL_PRESENT")
-    if rollup.get("fixable_unique_critical", 0):
-        failures.append("FIXABLE_CRITICAL_PRESENT")
-    if rollup.get("fixable_unique_high", 0):
-        failures.append("FIXABLE_HIGH_PRESENT")
+    security_gate = evaluate_deployment_security_gate(
+        image_rollup=rollup,
+        dockerfile_rollup=docker_rollup,
+        trivy_image_exit=args.trivy_image_exit,
+        trivy_dockerfile_exit=args.trivy_dockerfile_exit,
+        pip_audit_exit=args.pip_audit_exit,
+    )
+    failures = security_gate["failure_reasons"]
 
     summary = {
-        "milestone": "M27A.3",
+        "milestone": "M27C.1c",
         "synthetic": True,
         "captured_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "ci_native_amd64": True,
@@ -114,6 +92,8 @@ def main() -> None:
         "trivy_dockerfile": {
             "target": "Dockerfile",
             "exit_code": args.trivy_dockerfile_exit,
+            "raw_scan_path": "scanner-raw/trivy_dockerfile.json (artifact only)",
+            **docker_rollup,
         },
         "pip_audit": {
             "exit_code": args.pip_audit_exit,
@@ -124,10 +104,7 @@ def main() -> None:
             "path": "scanner-raw/syft_sbom.json (artifact only)",
             "bytes": sbom.stat().st_size if sbom.is_file() else 0,
         },
-        "security_gate": {
-            "deployment_threshold_breached": bool(failures),
-            "failure_reasons": failures,
-        },
+        "security_gate": security_gate,
         "provenance_path": "image_provenance.json",
     }
     out = art / "m26_security_scan_summary.json"

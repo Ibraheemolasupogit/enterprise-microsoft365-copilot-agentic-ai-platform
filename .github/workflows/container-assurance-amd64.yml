@@ -102,5 +102,17 @@ jobs:
           name: m27a-native-amd64-evidence
           path: |
             ci-artifacts/native-amd64/
+          exclude-paths: |
+            ci-artifacts/native-amd64/deployment-candidate/**
           retention-days: 30
           if-no-files-found: warn
+
+      - name: Upload deployment candidate image
+        if: success()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: m27-deployment-candidate-image
+          path: |
+            ci-artifacts/native-amd64/deployment-candidate/
+          retention-days: 7
+          if-no-files-found: error
