@@ -79,7 +79,7 @@ module containerEnvironment 'modules/container-apps-environment.bicep' = {
     namingPrefix: namingPrefix
     tags: commonTags
     logAnalyticsCustomerId: logAnalytics.outputs.customerId
-    logAnalyticsSharedKey: logAnalytics.outputs.primarySharedKey
+    logAnalyticsWorkspaceId: logAnalytics.outputs.id
   }
 }
 
