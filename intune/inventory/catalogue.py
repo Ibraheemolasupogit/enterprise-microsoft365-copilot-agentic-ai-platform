@@ -9,6 +9,7 @@ from typing import Any
 
 from intune.contracts import ComplianceState, ManagedDeviceRecord
 from intune.paths import CANONICAL_DATASET, DATA_DIR
+from intune.simulation.clock import scenario_evaluation_utc_iso
 from intune.simulation.state import DeviceSimulationState
 
 STALE_EVIDENCE_DAYS = 14
@@ -95,13 +96,16 @@ class DeviceInventoryCatalogue:
         dev = self.get_device(device_id)
         if not dev.compliance_evidence_at:
             return True
-        ref = now_utc or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        ref = now_utc or scenario_evaluation_utc_iso()
         try:
             evidence = datetime.fromisoformat(dev.compliance_evidence_at.replace("Z", "+00:00"))
             now = datetime.fromisoformat(ref.replace("Z", "+00:00"))
         except ValueError:
             return True
-        return (now - evidence).days >= STALE_EVIDENCE_DAYS
+        age = now - evidence
+        if age.total_seconds() < 0:
+            return True
+        return age.days >= STALE_EVIDENCE_DAYS
 
     def effective_compliance_for_ca(self, employee_id: str, device_id: str | None) -> str:
         """Compliance signal for M6 Conditional Access (fail-closed on stale evidence)."""

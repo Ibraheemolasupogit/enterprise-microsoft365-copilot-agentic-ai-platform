@@ -1,0 +1,30 @@
+{
+  "container_runtime_assurance_passed": true,
+  "failure_scope": "unit_regression_only",
+  "git_commit_sha": "1ed922018a34d0a1a027385aa33d23d9d8f21a7e",
+  "image_tag": "nova-agent-workload:m26-hardened",
+  "linux_amd64_config_digest": "sha256:d07ee3528a4887b4973259d056b0c40c62a2061b0f3e62ec1284be5f9d19431e",
+  "milestone": "M27A.6",
+  "prior_authoritative_pass_run_id": 47486035909,
+  "prior_authoritative_pass_run_note": "Preserved in m27a_authoritative_ci_evidence.json — not superseded by this regression failure.",
+  "primary_failure_codes": [
+    "COMPLIANCE_EVIDENCE_STALE",
+    "COMPLIANCE_REASSESSMENT_FAILED",
+    "M14_SCENARIO_B_FAILED"
+  ],
+  "regression": {
+    "errors": 4,
+    "failures": 6,
+    "skipped": 4,
+    "tests_run": 599,
+    "validate_repo_reached": false
+  },
+  "root_cause_class": "synthetic_evidence_freshness_compared_to_wall_clock",
+  "run_id": 48924552785,
+  "run_started_utc": "2026-12-12T03:20:49Z",
+  "run_url": "https://github.com/Ibraheemolasupogit/enterprise-microsoft365-copilot-agentic-ai-platform/actions/runs/48924552785",
+  "security_scans_passed": true,
+  "status": "historical_regression_failure_prior_to_m27a6_fix",
+  "synthetic": true,
+  "workflow": ".github/workflows/container-assurance-amd64.yml"
+}

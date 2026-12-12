@@ -10,6 +10,7 @@ from intune.authorization import IntuneAuthorizationService
 from intune.compliance.engine import CompliancePolicyEngine
 from intune.contracts import AuditEvent, LifecyclePhase
 from intune.inventory.catalogue import DeviceInventoryCatalogue
+from intune.simulation.clock import remediation_evidence_timestamp
 from intune.simulation.state import DeviceSimulationState
 
 
@@ -180,7 +181,7 @@ class DeviceLifecycleWorkflow:
                 "password_policy_compliant": True,
                 "management_state": "managed",
                 "os_version": os_version,
-                "compliance_evidence_at": "2026-11-26T10:00:00Z",
+                "compliance_evidence_at": remediation_evidence_timestamp(),
                 "compliance_state": "compliant",
             },
         )

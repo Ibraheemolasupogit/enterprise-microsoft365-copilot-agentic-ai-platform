@@ -139,6 +139,11 @@
     ],
     "trivy_high_critical_row_count": 47
   },
+  "subsequent_regression_failure": {
+    "documented_in": "azure_deployment/output/m27a6_regression_failure_ci_summary.json",
+    "note": "Container assurance and security scans passed; unit regression failed on wall-clock staleness — remediated in M27A.6. This authoritative pass record is unchanged.",
+    "run_id": 48924552785
+  },
   "superseded_evidence": {
     "apple_silicon_amd64_emulation": "closed for assurance — not authoritative",
     "local_m27a2_image_id": "sha256:82de8cee760872dcbdc634f4ab0cf3b29ca18de2fe6560e41653c592923b99b2",
