@@ -15,6 +15,31 @@ case "${1:-}" in
   acr)
     if [[ "${2:-}" == "repository" ]]; then
       echo "sha256:mockdigest000000000000000000000000000000000000000000000000000000"
+    elif [[ "${2:-}" == "manifest" ]]; then
+      if printf '%s\n' "$*" | grep -q '@'; then
+        cat <<'JSON'
+{
+  "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+  "digest": "sha256:a626be906194d417aac005081343ae0db924d891d2105c8d141d95119143d813",
+  "config": {
+    "digest": "sha256:b07fc5c9b457eab486cbbc0a804b3493ac6b462f6a8e4518f6d0a1bb651e87d8"
+  }
+}
+JSON
+      else
+        cat <<'JSON'
+{
+  "mediaType": "application/vnd.oci.image.index.v1+json",
+  "digest": "sha256:a626be906194d417aac005081343ae0db924d891d2105c8d141d95119143d813",
+  "manifests": [
+    {
+      "digest": "sha256:a626be906194d417aac005081343ae0db924d891d2105c8d141d95119143d813",
+      "platform": { "architecture": "amd64", "os": "linux" }
+    }
+  ]
+}
+JSON
+      fi
     elif [[ "${2:-}" == "login" ]]; then
       :
     fi

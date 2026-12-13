@@ -5,7 +5,7 @@
     "_generator": {
       "name": "bicep",
       "version": "0.49.2.45890",
-      "templateHash": "13609180928176303367"
+      "templateHash": "16366796566506932840"
     }
   },
   "parameters": {
@@ -420,6 +420,9 @@
           "registryName": {
             "value": "[variables('acrName')]"
           },
+          "containerRegistryResourceId": {
+            "value": "[reference(extensionResourceId(format('/subscriptions/{0}/resourceGroups/{1}', subscription().subscriptionId, variables('resourceGroupName')), 'Microsoft.Resources/deployments', 'acrDeploy'), '2025-04-01').outputs.id.value]"
+          },
           "managedIdentityPrincipalId": {
             "value": "[reference(extensionResourceId(format('/subscriptions/{0}/resourceGroups/{1}', subscription().subscriptionId, variables('resourceGroupName')), 'Microsoft.Resources/deployments', 'idDeploy'), '2025-04-01').outputs.principalId.value]"
           }
@@ -431,18 +434,28 @@
             "_generator": {
               "name": "bicep",
               "version": "0.49.2.45890",
-              "templateHash": "16660799754073575681"
+              "templateHash": "4309963269497901137"
             }
           },
           "parameters": {
             "registryName": {
               "type": "string"
             },
+            "containerRegistryResourceId": {
+              "type": "string",
+              "metadata": {
+                "description": "ACR resource ID from acrDeploy — anchors deployment after registry provisioning."
+              }
+            },
             "managedIdentityPrincipalId": {
-              "type": "string"
+              "type": "string",
+              "metadata": {
+                "description": "Managed identity principal ID from idDeploy — anchors after identity provisioning."
+              }
             }
           },
           "variables": {
+            "registryReady": "[parameters('containerRegistryResourceId')]",
             "acrPullRoleDefinitionId": "[subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '7f951dda-4ed3-4680-a7ca-43fe172d538d')]"
           },
           "resources": [
@@ -462,12 +475,17 @@
             "roleAssignmentId": {
               "type": "string",
               "value": "[extensionResourceId(resourceId('Microsoft.ContainerRegistry/registries', parameters('registryName')), 'Microsoft.Authorization/roleAssignments', guid(resourceId('Microsoft.ContainerRegistry/registries', parameters('registryName')), parameters('managedIdentityPrincipalId'), variables('acrPullRoleDefinitionId')))]"
+            },
+            "registryScopeId": {
+              "type": "string",
+              "value": "[variables('registryReady')]"
             }
           }
         }
       },
       "dependsOn": [
         "[extensionResourceId(format('/subscriptions/{0}/resourceGroups/{1}', subscription().subscriptionId, variables('resourceGroupName')), 'Microsoft.Resources/deployments', 'idDeploy')]",
+        "[extensionResourceId(format('/subscriptions/{0}/resourceGroups/{1}', subscription().subscriptionId, variables('resourceGroupName')), 'Microsoft.Resources/deployments', 'acrDeploy')]",
         "[subscriptionResourceId('Microsoft.Resources/resourceGroups', variables('resourceGroupName'))]"
       ]
     },

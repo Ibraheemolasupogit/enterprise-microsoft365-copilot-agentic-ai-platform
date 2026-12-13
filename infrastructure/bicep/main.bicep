@@ -84,8 +84,13 @@ module containerEnvironment 'modules/container-apps-environment.bicep' = {
 module acrPull 'modules/acr-pull-role.bicep' = {
   name: 'acrPullDeploy'
   scope: rg
+  dependsOn: [
+    registry
+    identity
+  ]
   params: {
     registryName: acrName
+    containerRegistryResourceId: registry.outputs.id
     managedIdentityPrincipalId: identity.outputs.principalId
   }
 }

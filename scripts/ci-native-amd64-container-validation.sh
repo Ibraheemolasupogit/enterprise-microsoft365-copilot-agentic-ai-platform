@@ -16,6 +16,22 @@ mkdir -p "${ARTIFACT_DIR}/scanner-raw"
 LOG="${ARTIFACT_DIR}/ci-validation.log"
 exec > >(tee -a "${LOG}") 2>&1
 
+package_diagnostic_bundle() {
+  local exit_code=$?
+  local bundle="${ARTIFACT_DIR}/diagnostic-bundle"
+  rm -rf "${bundle}"
+  mkdir -p "${bundle}"
+  if command -v rsync >/dev/null 2>&1; then
+    rsync -a --exclude 'deployment-candidate' --exclude 'diagnostic-bundle' "${ARTIFACT_DIR}/" "${bundle}/"
+  else
+    cp -R "${ARTIFACT_DIR}/." "${bundle}/" 2>/dev/null || true
+    rm -rf "${bundle}/deployment-candidate" "${bundle}/diagnostic-bundle"
+  fi
+  echo "diagnostic_bundle=${bundle} exit_code=${exit_code}"
+  return "${exit_code}"
+}
+trap package_diagnostic_bundle EXIT
+
 echo "=== M27A.3 native AMD64 validation ==="
 echo "started_utc=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 echo "git_sha=$(git rev-parse HEAD)"
@@ -146,5 +162,6 @@ if [[ "${VALIDATE_EC}" -eq 0 ]]; then
     --workflow-run-id "${GITHUB_RUN_ID:-}"
   echo "deployment_candidate_exported=1"
 fi
+
 echo "image_id=${IMAGE_ID}"
 exit "${VALIDATE_EC}"

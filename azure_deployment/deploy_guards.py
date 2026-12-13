@@ -3,7 +3,13 @@
 from __future__ import annotations
 
 import re
+import os
 from typing import Any
+
+from azure_deployment.deployment_authorisation import (
+    evaluate_deployment_authorisation,
+    live_mutations_requested,
+)
 
 PROGRAMME_TAG = "enterprise-microsoft365-copilot-agentic-ai-platform"
 DEPLOYMENT_ID_PATTERN = re.compile(r"^DEPLOY-[A-Z0-9][A-Z0-9\-]{3,64}$")
@@ -28,6 +34,8 @@ def evaluate_deploy_guards(
     provisioning_authorised: bool,
     resource_group: str | None = None,
     expected_tags: dict[str, str] | None = None,
+    deployment_started_at_utc: str | None = None,
+    deployment_expires_at_utc: str | None = None,
 ) -> dict[str, Any]:
     """Validate deployment preconditions without Azure mutations."""
     failures: list[str] = []
@@ -67,8 +75,22 @@ def evaluate_deploy_guards(
     if tags.get("deployment_id") != deployment_id:
         failures.append("DEPLOYMENT_ID_TAG_MISMATCH")
 
+    started = deployment_started_at_utc or os.environ.get("NOVA_DEPLOYMENT_STARTED_AT")
+    expires = deployment_expires_at_utc or os.environ.get("NOVA_DEPLOYMENT_EXPIRES_AT")
+    enforce_window = os.environ.get("NOVA_ENFORCE_DEPLOYMENT_WINDOW") == "1"
+    live = live_mutations_requested()
+    window = evaluate_deployment_authorisation(
+        mode=mode,
+        started_at_utc=started,
+        expires_at_utc=expires,
+        live_mutations=live,
+        enforce_window=enforce_window,
+    )
+    if window.get("deployment_window_enforced"):
+        failures.extend(window.get("failures") or [])
+
     return {
-        "milestone": "M27",
+        "milestone": "M28",
         "synthetic": True,
         "mode": mode,
         "resource_group": rg,
@@ -76,6 +98,7 @@ def evaluate_deploy_guards(
         "mutating": mode in mutating_modes,
         "cloud_mutation_permitted": mode in mutating_modes and not failures and provisioning_authorised,
         "expected_tags": tags,
+        "deployment_authorisation": window,
     }
 
 

@@ -1,5 +1,10 @@
 param registryName string
+@description('ACR resource ID from acrDeploy — anchors deployment after registry provisioning.')
+param containerRegistryResourceId string
+@description('Managed identity principal ID from idDeploy — anchors after identity provisioning.')
 param managedIdentityPrincipalId string
+
+var registryReady = containerRegistryResourceId
 
 var acrPullRoleDefinitionId = subscriptionResourceId(
   'Microsoft.Authorization/roleDefinitions',
@@ -21,3 +26,4 @@ resource acrPullAssignment 'Microsoft.Authorization/roleAssignments@2022-04-01' 
 }
 
 output roleAssignmentId string = acrPullAssignment.id
+output registryScopeId string = registryReady

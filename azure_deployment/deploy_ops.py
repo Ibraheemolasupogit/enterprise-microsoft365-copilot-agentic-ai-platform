@@ -4,14 +4,24 @@ from __future__ import annotations
 
 import json
 import os
-import shlex
 import subprocess
+import tempfile
 import time
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any, Callable
 
+from azure_deployment.acr_manifest import (
+    AcrManifestResolution,
+    build_acr_manifest_resolve_argv,
+    build_acr_manifest_show_by_digest_argv,
+    evaluate_acr_publication_acceptance,
+    merge_platform_manifest_config,
+    resolution_from_stdout,
+)
+from azure_deployment.deployment_authorisation import live_deployment_window_failures
 from azure_deployment.deploy_guards import evaluate_deploy_guards, expected_resource_group
+from azure_deployment.secret_redaction import collect_sentinel_secrets, redact_argv, redact_text
 from extensions.paths import REPO_ROOT
 
 
@@ -74,6 +84,7 @@ def build_publish_image_commands(
     image_name: str = "nova-agent-workload",
     image_tag: str = "m27-hardened",
 ) -> list[CommandPlan]:
+    registry_name = acr_login_server.split(".")[0]
     remote = f"{acr_login_server}/{image_name}:{image_tag}"
     return [
         CommandPlan(
@@ -92,22 +103,13 @@ def build_publish_image_commands(
             description="Push image to ACR",
         ),
         CommandPlan(
-            step="acr_manifest_digest",
-            argv=[
-                "az",
-                "acr",
-                "repository",
-                "show-manifests",
-                "--name",
-                acr_login_server.split(".")[0],
-                "--repository",
-                image_name,
-                "--query",
-                "[0].digest",
-                "-o",
-                "tsv",
-            ],
-            description="Retrieve digest-pinned manifest reference",
+            step="acr_manifest_resolve",
+            argv=build_acr_manifest_resolve_argv(
+                registry_name=registry_name,
+                repository=image_name,
+                tag=image_tag,
+            ),
+            description="Resolve exact-tag linux/amd64 registry manifest digest",
         ),
     ]
 
@@ -370,29 +372,110 @@ def execute_plan(
         result["failures"] = guard["failures"]
         return result
 
+    started_at = os.environ.get("NOVA_DEPLOYMENT_STARTED_AT")
+    expires_at = os.environ.get("NOVA_DEPLOYMENT_EXPIRES_AT")
     _, executor = resolve_az_executor()
+    secrets = collect_sentinel_secrets()
     for plan in plans:
         entry: dict[str, Any] = {
             "step": plan.step,
             "description": plan.description,
-            "argv_display": plan.argv,
+            "argv_display": redact_argv(list(plan.argv), secrets),
         }
+        if live_mutations_enabled():
+            window_failures = live_deployment_window_failures(
+                mode=mode,
+                started_at_utc=started_at,
+                expires_at_utc=expires_at,
+            )
+            if window_failures:
+                result["blocked"] = True
+                result["failures"] = window_failures
+                entry["status"] = "blocked"
+                entry["executed"] = False
+                result["steps"].append(entry)
+                break
         if not live_mutations_enabled():
             entry["status"] = "planned"
             entry["executed"] = False
             result["steps"].append(entry)
             continue
-        proc = _run_argv(plan.argv, executor)
+        proc = _run_argv(list(plan.argv), executor)
+        step_rc = proc.returncode
         entry["executed"] = True
-        entry["returncode"] = proc.returncode
-        entry["stdout_tail"] = (proc.stdout or "")[-500:]
-        entry["stderr_tail"] = (proc.stderr or "")[-500:]
-        entry["status"] = "ok" if proc.returncode == 0 else "failed"
+        entry["stdout_tail"] = redact_text((proc.stdout or "")[-500:], secrets)
+        entry["stderr_tail"] = redact_text((proc.stderr or "")[-500:], secrets)
+        entry["status"] = "ok" if step_rc == 0 else "failed"
+        if plan.step == "acr_manifest_resolve" and step_rc == 0:
+            tag = os.environ.get("NOVA_ACR_PUBLISH_TAG", "m27-hardened")
+            repo = os.environ.get("NOVA_ACR_REPOSITORY", "nova-agent-workload")
+            expected_amd64 = os.environ.get("NOVA_ACCEPTED_AMD64_MANIFEST_DIGEST")
+            expected_config = os.environ.get("NOVA_ACCEPTED_IMAGE_CONFIG_DIGEST")
+            resolution = resolution_from_stdout(
+                proc.stdout or "",
+                repository=repo,
+                tag=tag,
+                expected_linux_amd64_manifest_digest=expected_amd64,
+                expected_configuration_digest=expected_config,
+            )
+            if (
+                resolution.linux_amd64_manifest_digest
+                and resolution.oci_index_digest
+                and not resolution.image_configuration_digest
+            ):
+                registry_name = os.environ.get("NOVA_ACR_REGISTRY_NAME", "")
+                if not registry_name:
+                    acr_host = os.environ.get("NOVA_ACR_LOGIN_SERVER", "")
+                    registry_name = acr_host.split(".")[0] if acr_host else ""
+                if registry_name:
+                    platform_argv = build_acr_manifest_show_by_digest_argv(
+                        registry_name=registry_name,
+                        repository=repo,
+                        manifest_digest=resolution.linux_amd64_manifest_digest,
+                    )
+                    platform_proc = _run_argv(platform_argv, executor)
+                    entry["platform_manifest_argv_display"] = redact_argv(platform_argv, secrets)
+                    if platform_proc.returncode == 0:
+                        try:
+                            platform_payload = json.loads(platform_proc.stdout or "{}")
+                        except json.JSONDecodeError:
+                            platform_payload = {}
+                        if isinstance(platform_payload, dict):
+                            resolution = merge_platform_manifest_config(resolution, platform_payload)
+                    else:
+                        resolution = AcrManifestResolution(
+                            repository=resolution.repository,
+                            tag=resolution.tag,
+                            matches=resolution.matches,
+                            linux_amd64_manifest_digest=resolution.linux_amd64_manifest_digest,
+                            image_configuration_digest=None,
+                            oci_index_digest=resolution.oci_index_digest,
+                            ambiguous=resolution.ambiguous,
+                            failure_reason="MANIFEST_PLATFORM_SHOW_FAILED",
+                        )
+                else:
+                    resolution = merge_platform_manifest_config(resolution, {})
+            acceptance_failure = evaluate_acr_publication_acceptance(
+                resolution,
+                expected_linux_amd64_manifest_digest=expected_amd64,
+                expected_configuration_digest=expected_config,
+            )
+            entry["manifest_resolution"] = asdict(resolution)
+            if acceptance_failure:
+                entry["status"] = "failed"
+                entry["publication_acceptance_failure"] = acceptance_failure
+                step_rc = 1
+                result["publication_acceptance_failure"] = acceptance_failure
+        entry["returncode"] = step_rc
         result["steps"].append(entry)
         result["executed_count"] += 1
-        if proc.returncode != 0:
+        if step_rc != 0:
             result["blocked"] = True
-            result["failures"] = [f"AZ_STEP_FAILED:{plan.step}"]
+            reason = (
+                entry.get("publication_acceptance_failure")
+                or entry.get("manifest_resolution", {}).get("failure_reason")
+            )
+            result["failures"] = [reason or f"AZ_STEP_FAILED:{plan.step}"]
             break
     result["blocked"] = result.get("blocked", False)
     return result
@@ -416,23 +499,37 @@ def execute_stage2_deployment(ctx: dict[str, str]) -> dict[str, Any]:
     }
     template = REPO_ROOT / "infrastructure" / "bicep" / "stage2-application.bicep"
     deployment_name = f"nova-stage2-{ctx['deployment_id']}".lower()[:60]
+    params_tmp_dir: Path | None = None
+    params_path: Path | None = None
+    try:
+        params_tmp_dir = Path(tempfile.mkdtemp(prefix="nova-stage2-"))
+        params_path = params_tmp_dir / "parameters.json"
+        params_path.write_text(json.dumps(params), encoding="utf-8")
+        params_path.chmod(0o600)
+    except OSError as exc:
+        return {
+            "blocked": True,
+            "failures": ["STAGE2_SECURE_PARAMETERS_FILE_FAILED"],
+            "error": str(exc),
+        }
+    argv = [
+        "az",
+        "deployment",
+        "group",
+        "create",
+        "--resource-group",
+        rg,
+        "--name",
+        deployment_name,
+        "--template-file",
+        str(template),
+        "--parameters",
+        f"@{params_path}",
+    ]
     plans = [
         CommandPlan(
             step="stage2_create",
-            argv=[
-                "az",
-                "deployment",
-                "group",
-                "create",
-                "--resource-group",
-                rg,
-                "--name",
-                deployment_name,
-                "--template-file",
-                str(template),
-                "--parameters",
-                json.dumps(params),
-            ],
+            argv=argv,
             description="Deploy application with Easy Auth and secrets",
         )
     ]
@@ -446,7 +543,16 @@ def execute_stage2_deployment(ctx: dict[str, str]) -> dict[str, Any]:
     )
     if guard_report.get("failures"):
         return {"blocked": True, "guard": guard_report, "failures": guard_report["failures"]}
-    return execute_plan(plans, mode="deploy-app", guard_context=ctx)
+    try:
+        return execute_plan(plans, mode="deploy-app", guard_context=ctx)
+    finally:
+        if params_path and params_path.is_file():
+            params_path.unlink(missing_ok=True)
+        if params_tmp_dir and params_tmp_dir.exists():
+            try:
+                params_tmp_dir.rmdir()
+            except OSError:
+                pass
 
 
 def execute_teardown(
@@ -484,16 +590,35 @@ def execute_teardown(
         return out
 
     _, executor = resolve_az_executor()
+    deletion_verified = False
+    poll_attempts = 0
+    max_polls = int(os.environ.get("NOVA_TEARDOWN_POLL_ATTEMPTS", "36"))
+    poll_interval = int(os.environ.get("NOVA_TEARDOWN_POLL_INTERVAL_SEC", "10"))
     for plan in build_teardown_commands(resource_group=resource_group, deployment_id=deployment_id):
         proc = _run_argv(plan.argv, executor)
         out["steps"].append({"step": plan.step, "returncode": proc.returncode, "executed": True})
         out["executed_count"] += 1
+        if plan.step == "group_delete" and proc.returncode != 0:
+            out["blocked"] = True
+            out["failures"] = ["TEARDOWN_GROUP_DELETE_FAILED"]
+            return out
         if plan.step == "delete_poll":
-            for _ in range(30):
+            for attempt in range(1, max_polls + 1):
+                poll_attempts = attempt
                 poll = executor(["az", "group", "exists", "--name", resource_group])
-                if poll.stdout.strip().lower() == "false":
+                exists = (poll.stdout or "").strip().lower() == "true"
+                if not exists:
+                    deletion_verified = True
                     break
-                time.sleep(10)
+                time.sleep(poll_interval)
+            final_poll = executor(["az", "group", "exists", "--name", resource_group])
+            deletion_verified = (final_poll.stdout or "").strip().lower() != "true"
+    out["resource_group_exists_after_teardown"] = not deletion_verified
+    out["teardown_deletion_verified"] = deletion_verified
+    out["teardown_poll_attempts"] = poll_attempts
+    if not deletion_verified:
+        out["failures"] = out.get("failures", []) + ["TEARDOWN_DELETION_INCOMPLETE"]
+        out["blocked"] = True
     return out
 
 
@@ -533,9 +658,13 @@ def main() -> None:
             deployment_id=ctx["deployment_id"],
         )
     elif args.mode == "publish-image":
+        local_image = os.environ.get("NOVA_IMAGE_TAG", "nova-agent-workload:m26-hardened")
+        publish_tag = local_image.split(":")[-1] if ":" in local_image else "m27-hardened"
+        os.environ.setdefault("NOVA_ACR_PUBLISH_TAG", publish_tag)
         plans = build_publish_image_commands(
             acr_login_server=os.environ.get("NOVA_ACR_LOGIN_SERVER", "novam28m27demo.azurecr.io"),
-            local_image=os.environ.get("NOVA_IMAGE_TAG", "nova-agent-workload:m26-hardened"),
+            local_image=local_image,
+            image_tag=publish_tag,
         )
         report = execute_plan(plans, mode="publish-image", guard_context=ctx)
         print(json.dumps(report, indent=2, sort_keys=True))

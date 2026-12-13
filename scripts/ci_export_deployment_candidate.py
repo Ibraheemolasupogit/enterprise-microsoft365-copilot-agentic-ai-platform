@@ -94,9 +94,15 @@ def main() -> int:
         "git_commit_sha": git_sha,
         "git_commit_short": short,
         "github_workflow_run_id": args.workflow_run_id or None,
-        "image_tag_local": args.image_tag,
+        "ci_build_image_tag": args.image_tag,
         "deployment_candidate_tag": deploy_tag,
-        "container_image_id": image_id,
+        "docker_inspect_image_id": image_id,
+        "linux_amd64_manifest_digest": None,
+        "image_configuration_digest": None,
+        "digest_terminology_note": (
+            "docker_inspect_image_id is the local buildx ID; bind ACA deployments to ACR "
+            "linux/amd64 manifest digest after push — see deployment_candidate_provenance fields in CI logs."
+        ),
         "os": inspect.get("Os"),
         "architecture": inspect.get("Architecture"),
         "size_bytes": inspect.get("Size"),

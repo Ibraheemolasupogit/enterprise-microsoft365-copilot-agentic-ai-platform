@@ -5,6 +5,7 @@ import os
 import subprocess
 import tempfile
 import unittest
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from azure_deployment.deploy_ops import (
@@ -18,6 +19,15 @@ from azure_deployment.deploy_ops import (
 )
 
 REPO = Path(__file__).resolve().parents[1]
+ACCEPTED_AMD64 = "sha256:a626be906194d417aac005081343ae0db924d891d2105c8d141d95119143d813"
+ACCEPTED_CONFIG = "sha256:b07fc5c9b457eab486cbbc0a804b3493ac6b462f6a8e4518f6d0a1bb651e87d8"
+
+
+def _set_valid_live_window() -> None:
+    now = datetime.now(timezone.utc)
+    os.environ["NOVA_ENFORCE_DEPLOYMENT_WINDOW"] = "1"
+    os.environ["NOVA_DEPLOYMENT_STARTED_AT"] = (now - timedelta(minutes=30)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    os.environ["NOVA_DEPLOYMENT_EXPIRES_AT"] = (now + timedelta(hours=3)).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 class M27DeployOpsTests(unittest.TestCase):
@@ -79,6 +89,7 @@ class M27DeployOpsTests(unittest.TestCase):
         os.environ["NOVA_CLOUD_PROVISIONING_AUTHORISED"] = "1"
         os.environ["NOVA_AZURE_LIVE_MUTATIONS"] = "1"
         os.environ["NOVA_M27A_HARD_STOP"] = "0"
+        _set_valid_live_window()
         os.environ["NOVA_AZURE_CLI_WRAPPER"] = str(mock)
         os.environ["NOVA_MOCK_AZ_LOG"] = str(log)
         self.assertTrue(live_mutations_enabled())
@@ -133,6 +144,10 @@ class M27DeployOpsTests(unittest.TestCase):
         os.environ["NOVA_CLOUD_PROVISIONING_AUTHORISED"] = "1"
         os.environ["NOVA_AZURE_LIVE_MUTATIONS"] = "1"
         os.environ["NOVA_M27A_HARD_STOP"] = "0"
+        _set_valid_live_window()
+        os.environ["NOVA_ACCEPTED_AMD64_MANIFEST_DIGEST"] = ACCEPTED_AMD64
+        os.environ["NOVA_ACCEPTED_IMAGE_CONFIG_DIGEST"] = ACCEPTED_CONFIG
+        os.environ["NOVA_ACR_LOGIN_SERVER"] = "novam28m27demo.azurecr.io"
         os.environ["NOVA_AZURE_CLI_WRAPPER"] = str(mock_az)
         os.environ["NOVA_MOCK_AZ_LOG"] = str(az_log)
         os.environ["NOVA_MOCK_DOCKER_LOG"] = str(docker_log)
@@ -153,7 +168,8 @@ class M27DeployOpsTests(unittest.TestCase):
         )
         self.assertFalse(report.get("blocked"))
         self.assertEqual(report["executed_count"], len(plans))
-        digest_step = next(s for s in report["steps"] if s["step"] == "acr_manifest_digest")
+        os.environ["NOVA_ACR_PUBLISH_TAG"] = "m27-hardened"
+        digest_step = next(s for s in report["steps"] if s["step"] == "acr_manifest_resolve")
         self.assertEqual(digest_step["status"], "ok")
 
     def test_post_deploy_validation_planned_when_guards_pass(self) -> None:

@@ -115,7 +115,8 @@ class WorkflowStructureTests(unittest.TestCase):
         self.assertIn("m27-deployment-candidate-image", text)
         self.assertIn("retention-days: 7", text)
         self.assertIn("if: success()", text)
-        self.assertIn("exclude-paths:", text)
+        self.assertIn("diagnostic-bundle/", text)
+        self.assertNotIn("exclude-paths:", text)
 
     def test_validation_script_exports_only_after_validate_repo_success(self) -> None:
         text = (REPO / "scripts/ci-native-amd64-container-validation.sh").read_text(encoding="utf-8")
