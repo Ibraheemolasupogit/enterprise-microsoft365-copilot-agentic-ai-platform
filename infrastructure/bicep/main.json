@@ -5,7 +5,7 @@
     "_generator": {
       "name": "bicep",
       "version": "0.49.2.45890",
-      "templateHash": "16366796566506932840"
+      "templateHash": "3967086921509895864"
     }
   },
   "parameters": {
@@ -550,7 +550,7 @@
             "_generator": {
               "name": "bicep",
               "version": "0.49.2.45890",
-              "templateHash": "5706668859659975395"
+              "templateHash": "2214907826905279658"
             }
           },
           "parameters": {
@@ -712,7 +712,7 @@
               }
             },
             {
-              "condition": "[and(parameters('configureEasyAuth'), parameters('enableExternalIngress'))]",
+              "condition": "[parameters('configureEasyAuth')]",
               "type": "Microsoft.App/containerApps/authConfigs",
               "apiVersion": "2024-03-01",
               "name": "[format('{0}/{1}', format('ca-{0}-agent', parameters('namingPrefix')), 'current')]",
@@ -766,7 +766,7 @@
             },
             "easyAuthConfigured": {
               "type": "bool",
-              "value": "[and(parameters('configureEasyAuth'), parameters('enableExternalIngress'))]"
+              "value": "[parameters('configureEasyAuth')]"
             }
           }
         }

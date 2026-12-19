@@ -15,9 +15,11 @@ from azure_deployment.acr_manifest import (
     AcrManifestResolution,
     build_acr_manifest_resolve_argv,
     build_acr_manifest_show_by_digest_argv,
+    build_acr_manifest_show_metadata_argv,
+    build_acr_manifest_show_metadata_by_digest_argv,
     evaluate_acr_publication_acceptance,
     merge_platform_manifest_config,
-    resolution_from_stdout,
+    resolution_from_manifest_and_metadata,
 )
 from azure_deployment.deployment_authorisation import live_deployment_window_failures
 from azure_deployment.deploy_guards import evaluate_deploy_guards, expected_resource_group
@@ -114,6 +116,25 @@ def build_publish_image_commands(
     ]
 
 
+def evaluate_easy_auth_probe(stdout: str) -> list[str]:
+    """Fail closed until Easy Auth is enabled with Return401 before public ingress is used."""
+    try:
+        payload = json.loads(stdout or "{}")
+    except json.JSONDecodeError:
+        return ["EASY_AUTH_PROBE_INVALID_JSON"]
+    if not isinstance(payload, dict):
+        return ["EASY_AUTH_PROBE_INVALID_JSON"]
+    failures: list[str] = []
+    if not (payload.get("platform") or {}).get("enabled"):
+        failures.append("EASY_AUTH_NOT_ENABLED")
+    action = (payload.get("globalValidation") or {}).get("unauthenticatedClientAction")
+    if action != "Return401":
+        failures.append("EASY_AUTH_NOT_RETURN401")
+    if (payload.get("httpSettings") or {}).get("requireHttps") is False:
+        failures.append("EASY_AUTH_HTTPS_NOT_REQUIRED")
+    return failures
+
+
 def build_stage2_application_commands(
     *,
     resource_group: str,
@@ -128,14 +149,30 @@ def build_stage2_application_commands(
     deployment_id: str,
     bicep_root: Path | None = None,
 ) -> list[CommandPlan]:
-    """Stage 2 deploys Easy Auth and external ingress atomically (no unauthenticated public phase)."""
+    """Stage 2 sequences private deploy → Easy Auth verification → external ingress."""
     root = bicep_root or REPO_ROOT / "infrastructure" / "bicep"
     template = root / "stage2-application.bicep"
     naming_prefix = _naming_prefix(environment_name)
-    deployment_name = f"nova-stage2-{deployment_id}".lower()[:60]
+    app_name = f"ca-{naming_prefix}-agent"
+    deployment_private = f"nova-stage2-private-{deployment_id}".lower()[:60]
+    deployment_ingress = f"nova-stage2-ingress-{deployment_id}".lower()[:60]
+    inline_params_private = [
+        f"namingPrefix={naming_prefix}",
+        f"containerImage={container_image_digest_ref}",
+        f"buildId={build_id}",
+        f"userAssignedIdentityResourceId={user_assigned_identity_id}",
+        f"acrLoginServer={acr_login_server}",
+        f"managedEnvironmentId={managed_environment_id}",
+        f"entraTenantId={entra_tenant_id}",
+        f"entraClientId={entra_client_id}",
+        "entraClientSecret=REDACTED",
+        "delegationSigningKey=REDACTED",
+        "enableExternalIngress=false",
+    ]
+    inline_params_public = [*inline_params_private[:-1], "enableExternalIngress=true"]
     return [
         CommandPlan(
-            step="stage2_create",
+            step="stage2_create_private",
             argv=[
                 "az",
                 "deployment",
@@ -144,23 +181,47 @@ def build_stage2_application_commands(
                 "--resource-group",
                 resource_group,
                 "--name",
-                deployment_name,
+                deployment_private,
                 "--template-file",
                 str(template),
                 "--parameters",
-                f"namingPrefix={naming_prefix}",
-                f"containerImage={container_image_digest_ref}",
-                f"buildId={build_id}",
-                f"userAssignedIdentityResourceId={user_assigned_identity_id}",
-                f"acrLoginServer={acr_login_server}",
-                f"managedEnvironmentId={managed_environment_id}",
-                f"entraTenantId={entra_tenant_id}",
-                f"entraClientId={entra_client_id}",
-                "entraClientSecret=REDACTED",
-                "delegationSigningKey=REDACTED",
-                "enableExternalIngress=true",
+                *inline_params_private,
             ],
-            description="Deploy Container App, Easy Auth, secrets, digest-pinned image",
+            description="Deploy digest-pinned app with Easy Auth and without public ingress",
+        ),
+        CommandPlan(
+            step="easy_auth_probe",
+            argv=[
+                "az",
+                "containerapp",
+                "auth",
+                "show",
+                "--resource-group",
+                resource_group,
+                "--name",
+                app_name,
+                "-o",
+                "json",
+            ],
+            description="Verify Easy Auth enabled with Return401 before external ingress",
+        ),
+        CommandPlan(
+            step="stage2_enable_external_ingress",
+            argv=[
+                "az",
+                "deployment",
+                "group",
+                "create",
+                "--resource-group",
+                resource_group,
+                "--name",
+                deployment_ingress,
+                "--template-file",
+                str(template),
+                "--parameters",
+                *inline_params_public,
+            ],
+            description="Enable external HTTPS ingress only after Easy Auth verification",
         ),
     ]
 
@@ -411,8 +472,33 @@ def execute_plan(
             repo = os.environ.get("NOVA_ACR_REPOSITORY", "nova-agent-workload")
             expected_amd64 = os.environ.get("NOVA_ACCEPTED_AMD64_MANIFEST_DIGEST")
             expected_config = os.environ.get("NOVA_ACCEPTED_IMAGE_CONFIG_DIGEST")
-            resolution = resolution_from_stdout(
+            registry_name = os.environ.get("NOVA_ACR_REGISTRY_NAME", "")
+            if not registry_name:
+                acr_host = os.environ.get("NOVA_ACR_LOGIN_SERVER", "")
+                registry_name = acr_host.split(".")[0] if acr_host else ""
+            metadata_stdout = ""
+            if registry_name:
+                metadata_argv = build_acr_manifest_show_metadata_argv(
+                    registry_name=registry_name,
+                    repository=repo,
+                    tag=tag,
+                )
+                metadata_proc = _run_argv(metadata_argv, executor)
+                entry["manifest_metadata_argv_display"] = redact_argv(metadata_argv, secrets)
+                if metadata_proc.returncode == 0:
+                    metadata_stdout = metadata_proc.stdout or ""
+                else:
+                    step_rc = 1
+                    entry["status"] = "failed"
+                    entry["returncode"] = step_rc
+                    result["steps"].append(entry)
+                    result["executed_count"] += 1
+                    result["blocked"] = True
+                    result["failures"] = ["MANIFEST_METADATA_SHOW_FAILED"]
+                    break
+            resolution = resolution_from_manifest_and_metadata(
                 proc.stdout or "",
+                metadata_stdout,
                 repository=repo,
                 tag=tag,
                 expected_linux_amd64_manifest_digest=expected_amd64,
@@ -422,39 +508,57 @@ def execute_plan(
                 resolution.linux_amd64_manifest_digest
                 and resolution.oci_index_digest
                 and not resolution.image_configuration_digest
+                and registry_name
             ):
-                registry_name = os.environ.get("NOVA_ACR_REGISTRY_NAME", "")
-                if not registry_name:
-                    acr_host = os.environ.get("NOVA_ACR_LOGIN_SERVER", "")
-                    registry_name = acr_host.split(".")[0] if acr_host else ""
-                if registry_name:
-                    platform_argv = build_acr_manifest_show_by_digest_argv(
-                        registry_name=registry_name,
+                platform_argv = build_acr_manifest_show_by_digest_argv(
+                    registry_name=registry_name,
+                    repository=repo,
+                    manifest_digest=resolution.linux_amd64_manifest_digest,
+                )
+                platform_proc = _run_argv(platform_argv, executor)
+                platform_meta_argv = build_acr_manifest_show_metadata_by_digest_argv(
+                    registry_name=registry_name,
+                    repository=repo,
+                    manifest_digest=resolution.linux_amd64_manifest_digest,
+                )
+                platform_meta_proc = _run_argv(platform_meta_argv, executor)
+                entry["platform_manifest_argv_display"] = redact_argv(platform_argv, secrets)
+                entry["platform_metadata_argv_display"] = redact_argv(platform_meta_argv, secrets)
+                if platform_proc.returncode == 0 and platform_meta_proc.returncode == 0:
+                    resolution = resolution_from_manifest_and_metadata(
+                        platform_proc.stdout or "",
+                        platform_meta_proc.stdout or "",
                         repository=repo,
-                        manifest_digest=resolution.linux_amd64_manifest_digest,
+                        tag=tag,
+                        expected_linux_amd64_manifest_digest=expected_amd64,
+                        expected_configuration_digest=expected_config,
                     )
-                    platform_proc = _run_argv(platform_argv, executor)
-                    entry["platform_manifest_argv_display"] = redact_argv(platform_argv, secrets)
-                    if platform_proc.returncode == 0:
-                        try:
-                            platform_payload = json.loads(platform_proc.stdout or "{}")
-                        except json.JSONDecodeError:
-                            platform_payload = {}
-                        if isinstance(platform_payload, dict):
-                            resolution = merge_platform_manifest_config(resolution, platform_payload)
-                    else:
-                        resolution = AcrManifestResolution(
-                            repository=resolution.repository,
-                            tag=resolution.tag,
-                            matches=resolution.matches,
+                    resolution = merge_platform_manifest_config(
+                        AcrManifestResolution(
+                            repository=repo,
+                            tag=tag,
+                            matches=resolution.matches or 1,
                             linux_amd64_manifest_digest=resolution.linux_amd64_manifest_digest,
-                            image_configuration_digest=None,
+                            image_configuration_digest=resolution.image_configuration_digest,
                             oci_index_digest=resolution.oci_index_digest,
                             ambiguous=resolution.ambiguous,
-                            failure_reason="MANIFEST_PLATFORM_SHOW_FAILED",
-                        )
+                            failure_reason=resolution.failure_reason,
+                        ),
+                        json.loads(platform_proc.stdout or "{}")
+                        if platform_proc.stdout
+                        else {},
+                    )
                 else:
-                    resolution = merge_platform_manifest_config(resolution, {})
+                    resolution = AcrManifestResolution(
+                        repository=resolution.repository,
+                        tag=resolution.tag,
+                        matches=resolution.matches,
+                        linux_amd64_manifest_digest=resolution.linux_amd64_manifest_digest,
+                        image_configuration_digest=None,
+                        oci_index_digest=resolution.oci_index_digest,
+                        ambiguous=resolution.ambiguous,
+                        failure_reason="MANIFEST_PLATFORM_SHOW_FAILED",
+                    )
             acceptance_failure = evaluate_acr_publication_acceptance(
                 resolution,
                 expected_linux_amd64_manifest_digest=expected_amd64,
@@ -466,6 +570,12 @@ def execute_plan(
                 entry["publication_acceptance_failure"] = acceptance_failure
                 step_rc = 1
                 result["publication_acceptance_failure"] = acceptance_failure
+        if plan.step == "easy_auth_probe" and step_rc == 0:
+            auth_failures = evaluate_easy_auth_probe(proc.stdout or "")
+            if auth_failures:
+                entry["status"] = "failed"
+                entry["easy_auth_failures"] = auth_failures
+                step_rc = 1
         entry["returncode"] = step_rc
         result["steps"].append(entry)
         result["executed_count"] += 1
@@ -473,6 +583,7 @@ def execute_plan(
             result["blocked"] = True
             reason = (
                 entry.get("publication_acceptance_failure")
+                or (entry.get("easy_auth_failures") or [None])[0]
                 or entry.get("manifest_resolution", {}).get("failure_reason")
             )
             result["failures"] = [reason or f"AZ_STEP_FAILED:{plan.step}"]
@@ -481,10 +592,8 @@ def execute_plan(
     return result
 
 
-def execute_stage2_deployment(ctx: dict[str, str]) -> dict[str, Any]:
-    rg = expected_resource_group(ctx["environment_name"], ctx["region"])
-    naming_prefix = _naming_prefix(ctx["environment_name"])
-    params = {
+def _stage2_secure_parameters(*, naming_prefix: str, enable_external_ingress: bool) -> dict[str, dict[str, Any]]:
+    return {
         "namingPrefix": {"value": naming_prefix},
         "containerImage": {"value": os.environ.get("NOVA_CONTAINER_IMAGE_DIGEST", "")},
         "buildId": {"value": os.environ.get("NOVA_BUILD_ID", "m27-hardened")},
@@ -495,43 +604,93 @@ def execute_stage2_deployment(ctx: dict[str, str]) -> dict[str, Any]:
         "entraClientId": {"value": os.environ.get("NOVA_ENTRA_CLIENT_ID", "")},
         "entraClientSecret": {"value": os.environ.get("NOVA_ENTRA_CLIENT_SECRET", "")},
         "delegationSigningKey": {"value": os.environ.get("NOVA_A2A_DELEGATION_SIGNING_KEY", "")},
-        "enableExternalIngress": {"value": True},
+        "enableExternalIngress": {"value": enable_external_ingress},
     }
+
+
+def execute_stage2_deployment(ctx: dict[str, str]) -> dict[str, Any]:
+    rg = expected_resource_group(ctx["environment_name"], ctx["region"])
+    naming_prefix = _naming_prefix(ctx["environment_name"])
+    app_name = f"ca-{naming_prefix}-agent"
     template = REPO_ROOT / "infrastructure" / "bicep" / "stage2-application.bicep"
-    deployment_name = f"nova-stage2-{ctx['deployment_id']}".lower()[:60]
+    deployment_private = f"nova-stage2-private-{ctx['deployment_id']}".lower()[:60]
+    deployment_ingress = f"nova-stage2-ingress-{ctx['deployment_id']}".lower()[:60]
     params_tmp_dir: Path | None = None
-    params_path: Path | None = None
+    private_params_path: Path | None = None
+    ingress_params_path: Path | None = None
     try:
         params_tmp_dir = Path(tempfile.mkdtemp(prefix="nova-stage2-"))
-        params_path = params_tmp_dir / "parameters.json"
-        params_path.write_text(json.dumps(params), encoding="utf-8")
-        params_path.chmod(0o600)
+        private_params_path = params_tmp_dir / "parameters-private.json"
+        ingress_params_path = params_tmp_dir / "parameters-ingress.json"
+        private_params_path.write_text(
+            json.dumps(_stage2_secure_parameters(naming_prefix=naming_prefix, enable_external_ingress=False)),
+            encoding="utf-8",
+        )
+        ingress_params_path.write_text(
+            json.dumps(_stage2_secure_parameters(naming_prefix=naming_prefix, enable_external_ingress=True)),
+            encoding="utf-8",
+        )
+        private_params_path.chmod(0o600)
+        ingress_params_path.chmod(0o600)
     except OSError as exc:
         return {
             "blocked": True,
             "failures": ["STAGE2_SECURE_PARAMETERS_FILE_FAILED"],
             "error": str(exc),
         }
-    argv = [
-        "az",
-        "deployment",
-        "group",
-        "create",
-        "--resource-group",
-        rg,
-        "--name",
-        deployment_name,
-        "--template-file",
-        str(template),
-        "--parameters",
-        f"@{params_path}",
-    ]
     plans = [
         CommandPlan(
-            step="stage2_create",
-            argv=argv,
-            description="Deploy application with Easy Auth and secrets",
-        )
+            step="stage2_create_private",
+            argv=[
+                "az",
+                "deployment",
+                "group",
+                "create",
+                "--resource-group",
+                rg,
+                "--name",
+                deployment_private,
+                "--template-file",
+                str(template),
+                "--parameters",
+                f"@{private_params_path}",
+            ],
+            description="Deploy application with Easy Auth before public ingress",
+        ),
+        CommandPlan(
+            step="easy_auth_probe",
+            argv=[
+                "az",
+                "containerapp",
+                "auth",
+                "show",
+                "--resource-group",
+                rg,
+                "--name",
+                app_name,
+                "-o",
+                "json",
+            ],
+            description="Verify Easy Auth before enabling external ingress",
+        ),
+        CommandPlan(
+            step="stage2_enable_external_ingress",
+            argv=[
+                "az",
+                "deployment",
+                "group",
+                "create",
+                "--resource-group",
+                rg,
+                "--name",
+                deployment_ingress,
+                "--template-file",
+                str(template),
+                "--parameters",
+                f"@{ingress_params_path}",
+            ],
+            description="Enable external HTTPS ingress after authentication verification",
+        ),
     ]
     guard_report = evaluate_deploy_guards(
         mode="deploy-app",
@@ -546,8 +705,9 @@ def execute_stage2_deployment(ctx: dict[str, str]) -> dict[str, Any]:
     try:
         return execute_plan(plans, mode="deploy-app", guard_context=ctx)
     finally:
-        if params_path and params_path.is_file():
-            params_path.unlink(missing_ok=True)
+        for path in (private_params_path, ingress_params_path):
+            if path and path.is_file():
+                path.unlink(missing_ok=True)
         if params_tmp_dir and params_tmp_dir.exists():
             try:
                 params_tmp_dir.rmdir()

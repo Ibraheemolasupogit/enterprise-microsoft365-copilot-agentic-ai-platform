@@ -12,8 +12,18 @@ export NOVA_CLOUD_PROVISIONING_AUTHORISED="${NOVA_CLOUD_PROVISIONING_AUTHORISED:
 STAGE1="${ROOT}/infrastructure/bicep/stage1-foundation.bicep"
 STAGE2="${ROOT}/infrastructure/bicep/stage2-application.bicep"
 
-ops_report() {
-  PYTHONPATH=. python3 -m azure_deployment.deploy_ops --mode "$1"
+capture_deploy_ops() {
+  local mode="$1"
+  local tmp
+  tmp="$(mktemp)"
+  set +e
+  PYTHONPATH=. python3 -m azure_deployment.deploy_ops --mode "${mode}" >"${tmp}" 2>&1
+  local ec=$?
+  set -e
+  cat "${tmp}"
+  report="$(cat "${tmp}")"
+  rm -f "${tmp}"
+  return "${ec}"
 }
 
 run_guards_json() {
@@ -58,30 +68,40 @@ case "${MODE}" in
         expectedSubscriptionId="${NOVA_EXPECTED_SUBSCRIPTION_ID}"
     else
       echo "Preview: stage1 plan emitted via deploy_ops (no live what-if)"
-      NOVA_DEPLOY_MODE=foundation ops_report foundation >/dev/null || true
+      set +e
+      capture_deploy_ops foundation >/dev/null
+      set -e
     fi
     exit 0
     ;;
 
   foundation)
     [[ "${NOVA_CLOUD_PROVISIONING_AUTHORISED}" == "1" ]] || { echo "BLOCKED: not authorised" >&2; exit 3; }
-    report="$(ops_report foundation)"
-    echo "${report}"
-    if echo "${report}" | python3 -c "import json,sys; import sys; d=json.load(sys.stdin); sys.exit(0 if not d.get('blocked') else 3)"; then
-      if [[ "${NOVA_AZURE_LIVE_MUTATIONS}" == "1" && "${NOVA_M27A_HARD_STOP}" != "1" ]]; then
-        echo "Live stage 1 executed (${report})"
-      else
-        echo "Stage 1 command plan validated — live mutations disabled (NOVA_AZURE_LIVE_MUTATIONS=0 or NOVA_M27A_HARD_STOP=1)"
+    set +e
+    capture_deploy_ops foundation
+    ops_ec=$?
+    set -e
+    if [[ "${ops_ec}" -eq 0 ]]; then
+      if echo "${report}" | python3 -c "import json,sys; d=json.load(sys.stdin); sys.exit(0 if not d.get('blocked') else 3)"; then
+        if [[ "${NOVA_AZURE_LIVE_MUTATIONS}" == "1" && "${NOVA_M27A_HARD_STOP}" != "1" ]]; then
+          echo "Live stage 1 executed"
+        else
+          echo "Stage 1 command plan validated — live mutations disabled (NOVA_AZURE_LIVE_MUTATIONS=0 or NOVA_M27A_HARD_STOP=1)"
+        fi
+        exit 0
       fi
-      exit 0
     fi
     exit 3
     ;;
 
   publish-image)
     [[ "${NOVA_CLOUD_PROVISIONING_AUTHORISED}" == "1" ]] || exit 3
-    report="$(NOVA_DEPLOY_MODE=publish-image PYTHONPATH=. python3 -m azure_deployment.deploy_ops --mode publish-image)"
-    echo "${report}"
+    export NOVA_DEPLOY_MODE=publish-image
+    set +e
+    capture_deploy_ops publish-image
+    ops_ec=$?
+    set -e
+    [[ "${ops_ec}" -eq 0 ]] || exit "${ops_ec}"
     echo "${report}" | python3 -c "import json,sys; d=json.load(sys.stdin); sys.exit(0 if not d.get('blocked') else 3)" || exit 3
     echo "Publish-image plan validated — push gated by NOVA_AZURE_LIVE_MUTATIONS"
     exit 0
@@ -92,13 +112,17 @@ case "${MODE}" in
     for v in NOVA_CONTAINER_IMAGE_DIGEST NOVA_ENTRA_TENANT_ID NOVA_ENTRA_CLIENT_ID NOVA_ENTRA_CLIENT_SECRET NOVA_A2A_DELEGATION_SIGNING_KEY; do
       [[ -n "${!v:-}" ]] || { echo "Missing ${v}" >&2; exit 3; }
     done
-    report="$(NOVA_DEPLOY_MODE=deploy-app PYTHONPATH=. python3 -m azure_deployment.deploy_ops --mode execute-stage2)"
-    echo "${report}"
+    export NOVA_DEPLOY_MODE=deploy-app
+    set +e
+    capture_deploy_ops execute-stage2
+    ops_ec=$?
+    set -e
+    [[ "${ops_ec}" -eq 0 ]] || exit "${ops_ec}"
     echo "${report}" | python3 -c "import json,sys; d=json.load(sys.stdin); sys.exit(0 if not d.get('blocked') else 3)" || exit 3
     if [[ "${NOVA_AZURE_LIVE_MUTATIONS}" == "1" && "${NOVA_M27A_HARD_STOP}" != "1" ]]; then
-      echo "Stage 2 live deployment executed"
+      echo "Stage 2 live deployment executed (Easy Auth verified before ingress)"
     else
-      echo "Stage 2 command plan validated — Easy Auth enforced with external ingress in single deployment"
+      echo "Stage 2 command plan validated — ingress follows Easy Auth probe"
     fi
     exit 0
     ;;

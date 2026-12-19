@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any
 
 
@@ -28,25 +28,80 @@ class AcrManifestResolution:
         return f"{login_server}/{self.repository}@{self.linux_amd64_manifest_digest}"
 
 
+def _artifact_name(repository: str, *, tag: str | None = None, manifest_digest: str | None = None) -> str:
+    if manifest_digest:
+        return f"{repository}@{manifest_digest}"
+    if tag:
+        return f"{repository}:{tag}"
+    raise ValueError("tag or manifest_digest required")
+
+
+def build_acr_manifest_show_argv(
+    *,
+    registry_name: str,
+    repository: str,
+    tag: str | None = None,
+    manifest_digest: str | None = None,
+) -> list[str]:
+    return [
+        "az",
+        "acr",
+        "manifest",
+        "show",
+        "--registry",
+        registry_name,
+        "--name",
+        _artifact_name(repository, tag=tag, manifest_digest=manifest_digest),
+        "-o",
+        "json",
+    ]
+
+
+def build_acr_manifest_show_metadata_argv(
+    *,
+    registry_name: str,
+    repository: str,
+    tag: str | None = None,
+    manifest_digest: str | None = None,
+) -> list[str]:
+    return [
+        "az",
+        "acr",
+        "manifest",
+        "show-metadata",
+        "--registry",
+        registry_name,
+        "--name",
+        _artifact_name(repository, tag=tag, manifest_digest=manifest_digest),
+        "-o",
+        "json",
+    ]
+
+
 def build_acr_manifest_show_by_digest_argv(
     *,
     registry_name: str,
     repository: str,
     manifest_digest: str,
 ) -> list[str]:
-    image_ref = f"{repository}@{manifest_digest}"
-    return [
-        "az",
-        "acr",
-        "manifest",
-        "show",
-        "--name",
-        registry_name,
-        "--image",
-        image_ref,
-        "-o",
-        "json",
-    ]
+    return build_acr_manifest_show_argv(
+        registry_name=registry_name,
+        repository=repository,
+        manifest_digest=manifest_digest,
+    )
+
+
+def build_acr_manifest_show_metadata_by_digest_argv(
+    *,
+    registry_name: str,
+    repository: str,
+    manifest_digest: str,
+) -> list[str]:
+    return build_acr_manifest_show_metadata_argv(
+        registry_name=registry_name,
+        repository=repository,
+        manifest_digest=manifest_digest,
+    )
 
 
 def build_acr_manifest_resolve_argv(
@@ -55,19 +110,7 @@ def build_acr_manifest_resolve_argv(
     repository: str,
     tag: str,
 ) -> list[str]:
-    image_ref = f"{repository}:{tag}"
-    return [
-        "az",
-        "acr",
-        "manifest",
-        "show",
-        "--name",
-        registry_name,
-        "--image",
-        image_ref,
-        "-o",
-        "json",
-    ]
+    return build_acr_manifest_show_argv(registry_name=registry_name, repository=repository, tag=tag)
 
 
 def build_acr_manifest_list_argv(
@@ -101,6 +144,51 @@ def _normalise_digest(value: str | None) -> str | None:
     return text if DIGEST_RE.match(text) else None
 
 
+def evaluate_metadata_payload(payload: dict[str, Any]) -> tuple[str | None, str | None, str | None]:
+    """Parse `az acr manifest show-metadata` JSON for registry identity digests."""
+    manifest_digest = _normalise_digest(payload.get("digest"))
+    config = payload.get("config") if isinstance(payload.get("config"), dict) else {}
+    config_digest = _normalise_digest(config.get("digest"))
+    image_digest = _normalise_digest(payload.get("imageDigest"))
+    return manifest_digest, config_digest, image_digest
+
+
+def apply_metadata_to_resolution(
+    resolution: AcrManifestResolution,
+    metadata_payload: dict[str, Any],
+) -> AcrManifestResolution:
+    """Enrich resolution when `manifest show` omits top-level digest metadata."""
+    metadata_digest, metadata_config, _image_digest = evaluate_metadata_payload(metadata_payload)
+    oci_index = resolution.oci_index_digest or (
+        metadata_digest if resolution.matches > 1 or resolution.oci_index_digest else None
+    )
+    amd64 = resolution.linux_amd64_manifest_digest
+    config = resolution.image_configuration_digest or metadata_config
+    if metadata_digest and not amd64 and not resolution.ambiguous and resolution.matches <= 1:
+        amd64 = metadata_digest
+        if not oci_index and resolution.matches == 0:
+            amd64 = metadata_digest
+    if metadata_digest and resolution.matches == 0 and isinstance(metadata_payload.get("manifests"), list):
+        oci_index = metadata_digest
+    if metadata_digest and amd64 is None and resolution.matches == 1:
+        amd64 = metadata_digest
+    if metadata_digest and oci_index is None and resolution.matches > 0:
+        oci_index = metadata_digest
+    failure = resolution.failure_reason
+    if metadata_digest and amd64 and failure == "MANIFEST_TAG_NOT_RESOLVED":
+        failure = None
+    return AcrManifestResolution(
+        repository=resolution.repository,
+        tag=resolution.tag,
+        matches=max(resolution.matches, 1 if amd64 else 0),
+        linux_amd64_manifest_digest=amd64,
+        image_configuration_digest=config,
+        oci_index_digest=oci_index or (metadata_digest if resolution.matches == 0 else resolution.oci_index_digest),
+        ambiguous=resolution.ambiguous,
+        failure_reason=failure,
+    )
+
+
 def evaluate_manifest_show_payload(
     payload: dict[str, Any],
     *,
@@ -108,10 +196,17 @@ def evaluate_manifest_show_payload(
     tag: str,
     expected_linux_amd64_manifest_digest: str | None = None,
     expected_configuration_digest: str | None = None,
+    metadata_payload: dict[str, Any] | None = None,
 ) -> AcrManifestResolution:
     """Parse `az acr manifest show` JSON for linux/amd64 deployment binding."""
     config_digest = _normalise_digest(payload.get("config", {}).get("digest"))
     manifest_digest = _normalise_digest(payload.get("digest"))
+    if metadata_payload:
+        metadata_digest, metadata_config, _ = evaluate_metadata_payload(metadata_payload)
+        if metadata_digest and not manifest_digest:
+            manifest_digest = metadata_digest
+        if metadata_config and not config_digest:
+            config_digest = metadata_config
     media_type = str(payload.get("mediaType") or "")
     amd64_digest: str | None = None
     index_digest: str | None = None
@@ -154,7 +249,7 @@ def evaluate_manifest_show_payload(
     if index_digest and amd64_digest and config_digest is None and expected_config:
         failure = failure or "MANIFEST_CONFIG_DIGEST_ABSENT_ON_INDEX"
 
-    return AcrManifestResolution(
+    resolution = AcrManifestResolution(
         repository=repository,
         tag=tag,
         matches=matches,
@@ -163,6 +258,65 @@ def evaluate_manifest_show_payload(
         oci_index_digest=index_digest,
         ambiguous=ambiguous,
         failure_reason=failure,
+    )
+    if metadata_payload:
+        resolution = apply_metadata_to_resolution(resolution, metadata_payload)
+        expected_amd64 = _normalise_digest(expected_linux_amd64_manifest_digest)
+        expected_config_norm = _normalise_digest(expected_configuration_digest)
+        if expected_amd64 and resolution.linux_amd64_manifest_digest and expected_amd64 != resolution.linux_amd64_manifest_digest:
+            resolution = replace(resolution, failure_reason="MANIFEST_AMD64_DIGEST_MISMATCH")
+        if (
+            expected_config_norm
+            and resolution.image_configuration_digest
+            and expected_config_norm != resolution.image_configuration_digest
+        ):
+            resolution = replace(resolution, failure_reason="MANIFEST_CONFIG_DIGEST_MISMATCH")
+    return resolution
+
+
+def resolution_from_manifest_and_metadata(
+    show_stdout: str,
+    metadata_stdout: str,
+    *,
+    repository: str,
+    tag: str,
+    expected_linux_amd64_manifest_digest: str | None = None,
+    expected_configuration_digest: str | None = None,
+) -> AcrManifestResolution:
+    try:
+        metadata_payload = json.loads(metadata_stdout) if metadata_stdout.strip() else {}
+    except json.JSONDecodeError:
+        metadata_payload = {}
+    if not isinstance(metadata_payload, dict):
+        metadata_payload = {}
+    try:
+        show_payload = json.loads(show_stdout)
+    except json.JSONDecodeError:
+        return AcrManifestResolution(
+            repository=repository,
+            tag=tag,
+            matches=0,
+            linux_amd64_manifest_digest=None,
+            image_configuration_digest=None,
+            oci_index_digest=None,
+            ambiguous=False,
+            failure_reason="MANIFEST_JSON_INVALID",
+        )
+    if isinstance(show_payload, dict):
+        return evaluate_manifest_show_payload(
+            show_payload,
+            repository=repository,
+            tag=tag,
+            expected_linux_amd64_manifest_digest=expected_linux_amd64_manifest_digest,
+            expected_configuration_digest=expected_configuration_digest,
+            metadata_payload=metadata_payload,
+        )
+    return resolution_from_stdout(
+        show_stdout,
+        repository=repository,
+        tag=tag,
+        expected_linux_amd64_manifest_digest=expected_linux_amd64_manifest_digest,
+        expected_configuration_digest=expected_configuration_digest,
     )
 
 

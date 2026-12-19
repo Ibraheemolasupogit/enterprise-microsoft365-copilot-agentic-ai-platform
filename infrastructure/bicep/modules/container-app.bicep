@@ -118,7 +118,7 @@ resource app 'Microsoft.App/containerApps@2024-03-01' = {
   }
 }
 
-resource authConfig 'Microsoft.App/containerApps/authConfigs@2024-03-01' = if (configureEasyAuth && enableExternalIngress) {
+resource authConfig 'Microsoft.App/containerApps/authConfigs@2024-03-01' = if (configureEasyAuth) {
   parent: app
   name: 'current'
   properties: {
@@ -159,4 +159,4 @@ resource authConfig 'Microsoft.App/containerApps/authConfigs@2024-03-01' = if (c
 
 output name string = app.name
 output fqdn string = app.properties.configuration.ingress.fqdn
-output easyAuthConfigured bool = configureEasyAuth && enableExternalIngress
+output easyAuthConfigured bool = configureEasyAuth
