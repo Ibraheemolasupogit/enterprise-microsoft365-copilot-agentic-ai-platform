@@ -55,6 +55,8 @@
 | R-36 | Residual Azure charges after incomplete M28 teardown | 4 | 3 | 12 | Medium | M28 verification checklist; ACR and Log Analytics residual checks; budget alerts not treated as caps | P-ADM-01 | Open |
 | R-37 | M26 container/Bicep artefacts mistaken for live Azure deployment or Entra integration | 5 | 3 | 15 | High | M26 gate; `human_provisioning_authorisation: false`; ADR-036; screenshot guide forbids placeholder cloud evidence | P-ADM-01 | Open |
 | R-38 | Ephemeral SQLite in cloud container mistaken for durable enterprise persistence | 4 | 3 | 12 | Medium | `m26-persistence-assessment.md`; single-replica Bicep; honesty in readiness endpoint | P-ARC-01 | Open |
+| R-39 | M28B partial cloud validation mistaken for production-ready authenticated agent workload | 5 | 3 | 15 | High | M28B evidence; `authenticated_application_access_verified: false`; open defect register; V-04 not claimed | P-SEC-01 | Open |
+| R-40 | Easy Auth session or role-claim gap leaves cloud UI unusable after Entra sign-in | 4 | 4 | 16 | High | M29 investigation themes in M28B JSON; no silent auth bypass | P-SEC-01 | Open |
 
 ---
 

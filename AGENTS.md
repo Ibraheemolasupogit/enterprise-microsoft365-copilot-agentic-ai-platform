@@ -58,8 +58,8 @@ Build a coherent **Enterprise Microsoft 365, Copilot & Agentic AI Transformation
 
 ## Milestone context (current)
 
-**Current milestone:** M26 — Production-oriented Azure infrastructure and secure application delivery (complete — local validation only)
-**Next milestone:** M27 — Live Azure deployment and operational validation (blocked — unauthorised)
+**Current milestone:** M28B — Live Azure deployment evidence consolidation (complete — documentation only; S2 teardown verified; auth defect open)
+**Next milestone:** M29 — Cloud authentication remediation (planned — no live deploy without explicit authorisation)
 
 The original **M1–M24** programme completion point (portfolio assurance at M24) is preserved. M25+ extends cloud lifecycle design; it does not authorise spend or native deployment without explicit human approval.
 

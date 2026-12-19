@@ -244,6 +244,9 @@ def write_documentation(
             "# Deployment validation and rollback plan (M27)",
             "",
             "**Executed in M25:** false",
+            "**Partial live validation (S2, M28B):** tested — infrastructure, digest-pinned image, HTTPS, "
+            "health/readiness and unauthenticated rejection evidenced; **V-04 / V-LIVE-02+** not satisfied "
+            "(authentication defect). Detail: [`m28b-live-deployment-evidence.md`](m28b-live-deployment-evidence.md).",
             "",
             "## Required acceptance criteria",
             "",
@@ -280,8 +283,10 @@ def write_documentation(
         [
             "# Teardown and residual resource verification plan",
             "",
-            "**Execution authorised (M25):** false",
+            "**Execution authorised (M25):** false (assessment milestone)",
             "**Target:** M28",
+            "**Executed (S2 session):** tested — see [M28B live deployment evidence](m28b-live-deployment-evidence.md) "
+            "(teardown initiated 2026-12-19T01:32:55Z; resource group deletion verified 2026-12-19T01:54:08Z)",
             "",
             "## Principles",
             "",
@@ -302,8 +307,9 @@ def write_documentation(
             "| --- | --- | --- |",
             "| M25 | Production readiness and Azure preflight | **complete (assessment)** |",
             "| M26 | Cloud infrastructure and secure delivery | **complete (local implementation)** |",
-            "| M27 | Live Azure deployment and operational validation | blocked (unauthorised) |",
-            "| M28 | FinOps, teardown and final cloud assurance | planned |",
+            "| M27 | Live Azure deployment and operational validation | **tested** (S2 partial — auth defect open) |",
+            "| M28 | FinOps, teardown and final cloud assurance | **tested** (M28A foundation + M28B S2 evidence) |",
+            "| M29 | Cloud authentication remediation | planned |",
             "",
             "## M26 delivered scope",
             "",
@@ -318,6 +324,11 @@ def write_documentation(
             "Live HTTPS application, authenticated agent UI, real MCP and A2A execution, dashboards, "
             "Azure Monitor telemetry, genuine screenshots, sanitised logs, verified teardown and cost reconciliation.",
             "No fabricated screenshots or simulated cloud evidence.",
+            "",
+            "**M28B checkpoint (S2):** Verified HTTPS ingress, health/readiness, unauthenticated **401**, ACR manifest pin, "
+            "and **verified teardown** are recorded in [`m28b-live-deployment-evidence.md`](m28b-live-deployment-evidence.md). "
+            "**Authenticated** agent UI and several M27 live-experience criteria remain **open** pending M29. "
+            "First foundation-only outcomes remain in [`m28a-first-foundation-session-evidence.md`](m28a-first-foundation-session-evidence.md).",
         ],
     )
 

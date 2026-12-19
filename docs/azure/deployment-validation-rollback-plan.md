@@ -1,6 +1,7 @@
 # Deployment validation and rollback plan (M27)
 
 **Executed in M25:** false
+**Partial live validation (S2, M28B):** tested — infrastructure, digest-pinned image, HTTPS, health/readiness and unauthenticated rejection evidenced; **V-04 / V-LIVE-02+** not satisfied (authentication defect). Detail: [`m28b-live-deployment-evidence.md`](m28b-live-deployment-evidence.md).
 
 ## Required acceptance criteria
 

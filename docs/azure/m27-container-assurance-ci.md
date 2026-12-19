@@ -28,7 +28,8 @@ The job **fails** if any mandatory step fails. Diagnostic evidence uploads **`if
 
 ## Image provenance
 
-- **Authoritative CI pass (M27A.5):** GitHub Actions run [47486035909](https://github.com/Ibraheemolasupogit/enterprise-microsoft365-copilot-agentic-ai-platform/actions/runs/47486035909) at commit `068408d04d1a1a3fe792290d3709374055f1f00b` produced `sha256:40b05ece6698fc9e10fbb88234de03373c42796c92495246890a0717502d120c` (linux/amd64). Curated index: [`m27a-authoritative-ci-evidence.md`](m27a-authoritative-ci-evidence.md).
+- **Authoritative CI pass (M27A.5):** GitHub Actions run [47486035909](https://github.com/Ibraheemolasupogit/enterprise-microsoft365-copilot-agentic-ai-platform/actions/runs/47486035909) at commit `068408d04d1a1a3fe792290d3709374055f1f00b` produced `sha256:40b05ece6698fc9e10fbb88234de03373c42796c92495246890a0717502d120c` (linux/amd64 **config digest**). Curated index: [`m27a-authoritative-ci-evidence.md`](m27a-authoritative-ci-evidence.md).
+- **Live deployment workload (S2, M28B):** Native AMD64 run [48990577081](https://github.com/Ibraheemolasupogit/enterprise-microsoft365-copilot-agentic-ai-platform/actions/runs/48990577081) at commit **`eddbc97`** — ACR **registry manifest** after push recorded in [`m28b-live-deployment-evidence.md`](m28b-live-deployment-evidence.md). Do not equate either digest string with the other without push-time verification.
 - Local reference (M27A.2): `sha256:82de8cee760872dcbdc634f4ab0cf3b29ca18de2fe6560e41653c592923b99b2` — **superseded**; not assumed equal to CI output.
 - CI binds scan, SBOM and runtime evidence to the **actual** `container_image_id` in `image_provenance.json`.
 - Fields recorded: Git SHA, Dockerfile base digest, platform, build timestamps, Trivy DB download time.

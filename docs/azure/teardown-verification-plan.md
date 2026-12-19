@@ -1,7 +1,8 @@
 # Teardown and residual resource verification plan
 
-**Execution authorised (M25):** false
+**Execution authorised (M25):** false (assessment milestone)
 **Target:** M28
+**Executed (S2 session):** tested — see [M28B live deployment evidence](m28b-live-deployment-evidence.md) (teardown initiated 2026-12-19T01:32:55Z; resource group deletion verified 2026-12-19T01:54:08Z)
 
 ## Principles
 

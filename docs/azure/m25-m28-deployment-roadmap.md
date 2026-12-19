@@ -4,8 +4,9 @@
 | --- | --- | --- |
 | M25 | Production readiness and Azure preflight | **complete (assessment)** |
 | M26 | Cloud infrastructure and secure delivery | **complete (local implementation)** |
-| M27 | Live Azure deployment and operational validation | blocked (unauthorised) |
-| M28 | FinOps, teardown and final cloud assurance | planned |
+| M27 | Live Azure deployment and operational validation | **tested** (S2 partial — auth defect open) |
+| M28 | FinOps, teardown and final cloud assurance | **tested** (M28A foundation + M28B S2 evidence) |
+| M29 | Cloud authentication remediation | planned |
 
 ## M26 delivered scope
 
@@ -19,3 +20,5 @@
 
 Live HTTPS application, authenticated agent UI, real MCP and A2A execution, dashboards, Azure Monitor telemetry, genuine screenshots, sanitised logs, verified teardown and cost reconciliation.
 No fabricated screenshots or simulated cloud evidence.
+
+**M28B checkpoint (S2):** Verified HTTPS ingress, health/readiness, unauthenticated **401**, ACR manifest pin, and **verified teardown** are recorded in [`m28b-live-deployment-evidence.md`](m28b-live-deployment-evidence.md). **Authenticated** agent UI and several M27 live-experience criteria remain **open** pending M29. First foundation-only outcomes remain in [`m28a-first-foundation-session-evidence.md`](m28a-first-foundation-session-evidence.md).

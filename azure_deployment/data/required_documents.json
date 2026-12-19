@@ -9,6 +9,8 @@
     "docs/azure/deployment-validation-rollback-plan.md",
     "docs/azure/teardown-verification-plan.md",
     "docs/azure/m25-m28-deployment-roadmap.md",
+    "docs/azure/m28a-first-foundation-session-evidence.md",
+    "docs/azure/m28b-live-deployment-evidence.md",
     "docs/architecture/decisions/ADR-035-azure-container-deployment-scope.md"
   ]
 }

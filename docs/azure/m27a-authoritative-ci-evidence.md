@@ -10,7 +10,7 @@
 | Run | [47486035909](https://github.com/Ibraheemolasupogit/enterprise-microsoft365-copilot-agentic-ai-platform/actions/runs/47486035909) |
 | Job | 145567779903 |
 | Git commit | `068408d04d1a1a3fe792290d3709374055f1f00b` (`validation/m27-native-amd64`) |
-| Container image (linux/amd64 config digest) | `sha256:40b05ece6698fc9e10fbb88234de03373c42796c92495246890a0717502d120c` |
+| Container image (linux/amd64 **config digest** — not ACR manifest) | `sha256:40b05ece6698fc9e10fbb88234de03373c42796c92495246890a0717502d120c` |
 | Evidence artefact | `m27a-native-amd64-evidence` (ID **15919500523**; expires **2027-01-04**) |
 | ZIP digest (verified) | `ceb4d49d85fe786d5f8d713d489c68eaa6309897fac2c26e8cf6ac42c7b2ba5a` |
 

@@ -1,6 +1,6 @@
 # M27 two-stage controlled deployment sequence
 
-**Status:** implemented (M27A.1); **not executed**
+**Status:** implemented (M27A.1); **executed** in authorised S2 session (M28B evidence) — **authenticated access unverified**
 
 ## Stage 1 — foundation (`stage1-foundation.bicep`)
 

@@ -1,6 +1,6 @@
 # Implementation Status Register
 
-**Last updated:** 2026-11-29 (M26)
+**Last updated:** 2026-12-19 (M28B)
 **Vocabulary:** implemented · tested · simulated · reference architecture · design-only · planned · blocked
 **Related ADR:** [ADR-002](../architecture/decisions/ADR-002-status-honesty-and-evidence-model.md)
 
@@ -36,7 +36,10 @@
 | M24 | Final Enterprise Case Study and Portfolio Evidence | **implemented** (portfolio assurance; local acceptance only) | Native deployment blocked |
 | M25 | Azure Deployment Readiness and Preflight | **implemented** (assessment · read-only preflight) | Cloud provisioning not authorised |
 | M26 | Azure Infrastructure and Secure Application Delivery | **implemented** (local validation only) | Live Entra and cloud deploy blocked (M27) |
-| M27A | Native AMD64 container assurance (CI) | **tested** (authoritative CI pass) | M27B cloud deploy **blocked** (unauthorised) |
+| M27A | Native AMD64 container assurance (CI) | **tested** (authoritative CI pass) | Historical CI digest ≠ live ACR manifest unless re-recorded |
+| M28A | First live foundation session | **tested** (foundation-only) | No ACR push; AcrPull recovery documented |
+| M28B | Live deployment evidence consolidation (S2) | **tested** (teardown verified) | **Authenticated access unverified** — defect open for M29 |
+| M29 | Cloud authentication remediation | **planned** | No implementation in M28B |
 
 ---
 
@@ -580,7 +583,7 @@
 | FinOps cost scenarios | `azure_deployment/cost.py`, `docs/azure/cost-finops-assessment.md` | design-only estimates |
 | Cloud security model | `docs/azure/cloud-deployment-security-model.md` | design-only |
 | Validation / rollback plan (M27) | `docs/azure/deployment-validation-rollback-plan.md` | planned (not executed) |
-| Teardown plan (M28) | `docs/azure/teardown-verification-plan.md` | planned (not executed) |
+| Teardown plan (M28) | `docs/azure/teardown-verification-plan.md` | tested (S2 session per M28B evidence) |
 | M25–M28 roadmap | `docs/azure/m25-m28-deployment-roadmap.md` | implemented |
 | Deployment preflight gate | `azure_deployment/gate.py` | tested |
 | Unit tests | `tests/test_m25_*.py` | tested |
@@ -633,8 +636,42 @@
 
 ### M27A honesty notes
 
-- **M27B live Azure deployment:** blocked — human provisioning authorisation and expenditure not granted.
+- **M27A CI anchor (historical):** run **47486035909** — linux/amd64 **config digest** `sha256:40b05ece…2d120c`; **not** the live registry manifest for S2.
 - **Authoritative container assurance:** GitHub Actions **ubuntu-latest** (native AMD64), **not** local emulation on Apple Silicon.
-- **CI deployment candidate digest:** `sha256:40b05ece6698fc9e10fbb88234de03373c42796c92495246890a0717502d120c` at commit `068408d04d1a1a3fe792290d3709374055f1f00b`; image **not** retained after CI; ACR push **not** executed.
-- **Security deployment acceptance:** true on CI scan — **0** fixable unique HIGH/CRITICAL; **11** residual unique HIGH without Debian fix version at scan time.
+- **Security deployment acceptance (M27A scan):** true on CI scan — **0** fixable unique HIGH/CRITICAL; **11** residual unique HIGH without Debian fix version at scan time.
 - **M26 assurance JSON in Git** rebinding to CI is for portfolio review; merge to `main` requires human review (M27A.5 checkpoint).
+
+---
+
+## Milestone 28A — First live foundation session (M28A)
+
+| Component | Location | Status |
+| --- | --- | --- |
+| Sanitised session evidence | `docs/azure/m28a-first-foundation-session-evidence.md` | tested |
+| Ops hardening (orchestration) | M28A.5 Bicep/deploy scripts | implemented · tested |
+
+### M28A honesty notes
+
+- **Foundation-only** session; **no** container application and **no** ACR image push.
+- Initial nested **AcrPull** failure and targeted recovery **documented** — not erased by M28B.
+- Final billing reconciliation **outstanding**.
+
+---
+
+## Milestone 28B — Live deployment evidence consolidation (M28B)
+
+| Component | Location | Status |
+| --- | --- | --- |
+| Sanitised S2 deployment evidence | `docs/azure/m28b-live-deployment-evidence.md` | tested |
+| Machine-readable evidence | `azure_deployment/output/m28b_live_deployment_evidence.json` | tested |
+| Authentication defect register | Embedded in M28B artefacts | tested (open defect) |
+
+### M28B honesty notes
+
+- **Second live session** `DEPLOY-M27-20261218-S2` (UK South): foundation, ACR publication, stage-2 ACA, teardown — **resources at zero** after verified deletion.
+- **ACR registry manifest digest (immutable pin):** `sha256:a626be906194d417aac005081343ae0db924d891d2105c8d141d95119143d813`; workload lineage from CI run **48990577081** / commit **eddbc97**; orchestration baseline **`feed409`**.
+- **Ingress and unauthenticated rejection:** verified (**HTTP 401**); health/readiness **passed**.
+- **Authenticated application access:** **not verified** — Entra account selection observed; application returned **`CLOUD_AUTHENTICATION_REQUIRED`**; root cause **unconfirmed**.
+- **Not production readiness** — validation criteria **V-04**, **V-LIVE-02** and related live experience items **not satisfied**.
+- **FinOps:** preliminary December spend **£0.04** against **£2.00** budget (**2%** utilisation); final billing reconciliation **outstanding**; budget **not** a hard cap.
+- **No authentication implementation changes** in M28B; **no** Azure or Entra mutations during this milestone work.

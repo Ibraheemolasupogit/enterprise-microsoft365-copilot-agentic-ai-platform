@@ -1,0 +1,119 @@
+{
+  "milestone": "M28B",
+  "status": "tested",
+  "production_readiness": false,
+  "sanitisation": {
+    "contains_tenant_ids": false,
+    "contains_subscription_ids": false,
+    "contains_client_secrets": false,
+    "contains_personal_identifiers": false,
+    "narrative_source": "operator_verified_observations_m28b_consolidation"
+  },
+  "deployment": {
+    "deployment_id": "DEPLOY-M27-20261218-S2",
+    "session_label": "S2",
+    "region": "UK South",
+    "started_utc": "2026-12-18T23:39:04Z",
+    "foundation_completed_utc": "2026-12-18T23:41:48Z",
+    "stage2_completed_utc": "2026-12-19T01:17:11Z",
+    "foundation_modules_all_succeeded": true,
+    "acr_pull_first_pass_succeeded": true,
+    "prior_session_cross_reference": "docs/azure/m28a-first-foundation-session-evidence.md"
+  },
+  "workload_lineage": {
+    "repository_orchestration_git_ref": "feed409",
+    "repository_orchestration_commit_sha": "feed409ad6d82d26040f67e9ededf206e7f8ba3d",
+    "accepted_workload_commit_short": "eddbc97",
+    "native_amd64_ci_run_id": 48990577081,
+    "native_amd64_ci_run_url": "https://github.com/Ibraheemolasupogit/enterprise-microsoft365-copilot-agentic-ai-platform/actions/runs/48990577081",
+    "deployment_image_tag": "nova-agent-workload:m27-deploy-eddbc97",
+    "acr_sku": "Basic",
+    "acr_administrator_enabled": false,
+    "managed_identity_acr_pull_verified": true,
+    "immutable_acr_registry_manifest_digest": "sha256:a626be906194d417aac005081343ae0db924d891d2105c8d141d95119143d813"
+  },
+  "digest_terminology": {
+    "m27a5_historical_ci_config_digest_run_47486035909": "sha256:40b05ece6698fc9e10fbb88234de03373c42796c92495246890a0717502d120c",
+    "note": "CI linux/amd64 config digest and ACR registry manifest digest are distinct evidence classes; S2 ACA pin uses immutable_acr_registry_manifest_digest only.",
+    "prior_doc_risk": "Informal use of 'digest' without qualifier; corrected in M28B narrative."
+  },
+  "security_and_runtime": {
+    "entra_application_tenancy": "single_tenant",
+    "enterprise_application_assignment_required": true,
+    "authorised_employee_role_assignments_count": 1,
+    "easy_auth_verified_before_external_ingress": true,
+    "https_required": true,
+    "insecure_ingress_disabled": true,
+    "unauthenticated_access_http_status": 401,
+    "health_endpoint_passed": true,
+    "readiness_endpoint_passed": true,
+    "nova_runtime_mode_cloud_confirmed": true,
+    "ephemeral_persistence_confirmed": true,
+    "container_apps_scale": {
+      "min_replicas": 0,
+      "max_replicas": 1
+    },
+    "authenticated_application_access_verified": false
+  },
+  "authentication_defect_register": {
+    "status": "open",
+    "entra_account_selection_presented": true,
+    "application_access_signal": "CLOUD_AUTHENTICATION_REQUIRED",
+    "protected_endpoint_browser_http_status": 401,
+    "root_cause_confirmed": false,
+    "m29_investigation_themes": [
+      "easy_auth_session_establishment",
+      "trusted_identity_header_handling",
+      "role_claim_normalisation",
+      "cloud_dashboard_integration"
+    ],
+    "remediation_implemented_m28b": false
+  },
+  "teardown_and_finops": {
+    "teardown_initiated_utc": "2026-12-19T01:32:55Z",
+    "entra_registrations_and_service_principals_zero_verified_utc": "2026-12-19T01:33:38Z",
+    "resource_group_deletion_verified_utc": "2026-12-19T01:54:08Z",
+    "total_deployment_window": "2h15m04s",
+    "teardown_duration": "21m13s",
+    "four_hour_operational_window_complied": true,
+    "remaining_active_nova_deployment_resources": 0,
+    "unrelated_resource_groups_preserved": true,
+    "december_cumulative_reported_expenditure_gbp": "0.04",
+    "configured_monthly_budget_gbp": "2.00",
+    "preliminary_budget_utilisation_percent": 2,
+    "final_billing_reconciliation": "outstanding",
+    "azure_budget_is_hard_cap": false
+  },
+  "validation_criteria_honesty": {
+    "deployment_validation_rollback_plan": "docs/azure/deployment-validation-rollback-plan.md",
+    "satisfied": [
+      "V-01",
+      "V-02",
+      "V-03",
+      "V-05",
+      "V-10",
+      "V-12",
+      "V-LIVE-01",
+      "V-EV-04",
+      "V-EV-05"
+    ],
+    "not_satisfied_or_partial": [
+      "V-04",
+      "V-LIVE-02",
+      "V-LIVE-03",
+      "V-LIVE-07",
+      "V-EV-01",
+      "V-EV-03",
+      "V-EV-06"
+    ],
+    "blocked_by_authentication_defect": [
+      "V-04",
+      "V-LIVE-02",
+      "V-LIVE-03"
+    ]
+  },
+  "documentation_artifacts": {
+    "sanitised_markdown": "docs/azure/m28b-live-deployment-evidence.md",
+    "machine_readable_json": "azure_deployment/output/m28b_live_deployment_evidence.json"
+  }
+}
