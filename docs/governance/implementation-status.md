@@ -1,6 +1,6 @@
 # Implementation Status Register
 
-**Last updated:** 2026-12-19 (M28B)
+**Last updated:** 2026-12-19 (M29A)
 **Vocabulary:** implemented · tested · simulated · reference architecture · design-only · planned · blocked
 **Related ADR:** [ADR-002](../architecture/decisions/ADR-002-status-honesty-and-evidence-model.md)
 
@@ -39,7 +39,8 @@
 | M27A | Native AMD64 container assurance (CI) | **tested** (authoritative CI pass) | Historical CI digest ≠ live ACR manifest unless re-recorded |
 | M28A | First live foundation session | **tested** (foundation-only) | No ACR push; AcrPull recovery documented |
 | M28B | Live deployment evidence consolidation (S2) | **tested** (teardown verified) | **Authenticated access unverified** — defect open for M29 |
-| M29 | Cloud authentication remediation | **planned** | No implementation in M28B |
+| M29A | Cloud authentication root-cause investigation | **tested** (synthetic probes) | Confirmed F01/F04 locally; live ACA casing unverified |
+| M29B | Cloud authentication remediation | **planned** | Scope recommended in M29A findings JSON |
 
 ---
 
@@ -675,3 +676,21 @@
 - **Not production readiness** — validation criteria **V-04**, **V-LIVE-02** and related live experience items **not satisfied**.
 - **FinOps:** preliminary December spend **£0.04** against **£2.00** budget (**2%** utilisation); final billing reconciliation **outstanding**; budget **not** a hard cap.
 - **No authentication implementation changes** in M28B; **no** Azure or Entra mutations during this milestone work.
+
+---
+
+## Milestone 29A — Cloud authentication root-cause investigation (M29A)
+
+| Component | Location | Status |
+| --- | --- | --- |
+| Investigation report | `docs/azure/m29a-cloud-authentication-root-cause-investigation.md` | tested |
+| Findings register (JSON) | `azure_deployment/output/m29a_auth_investigation_findings.json` | tested |
+| Synthetic probes | `tests/test_m29a_cloud_auth_investigation.py` | tested (12 tests) |
+
+### M29A honesty notes
+
+- **Investigation only** — no production authentication code, Azure or Entra changes.
+- **Primary local defect (F01):** case-sensitive `X-MS-CLIENT-PRINCIPAL` lookup → `CLOUD_AUTHENTICATION_REQUIRED` when header keys are lowercase (handler-equivalent path).
+- **Primary UX defect (F04):** cloud UI session uses **fixture cookies only**; platform principal ignored for `/ui`.
+- **S2 causality:** F01 + F04 **plausibly explain** M28B symptoms; ACA on-the-wire header casing **not** re-measured (teardown complete).
+- **M29B GO** recommended for minimal secure remediation per findings JSON.

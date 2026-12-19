@@ -1,0 +1,186 @@
+{
+  "milestone": "M29A",
+  "status": "tested",
+  "evidence_class": "local_synthetic_probes_only",
+  "live_azure_revalidation": false,
+  "baseline_commit": "5b10b6d",
+  "ci_run_id": 50447846434,
+  "ci_run_note": "Referenced as successful programme CI; not re-executed in M29A.",
+  "s2_symptom_reference": "docs/azure/m28b-live-deployment-evidence.md",
+  "microsoft_contract_references": [
+    "https://learn.microsoft.com/en-us/azure/app-service/configure-authentication-user-identities",
+    "https://learn.microsoft.com/en-us/azure/container-apps/authentication"
+  ],
+  "probe_test_module": "tests/test_m29a_cloud_auth_investigation.py",
+  "probe_execution": {
+    "runner": "python3 -m unittest tests.test_m29a_cloud_auth_investigation",
+    "result": "12 tests OK (local execution during M29A)",
+    "synthetic_only": true
+  },
+  "findings": [
+    {
+      "id": "M29A-F01",
+      "title": "Case-sensitive X-MS-CLIENT-PRINCIPAL dictionary lookup",
+      "severity": "high",
+      "confidence": "high",
+      "classification": "confirmed_local_defect",
+      "s2_live_causal_hypothesis": "primary",
+      "location": {
+        "file": "extensions/custom_app/cloud_auth.py",
+        "line": 66
+      },
+      "reproduction": "tests.test_m29a_cloud_auth_investigation.M29ACloudAuthInvestigationProbes.test_lowercase_header_casing_returns_cloud_auth_required; test_http_handler_dict_headers_lowercase_breaks_auth",
+      "expected": "When Easy Auth injects a valid principal header using non-canonical casing, cloud mode authenticates and maps roles.",
+      "observed": "headers.get('X-MS-CLIENT-PRINCIPAL') misses lowercase keys; returns CLOUD_AUTHENTICATION_REQUIRED.",
+      "related_http_conversion": {
+        "file": "extensions/custom_app/app.py",
+        "lines": [542, 580],
+        "note": "dict(self.headers) yields case-sensitive keys per parse_headers behaviour."
+      },
+      "m29b_remediation": "Normalise lookup for configured platform header names (case-insensitive) without trusting client-supplied duplicates.",
+      "m29b_acceptance_tests": [
+        "test_lowercase_header_casing_returns_cloud_auth_required becomes expect success",
+        "test_http_handler_dict_headers_lowercase_breaks_auth becomes expect success"
+      ]
+    },
+    {
+      "id": "M29A-F02",
+      "title": "Claims dict collapses repeated roles entries",
+      "severity": "medium",
+      "confidence": "medium",
+      "classification": "confirmed_local_defect",
+      "s2_live_causal_hypothesis": "secondary",
+      "location": {
+        "file": "extensions/custom_app/cloud_auth.py",
+        "lines": [78, 87]
+      },
+      "reproduction": "test_repeated_roles_claims_only_last_retained",
+      "expected": "All typ=roles claims evaluated; any mapped Nova role satisfies authentication.",
+      "observed": "Dict comprehension keeps last typ=roles only; earlier Nova.Employee dropped when followed by unmapped role.",
+      "m29b_remediation": "Aggregate all role claim values before mapping.",
+      "m29b_acceptance_tests": [
+        "test_repeated_roles_claims_only_last_retained inverts to expect success with Employee+unmapped ordering"
+      ]
+    },
+    {
+      "id": "M29A-F03",
+      "title": "URI-qualified role claim typ not considered",
+      "severity": "medium",
+      "confidence": "medium",
+      "classification": "confirmed_local_defect",
+      "s2_live_causal_hypothesis": "unlikely_primary",
+      "location": {
+        "file": "extensions/custom_app/cloud_auth.py",
+        "lines": [78, 79]
+      },
+      "reproduction": "test_uri_qualified_role_claim_unmapped",
+      "expected": "Honour role_typ URI claims per Microsoft Easy Auth JSON contract.",
+      "observed": "Only claims.get('roles') used; URI-only roles yield UNKNOWN_OR_UNMAPPED_ENTRA_IDENTITY.",
+      "s2_note": "M28B primary signal was CLOUD_AUTHENTICATION_REQUIRED, not UNKNOWN_OR_UNMAPPED.",
+      "m29b_remediation": "Include role_typ URI and multiple typ=roles entries when collecting roles.",
+      "m29b_acceptance_tests": ["test_uri_qualified_role_claim_unmapped expects success"]
+    },
+    {
+      "id": "M29A-F04",
+      "title": "Cloud UI session relies on fixture cookies only",
+      "severity": "high",
+      "confidence": "high",
+      "classification": "confirmed_local_defect",
+      "s2_live_causal_hypothesis": "primary_for_html_dashboard",
+      "location": {
+        "file": "extensions/custom_app/app.py",
+        "lines": [256, 272, 311, 317, 339, 346]
+      },
+      "reproduction": "test_cloud_dashboard_ui_session_ignores_platform_principal",
+      "expected": "After Entra at ingress, enterprise UI recognises platform-authenticated user.",
+      "observed": "_session_context validates fixture bearer from cookie; cloud fixture login disabled; /ui renders unauthenticated while JSON APIs accept principal header.",
+      "m29b_remediation": "Bind UI session context from RuntimeAuthenticator.authenticate(incoming headers) in cloud mode.",
+      "m29b_acceptance_tests": [
+        "new test: handle_ui_get with principal header shows authenticated shell in cloud mode"
+      ]
+    },
+    {
+      "id": "M29A-F05",
+      "title": "Return401 ingress vs interactive login",
+      "severity": "low",
+      "confidence": "low",
+      "classification": "unconfirmed_live_hypothesis",
+      "s2_live_causal_hypothesis": "context_only",
+      "location": {
+        "file": "infrastructure/bicep/modules/easy-auth.bicep",
+        "lines": [8, 26]
+      },
+      "reproduction": "deploy_ops.evaluate_easy_auth_probe enforces Return401",
+      "expected": "Operator may use /.auth/login/aad for browser sign-in while API unauthenticated calls receive 401.",
+      "observed": "M28B reports account selection — consistent with manual/platform login path; does not explain missing principal if injection works post-login.",
+      "m29b_remediation": "Document operator browser entry points; optional M29C live header capture.",
+      "m29b_acceptance_tests": []
+    },
+    {
+      "id": "M29A-F06",
+      "title": "eddbc97 image parity",
+      "severity": "info",
+      "confidence": "high",
+      "classification": "confirmed_analysis",
+      "s2_live_causal_hypothesis": "not_applicable",
+      "location": {
+        "file": "extensions/custom_app/cloud_auth.py",
+        "commit": "eddbc97"
+      },
+      "reproduction": "git show eddbc97:extensions/custom_app/cloud_auth.py",
+      "expected": "S2 workload contains investigated behaviour.",
+      "observed": "Same principal lookup and claims compaction logic as baseline.",
+      "m29b_remediation": "None beyond code fix and new image build when authorised.",
+      "m29b_acceptance_tests": []
+    },
+    {
+      "id": "M29A-F07",
+      "title": "Platform 401 vs application CLOUD_AUTHENTICATION_REQUIRED",
+      "severity": "info",
+      "confidence": "high",
+      "classification": "confirmed_distinction",
+      "s2_live_causal_hypothesis": "diagnostic",
+      "location": {
+        "file": "extensions/custom_app/app.py",
+        "lines": [92, 99]
+      },
+      "reproduction": "test_missing_principal_malformed_and_empty_roles; M28B operator notes",
+      "expected": "Ingress may reject before container; container returns JSON reason_codes.",
+      "observed": "CLOUD_AUTHENTICATION_REQUIRED implies request reached app without recognised principal header; bare HTTP 401 may be ingress or app.",
+      "m29b_remediation": "Add structured logging of header keys present (names only, no PII) in cloud mode when authorised.",
+      "m29b_acceptance_tests": []
+    },
+    {
+      "id": "M29A-F08",
+      "title": "Forged principal accepted without ACA boundary (local)",
+      "severity": "medium",
+      "confidence": "high",
+      "classification": "confirmed_by_design_local",
+      "s2_live_causal_hypothesis": "not_applicable_in_aca",
+      "location": {
+        "file": "extensions/custom_app/cloud_auth.py",
+        "lines": [66, 104]
+      },
+      "reproduction": "test_forged_principal_accepted_without_easy_auth_boundary; m26 container assurance cloud_mode check",
+      "expected": "ACA strips client-supplied principal; only platform headers honoured.",
+      "observed": "Direct container access accepts syntactically valid forged principal — documented M27 dependency on ingress.",
+      "m29b_remediation": "Do not bypass ACA; optional defence-in-depth only after ingress trust established (not client-controlled headers).",
+      "m29b_acceptance_tests": ["retain local forged test; document ACA requirement"]
+    }
+  ],
+  "m29b_go_no_go": {
+    "recommendation": "GO",
+    "scope": [
+      "M29A-F01 case-insensitive platform header lookup",
+      "M29A-F02 and M29A-F03 role claim aggregation and URI typ support",
+      "M29A-F04 cloud UI session binding to platform principal",
+      "Regression tests converted from M29A probes"
+    ],
+    "explicitly_out_of_scope": [
+      "live Azure deployment",
+      "Entra configuration changes",
+      "JWT bearer validation",
+      "weakening Easy Auth or assignment requirements"
+    ]
+  }
+}
